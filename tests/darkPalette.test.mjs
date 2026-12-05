@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import postcss from 'postcss'
 
-const sheet = postcss.parse(readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8'))
+import { appCssRules } from './cssImportGraph.mjs'
+const sheet = appCssRules()
 const declarations = selector => {
   const result = {}
   sheet.walkRules(rule => {

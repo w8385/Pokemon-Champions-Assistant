@@ -3,34 +3,34 @@ version: alpha
 name: Pokémon Champions existing dark UI
 description: Normative shared interaction contract for the eight visible destinations.
 colors:
-  primary: "#9dcbff"
-  background: "#101418"
-  surface: "#162435"
+  primary: "#8ec9ff"
+  background: "#101114"
+  surface: "#25262b"
   text: "#e5eef7"
-  muted: "#a9b9cd"
-  placeholder: "#a9b9cd"
-  navigation: "#111821"
-  navigationText: "#c2ccd8"
-  navigationActive: "#1a2430"
+  muted: "#b4b9c3"
+  placeholder: "#a8afb9"
+  navigation: "#101114"
+  navigationText: "#b4b9c3"
+  navigationActive: "#28445e"
   navigationActiveText: "#f8fbff"
-  border: "#334155"
-  borderSubtle: "#27323d"
-  panel: "#121923"
-  card: "#111827"
-  control: "#0b1220"
-  controlHover: "#172554"
+  border: "#484a52"
+  borderSubtle: "#383a42"
+  panel: "#1b1c21"
+  card: "#282a30"
+  control: "#292b32"
+  controlHover: "#353c49"
   controlText: "#eef2f7"
-  focus: "#9dcbff"
+  focus: "#8ec9ff"
 typography:
   body:
-    fontFamily: "Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, Noto Sans JP, Droid Sans Fallback Local, Inter, system-ui, sans-serif"
+    fontFamily: "'Pretendard Variable', Pretendard, system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans JP', 'Malgun Gothic', 'Droid Sans Fallback Local', sans-serif"
     fontSize: 1rem
     fontWeight: 400
     lineHeight: 1.5
 rounded:
   control: 10px
-  card: 12px
-  panel: 14px
+  card: 11px
+  panel: 12px
 spacing:
   control: 8px
   card: 12px
@@ -83,15 +83,17 @@ components:
 
 ## Overview
 
-**하나의 원칙: 입력과 결과를 가까이 두고, 같은 조작은 같은 실제 UI로.** Existing `src/styles.css` `:root` and `.header-primary-tab` values above are normative; this contract does not recolor, invent a brand or duplicate UI. Source implementation is mandatory; measured mounted acceptance is a separate gate.
+**하나의 원칙: 입력과 결과를 가까이 두고, 같은 조작은 같은 실제 UI로.** Existing `src/styles/tokens.css` `:root` and `src/app/header.css` navigation values above are normative; this contract does not recolor, invent a brand or duplicate UI. Source implementation is mandatory; measured mounted acceptance is a separate gate.
 
 ## Colors
+
+The values above mirror the current dark runtime palette, not an alternative theme. `--link`/`--focus-ring` are `#8ec9ff`; navigation selection is `--nav-active: #28445e`. Shared spacing is `--space-1..6: 4/8/12/16/20/24px`, tile/card/section gaps are `8/12/16px`, and panel/card/control radii are `12/11/10px`. The root owns 36 custom properties, including the aliases and `--hit-target: 44px`; the controls retain `--control-height: 40px`. The existing local Droid fallback face and npm Pretendard dynamic-subset import remain unchanged.
 
 Use existing dark background, surface, text, muted, link, placeholder, explicit border and navigation colors above. The root CSS variables `--border`, `--border-subtle`, `--control-bg`, `--control-hover`, `--control-text`, `--focus-ring`, `--space-panel` and `--radius-panel` must be consumed by real selectors rather than defined unused. Preserve semantic stat/type themes already used by the actual components; color never replaces a number, label, selected state or invalid reason. Validate rendered contrast in both implemented themes if a second theme exists; do not claim an unimplemented light theme.
 
 ## Typography
 
-Use the existing CSS font stack. Navigation, action, search, selectable stat tile and modal controls share visible hover/focus/disabled behavior with an at-least-40px primary target; readonly Dex/Library displays are not editable controls. Short labels and numeric feedback precede explanatory prose; unknown values say `미확인`, not a fabricated zero. Keep error reasons beside invalid output.
+Use the existing CSS font stack. Navigation, action, search, selectable stat tile and modal controls share visible hover/focus/disabled behavior with an at-least-44px primary navigation target; readonly Dex/Library displays are not editable controls. Short labels and numeric feedback precede explanatory prose; unknown values say `미확인`, not a fabricated zero. Keep error reasons beside invalid output.
 
 ## Layout
 

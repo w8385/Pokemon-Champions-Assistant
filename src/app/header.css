@@ -1,0 +1,39 @@
+header { position: relative; margin-bottom: 8px; z-index: 4; }
+.header-top-row, .header-title-row, .header-title-stack, .header-route-menu { min-width: 0; width: 100%; }
+.header-title-stack { display: flex; align-items: center; gap: 12px; }
+.header-route-menu { flex: 1 1 auto; }
+.header-main-row { flex: none; }
+.header-utility-row, .header-icon-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.header-primary-tabs { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; width: 100%; }
+.header-primary-tab { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 6px; min-height: var(--hit-target); padding: 7px 9px; border: 1px solid transparent; border-radius: var(--radius-control); background: transparent; color: var(--muted); text-decoration: none; font-size: .875rem; font-weight: 600; line-height: 1.25; white-space: normal; text-align: center; cursor: pointer; }
+.header-primary-tab:hover { background: var(--control-hover); color: var(--control-text); }
+.header-primary-tab.active { border-color: #618caa; background: var(--ui-selection); color: #f8fbff; font-weight: 700; }
+.header-primary-tab:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+@media (max-width: 900px) {
+  .header-title-stack { flex-direction: column-reverse; align-items: stretch; gap: 4px; }
+  .header-main-row { align-self: flex-end; }
+  .header-primary-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .header-primary-tab { min-width: 0; width: 100%; min-height: var(--hit-target); padding: 3px 5px; font-size: 12px; overflow-wrap: anywhere; word-break: keep-all; }
+  .header-primary-tab .ui-icon { width: 16px; height: 16px; }
+}
+@media (max-width: 350px) { .header-primary-tab { font-size: 11px; gap: 3px; } }
+.language-menu-wrap { position: relative; }
+.settings-menu-wrap { position: relative; }
+.icon-button { appearance: none; width: 44px; height: 44px; border: 1px solid var(--border); background: var(--control-bg); color: var(--control-text); border-radius: var(--radius-control); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; vertical-align: middle; gap: 6px; }
+.language-icon-svg { width: 20px; height: 20px; }
+.language-menu { position: absolute; top: calc(100% + 6px); right: 0; min-width: 120px; padding: 6px; border: 1px solid var(--ui-separator); border-radius: 12px; background: var(--ui-group); box-shadow: 0 12px 30px rgba(0,0,0,0.35); z-index: 30; }
+.settings-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 32; display: grid; gap: 10px; width: min(340px, calc(100vw - 48px)); padding: 10px; border: 1px solid var(--ui-separator); border-radius: 16px; background: var(--ui-group); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
+.settings-menu-section { display: grid; gap: 8px; }
+.settings-menu-title { color: #93a4b8; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 0 2px; }
+.settings-action-item { appearance: none; display: grid; gap: 4px; width: 100%; padding: 12px 14px; border: 1px solid var(--ui-separator); border-radius: 14px; background: var(--ui-elevated); color: var(--control-text); text-align: left; cursor: pointer; }
+.settings-action-item strong { font-size: 14px; line-height: 1.2; display: inline-flex; align-items: center; gap: 7px; }
+.settings-action-item span { color: #93a4b8; font-size: 11px; line-height: 1.35; }
+.settings-action-item.danger { border-color: rgba(127, 29, 29, 0.9); background: linear-gradient(180deg, rgba(69, 10, 10, 0.5), rgba(11, 18, 32, 0.98)); }
+.settings-action-item.danger span { color: #fca5a5; }
+.language-menu-item { appearance: none; width: 100%; border: 0; background: transparent; color: #eef2f7; text-align: left; padding: 9px 10px; border-radius: 8px; cursor: pointer; }
+.language-menu-item:hover, .language-menu-item.active { background: var(--ui-selection); }
+.icon-button:hover { background-color: var(--control-hover); border-color: #618caa; }
+.icon-button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+.settings-action-item:not(.danger):hover { background: var(--control-hover); }
+.settings-action-item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }

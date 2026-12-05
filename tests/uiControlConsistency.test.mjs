@@ -1,9 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import postcss from 'postcss'
-
-const css = postcss.parse(readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8'))
+import { appCssRules } from './cssImportGraph.mjs'
+const css = appCssRules()
 const declarations = selector => {
   const result = []
   css.walkRules(rule => {
@@ -14,8 +12,13 @@ const declarations = selector => {
 
 // This is a cascade contract, not a claim about mounted geometry or touch interaction.
 test('main navigation and header utilities use 44px targets on mobile and desktop', () => {
-  assert.equal(declarations('.header-primary-tab').get('min-height'), '44px')
-  assert.equal(declarations('.header-route-menu .header-primary-tab').get('min-height'), '44px')
+  assert.equal(declarations(':root').get('--hit-target'), '44px')
+  assert.equal(declarations('.header-primary-tab').get('min-height'), 'var(--hit-target)')
+  const mobile = []
+  css.walkRules(rule => {
+    if (rule.selector === '.header-primary-tab' && rule.parent.type === 'atrule' && rule.parent.params === '(max-width: 900px)') rule.walkDecls(decl => mobile.push([decl.prop, decl.value]))
+  })
+  assert.equal(new Map(mobile).get('min-height'), 'var(--hit-target)')
   assert.equal(declarations('.icon-button').get('height'), '44px')
 })
 

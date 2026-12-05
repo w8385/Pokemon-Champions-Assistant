@@ -4897,12 +4897,9 @@ export default function App() {
               <div className="header-route-menu">
                 <nav id="primary-navigation" className="header-primary-tabs" aria-label={lt('모드 선택')}>
                   <a className={`header-primary-tab ${mainSection === 'home' ? 'active' : ''}`} href="#/" aria-current={mainSection === 'home' ? 'page' : undefined}><UiIcon name={homeRoute.icon} /><span>{lt(homeRoute.label)}</span></a>
-                  {routeGroups.map(group => <div key={group.section} className="header-route-group" aria-label={lt(group.label)}>
-                    {group.links.length > 1 ? <span className="header-route-group-label">{lt(group.label)}</span> : <span className="visually-hidden">{lt(group.label)}</span>}
-                    <div className="header-route-group-links">{group.links.map(link => <a key={link.href} href={link.href}
-                      className={`header-primary-tab ${mainSection === link.section && (link.section !== 'sample' || (link.tab === 'library' ? sampleWorkbenchTab === 'library' : sampleWorkbenchTab !== 'library')) ? 'active' : ''}`}
-                      aria-current={mainSection === link.section && (link.section !== 'sample' || (link.tab === 'library' ? sampleWorkbenchTab === 'library' : sampleWorkbenchTab !== 'library')) ? 'page' : undefined}><UiIcon name={link.icon} /><span>{lt(link.label)}</span></a>)}</div>
-                  </div>)}
+                  {routeGroups.flatMap<(typeof routeGroups)[number]['links'][number]>(group => group.links).map(link => <a key={link.href} href={link.href}
+                    className={`header-primary-tab ${mainSection === link.section && (link.section !== 'sample' || (link.tab === 'library' ? sampleWorkbenchTab === 'library' : sampleWorkbenchTab !== 'library')) ? 'active' : ''}`}
+                    aria-current={mainSection === link.section && (link.section !== 'sample' || (link.tab === 'library' ? sampleWorkbenchTab === 'library' : sampleWorkbenchTab !== 'library')) ? 'page' : undefined}><UiIcon name={link.icon} /><span>{lt(link.label)}</span></a>)}
                 </nav>
               </div>
             </div>

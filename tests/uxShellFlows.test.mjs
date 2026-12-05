@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { routeGroups } from '../src/app/navigation.ts'
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
 const css = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8')
+const header = readFileSync(new URL('../src/app/header.css', import.meta.url), 'utf8')
 const speed = readFileSync(new URL('../src/features/speedline/SpeedLinePanel.tsx', import.meta.url), 'utf8')
 
 test('dex builder action names builder tab explicitly and slot replacement is confirmed', () => {
@@ -26,7 +27,7 @@ test('header one row and seven home native destinations', () => {
   assert.match(home, /group\.links\.map\(link => <a key=\{link\.href\}/)
   assert.equal(routeGroups.flatMap(group => group.links).length, 7)
   assert.doesNotMatch(home, /<button type="button" className="home-route-card/)
-  assert.match(css, /\.header-title-stack\s*\{[^}]*display:\s*flex/)
+  assert.match(header, /\.header-title-stack\s*\{[^}]*display:\s*flex/)
   assert.match(css, /\.app-shell main a:visited/)
 })
 

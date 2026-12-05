@@ -5,7 +5,8 @@ import postcss from 'postcss'
 
 const main = readFileSync(new URL('../src/main.tsx', import.meta.url), 'utf8')
 const rawCss = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8')
-const css = postcss.parse(rawCss)
+import { appCssRules } from './cssImportGraph.mjs'
+const css = appCssRules()
 const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 
 const declarations = selector => {

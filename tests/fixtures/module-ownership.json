@@ -11,6 +11,7 @@
     "src/adapters/persistence/quickDamage.ts",
     "src/app/buildInfo.ts",
     "src/app/feedbackContext.ts",
+    "src/app/header.css",
     "src/app/libraryViewRoute.ts",
     "src/app/navigation.ts",
     "src/app/routeState.ts",
@@ -124,8 +125,8 @@
     "src/features/party/usePartyEditor.ts",
     "src/features/party/usePartyWorkspace.ts",
     "src/features/samples/SourcePlacementBadge.tsx",
-    "src/features/single/SingleEntryComparison.tsx",
     "src/features/single/OpponentsPickView.tsx",
+    "src/features/single/SingleEntryComparison.tsx",
     "src/features/single/matchupWorkspace.css",
     "src/features/single/useOpponentEntries.ts",
     "src/features/speedline/SpeedLinePanel.tsx",
@@ -162,7 +163,8 @@
     "src/shared/search/searchAliases.ts",
     "src/shared/search/searchMatching.ts",
     "src/shared/search/speciesOptions.ts",
-    "src/styles.css"
+    "src/styles.css",
+    "src/styles/tokens.css"
   ],
   "json": [
     {

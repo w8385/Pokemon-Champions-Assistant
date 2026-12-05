@@ -7,6 +7,8 @@ import { renderToStaticMarkup } from 'react-dom/server'
 
 const source = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
 const css = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8')
+const tokens = readFileSync(new URL('../src/styles/tokens.css', import.meta.url), 'utf8')
+const header = readFileSync(new URL('../src/app/header.css', import.meta.url), 'utf8')
 const member = readFileSync(new URL('../src/features/party/PartyMemberCard.tsx', import.meta.url), 'utf8'), board = readFileSync(new URL('../src/features/party/PartyPresetBoard.tsx', import.meta.url), 'utf8'), editorOwner = readFileSync(new URL('../src/features/party/usePartyEditor.ts', import.meta.url), 'utf8')
 const partyStart = member.indexOf('const partySpeciesOptions = filterSpeciesOptions(')
 const party = member.slice(partyStart, member.indexOf('{row ? <><PokemonBuildFields', partyStart))
@@ -44,8 +46,8 @@ test('selected preset owns a live editable name; copy/overwrite controls are abs
 })
 
 test('Common semantic tokens are consumed by actual navigation, actions, search and panels', () => {
-  for (const token of ['--border', '--focus-ring', '--control-bg', '--control-hover', '--control-height', '--space-panel', '--radius-panel']) assert.match(css, new RegExp(`${token}:`))
-  for (const selector of ['.header-primary-tab', '.action-button', '.pick-chip', '.panel', '.pokemon-search-field input']) assert.match(css, new RegExp(selector.replaceAll('.', '\\.') + '[^{}]*\\{[^}]*var\\(--'))
+  for (const token of ['--border', '--focus-ring', '--control-bg', '--control-hover', '--control-height', '--space-panel', '--radius-panel']) assert.match(tokens, new RegExp(`${token}:`))
+  for (const selector of ['.header-primary-tab', '.action-button', '.pick-chip', '.panel', '.pokemon-search-field input']) assert.match(selector === '.header-primary-tab' ? header : css, new RegExp(selector.replaceAll('.', '\\.') + '[^{}]*\\{[^}]*var\\(--'))
   assert.match(css, /:focus-visible/)
   assert.match(css, /:disabled/)
 })

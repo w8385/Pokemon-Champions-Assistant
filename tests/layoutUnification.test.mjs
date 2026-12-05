@@ -8,7 +8,7 @@ import { routeGroups } from '../src/app/navigation.ts'
 import { appTranslate } from './appTranslations.mjs'
 
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
-const styles = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8')
+const styles = readFileSync(new URL('../src/app/header.css', import.meta.url), 'utf8')
 
 // The home and header must consume the same authoritative destinations, not parallel arrays.
 test('home and header derive the same four ordered destination groups', () => {
@@ -36,21 +36,18 @@ test('home destination labels and the effort-cutoff description stay localized',
 })
 
 test('navigation uses quiet unboxed groups and a single 44px active destination', () => {
-  assert.match(styles, /\.header-route-group\s*\{[^}]*border-left: 1px solid/)
-  assert.match(styles, /\.header-primary-tab\s*\{[^}]*min-height: 44px/)
-  assert.match(styles, /\.header-primary-tab\.active\s*\{[^}]*background: var\(--nav-active\)/)
+  assert.doesNotMatch(styles, /\.header-route-group\s*\{/)
+  assert.match(styles, /\.header-primary-tab\s*\{[^}]*min-height: var\(--hit-target\)/)
+  assert.match(styles, /\.header-primary-tab\.active\s*\{[^}]*background: var\(--ui-selection\)/)
   assert.match(styles, /\.header-primary-tab:focus-visible/)
   assert.match(app, /aria-current=\{mainSection === link\.section/)
-  assert.match(app, /group\.links\.length > 1/)
+  assert.doesNotMatch(app.slice(app.indexOf('<nav id="primary-navigation"'), app.indexOf('</nav>')), /group\.label|header-route-group/)
 })
 
 test('mobile groups use aligned tracks and allow long localized link labels to wrap', () => {
-  assert.match(styles, /\.header-route-menu > \.header-primary-tabs\s*\{[^}]*display: grid;[^}]*grid-template-columns: minmax\(0, 1fr\)/)
-  assert.match(styles, /\.header-route-menu \.header-route-group\s*\{[^}]*grid-template-columns: 64px minmax\(0, 1fr\)/)
-  assert.match(styles, /\.header-route-menu \.header-route-group-links\s*\{[^}]*grid-column: 2;[^}]*display: grid/)
-  assert.match(styles, /\.header-route-menu \.header-route-group:last-child\s*\{[^}]*border-top: 1px solid/)
-  assert.match(styles, /\.header-route-menu \.header-route-group:last-child \.header-route-group-links\s*\{[^}]*grid-column: 1 \/ -1/)
-  assert.match(styles, /\.header-route-menu \.header-route-group-links \.header-primary-tab\s*\{[^}]*overflow-wrap: anywhere/)
+  assert.match(styles, /@media \(max-width: 900px\)[^]*?\.header-primary-tabs\s*\{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/)
+  assert.match(styles, /\.header-primary-tab\s*\{[^}]*overflow-wrap: anywhere/)
+  assert.doesNotMatch(styles, /overflow-x: auto|scrollbar-width: none/)
 })
 
 test('shared page heading is a semantic heading with optional action lane', async () => {
