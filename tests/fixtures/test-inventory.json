@@ -2904,6 +2904,56 @@
       ]
     },
     {
+      "id": "tests/feedbackWidgetLifecycle.test.mjs",
+      "path": "tests/features/feedback/feedbackWidgetLifecycle.test.mjs",
+      "titles": [
+        {
+          "name": "status mirrors synchronize only in commit and capture starts in launcher event",
+          "nesting": 0
+        },
+        {
+          "name": "open lifecycle preserves dirty focus on rerender and restores captured launcher with exact scroll state",
+          "nesting": 0
+        },
+        {
+          "name": "detached launcher restores focus to existing main button",
+          "nesting": 0
+        },
+        {
+          "name": "visible Tab and Shift+Tab wrap, and pending initial-focus frame is canceled on close",
+          "nesting": 0
+        },
+        {
+          "name": "launcher starts one capture after two frames; close before capture I/O aborts the pending run",
+          "nesting": 0
+        },
+        {
+          "name": "explicit removal survives empty reopen; recapture is user-owned and revokes previous URL",
+          "nesting": 0
+        },
+        {
+          "name": "fixture failed screenshot allows text-only error, retry retains ID and draft, valid 202 clears",
+          "nesting": 0
+        },
+        {
+          "name": "same-turn owner close aborts opening capture and cannot dismiss an accepted pending submission",
+          "nesting": 0
+        },
+        {
+          "name": "cleanup focuses the captured connected launcher rather than a replacement ref target",
+          "nesting": 0
+        },
+        {
+          "name": "empty visible focusables keep Tab and Shift+Tab inside the actual dialog",
+          "nesting": 0
+        },
+        {
+          "name": "pending fixture submission blocks immediate Escape until the response settles",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/abilityQaRegressions.test.mjs",
       "path": "tests/features/party/abilityQaRegressions.test.mjs",
       "titles": [

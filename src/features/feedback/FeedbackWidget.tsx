@@ -146,7 +146,7 @@ export function FeedbackWidget({ language, view, onBeforeOpen, endpoint = defaul
   const [submissionId, setSubmissionId] = React.useState(createSubmissionId)
   const [status, setStatus] = React.useState<FeedbackStatus>('idle')
   const statusRef = React.useRef<FeedbackStatus>('idle')
-  statusRef.current = status
+  React.useLayoutEffect(() => { statusRef.current = status }, [status])
   const [errorCode, setErrorCode] = React.useState<Exclude<FeedbackSubmitResult, { ok: true }>['code'] | null>(null)
   const [validationError, setValidationError] = React.useState('')
   const [copied, setCopied] = React.useState(false)
@@ -154,7 +154,7 @@ export function FeedbackWidget({ language, view, onBeforeOpen, endpoint = defaul
   const [screenshotUrl, setScreenshotUrl] = React.useState('')
   const [screenshotStatus, setScreenshotStatus] = React.useState<FeedbackScreenshotStatus>('idle')
   const screenshotStatusRef = React.useRef<FeedbackScreenshotStatus>('idle')
-  screenshotStatusRef.current = screenshotStatus
+  React.useLayoutEffect(() => { screenshotStatusRef.current = screenshotStatus }, [screenshotStatus])
 
   const captureContext = React.useCallback(() => createFeedbackContext({
     view,
@@ -179,8 +179,9 @@ export function FeedbackWidget({ language, view, onBeforeOpen, endpoint = defaul
     setScreenshotStatus('capturing')
     try {
       await new Promise<void>(resolve => window.requestAnimationFrame(() => window.requestAnimationFrame(() => resolve())))
+      if (controller.signal.aborted || run !== screenshotRunRef.current) return
       const next = await captureFeedbackScreenshot(controller.signal)
-      if (run !== screenshotRunRef.current) return
+      if (controller.signal.aborted || run !== screenshotRunRef.current) return
       const nextUrl = window.URL.createObjectURL(next.blob)
       screenshotUrlRef.current = nextUrl
       setScreenshot(next)
@@ -197,6 +198,7 @@ export function FeedbackWidget({ language, view, onBeforeOpen, endpoint = defaul
 
   const openWidget = () => {
     onBeforeOpen?.()
+    const captureOnOpen = screenshotStatusRef.current === 'idle' || screenshotStatusRef.current !== 'removed' && (!message.trim() || !draftContext)
     if (!message.trim() || !draftContext) {
       setDraftContext(captureContext())
       if (screenshotStatusRef.current !== 'removed') {
@@ -211,11 +213,12 @@ export function FeedbackWidget({ language, view, onBeforeOpen, endpoint = defaul
     setCopied(false)
     if (status !== 'error') setStatus('idle')
     setOpen(true)
+    if (captureOnOpen) void captureScreenshot()
   }
 
   const closeWidget = React.useCallback(() => {
-    if (statusRef.current === 'submitting') return
-    if (screenshotStatusRef.current === 'capturing') {
+    if (submittingRef.current || statusRef.current === 'submitting') return
+    if (screenshotAbortRef.current || screenshotStatusRef.current === 'capturing') {
       screenshotRunRef.current += 1
       screenshotAbortRef.current?.abort()
       screenshotAbortRef.current = null
@@ -233,6 +236,7 @@ export function FeedbackWidget({ language, view, onBeforeOpen, endpoint = defaul
   React.useEffect(() => {
     if (!open) return
     const dialog = dialogRef.current
+    const opener = launcherRef.current
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const frame = window.requestAnimationFrame(() => textareaRef.current?.focus())
@@ -251,7 +255,8 @@ export function FeedbackWidget({ language, view, onBeforeOpen, endpoint = defaul
       window.cancelAnimationFrame(frame)
       document.removeEventListener('keydown', onKeyDown)
       document.body.style.overflow = previousOverflow
-      launcherRef.current?.focus()
+      if (opener?.isConnected) opener.focus()
+      else document.querySelector<HTMLElement>('main button, main a[href], header a[href]')?.focus()
     }
   }, [closeWidget, open])
 
@@ -261,9 +266,6 @@ export function FeedbackWidget({ language, view, onBeforeOpen, endpoint = defaul
     return () => window.cancelAnimationFrame(frame)
   }, [open, status])
 
-  React.useEffect(() => {
-    if (open && status !== 'sent' && screenshotStatus === 'idle') void captureScreenshot()
-  }, [captureScreenshot, open, screenshotStatus, status])
 
   React.useEffect(() => () => {
     screenshotRunRef.current += 1
