@@ -2969,8 +2969,8 @@ export default function App() {
   }, [activeDamageMove, activeDamageMoveHitOptions])
   const attackerAbilitySlug = attackerAbilityValue
   const defenderAbilitySlug = defenderAbilityValue
-  const autoWeatherFromAbilities = React.useMemo(() => deriveAutoWeatherFromAbilities(attackerAbilitySlug, defenderAbilitySlug), [attackerAbilitySlug, defenderAbilitySlug])
-  const autoTerrainFromAbilities = React.useMemo(() => deriveAutoTerrainFromAbilities(attackerAbilitySlug, defenderAbilitySlug), [attackerAbilitySlug, defenderAbilitySlug])
+  const autoWeatherFromAbilities = deriveAutoWeatherFromAbilities(attackerAbilitySlug, defenderAbilitySlug)
+  const autoTerrainFromAbilities = deriveAutoTerrainFromAbilities(attackerAbilitySlug, defenderAbilitySlug)
   const autoWeatherRef = React.useRef<DamageWeather>('none')
   React.useEffect(() => {
     const previousAutoWeather = autoWeatherRef.current

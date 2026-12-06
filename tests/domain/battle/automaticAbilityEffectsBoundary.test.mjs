@@ -60,7 +60,8 @@ try {
     const ctx = { myRow, oppRow, myMember, oppMember, calcSwapSides, calcMyKey: myKey, calcOppKey: oppKey, siteLanguage: 'ko', defaultAbilityForKey: () => '', resolveSelectedAbility,
       sanitizeAbilityForKey: (_key, value) => value }
     for (const name of ['myCalcAbility', 'oppCalcAbility', 'selectedMyAbility', 'selectedOppAbility', 'attackFromOpponent', 'attackerRow', 'defenderRow', 'attackerAbilityValue', 'defenderAbilityValue']) { try { ctx[name] = actualVariable(name, ctx) } catch (error) { throw new Error(`evaluating ${name}: ${declaration(name, 'variable').initializer.getText(ast)}`, { cause: error }) } }
-    return { attacker: ctx.attackerAbilityValue, defender: ctx.defenderAbilityValue, weather: deriveAutoWeatherFromAbilities(ctx.attackerAbilityValue, ctx.defenderAbilityValue), terrain: deriveAutoTerrainFromAbilities(ctx.attackerAbilityValue, ctx.defenderAbilityValue), raw: [myMember.ability, oppMember.ability] }
+    const projection = { ...ctx, attackerAbilitySlug: ctx.attackerAbilityValue, defenderAbilitySlug: ctx.defenderAbilityValue, deriveAutoWeatherFromAbilities, deriveAutoTerrainFromAbilities }
+    return { attacker: ctx.attackerAbilityValue, defender: ctx.defenderAbilityValue, weather: actualVariable('autoWeatherFromAbilities', projection), terrain: actualVariable('autoTerrainFromAbilities', projection), raw: [myMember.ability, oppMember.ability] }
   }
   const builder = (key, ability) => {
     const sampleForge = { key, ability }, sampleRow = row(key), siteLanguage = 'ko'
@@ -111,6 +112,16 @@ try {
     assert.equal(single('mega-starmie', '', pelipper.key, '').weather, 'none')
     assert.equal(builder('mega-starmie', 'huge-power').weather, 'none')
     assert.equal(builder('mega-starmie', 'huge-power').terrain, 'none')
+    const liveAuto = (attackerAbilitySlug, defenderAbilitySlug) => {
+      const context = { attackerAbilitySlug, defenderAbilitySlug, deriveAutoWeatherFromAbilities, deriveAutoTerrainFromAbilities }
+      return [actualVariable('autoWeatherFromAbilities', context), actualVariable('autoTerrainFromAbilities', context)]
+    }
+    assert.deepEqual(liveAuto('drought', 'drizzle'), ['sun', 'none'])
+    assert.deepEqual(liveAuto('drizzle', 'drought'), ['rain', 'none'])
+    assert.deepEqual(liveAuto('electric-surge', 'psychic-surge'), ['none', 'electric'])
+    assert.deepEqual(liveAuto('psychic-surge', 'electric-surge'), ['none', 'psychic'])
+    assert.deepEqual(liveAuto('가뭄', '그래스메이커'), ['sun', 'grassy'])
+    assert.deepEqual(liveAuto('', 'unknown'), ['none', 'none'])
   })
   test('unknown inputs still block Single and Builder damage rather than becoming confirmed neutral', () => {
     const indexByKey = new Map(roster.map(entry => [entry.key, entry]))
@@ -138,6 +149,18 @@ try {
         assert.deepEqual(changes, expected === null ? [] : [expected], `${marker} ${current}`)
         assert.equal(ref.current, 'none')
       }
+      const ref = { current: 'none' }, changes = []
+      const field = marker.includes('Weather') ? 'Weather' : 'Terrain'
+      const automatic = field === 'Weather' ? 'rain' : 'electric'
+      const ctx = { autoWeatherRef: ref, autoTerrainRef: ref, autoWeatherFromAbilities: automatic, autoTerrainFromAbilities: automatic, calcWeather: 'none', calcTerrain: 'none', setCalcWeather: value => changes.push(value), setCalcTerrain: value => changes.push(value) }
+      actualAutoEffect(marker, ctx)()
+      assert.deepEqual(changes, [automatic], `${marker} applies from none`)
+      assert.equal(ref.current, automatic)
+      ctx[`calc${field}`] = field === 'Weather' ? 'sun' : 'misty'
+      ctx[`auto${field}FromAbilities`] = field === 'Weather' ? 'snow' : 'grassy'
+      actualAutoEffect(marker, ctx)()
+      assert.deepEqual(changes, [automatic], `${marker} preserves manual override when auto changes`)
+      assert.equal(ref.current, ctx[`auto${field}FromAbilities`])
     }
   })
 } finally { await server.close() }
