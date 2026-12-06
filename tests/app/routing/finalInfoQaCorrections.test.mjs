@@ -36,8 +36,8 @@ test('filtered library context survives real URL roundtrip and direct-detail lis
 })
 
 test('Dex emitted cross-category detail href carries destination query for direct reload', () => {
-  const context = { URLSearchParams, dexSelectionId, dexListHref: '#/dex?dexTab=pokemon&q=rotom&uq=rotom', dexSearchMode: 'pokemon', siteLanguage: 'ko', searchDisplayLabel: key => key === 'rotom' ? '로토무' : key, displayItemLabel: key => key }
-  runtime(`const dexDetailHref = ${extract('dexDetailHref').split('= ').slice(1).join('= ')}; globalThis.href = dexDetailHref`, context)
+  const context = { React: { useCallback: fn => fn }, URLSearchParams, dexSelectionId, dexListHref: '#/dex?dexTab=pokemon&q=rotom&uq=rotom', dexSearchMode: 'pokemon', siteLanguage: 'ko', searchDisplayLabel: key => key === 'rotom' ? '로토무' : key, displayItemLabel: key => key }
+  runtime(`const ${extract('dexDetailHref')}; globalThis.href = dexDetailHref`, context)
   for (const [kind, key, label] of [['move', '10만볼트', '10만볼트'], ['pokemon', 'rotom', '로토무'], ['ability', 'levitate', '부유'], ['item', 'item-key', '도구']]) {
     context.dexSearchMode = kind === 'pokemon' ? 'move' : 'pokemon'
     const params = new URL(context.href(kind, key, label).slice(1), 'https://example.test').searchParams

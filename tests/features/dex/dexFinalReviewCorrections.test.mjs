@@ -36,7 +36,7 @@ function compile(path) {
 }
 
 test('actual pool link opens move category on a fresh native tab with destination query', () => {
-  const { dexListHref, dexDetailHref } = evaluate(['dexListHref','dexDetailHref'], { React:{useMemo:fn=>fn()},URLSearchParams,dexSearchMode:'pokemon',dexUnifiedSearchDraft:'후딘',dexSelectionId })
+  const { dexListHref, dexDetailHref } = evaluate(['dexListHref','dexDetailHref'], { React:{useMemo:fn=>fn(),useCallback:fn=>fn},URLSearchParams,dexSearchMode:'pokemon',dexUnifiedSearchDraft:'후딘',siteLanguage:'ko',dexSelectionId })
   assert.match(dexListHref, /dexTab=pokemon/)
   const href = dexDetailHref('move','볼가득넣기')
   const params = new URL(href.slice(1),'https://example.test').searchParams

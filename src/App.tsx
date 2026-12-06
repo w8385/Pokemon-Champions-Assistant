@@ -1883,7 +1883,7 @@ export default function App() {
     if (dexUnifiedSearchDraft.trim()) { params.set('q', dexUnifiedSearchDraft.trim()); params.set('uq', dexUnifiedSearchDraft.trim()) }
     return `#/dex?${params}`
   }, [dexSearchMode, dexUnifiedSearchDraft])
-  const dexDetailHref = (kind: DexSearchMode, key: string, label = kind === 'pokemon' ? searchDisplayLabel(key, siteLanguage) : kind === 'item' ? displayItemLabel(key, siteLanguage) : key) => {
+  const dexDetailHref = React.useCallback((kind: DexSearchMode, key: string, label = kind === 'pokemon' ? searchDisplayLabel(key, siteLanguage) : kind === 'item' ? displayItemLabel(key, siteLanguage) : key) => {
     const params = new URLSearchParams(dexListHref.split('?')[1])
     params.set('dexTab', kind)
     if (kind !== dexSearchMode) {
@@ -1892,7 +1892,7 @@ export default function App() {
     }
     params.set('sel', dexSelectionId(kind, key))
     return `#/dex?${params}`
-  }
+  }, [dexListHref, dexSearchMode, siteLanguage])
 
   const dexBrowseResults = React.useMemo(() => buildDexBrowseResults(hasDexUnifiedSearch, dexCategoryResults, dexSearchMode, dexSpeciesOptions, dexMoveOptions, dexAbilityOptions, dexItemOptions, siteLanguage), [hasDexUnifiedSearch, dexCategoryResults, dexSearchMode, dexSpeciesOptions, dexMoveOptions, dexAbilityOptions, dexItemOptions, siteLanguage])
   const dexBrowseCards = React.useMemo<DexBrowseCard[]>(() => dexBrowseResults.map(result => {
@@ -1901,7 +1901,7 @@ export default function App() {
     if (result.kind === 'move') return { id: result.id, href, kind: result.kind, label: result.name, types: result.meta.type ? [result.meta.type] : [], metaText: `${displayTypeName(result.meta.type, siteLanguage)} · ${result.meta.category == null ? lt('미확인') : displayMoveCategoryName(result.meta.category, siteLanguage)}${result.meta.power != null ? ` · ${lt('위력')} ${resolvedMovePower(result.meta)}` : ''}${result.meta.pp != null ? ` · PP ${result.meta.pp}` : ''}` }
     if (result.kind === 'ability') return { id: result.id, href, kind: result.kind, label: abilityDisplayName(result.key, result.koLabel, siteLanguage), metaText: `${result.pokemonKeys.length}${siteLanguage === 'en' ? ' Pokémon' : siteLanguage === 'ja' ? '匹' : '마리'}`, pokemonSprites: result.pokemonKeys.flatMap(key => { const row = indexByKey.get(key); return row?.sprite ? [{key, src: row.sprite}] : [] }) }
     return { id: result.id, href, kind: result.kind, label: displayItemLabel(result.item, siteLanguage), secondaryLabel: result.previewText, sprite: itemSpriteSrc('', result.item) }
-  }), [dexBrowseResults, siteLanguage, dexListHref, lt])
+  }), [dexBrowseResults, dexDetailHref, siteLanguage, lt])
   const dexScope = dexPageScope(dexSearchMode, normalizeSearchText(deferredDexUnifiedSearch))
   const dexCount = dexVisibleCount(dexPagination, dexScope, dexBrowseCards.length)
   React.useEffect(() => {
@@ -2712,7 +2712,7 @@ export default function App() {
     window.addEventListener('hashchange', restoreRoute)
     window.addEventListener('popstate', restoreRoute)
     return () => { window.removeEventListener('hashchange', restoreRoute); window.removeEventListener('popstate', restoreRoute) }
-  }, [party.length, opponents.length])
+  }, [party.length, opponents.length, setSelectedOpp])
 
   React.useEffect(() => {
     const restoring = restoringDexRoute.current

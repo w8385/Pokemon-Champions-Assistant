@@ -5234,6 +5234,24 @@
           "nesting": 0
         }
       ]
+    },
+    {
+      "id": "tests/features/dex/dexNavigationDependencies.test.mjs",
+      "path": "tests/features/dex/dexNavigationDependencies.test.mjs",
+      "titles": [
+        {
+          "name": "actual Dex owner keeps detail callback and cards stable across unrelated mounted renders",
+          "nesting": 0
+        },
+        {
+          "name": "actual mounted Dex owner refreshes native category links, default labels, and q/uq/sel ordering",
+          "nesting": 0
+        },
+        {
+          "name": "actual navigation dependency ownership preserves route listener and stable hook setter origin",
+          "nesting": 0
+        }
+      ]
     }
   ]
 }
