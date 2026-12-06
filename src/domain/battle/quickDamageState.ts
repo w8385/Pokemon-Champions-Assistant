@@ -12,7 +12,7 @@ export function quickSpeedState(input: unknown): { speedStage: number; speedNatu
   const value = input && typeof input === 'object' && !Array.isArray(input) ? input as Record<string, unknown> : {}
   const allowed = [0.9, 1, 1.1]
   const source = value.statNatureMultipliers && typeof value.statNatureMultipliers === 'object' ? value.statNatureMultipliers as Record<string, unknown> : {}
-  const statNatureMultipliers = Object.fromEntries(['hp','attack','defense','spAttack','spDefense','speed'].filter(key => typeof source[key] === 'number' && allowed.includes(source[key] as number)).map(key => [key, source[key]]))
+  const statNatureMultipliers = Object.fromEntries(['hp','attack','defense','spAttack','spDefense','speed'].filter(key => typeof source[key] === 'number' && allowed.includes(source[key])).map(key => [key, source[key]]))
   return { speedStage: typeof value.speedStage === 'number' && Number.isFinite(value.speedStage) ? Math.max(-6, Math.min(6, Math.trunc(value.speedStage))) : 0, speedNatureKnown: typeof value.speedNatureKnown === 'boolean' ? value.speedNatureKnown : true, speedNatureMultiplier: typeof value.speedNatureMultiplier === 'number' && allowed.includes(value.speedNatureMultiplier) ? value.speedNatureMultiplier : 1, statNatureMultipliers }
 }
 

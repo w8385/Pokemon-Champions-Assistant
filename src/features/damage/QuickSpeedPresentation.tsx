@@ -33,7 +33,7 @@ export function QuickSpeedPresentation({ language, comparisonMode, attacker, def
   const firstAhead = comparisonMode ? lt('내가 빠름') : fasterLabel(firstName)
   const secondAhead = comparisonMode ? lt('내가 느림') : fasterLabel(secondName)
   const verdict = speedVisual.valid
-    ? `${speedVisual.delta! > 0 ? firstAhead : speedVisual.delta! < 0 ? secondAhead : lt('동속')}${speedVisual.delta ? ` ${speedVisual.delta > 0 ? '+' : ''}${speedVisual.delta}` : ''}`
+    ? `${speedVisual.delta > 0 ? firstAhead : speedVisual.delta < 0 ? secondAhead : lt('동속')}${speedVisual.delta ? ` ${speedVisual.delta > 0 ? '+' : ''}${speedVisual.delta}` : ''}`
     : lt('비교 불가')
 
   const speedLane = (side: 'attacker' | 'defender', entry: QuickSide, row: Row | undefined) => {

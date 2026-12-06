@@ -38,7 +38,7 @@ export function buildSpeedCoverage<T extends SpeedLineSpecies>(rows: readonly T[
       const scenario = buildSpeedScenario(row, 32, targetNature, variant, null, null)
       if (scenario.unavailableReason || scenario.hypothetical) continue
       seen.add(identity)
-      const investment = calculateSpeedInvestment(reference, nature as SpeedNature, 0, scenario, 0, null)
+      const investment = calculateSpeedInvestment(reference, nature, 0, scenario, 0, null)
       targets.push({ row, variant, nature: targetNature, category: `${variant}-${targetNature}`, speed: scenario.effectiveSpeed,
         tieEffort: investment.tieEffort, passEffort: investment.passEffort,
         previousPassSpeed: investment.previousPassSpeed, passSpeed: investment.passSpeed })

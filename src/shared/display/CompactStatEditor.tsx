@@ -151,7 +151,7 @@ export function CompactStatEditor({ identity, stats, evs, nature, language, show
     return <div className="quick-compact-tile-preview">
       <div className="quick-compact-tile-head">
         <span className="quick-compact-tile-value"><span data-stat-code={statCode[stat.key]}>{name}</span><strong>{displayValue ?? text.invalid}</strong>{stat.base === undefined ? null : <small className="quick-compact-speed-base" aria-label={`${name} ${text.base} ${stat.base}`}>{text.base} {stat.base}</small>}</span>
-        {stat.key === 'hp' ? null : renderNatureControls(stat.key as StatKey, name)}
+        {stat.key === 'hp' ? null : renderNatureControls(stat.key, name)}
       </div>
       <div className="quick-compact-effort-row">
         <EffortSlider value={effort} cap={effortCap} label={`${name} ${text.effort} ${text.slider}`} descriptionId={descriptionId} description={description} magicScale={statMagic} onPreview={next => previewEffort(stat.key, next)} onCommit={next => setEffort(stat.key, next)} onCancel={() => setEffortDraft(null)} />

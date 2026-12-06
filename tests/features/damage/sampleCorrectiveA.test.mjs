@@ -28,7 +28,7 @@ test('actual hydration + actual selection callback keep positional four slots th
   const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
   const { resolveEligibleMoveInput, loadFormLearnset } = await server.ssrLoadModule('/src/domain/champions/sharedLearnsets.ts')
-  const callback = app.match(/const selectSampleOpponentMove = \(idx: number, slot: number, move: string\) => \{[\s\S]*?\n  \}/)?.[0]
+  const callback = app.match(/const selectSampleOpponentMove = \(idx: number, slot: number, move: string\) => \{[\s\S]*?\n {2}\}/)?.[0]
   assert.ok(callback, 'real App callback found')
   const pool = await loadFormLearnset('starmie')
   assert.equal(pool.status, 'ready-verified')

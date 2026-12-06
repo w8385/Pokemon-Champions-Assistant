@@ -25,7 +25,7 @@ function validatedEnvelope(payload: unknown, seed: ComparisonSeed | BuildSide): 
   const patch = payload.patch
   if (Object.keys(patch).some(key => !patchFields.has(key))) return null
   if (patch.evs !== undefined && (!record(patch.evs) || Object.keys(patch.evs).some(key => !isStat(key)))) return null
-  const evPatch = patch.evs as Record<string, unknown> | undefined
+  const evPatch = patch.evs
   if (evPatch && !fields.includes('key') && !fields.some(isStat)) return null
   for (const field of fields) if (!validValue(field, isStat(field) ? evPatch?.[field] : patch[field])) return null
   if (Object.keys(patch).some(key => key !== 'evs' && !fields.includes(key) && !fields.includes('key')) ||
@@ -36,7 +36,7 @@ function validatedEnvelope(payload: unknown, seed: ComparisonSeed | BuildSide): 
   if (!validCompleteEfforts(evs)) return null
   const sideDraft = { ...seed, ...patch, evs }
   if (!knownNature(sideDraft.nature)) return null
-  return { side: sideDraft as ComparisonSeed | BuildSide, dirty: new Set(fields) }
+  return { side: sideDraft, dirty: new Set(fields) }
 }
 
 export function readDraft(storage: StoragePortSource, side: Side, slot: number, seed: ComparisonSeed | BuildSide) {

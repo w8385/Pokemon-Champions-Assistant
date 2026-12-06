@@ -871,7 +871,7 @@ function sanitizeSampleSpeedTargets(input: unknown): SampleSpeedTarget[] {
 function sanitizeSampleDamageTargets(input: unknown): SampleDamageTarget[] {
   if (!Array.isArray(input)) return defaultSampleDamageTargets.slice(0, 1)
   const cleaned = input
-    .map((target) => {
+    .map((target): SampleDamageTarget | null => {
       if (!target || typeof target !== 'object') return null
       const raw = target as Partial<SampleDamageTarget>
       if (typeof raw.key !== 'string') return null
@@ -908,7 +908,7 @@ function sanitizeSampleDamageTargets(input: unknown): SampleDamageTarget[] {
         reverseDefenderFullHp: typeof raw.reverseDefenderFullHp === 'boolean' ? raw.reverseDefenderFullHp : true,
         sampleConditions: raw.sampleConditions?.ownerKey && typeof raw.sampleConditions.ownerKey === 'string'
           ? sampleConditions(raw.sampleConditions.ownerKey, raw.sampleConditions) : undefined,
-      } as SampleDamageTarget
+      }
     })
     .filter((target): target is SampleDamageTarget => Boolean(target))
     .slice(0, 1)
@@ -1925,7 +1925,6 @@ export default function App() {
     }).catch(() => { if (!cancelled) setDexPoolByKey(prev => ({ ...prev, [key]: {status: 'error', moves: [], provenance: DEX_GAME_LEARNSET_SOURCE} })) })
     return () => { cancelled = true }
     // Route/key alone control requests. Failed module imports need an explicit page reload.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mainSection, dexSelectedRow?.key])
   const dexSelectedPool = dexSelectedRow ? dexPoolByKey[dexSelectedRow.key] : undefined
   const dexTopMoves = React.useMemo(() => dexSelectedRow ? usageTopMovesForKey(dexSelectedRow.key, 10) : [], [asyncDataVersion, dexSelectedRow])
@@ -4146,7 +4145,7 @@ export default function App() {
       setCreatorLinkDrafts(nextCreatorLinkDrafts)
       setSampleSpeedTargets(nextSampleSpeedTargets)
       setSampleDamageTargets(nextSampleDamageTargets)
-      setCalcConditionalPowerValues((parsed.calcConditionalPowerValues && typeof parsed.calcConditionalPowerValues === 'object') ? parsed.calcConditionalPowerValues as Record<string, ConditionalPowerValue> : {})
+      setCalcConditionalPowerValues((parsed.calcConditionalPowerValues && typeof parsed.calcConditionalPowerValues === 'object') ? parsed.calcConditionalPowerValues : {})
       setCalcOpponentBulkPreset(nextBulkPreset)
       setCalcOpponentHpEv(nextBulkState.hpEv)
       setCalcOpponentDefenseEv(nextBulkState.defenseEv)
@@ -5801,8 +5800,8 @@ export default function App() {
                       <div className="speed-plane-baseline" style={{ top: `${speedAxisTop(singleSpeedComparison.currentSpeed!)}%` }} />
                       <div className="speed-plane-baseline-label" style={{ top: `${speedAxisTop(singleSpeedComparison.currentSpeed!)}%` }}>{lt('기준선')}</div>
                       {(singleSpeedComparison?.targetSpeed === null || singleSpeedComparison?.targetSpeed === undefined ? [] : [{ id: 'selected', scarf: singleSpeedItem === 'scarf', abilityLabel: singleSpeedAbilityActive ? singleSpeedAbility?.label : undefined, minScenario: { speedAtMax: singleSpeedComparison.targetSpeed }, maxScenario: { speedAtMax: singleSpeedComparison.targetSpeed } }]).map((band, idx) => {
-                        const minScenario = band.minScenario!
-                        const maxScenario = band.maxScenario!
+                        const minScenario = band.minScenario
+                        const maxScenario = band.maxScenario
                         const minTop = speedAxisTop(minScenario.speedAtMax)
                         const maxTop = speedAxisTop(maxScenario.speedAtMax)
                         const left = 50

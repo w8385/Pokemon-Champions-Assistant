@@ -13,7 +13,7 @@ function parseRecordBlock(source, name) {
   const match = source.match(new RegExp(`const ${name}[^=]*= \\{([\\s\\S]*?)\\n\\}`))
     ?? source.match(new RegExp(`export const ${name}[^=]*= \\{([\\s\\S]*?)\\n\\}`))
   if (!match) throw new Error(`Could not find ${name}`)
-  const entries = [...match[1].matchAll(/['\"]([^'\"]+)['\"]:\s*['\"]([^'\"]+)['\"]/g)]
+  const entries = [...match[1].matchAll(/['"]([^'"]+)['"]:\s*['"]([^'"]+)['"]/g)]
   return Object.fromEntries(entries.map(([, key, value]) => [key, value]))
 }
 

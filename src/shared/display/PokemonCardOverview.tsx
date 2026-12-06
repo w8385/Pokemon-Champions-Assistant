@@ -51,7 +51,7 @@ export function isFocusEnteringMoveUsageRail(currentTarget: HTMLElement, related
 export function MoveUsageSuggestions({ label, moves, onFocusLeave }: { label: string; moves: readonly MoveUsageSuggestion[]; onFocusLeave?: () => void }) {
   if (!moves.length) return null
   return <section className="move-usage-suggestions" aria-label={label} onBlur={event => {
-    if (!event.relatedTarget || !event.currentTarget.contains(event.relatedTarget as Node)) onFocusLeave?.()
+    if (!event.relatedTarget || !event.currentTarget.contains(event.relatedTarget)) onFocusLeave?.()
   }}>
     <div className="move-usage-suggestions-head"><strong>{label}</strong><span>Top {moves.length}</span></div>
     <div className="move-usage-suggestions-grid">

@@ -18,5 +18,5 @@ export function resetPairAssumptions<T extends PairSide>(side: T, seed: Comparis
     speedScarfOverride: null,
     speedAbilityActive: false,
     knownOffense: changedSpecies ? { attack: false, spAttack: false } : seed.knownOffense,
-  } as T
+  }
 }

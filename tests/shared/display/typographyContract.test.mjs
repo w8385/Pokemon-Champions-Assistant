@@ -25,8 +25,8 @@ test('the official local Pretendard variable subsets load before site styles', (
   assert.equal(packageJson.dependencies.pretendard, '1.3.9')
   assert.ok(main.indexOf(fontImport) >= 0)
   assert.ok(main.indexOf(fontImport) < main.indexOf(siteImport))
-  assert.doesNotMatch(main, /https?:\/\/[^'\"]*pretendard/i)
-  assert.doesNotMatch(rawCss, /@import\s+(?:url\()?['\"]?https?:\/\//i)
+  assert.doesNotMatch(main, /https?:\/\/[^'"]*pretendard/i)
+  assert.doesNotMatch(rawCss, /@import\s+(?:url\()?['"]?https?:\/\//i)
 })
 
 test('Pretendard leads the global stack with multilingual local fallbacks', () => {

@@ -14,7 +14,7 @@ let usageTopMovesByKeyCache: Record<string, { moves?: string[], sourceFormat?: s
 export async function loadUsageTopMovesByKey() {
   if (usageTopMovesByKeyCache) return usageTopMovesByKeyCache
   const mod = await import('../../canonical-data/champions/championsUsageTopMoves.json')
-  usageTopMovesByKeyCache = mod.default as Record<string, { moves?: string[], sourceFormat?: string, sourcePokemon?: string, fallback?: boolean }>
+  usageTopMovesByKeyCache = mod.default
   return usageTopMovesByKeyCache
 }
 
@@ -36,7 +36,7 @@ let dexDescriptionsCache: DexDescriptionBundle | null = null
 export async function loadDexDescriptions() {
   if (dexDescriptionsCache) return dexDescriptionsCache
   const mod = await import('../../canonical-data/dex/dexDescriptions.json')
-  dexDescriptionsCache = mod.default as DexDescriptionBundle
+  dexDescriptionsCache = mod.default
   return dexDescriptionsCache
 }
 

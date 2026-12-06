@@ -87,7 +87,7 @@ export function PokemonBuildFields(props: PokemonBuildFieldsProps) {
     close(true)
   }
   const onPopupBlur = (event: React.FocusEvent<HTMLDivElement>) => {
-    if (event.currentTarget.contains(event.relatedTarget as Node | null)) return
+    if (event.currentTarget.contains(event.relatedTarget)) return
     // A typed draft is not a committed value; only explicit option selection mutates source.
     close()
   }

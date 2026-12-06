@@ -144,8 +144,8 @@ const lt = (text: string) => translateText(language, text)
       skipDraftWrite.current = true
       previousSeeds.current[index] = fingerprint
       const restored = changed[index]!
-      const next = pairChanged ? resetPairAssumptions(restored.side as QuickSide, initialSides[index], restored.dirty) : restored.side
-      if (side === 'attacker') setAttacker(next as QuickSide); else setDefender(next as QuickSide)
+      const next = pairChanged ? resetPairAssumptions(restored.side, initialSides[index], restored.dirty) : restored.side
+      if (side === 'attacker') setAttacker(next); else setDefender(next)
       setDirty(prev => ({ ...prev, [side]: restored.dirty }))
       onDraftIdentity?.(side, restored.dirty.has('key') ? next.key : '')
       if (side === 'attacker') setAttackerSearch(''); else setDefenderSearch('')
@@ -258,7 +258,7 @@ const lt = (text: string) => translateText(language, text)
       previousTargets.current[side === 'attacker' ? 0 : 1] = pairTarget(comparisonSlots?.[side === 'attacker' ? 0 : 1] ?? 0, { key })
     }
     if (comparisonMode && key === initialSides?.[side === 'attacker' ? 0 : 1].key) {
-      if (side === 'attacker') setAttacker({ ...initialSides![0] }); else setDefender({ ...initialSides![1] })
+      if (side === 'attacker') setAttacker({ ...initialSides[0] }); else setDefender({ ...initialSides[1] })
       setDirty(prev => ({ ...prev, [side]: new Set() }))
       onDraftIdentity?.(side, '')
       if (side === 'attacker') setAttackerSearch(''); else setDefenderSearch('')

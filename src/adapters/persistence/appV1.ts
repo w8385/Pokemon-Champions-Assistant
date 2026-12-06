@@ -9,7 +9,7 @@ export function loadPersistedState(): { value: PersistedState | null; error: boo
     if (!raw) return { value: null, error: false }
     const parsed: unknown = JSON.parse(raw)
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid persisted state')
-    return { value: parsed as PersistedState, error: false }
+    return { value: parsed, error: false }
   } catch {
     return { value: null, error: true }
   }

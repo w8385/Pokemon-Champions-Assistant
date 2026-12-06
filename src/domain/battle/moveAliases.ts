@@ -12,5 +12,5 @@ export const MOVE_NAME_ALIASES_BY_NORMALIZED = new Map(
 export function moveNameCandidates(name: string) {
   const base = name.trim()
   const alias = MOVE_NAME_ALIASES[base] ?? MOVE_NAME_ALIASES_BY_NORMALIZED.get(normalizeSearchText(base))
-  return Array.from(new Set([base, alias].filter(Boolean).flatMap((entry) => [entry as string, normalizeSearchText(entry as string)])))
+  return Array.from(new Set([base, alias].filter(Boolean).flatMap((entry) => [entry, normalizeSearchText(entry)])))
 }
