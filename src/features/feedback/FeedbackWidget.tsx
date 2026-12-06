@@ -2,7 +2,7 @@ import React from 'react'
 import { createPortal } from 'react-dom'
 import { APP_BUILD_INFO } from '../../app/buildInfo'
 import { createFeedbackContext, feedbackScreenLabel, type FeedbackContextV1, type FeedbackPointer, type FeedbackViewInput } from '../../app/feedbackContext'
-import type { SiteLanguage } from '../../app/types'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import { UiIcon } from '../../shared/display/UiIcon'
 import { captureFeedbackScreenshot, type FeedbackScreenshot } from './feedbackScreenshot'
 import {

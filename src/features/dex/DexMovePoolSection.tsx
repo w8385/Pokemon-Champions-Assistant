@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type React from 'react'
-import type { SiteLanguage } from '../../app/types'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import type { MoveMeta, MoveOption } from '../../domain/champions/moveModel'
 import type { DexLearnsetProvenance } from '../../domain/champions/dexGameLearnsets'
 import { moveDescriptionFor } from '../../adapters/catalog/data'

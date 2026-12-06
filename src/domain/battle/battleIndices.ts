@@ -1,4 +1,4 @@
-import type { SiteLanguage } from '../../app/types'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import type { MoveMeta } from '../champions/moveModel'
 import { DAMAGE_MOD_SCALE, chainMods, type BattleStatBlock, type DamageCalcModifiers } from './damageCore'
 

@@ -1,4 +1,5 @@
-import { SiteLanguage, Row } from '../../app/types'
+import type { SiteLanguage } from '../localization/siteLanguage'
+import type { Row } from '../../domain/champions/rosterModel'
 import { isCalculableAbility, resolveFormAbility, localizedAbilityLabel } from '../../domain/champions/abilityIdentity'
 import { indexByKey, rows } from '../../adapters/catalog/roster.ts'
 import { abilityDescriptionFor } from '../../adapters/catalog/data'

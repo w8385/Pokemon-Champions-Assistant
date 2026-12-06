@@ -1,5 +1,6 @@
-import type { EffortValues } from './myPartyChampionsSamples'
-import type { NatureId, EffortStatKey } from '../../app/types'
+import type { EffortValues } from '../champions/effortModel'
+import type { NatureId } from '../champions/natures'
+import type { EffortStatKey } from '../champions/effortModel'
 import { additionalCreatorSamples } from './additionalCreatorSamples.ts'
 import { previousSeasonRankerSamples } from './previousSeasonRankerSamples.ts'
 import { m6TopTenSamples } from './m6TopTenSamples.ts'

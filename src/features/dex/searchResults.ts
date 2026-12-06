@@ -12,7 +12,8 @@ import { filterSpeciesOptions } from '../../shared/search/speciesOptions'
 import { searchMoves } from '../../shared/search/moveSearch'
 import { byDisplayName } from '../../shared/search/displayOrder'
 import { dexSelectionId, parseDexSelectionId, localizedDexText } from './helpers'
-import type { DexResultItem, DexSearchMode, SiteLanguage } from '../../app/types'
+import type { DexResultItem, DexSearchMode } from '../../app/types'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 
 export function filterDexItemOptions(query: string, language: SiteLanguage) {
   const stones = [...new Set(rows.map(row => requiredMegaStone(row.key)).filter((item): item is string => Boolean(item)))]

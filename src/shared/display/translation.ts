@@ -1,4 +1,4 @@
-import { SiteLanguage } from '../../app/types'
+import type { SiteLanguage } from '../localization/siteLanguage'
 export const UI_TRANSLATIONS: Record<'en' | 'ja', Record<string, string>> = {
   en: {
     '피격 폼': 'Form when hit', '적용 폼': 'Applied form', '실드': 'Shield', '블레이드': 'Blade',

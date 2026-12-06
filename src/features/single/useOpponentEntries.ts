@@ -1,5 +1,7 @@
 import React from 'react'
-import type { OpponentState, SiteLanguage, EffortStatKey } from '../../app/types'
+import type { OpponentState } from '../../domain/party/partyDraftModel'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
+import type { EffortStatKey } from '../../domain/champions/effortModel'
 import type { SharedPoolState } from '../../adapters/catalog/learnsetState'
 import type { QuickSide } from '../damage/quickModel'
 import { indexByKey } from '../../adapters/catalog/roster'

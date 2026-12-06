@@ -1,4 +1,4 @@
-import type { NatureId, StatKey } from '../../app/types'
+import type { NatureId, StatKey } from '../../domain/champions/natures'
 import { NATURES } from '../../domain/champions/natures'
 export const natureById = new Map(NATURES.map(nature => [nature.id, nature]))
 // Choice policy only: preserve all 25 identities for display, validation, OCR and calculations.

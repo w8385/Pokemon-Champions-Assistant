@@ -4,7 +4,8 @@ import { displayName } from '../../shared/display/formatters'
 import { translateText } from '../../shared/display/translation'
 import { UiIcon } from '../../shared/display/UiIcon'
 import { savedSampleCountLabel } from '../../shared/display/entryHelpers'
-import type { SavedPartyPreset, SiteLanguage } from '../../app/types'
+import type { SavedPartyPreset } from '../../domain/party/partyDraftModel'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import type { usePartyEditor } from './usePartyEditor'
 
 type Editor = ReturnType<typeof usePartyEditor>

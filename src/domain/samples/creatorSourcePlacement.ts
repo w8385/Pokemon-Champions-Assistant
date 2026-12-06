@@ -1,3 +1,4 @@
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import type { FieldEvidence } from './creatorSampleLibrary.ts'
 
 export type SourcePlacement = {
@@ -120,7 +121,7 @@ export const partyPlacementClaims: Record<string, { url: string; seasonId: strin
   }
 }
 
-export function formatSourcePlacement(meta: SourcePlacement, language: 'ko' | 'en' | 'ja'): { season: string; placement: string; evidence: string } {
+export function formatSourcePlacement(meta: SourcePlacement, language: SiteLanguage): { season: string; placement: string; evidence: string } {
   const n = meta.placement
   const season = meta.seasonId === null
     ? { ko: '시즌 미확인', en: 'Season unknown', ja: 'シーズン未確認' }[language]

@@ -51,14 +51,7 @@ const consumers = [
   'src/features/party/PartyView.tsx', 'src/features/single/OpponentsPickView.tsx',
   'src/shared/display/PokemonCardOverview.tsx', 'src/shared/display/formatters.ts',
 ]
-const residual = [
-  'src/domain/battle/battleIndices.ts', 'src/domain/battle/modifierRules.ts',
-  'src/domain/battle/moveEffects.ts', 'src/domain/battle/statProjection.ts',
-  'src/domain/champions/abilityIdentity.ts', 'src/domain/champions/effortMagic.ts',
-  'src/domain/champions/effortProjection.ts', 'src/domain/party/creatorPartyImport.ts',
-  'src/domain/party/partyWorkspace.ts', 'src/domain/party/singleInlineEntry.ts',
-  'src/domain/party/unifiedComparisonAdapter.ts', 'src/domain/samples/creatorSampleLibrary.ts',
-]
+
 const printer = ts.createPrinter({ removeComments: true })
 function normalized(text, filename = 'shape.ts') {
   const ast = ts.createSourceFile(filename, text, ts.ScriptTarget.Latest, true)
@@ -136,9 +129,7 @@ function inspect(overrides = new Map()) {
   }
   const actual = [...new Set(imports.map(row => row.from).filter(file => file !== 'src/app/types.ts'))].sort()
   if (JSON.stringify(actual) !== JSON.stringify([...consumers].sort())) errors.push(`consumer files: ${JSON.stringify(actual)}`)
-  const remaining = domainApp.filter(edge => edge.to === 'src/app/types.ts')
-  if (JSON.stringify(remaining.map(edge => edge.from).sort()) !== JSON.stringify([...residual].sort())) errors.push(`domain→app edges: ${JSON.stringify(remaining)}`)
-  if (remaining.some(edge => !edge.typeOnly)) errors.push('runtime domain→app edge')
+  if (domainApp.length) errors.push(`domain→app edges: ${JSON.stringify(domainApp)}`)
   return { errors, declarations, imports, domainApp }
 }
 
@@ -146,7 +137,7 @@ test('five move types have exact canonical declarations and every actual consume
   const result = inspect()
   assert.deepEqual(result.errors, [])
   assert.equal(result.imports.length > 23, true)
-  assert.equal(result.domainApp.length, 12)
+  assert.equal(result.domainApp.length, 0)
 })
 
 test('real domain and adapter import mutations back to app/types are rejected', () => {

@@ -1,5 +1,5 @@
 import React from 'react'
-import type { PartyMember, SavedPartyPreset } from '../../app/types'
+import type { PartyMember, SavedPartyPreset } from '../../domain/party/partyDraftModel'
 import { workspaceReducer, type PartyWorkspace, type PartyWorkspaceAction } from '../../domain/party/partyWorkspace'
 
 // One working record and one synchronous snapshot: the latter makes multiple edits in

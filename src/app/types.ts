@@ -1,82 +1,13 @@
+import type { Row } from '../domain/champions/rosterModel'
+import type { PartyMember, OpponentState, SavedPartyPreset } from '../domain/party/partyDraftModel'
+import type { DamageWeather, DamageTerrain, RivalryMode } from '../domain/battle/battleConditions'
+import type { SiteLanguage } from '../shared/localization/siteLanguage'
 import type { ConditionalPowerValue } from '../domain/battle/movePower'
 import type { MoveMeta } from '../domain/champions/moveModel'
-import type { EffortValues } from '../domain/samples/myPartyChampionsSamples'
+import type { EffortValues } from '../domain/champions/effortModel'
 import type { LinkDraft } from '../domain/samples/creatorSampleLibrary'
 import type { SpeedLineState } from '../features/speedline/speedLineState'
-import type { NatureId as CanonicalNatureId, StatKey as CanonicalStatKey } from '../domain/champions/natures'
 
-export type Row = {
-  id: number
-  key: string
-  name_ko: string
-  name_en: string
-  name_ja?: string
-  weightKg?: number
-  hp: number
-  attack: number
-  defense: number
-  spAttack: number
-  spDefense: number
-  speed: number
-  fast: number
-  neutral: number
-  uninvested?: number
-  scarf_fast: number
-  scarf_neutral: number
-  types: string[]
-  types_ko: string[]
-  abilities: string[]
-  abilities_ko: string[]
-  sprite?: string
-}
-
-// Transitional type-only aliases; the nature leaf owns these contracts until stage 3.
-export type StatKey = CanonicalStatKey
-export type EffortStatKey = keyof EffortValues
-export type NatureId = CanonicalNatureId
-
-export type MemberConfig = {
-  nature: NatureId
-  scarf: boolean
-  speedStage: number
-}
-
-export type PartyTuning = {
-  magicNumber: number
-  maxValue: number
-}
-
-export type PartyMember = {
-  key: string
-  config: MemberConfig
-  picked: boolean
-  evs: EffortValues
-  tuning: PartyTuning
-  item: string
-  ability: string
-}
-
-export type OpponentState = {
-  key: string
-  /** Absent means the whole nature/offensive investment is unknown. */
-  nature?: NatureId
-  attackEv?: number
-  spAttackEv?: number
-  item: string
-  ability: string
-  notes: string
-  revealedMoves: string[]
-  natureBoost: boolean
-  scarf: boolean
-  speedStage: number
-  picked: boolean
-  hpEv: number
-  defenseEv: number
-  spDefenseEv: number
-  speedEv: number
-  defenseNature: number
-  spDefenseNature: number
-}
 
 export type SampleSpeedTarget = OpponentState
 export type SampleDamageTarget = OpponentState & {
@@ -108,25 +39,13 @@ export type SavedSample = {
   member: PartyMember
   lockedMoves: string[]
 }
-
-export type SavedPartyPreset = {
-  id: string
-  label: string
-  party: PartyMember[]
-  lockedMovesBySlot: string[][]
-}
-
-export type DamageWeather = 'none' | 'sun' | 'rain' | 'sand' | 'snow'
-export type DamageTerrain = 'none' | 'electric' | 'grassy' | 'psychic' | 'misty'
 export type OpponentBulkPreset = 'neutral-0' | 'hp-32' | 'phys-32' | 'spdef-32' | 'custom'
 export type OpponentOffensePreset = 'neutral-0' | 'atk-32' | 'spa-32' | 'atk-32-plus' | 'spa-32-plus' | 'custom'
-export type RivalryMode = 'neutral' | 'same' | 'opposite'
 export type DoubleBoardSlot = 'myLeft' | 'myRight' | 'oppLeft' | 'oppRight'
 export type MoveFilter = 'all' | 'core' | 'options' | 'utility'
 export type MainSection = 'home' | 'single' | 'party' | 'double' | 'sample' | 'dex' | 'speedLine' | 'quickDamage'
 export type SampleWorkbenchTab = 'builder' | 'speed' | 'damage' | 'library'
 export type MainTab = 'party' | 'pick' | 'speed' | 'power'
-export type SiteLanguage = 'ko' | 'en' | 'ja'
 export type AutocompleteHighlight = { id: string; index: number } | null
 
 export type HoverTooltipCard = {

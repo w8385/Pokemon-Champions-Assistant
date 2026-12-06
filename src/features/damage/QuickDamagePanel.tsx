@@ -1,5 +1,5 @@
 import React from 'react'
-import type { SiteLanguage } from '../../app/types'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import type { ComparisonSeed } from '../../domain/party/unifiedComparisonAdapter'
 import type { QuickSide } from './quickModel'
 import { useQuickDamageState } from './useQuickDamageState'

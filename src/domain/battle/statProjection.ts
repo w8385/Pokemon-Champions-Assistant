@@ -1,4 +1,5 @@
-import type { Row, PartyMember, OpponentState } from '../../app/types'
+import type { Row } from '../champions/rosterModel'
+import type { PartyMember, OpponentState } from '../party/partyDraftModel'
 import type { BattleStatBlock } from './damageCore.ts'
 import { actualStat } from '../champions/statMechanics.ts'
 import { natureMultiplier } from '../champions/buildRules.ts'

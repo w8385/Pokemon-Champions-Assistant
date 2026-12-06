@@ -1,5 +1,7 @@
 import React from 'react'
-import type { SiteLanguage, MainSection, MoveFieldTarget, HoverTooltipCard, Row } from '../../app/types'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
+import type { MainSection, MoveFieldTarget, HoverTooltipCard } from '../../app/types'
+import type { Row } from '../../domain/champions/rosterModel'
 import type { MoveCategory } from '../../domain/champions/moveModel'
 import type { usePartyWorkspace } from './usePartyWorkspace'
 import type { usePartyEditor } from './usePartyEditor'

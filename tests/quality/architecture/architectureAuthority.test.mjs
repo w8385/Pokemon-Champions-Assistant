@@ -58,7 +58,7 @@ test('resolved runtime graph keeps domain away from app, adapters, features and 
   const violations = edges.filter(edge => edge.kind !== 'type' && edge.from.startsWith('src/domain/') && (/^src\/(app|adapters|features)\//.test(edge.to) || edge.to === 'src/App.tsx'))
   assert.deepEqual(violations, [])
   assert.deepEqual(externalEdges.filter(edge => edge.kind !== 'type' && edge.from.startsWith('src/domain/') && /^(react|react-dom)(\/|$)/.test(edge.specifier)), [])
-  for (const edge of edges.filter(edge => edge.from.startsWith('src/domain/') && edge.to === 'src/app/types.ts')) assert.equal(edge.kind, 'type', JSON.stringify(edge))
+  assert.deepEqual(edges.filter(edge => edge.from.startsWith('src/domain/') && edge.to.startsWith('src/app/')), [])
   assert.ok(edges.some(edge => edge.from === 'src/App.tsx' && edge.to === 'src/domain/battle/damageCore.ts' && edge.kind === 'runtime'))
 })
 

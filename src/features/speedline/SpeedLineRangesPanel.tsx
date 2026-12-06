@@ -8,7 +8,8 @@ import { PokemonCardHeading } from '../../shared/display/PokemonCardOverview'
 import { getJaName } from '../../shared/display/jaLabels'
 import { buildSpeedCoverage, coverageCategories, speedCoverageAt, type CoverageCategory, type CoverageTarget } from '../../domain/battle/speed/speedLineCoverage'
 import type { SpeedLineState } from './speedLineState'
-import type { Row, SiteLanguage } from '../../app/types'
+import type { Row } from '../../domain/champions/rosterModel'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 
 type Props = {
   rows: readonly Row[]; state: SpeedLineState; onChange: (state: SpeedLineState) => void

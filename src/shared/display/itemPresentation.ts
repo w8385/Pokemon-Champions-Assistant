@@ -1,5 +1,5 @@
 import { canonicalHeldItem, requiredMegaStone, isCalculableHeldItem, classifyHeldItem } from '../../domain/champions/itemIdentity'
-import { SiteLanguage } from '../../app/types'
+import type { SiteLanguage } from '../localization/siteLanguage'
 import { CHAMPIONS_ITEM_SPRITE_MAP, ChampionsItem, localizedChampionsItemLabel, CHAMPIONS_ITEM_OPTIONS, CHAMPIONS_ITEM_ALIASES } from '../../domain/champions/championsItems'
 import { resolveItemInfo } from '../../adapters/catalog/data'
 import { translateText } from './translation.ts'

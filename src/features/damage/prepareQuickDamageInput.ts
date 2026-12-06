@@ -1,6 +1,7 @@
 import type { QuickSide, QuickConditions } from './quickModel'
 import type { SharedPoolState, MovePoolState } from '../../adapters/catalog/learnsetState'
-import type { SiteLanguage, Row } from '../../app/types'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
+import type { Row } from '../../domain/champions/rosterModel'
 import type { ConditionalPowerValue } from '../../domain/battle/movePower'
 import type { BattleStatBlock } from '../../domain/battle/damageCore'
 import { indexByKey, rows } from '../../adapters/catalog/roster'

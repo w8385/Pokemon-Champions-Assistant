@@ -1,3 +1,4 @@
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 export const CHAMPIONS_ITEM_OPTIONS = [
   "あついいわ",
   "イトケのみ",
@@ -427,7 +428,7 @@ export const CHAMPIONS_ITEM_SPRITE_MAP: Partial<Record<ChampionsItem, string>> =
   "ロゼルのみ": "roseli-berry",
 }
 
-export function localizedChampionsItemLabel(item: string, language: 'ko' | 'en' | 'ja' = 'ko') {
+export function localizedChampionsItemLabel(item: string, language: SiteLanguage = 'ko') {
   if (language === 'ja') return item
   if (language === 'ko') return CHAMPIONS_ITEM_LABEL_KO[item as ChampionsItem] ?? item
   return CHAMPIONS_ITEM_LABEL_EN[item as ChampionsItem] ?? CHAMPIONS_ITEM_LABEL_KO[item as ChampionsItem] ?? item

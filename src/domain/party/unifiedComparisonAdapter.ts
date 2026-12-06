@@ -1,5 +1,6 @@
-import type { PartyMember, OpponentState, NatureId } from '../../app/types'
-import type { EffortValues } from '../samples/myPartyChampionsSamples'
+import type { PartyMember, OpponentState } from './partyDraftModel'
+import type { NatureId } from '../champions/natures'
+import type { EffortValues } from '../champions/effortModel'
 import { validEffort } from '../champions/buildRules.ts'
 
 export type ComparisonSeed = { key: string; ability: string; item: string; nature: NatureId; evs: EffortValues; actual: {}; moves: string[]; battle: { attackStage: number; spAttackStage: number; defenseStage: number; spDefenseStage: number; accuracyStage: number; evasionStage: number; burned: boolean; lowHp: boolean; poisoned: boolean; statused: boolean; fullHp: boolean; hpPercent: number; movedAfterTarget: boolean; damagedByTarget: boolean; damagedThisTurn: boolean; statDroppedThisTurn: boolean; previousMoveFailed: boolean; allyUsedRound: boolean; randomDoublePower: boolean; faintedAllies: number; timesHit: number; stockpile: number; reflect: boolean; lightScreen: boolean; auroraVeil: boolean; friendGuard: boolean }; speedStage: number; speedNatureKnown: boolean; speedNatureMultiplier: number; statNatureMultipliers: Partial<Record<keyof EffortValues, number>>; /** Deprecated compatibility tombstone; Speed derives from the held item. */ speedScarfOverride: null; speedAbilityActive: boolean; knownOffense?: { attack: boolean; spAttack: boolean } }

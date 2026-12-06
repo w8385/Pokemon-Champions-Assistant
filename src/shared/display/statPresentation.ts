@@ -1,4 +1,4 @@
-import type { EffortStatKey } from '../../app/types'
+import type { EffortStatKey } from '../../domain/champions/effortModel'
 
 /** Row-major order shared by card tiles and effort dialogs. */
 export const STAT_PRESENTATION: { key: EffortStatKey; short: string; label: string; modalLabel?: string }[] = [

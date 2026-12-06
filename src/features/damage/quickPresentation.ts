@@ -1,5 +1,5 @@
 import { recordedMoveSnapshotState } from '../../domain/champions/sharedLearnsets'
-import type { SiteLanguage } from '../../app/types'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import type { SharedPoolState } from '../../adapters/catalog/learnsetState'
 export function learnsetStatusText(pool: SharedPoolState | undefined, language: SiteLanguage) {
   const messages = {

@@ -1,5 +1,7 @@
 import React from 'react'
-import type { EffortStatKey, Row, SiteLanguage } from '../../app/types'
+import type { EffortStatKey } from '../../domain/champions/effortModel'
+import type { Row } from '../../domain/champions/rosterModel'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import { natureMultiplier } from '../../domain/champions/buildRules'
 import { actualStat } from '../../domain/champions/statMechanics'
 import { quickStatNature } from '../../domain/battle/quickDamageState'

@@ -6,7 +6,8 @@ import { translateText } from '../../shared/display/translation.ts'
 import { UiIcon } from '../../shared/display/UiIcon'
 import { isChoiceScarfItem } from '../../domain/battle/statProjection'
 import { BATTLE_STAT_STAGE_OPTIONS, battleStatStageLabel } from '../../domain/battle/statStages'
-import type { Row, SiteLanguage } from '../../app/types'
+import type { Row } from '../../domain/champions/rosterModel'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import type { useQuickDamageState } from './useQuickDamageState'
 
 export function QuickSpeedPresentation({ language, comparisonMode, attacker, defender, attackingRow, defendingRow, speedVisual, mySpeedResult, oppSpeedResult, abilityFor, abilityPermitted, setSide }: {

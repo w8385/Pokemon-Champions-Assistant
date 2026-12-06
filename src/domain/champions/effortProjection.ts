@@ -1,5 +1,4 @@
-import type { EffortValues } from '../samples/myPartyChampionsSamples'
-import type { EffortStatKey } from '../../app/types'
+import type { EffortValues, EffortStatKey } from './effortModel'
 import { CHAMPIONS_EFFORT_PER_STAT_CAP, CHAMPIONS_EFFORT_CAP } from './buildRules.ts'
 
 export type ChampionsEffortPreset = 'hb' | 'hd' | 'as' | 'cs' | 'max-speed' | 'clear'

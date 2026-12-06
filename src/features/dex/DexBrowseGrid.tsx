@@ -1,5 +1,5 @@
 import React from 'react'
-import type { SiteLanguage } from '../../app/types'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import './dexBrowse.css'
 
 export type DexBrowseCard = {

@@ -3878,6 +3878,24 @@
       ]
     },
     {
+      "id": "tests/quality/architecture/domainTypeOwnership.test.mjs",
+      "path": "tests/quality/architecture/domainTypeOwnership.test.mjs",
+      "titles": [
+        {
+          "name": "domain model declarations retain their exact structural contracts and direct type owners",
+          "nesting": 0
+        },
+        {
+          "name": "real-source domain import, importType, duplicate private/interface/nested and facade mutations fail ownership",
+          "nesting": 0
+        },
+        {
+          "name": "old and new models are mutually assignable in one checker; unknown opponent fields remain optional",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/quality/architecture/moveTypeOwnership.test.mjs",
       "path": "tests/quality/architecture/moveTypeOwnership.test.mjs",
       "titles": [

@@ -1,5 +1,5 @@
 import type { LibraryBuild, PartialLibraryBuild } from './creatorSampleLibrary'
-import type { EffortValues } from './myPartyChampionsSamples'
+import type { EffortValues } from '../champions/effortModel'
 import { EFFORT_KEYS, validCompleteEfforts } from '../champions/buildRules.ts'
 
 // Calculation requires all six explicit values, not an importable build or ability.

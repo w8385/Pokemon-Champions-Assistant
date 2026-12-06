@@ -1,5 +1,5 @@
 import { canImportCreatorSample, type CreatorSource } from '../samples/creatorSampleLibrary.ts'
-import type { PartyMember } from '../../app/types'
+import type { PartyMember } from './partyDraftModel'
 
 /** Prepare every slot before any UI state setter. Source abilities from pre-Mega screens
  * are not abilities of the selected Mega species; use its supported form ability. */

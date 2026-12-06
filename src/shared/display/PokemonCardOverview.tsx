@@ -1,6 +1,6 @@
 import type { HTMLAttributes, InputHTMLAttributes, ReactNode } from 'react'
 import { getTypeBadgeLabel, getTypeBadgeSrc } from './typeBadges'
-import type { EffortStatKey } from '../../app/types'
+import type { EffortStatKey } from '../../domain/champions/effortModel'
 import type { MoveMeta } from '../../domain/champions/moveModel'
 import type { PartialLibraryBuild } from '../../domain/samples/creatorSampleLibrary'
 import SearchCombobox, { type SearchComboboxProps, type SearchOption } from '../search/SearchCombobox'

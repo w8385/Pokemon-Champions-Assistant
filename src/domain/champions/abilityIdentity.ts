@@ -1,4 +1,5 @@
-import type { Row, SiteLanguage } from '../../app/types'
+import type { Row } from './rosterModel'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import { normalizeSearchText } from '../battle/moveKey.ts'
 import verifiedAbilityLabels from '../../canonical-data/champions/verifiedAbilityLabels.json'
 

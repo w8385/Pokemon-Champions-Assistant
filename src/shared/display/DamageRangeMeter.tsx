@@ -1,4 +1,4 @@
-import type { SiteLanguage } from '../../app/types'
+import type { SiteLanguage } from '../localization/siteLanguage'
 
 export type DamageNumbers = { min: number; max: number; minPct: string | number; maxPct: string | number }
 

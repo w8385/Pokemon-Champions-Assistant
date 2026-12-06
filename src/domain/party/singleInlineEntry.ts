@@ -1,5 +1,6 @@
-import type { OpponentState, PartyMember, NatureId } from '../../app/types'
-import type { EffortValues } from '../samples/myPartyChampionsSamples'
+import type { OpponentState, PartyMember } from './partyDraftModel'
+import type { NatureId } from '../champions/natures'
+import type { EffortValues } from '../champions/effortModel'
 import { isChoiceScarfItem } from '../battle/statProjection.ts'
 
 type Draft = { key: string; item: string; ability: string; nature: NatureId; evs: EffortValues; moves: string[] }

@@ -1,11 +1,4 @@
-export type EffortValues = {
-  hp: number
-  attack: number
-  defense: number
-  spAttack: number
-  spDefense: number
-  speed: number
-}
+import type { EffortValues } from '../champions/effortModel'
 
 export type ChampionsSample = {
   id: string

@@ -1,10 +1,11 @@
+import type { RivalryMode } from './battleConditions'
 import { quickStagePair, type QuickStages } from './quickDamageState'
 
 export type SampleBattle = QuickStages & {
   burned: boolean; lowHp: boolean; poisoned: boolean; fullHp: boolean; statused: boolean
   reflect: boolean; lightScreen: boolean; auroraVeil: boolean; critical: boolean
   movedAfterTarget: boolean; electromorphosisCharged: boolean; disguiseActive: boolean
-  faintedAllies: number; rivalryMode: 'neutral' | 'same' | 'opposite'; parentalBond: boolean
+  faintedAllies: number; rivalryMode: RivalryMode; parentalBond: boolean
   actual: Partial<Record<'attack' | 'defense' | 'spAttack' | 'spDefense', number>>
   hitForm: 'shield' | 'blade'
   actualForm: 'shield' | 'blade'

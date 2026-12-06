@@ -1,5 +1,6 @@
 import React from 'react'
-import type { PartyMember, SavedPartyPreset, SiteLanguage } from '../../app/types'
+import type { PartyMember, SavedPartyPreset } from '../../domain/party/partyDraftModel'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import { indexByKey } from '../../adapters/catalog/roster'
 import { displayItemLabel } from '../../shared/display/itemPresentation'
 import { searchDisplayLabel } from '../../shared/display/formatters'

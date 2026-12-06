@@ -1,7 +1,8 @@
 import { QuickBattle, QuickSide, QuickConditions, quickHpFacts } from './quickModel.ts'
 import { translateText } from '../../shared/display/translation.ts'
 import { UiIcon } from '../../shared/display/UiIcon'
-import { DamageTerrain, DamageWeather, SiteLanguage } from '../../app/types'
+import type { DamageTerrain, DamageWeather } from '../../domain/battle/battleConditions'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import type { useQuickDamageState } from './useQuickDamageState'
 import { BATTLE_STAT_STAGE_OPTIONS, battleStatStageLabel } from '../../domain/battle/statStages'
 export function QuickConditionsView({ language, comparisonMode, sideNames, conditions, manualFields, attacker, defender, setSide, setConditions, setManualFields }: {

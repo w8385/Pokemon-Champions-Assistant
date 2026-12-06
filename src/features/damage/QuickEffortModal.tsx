@@ -9,7 +9,7 @@ import { SELECTABLE_NATURES } from '../../shared/display/naturePresentation'
 import { EffortTuningModal } from '../../shared/display/EffortTuningModal'
 import { actualStat } from '../../domain/champions/statMechanics'
 import { battleFormRow } from '../../domain/battle/statProjection'
-import { SiteLanguage } from '../../app/types'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import type { useQuickDamageState } from './useQuickDamageState'
 export function QuickEffortModal({ language, modalSide, modalKey, attacker, defender, setSide, markDirty, setModalSide, opener }: {
   language: SiteLanguage; modalSide: 'attacker' | 'defender' | null; modalKey: string;

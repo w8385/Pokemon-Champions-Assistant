@@ -1,7 +1,8 @@
+import type { SiteLanguage as Language } from '../../shared/localization/siteLanguage'
 import type { SourcePlacement } from '../../domain/samples/creatorSourcePlacement.ts'
 import { formatSourcePlacement } from '../../domain/samples/creatorSourcePlacement.ts'
 
-type Language = 'ko' | 'en' | 'ja'
+
 
 /** Presentation-only author claim; never used by ranker/import eligibility. */
 export function SourcePlacementBadge({ placement, language }: { placement?: SourcePlacement; language: Language }) {

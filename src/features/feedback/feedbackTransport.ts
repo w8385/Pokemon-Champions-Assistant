@@ -1,5 +1,5 @@
 import type { FeedbackContextV1 } from '../../app/feedbackContext'
-import type { SiteLanguage } from '../../app/types'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import { MAX_FEEDBACK_SCREENSHOT_BYTES } from './feedbackScreenshot'
 
 export const MAX_FEEDBACK_MESSAGE = 1_500

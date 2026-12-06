@@ -1,4 +1,5 @@
-import type { DexResultItem, SiteLanguage } from '../../app/types'
+import type { DexResultItem } from '../../app/types'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 
 export type DexTextEntry = {
   text: Record<SiteLanguage, { summary: string; detail: string }>

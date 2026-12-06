@@ -1,4 +1,4 @@
-import type { PartyMember, SavedPartyPreset } from '../../app/types'
+import type { PartyMember, SavedPartyPreset } from './partyDraftModel'
 
 export type PartyWorkspace = {
   party: PartyMember[]

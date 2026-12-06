@@ -1,4 +1,5 @@
-import type { DexSearchMode, MainSection, MainTab, SampleWorkbenchTab, SiteLanguage } from './types'
+import type { DexSearchMode, MainSection, MainTab, SampleWorkbenchTab } from './types'
+import type { SiteLanguage } from '../shared/localization/siteLanguage'
 
 export type FeedbackPointer = 'coarse' | 'fine' | 'unknown'
 

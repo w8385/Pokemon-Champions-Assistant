@@ -1,7 +1,7 @@
 import { actualStat } from '../../domain/champions/statMechanics'
 import { CHAMPIONS_EFFORT_PER_STAT_CAP } from '../../domain/champions/buildRules'
 import { applyChoiceScarf } from '../../domain/battle/speed/speedModifiers'
-import { Row } from '../../app/types'
+import type { Row } from '../../domain/champions/rosterModel'
 import { TYPE_KO_BY_KEY } from '../../domain/champions/typeLabels.ts'
 import { championsData, additionalFormSpecs } from '../../domain/champions/effectiveRoster'
 export function speedTemplate(base: number, boosted: boolean, scarf: boolean) {

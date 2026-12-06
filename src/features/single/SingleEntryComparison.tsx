@@ -1,6 +1,7 @@
 import { normalizeMoveSlots } from '../../domain/party/moveSlots'
 import React from 'react'
-import type { PartyMember, OpponentState, SiteLanguage } from '../../app/types'
+import type { PartyMember, OpponentState } from '../../domain/party/partyDraftModel'
+import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import { indexByKey } from '../../adapters/catalog/roster'
 import { displayName } from '../../shared/display/formatters'
 import { translateText } from '../../shared/display/translation'
