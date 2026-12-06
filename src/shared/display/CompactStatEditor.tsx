@@ -81,6 +81,12 @@ export function CompactStatEditor({ identity, stats, evs, nature, language, show
 }) {
   const [effortDraft, setEffortDraft] = React.useState<EffortDraft>(null)
   const [notice, setNotice] = React.useState('')
+  const [previousInputs, setPreviousInputs] = React.useState({ identity, nature })
+  if (identity !== previousInputs.identity || nature !== previousInputs.nature) {
+    setPreviousInputs({ identity, nature })
+    if (identity !== previousInputs.identity) setEffortDraft(null)
+    setNotice('')
+  }
   const editorId = `compact-stat-${React.useId().replace(/:/g, '')}`
   const text = copy[language]
   const previewEvs = effortDraft ? applyChampionsEffort(evs, effortDraft.key, effortDraft.value) : evs
@@ -88,8 +94,6 @@ export function CompactStatEditor({ identity, stats, evs, nature, language, show
     const values = championsEffortPreset(id)
     return STAT_PRESENTATION.every(stat => values[stat.key] === previewEvs[stat.key])
   })
-  React.useEffect(() => { setEffortDraft(null); setNotice('') }, [identity])
-  React.useEffect(() => { setNotice('') }, [nature])
 
   const setEffort = (key: EffortStatKey, value: number) => {
     setNotice('')

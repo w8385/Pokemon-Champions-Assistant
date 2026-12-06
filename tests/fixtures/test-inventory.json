@@ -4680,6 +4680,24 @@
       ]
     },
     {
+      "id": "tests/shared/display/compactStatEditorReset.test.mjs",
+      "path": "tests/shared/display/compactStatEditorReset.test.mjs",
+      "titles": [
+        {
+          "name": "nature transition clears only notice before commit, retaining a real slider preview",
+          "nesting": 0
+        },
+        {
+          "name": "normal slider commit retains original effort callback contract",
+          "nesting": 0
+        },
+        {
+          "name": "identity transition commits no stale draft or notice before parent layout observation",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/doubleActionOrderCertainty.test.mjs",
       "path": "tests/shared/display/doubleActionOrderCertainty.test.mjs",
       "titles": [
