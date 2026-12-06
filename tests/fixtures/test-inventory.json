@@ -4636,6 +4636,16 @@
       ]
     },
     {
+      "id": "tests/shared/display/effortTuningModalFocus.test.mjs",
+      "path": "tests/shared/display/effortTuningModalFocus.test.mjs",
+      "titles": [
+        { "name": "close callback ref is updated in commit, not during render", "nesting": 0 },
+        { "name": "callback rerender preserves dirty input focus and original opener; Escape uses latest committed callback", "nesting": 0 },
+        { "name": "Tab and Shift+Tab wrap real visible controls, close button and backdrop retain callbacks", "nesting": 0 },
+        { "name": "detached opener restores focus to the existing main fallback", "nesting": 0 }
+      ]
+    },
+    {
       "id": "tests/latestReviewFixes.test.mjs",
       "path": "tests/shared/display/latestReviewFixes.test.mjs",
       "titles": [

@@ -19,14 +19,15 @@ export function EffortTuningModal({ evs, nature, natureOptions, actualValue, onE
   magicPoints?: (key: EffortStatKey) => number[]
 }) {
   const closeRef = React.useRef(onClose)
-  closeRef.current = onClose
+  React.useLayoutEffect(() => { closeRef.current = onClose }, [onClose])
   const dialogRef = React.useRef<HTMLDivElement>(null)
-  const restoreRef = React.useRef<HTMLElement | null>(null)
+  const restoreRef = React.useRef(opener)
   const selectedOption = natureOptions.find(option => option.id === nature)
   const displayNature = natureSelectionId(nature)
   React.useEffect(() => {
     const dialog = dialogRef.current
-    restoreRef.current = opener?.isConnected ? opener : document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const initialOpener = restoreRef.current
+    restoreRef.current = initialOpener?.isConnected ? initialOpener : document.activeElement instanceof HTMLElement ? document.activeElement : null
     const focusables = () => Array.from(dialog?.querySelectorAll<HTMLElement>('button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex="0"]') ?? []).filter(element => element.getClientRects().length > 0)
     focusables()[0]?.focus()
     const onKeyDown = (event: KeyboardEvent) => {
