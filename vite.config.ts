@@ -11,6 +11,7 @@ export default defineConfig({
   base: process.env.GITHUB_ACTIONS ? '/Pokemon-Champions-Assistant/' : '/',
   server: {
     allowedHosts: ['midnight.tail8a61.ts.net'],
+    watch: { ignored: ['**/.venv/**'] },
   },
   build: {
     rollupOptions: {
