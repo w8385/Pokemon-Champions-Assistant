@@ -46,7 +46,7 @@ const consumers = [
   'src/domain/champions/dexGameLearnsets.ts', 'src/domain/champions/formAwareMovePool.ts',
   'src/domain/champions/moveMetadata.ts', 'src/domain/champions/sharedLearnsets.ts',
   'src/features/damage/QuickSideCard.tsx', 'src/features/damage/prepareQuickDamageInput.ts',
-  'src/features/damage/quickModel.ts', 'src/features/damage/useQuickDamageState.ts',
+  'src/features/damage/quickModel.ts',
   'src/features/dex/DexMovePoolSection.tsx', 'src/features/party/PartyMemberCard.tsx',
   'src/features/party/PartyView.tsx', 'src/features/single/OpponentsPickView.tsx',
   'src/shared/display/PokemonCardOverview.tsx', 'src/shared/display/formatters.ts',

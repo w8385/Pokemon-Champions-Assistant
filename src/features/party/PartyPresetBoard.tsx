@@ -1,4 +1,4 @@
-import React from 'react'
+
 import { indexByKey, rows } from '../../adapters/catalog/roster'
 import { displayName } from '../../shared/display/formatters'
 import { translateText } from '../../shared/display/translation'

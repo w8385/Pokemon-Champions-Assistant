@@ -1,4 +1,4 @@
-import React from 'react'
+
 import type { SiteLanguage } from '../localization/siteLanguage'
 import type { NatureId } from '../../domain/champions/natures'
 import type { PartyMember } from '../../domain/party/partyDraftModel'

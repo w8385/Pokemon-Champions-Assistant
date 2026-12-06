@@ -104,7 +104,8 @@ async function build() {
   // Source controls eligibility and basic type; the frozen archive supplies other legacy fields.
   for (const name of sourceNames) {
     const evidence = legacy[name]
-    const { type: _historicalType, ...nonType } = evidence ?? {}
+    const nonType = { ...evidence }
+    delete nonType.type
     generated[name] = evidence
       ? { type: source[name].type, ...nonType }
       : { type: source[name].type, category: null, power: null, accuracy: null, pp: null, priority: null }

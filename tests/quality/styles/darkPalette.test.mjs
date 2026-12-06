@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import postcss from 'postcss'
+import 'node:fs'
+import 'postcss'
 
 import { appCssRules } from '../../cssImportGraph.mjs'
 const sheet = appCssRules()

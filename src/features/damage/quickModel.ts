@@ -1,5 +1,5 @@
-import { CHAMPIONS_EFFORT_PER_STAT_CAP, CHAMPIONS_EFFORT_CAP, knownNature, natureMultiplier } from '../../domain/champions/buildRules'
-import type { EffortValues } from '../../domain/champions/effortModel'
+import { knownNature, natureMultiplier } from '../../domain/champions/buildRules'
+
 import type { EffortStatKey } from '../../domain/champions/effortModel'
 import type { DamageWeather, DamageTerrain } from '../../domain/battle/battleConditions'
 import type { Row } from '../../domain/champions/rosterModel'
@@ -12,7 +12,7 @@ export { quickHpFacts, quickPositiveStageTotal, quickStatused } from '../../doma
 import { megaStoneForKey } from '../../shared/display/itemPresentation.ts'
 import { CHAMPIONS_ITEM_OPTIONS } from '../../domain/champions/championsItems'
 import { NATURES } from '../../domain/champions/natures'
-import { sanitizeEvs, applyChampionsEffort } from '../../domain/champions/effortProjection'
+import { sanitizeEvs } from '../../domain/champions/effortProjection'
 import { boostedStatForNature } from '../../shared/display/naturePresentation'
 import { readDraft } from '../../adapters/persistence/comparisonDraftState'
 import { effortMagicProjection, namedNatureMagicAvailable } from '../../domain/champions/effortMagic'

@@ -115,8 +115,7 @@ test('sparse payload rejects unclaimed effort objects rather than treating them 
 })
 
 test('shared Speed precedes cards, with per-move damage below stats and one opponent search near slot', () => {
-  const app = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
-  const card = readFileSync(new URL('../../../src/features/damage/QuickSideCard.tsx', import.meta.url), 'utf8')
+    const card = readFileSync(new URL('../../../src/features/damage/QuickSideCard.tsx', import.meta.url), 'utf8')
   const quick = readFileSync(new URL('../../../src/features/damage/QuickDamageView.tsx', import.meta.url), 'utf8')
   const view = quick.slice(quick.indexOf('return <section className={`panel wide quick-damage'))
   assert.ok(view.indexOf('<QuickSpeedPresentation') < view.indexOf('className="quick-sides"'))

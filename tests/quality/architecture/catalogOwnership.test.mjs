@@ -39,7 +39,7 @@ function verifyOwnership({ edges, declarations }) {
   for (const name of ['MovePoolState', 'SharedPoolState']) {
     assert.deepEqual(declarations.get(name), [catalog], `${name} has exactly one catalog owner`)
     const consumers = edges.filter(edge => edge.names.includes(name))
-    assert.ok(consumers.length >= 5, `${name} retains actual consumers`)
+    assert.ok(consumers.length >= (name === 'MovePoolState' ? 4 : 8), `${name} retains actual consumers`)
     assert.ok(consumers.every(edge => edge.to === catalog), `${name} consumers import catalog directly`)
   }
   assert.ok(!edges.some(edge => edge.from.startsWith('src/adapters/') && edge.to.startsWith('src/features/')), 'adapters never depend on feature presentations')

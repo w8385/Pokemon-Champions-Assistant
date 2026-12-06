@@ -38,7 +38,7 @@ test.after(async () => { await server?.close() })
 
 test('both actual KO label producers consume the same 18-entry input and generator buildRow uses it', async () => {
   const appText = await source('src/App.tsx'), generatorText = await source('scripts/generators/sync-champions-verified-data.mjs')
-  assert.match(appText, /import typeKoLabels from ['"]\.\/assets\/typeKoLabels\.json['"]/)
+  assert.doesNotMatch(appText, /import typeKoLabels from ['"]\.\/assets\/typeKoLabels\.json['"]/, 'App uses the live type-label owner rather than an unused duplicate JSON import')
   assert.match(await source('src/domain/champions/typeLabels.ts'), /const TYPE_KO_BY_KEY: Record<string, string> = typeKoLabels/)
   assert.match(appText, /import \{ TYPE_KO_BY_KEY \} from ['"]\.\/domain\/champions\/typeLabels\.ts['"]/)
   assert.match(generatorText, /JSON\.parse\(await fs\.readFile\(path\.join\(root, 'src', 'assets\/typeKoLabels\.json'\), 'utf8'\)\)/)

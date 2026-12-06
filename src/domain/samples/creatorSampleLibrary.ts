@@ -326,7 +326,6 @@ export function individualCreatorSources(entries: CreatorSample[]): CreatorSourc
   }))
 }
 
-const stats = ['hp', 'attack', 'defense', 'spAttack', 'spDefense', 'speed'] as const
 
 /** Optional supporting rental composition, not part of the party-introduction index. */
 export const relatedCreatorParties: Record<string, CreatorSource> = {

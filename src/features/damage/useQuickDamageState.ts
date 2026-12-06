@@ -2,51 +2,51 @@ import { calculateQuickDamage } from './calculateQuickDamage'
 import { prepareQuickDamageInput } from './prepareQuickDamageInput'
 import { readQuickStandalone, writeQuickStandalone } from '../../adapters/persistence/quickDamage'
 import { filterSpeciesOptions } from '../../shared/search/speciesOptions'
-import type { MovePoolState, SharedPoolState } from '../../adapters/catalog/learnsetState'
-import { learnsetStatusText, recordedLearnsetText, quickKoLabels, conciseSpeedLabels } from './quickPresentation.ts'
-import { QuickBattle, QuickSide, QuickConditions, quickBlank, quickDefaultConditions, quickSide, restoredComparisonSide, quickMagicProjection, quickStat, quickMoveConditionKey, quickMoveHits, quickMoveValues, quickStatused } from './quickModel.ts'
-import { applyChampionsEffort } from '../../domain/champions/effortProjection'
-import { heldAbilityError, selectedAbilityDisplayName } from '../../shared/display/abilityPresentation.ts'
-import { resolveMoveMeta, filterMoveOptions } from '../../adapters/catalog/movePresentation.ts'
-import { megaStoneForKey, isAllowedChampionsItem, heldItemError, itemSpriteSrc, displayItemLabel, filterItemOptions, itemAutocompleteSecondaryLabel, itemAutocompletePrimaryLabel } from '../../shared/display/itemPresentation.ts'
-import { statThemeClass, moveTypeThemeClass, natureLabel, displayMoveCategoryName, displayName, searchDisplayLabel } from '../../shared/display/formatters.ts'
+import type { SharedPoolState } from '../../adapters/catalog/learnsetState'
+
+import { QuickSide, QuickConditions, quickBlank, quickDefaultConditions, quickSide, restoredComparisonSide, quickStat, quickMoveConditionKey, quickMoveHits, quickMoveValues, quickStatused } from './quickModel.ts'
+
+import { heldAbilityError } from '../../shared/display/abilityPresentation.ts'
+
+import { megaStoneForKey, heldItemError } from '../../shared/display/itemPresentation.ts'
+import { searchDisplayLabel } from '../../shared/display/formatters.ts'
 import { rows, indexByKey } from '../../adapters/catalog/roster.ts'
 import { translateText } from '../../shared/display/translation.ts'
-import { abilityAdjustedTypeEffectiveness } from '../../domain/battle/typeEffectiveness.ts'
-import { resolveDamageModifiers } from '../../domain/battle/modifierRules.ts'
+
+
 import { isChoiceScarfItem } from '../../domain/battle/statProjection.ts'
-import { CONDITIONAL_MOVE_POWER_RULES, applyTargetWeightMovePower, resolveMultiHitMeta } from '../../domain/battle/movePower.ts'
+
 import { deriveAutoWeatherFromAbilities, deriveAutoTerrainFromAbilities } from '../../domain/battle/moveEffects.ts'
 import React from 'react'
-import { CHAMPIONS_ITEM_OPTIONS } from '../../domain/champions/championsItems'
-import { classifyHeldItem, requiredMegaStone, isCalculableHeldItem } from '../../domain/champions/itemIdentity'
-import { UiIcon } from '../../shared/display/UiIcon'
-import { DamageRangeMeter } from '../../shared/display/DamageRangeMeter'
-import { quickItem, quickStatNature, quickMoveSupported, readQuickSaved, replaceQuickMove, quickStagePair } from '../../domain/battle/quickDamageState'
-import { type ComparisonSeed } from '../../domain/party/unifiedComparisonAdapter'
-import { readDraft, writeDraft, forgetDraft } from '../../adapters/persistence/comparisonDraftState'
+
+import { classifyHeldItem, isCalculableHeldItem } from '../../domain/champions/itemIdentity'
+
+
+import { quickStatNature } from '../../domain/battle/quickDamageState'
+
+import { readDraft, writeDraft } from '../../adapters/persistence/comparisonDraftState'
 import { natureMultiplier } from '../../domain/champions/buildRules'
-import { NATURES } from '../../domain/champions/natures'
+
 import { soleAbilityForSelectedSpecies } from '../../domain/party/singleOpponentRegistration'
 import { pairTarget, resetPairAssumptions } from '../../domain/party/comparisonPairState'
 import { effectiveComparisonSpeed } from '../../domain/battle/unifiedComparisonSpeed'
 import { compareSpeedVisual } from '../../domain/battle/speedVisual'
-import { EffortTuningModal } from '../../shared/display/EffortTuningModal'
-import { actualStat } from '../../domain/champions/statMechanics'
-import { STAT_PRESENTATION as EFFORT_STAT_OPTIONS } from '../../shared/display/statPresentation'
+
+
+
 import { getSpeedAbility, speedActivationAllowed } from '../../domain/battle/speed/speedAbilities'
-import { PokemonCardHeading, PokemonStatGrid, MoveSlotsEditor, MoveCandidateRow } from '../../shared/display/PokemonCardOverview'
-import PokemonSearchField from '../../shared/search/PokemonSearchField'
-import { loadFormLearnset, choicesForPool, moveInPool, LEARNSET_SOURCE } from '../../domain/champions/sharedLearnsets'
-import { PokemonBuildFields } from '../../shared/display/PokemonBuildFields'
+
+
+import { loadFormLearnset, LEARNSET_SOURCE } from '../../domain/champions/sharedLearnsets'
+
 import { applySpeedModifiers, applySpeedStage } from '../../domain/battle/speed/speedModifiers'
-import { localizedAbilityLabel, resolveFormAbility } from '../../domain/champions/abilityIdentity'
-import { calcDamage, type BattleStatBlock } from '../../domain/battle/damageCore'
+import { resolveFormAbility } from '../../domain/champions/abilityIdentity'
+
 import type { DamageTerrain, DamageWeather } from '../../domain/battle/battleConditions'
-import type { NatureId } from '../../domain/champions/natures'
+
 import type { Row } from '../../domain/champions/rosterModel'
-import type { SiteLanguage } from '../../shared/localization/siteLanguage'
-import type { MoveCategory, MoveOption } from '../../domain/champions/moveModel'
+
+
 import { abilityDescriptionFor, loadMoveMetaByName } from '../../adapters/catalog/data'
 import type { QuickDamageProps } from './QuickDamagePanel'
 
@@ -66,7 +66,7 @@ export function firstQuickMoveSelection(
   return fallbackIndex >= 0 ? { side: fallbackSide, index: fallbackIndex } : { side: 'attacker', index: 0 }
 }
 
-export function useQuickDamageState({ language, tooltipForMove, initialSides, comparisonSlots, comparisonMode = false, entrySelectors, onSaveEntry, onDraftIdentity, onOpponentSpecies, onResetOpponents, opponentResetRevision = 0, movesForSpecies, sharedMoveSpecies }: QuickDamageProps) {
+export function useQuickDamageState({ language, initialSides, comparisonSlots, comparisonMode = false, onDraftIdentity, onOpponentSpecies, opponentResetRevision = 0, movesForSpecies }: QuickDamageProps) {
 const lt = (text: string) => translateText(language, text)
 
   const [standaloneRead] = React.useState(() => comparisonMode

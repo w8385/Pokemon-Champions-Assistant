@@ -10,7 +10,6 @@ const storageFixture = () => {
   const data = new Map()
   return { data, storage: { getItem: key => data.get(key) ?? null, setItem: (key, value) => { data.set(key, value) }, removeItem: key => { data.delete(key) } } }
 }
-const source = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
 const quickHook = readFileSync(new URL('../../../src/features/damage/useQuickDamageState.ts', import.meta.url), 'utf8')
 const owner = readFileSync(new URL('../../../src/features/single/useOpponentEntries.ts', import.meta.url), 'utf8')
 const resetStart = owner.indexOf('  const resetSingleOpponentEntry = ')

@@ -48,7 +48,7 @@ test('library separates compact source rows from full detail cards and provenanc
   assert.match(app, /className="creator-library-lineup"/)
   assert.match(app, /<ReadonlyPokemonCard/)
   assert.match(app, /PokemonCardHeading/)
-  assert.match(app, /PokemonStatGrid/)
+  assert.match(readFileSync(new URL('../../../src/shared/display/PokemonCardOverview.tsx', import.meta.url), 'utf8'), /<PokemonStatGrid stats=\{stats\}/)
   assert.match(app, /className="creator-library-member-context"/)
   assert.doesNotMatch(app, /<details[^>]*className="creator-library-provenance"/)
   assert.match(app, /Object\.entries\(entry\.provenance\.fields\)/)

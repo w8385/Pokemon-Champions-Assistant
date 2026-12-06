@@ -12,7 +12,7 @@ import type { CardStat } from '../../shared/display/PokemonCardOverview'
 import { STAT_PRESENTATION } from '../../shared/display/statPresentation'
 import { QuickSide, quickMagicProjection, quickStat } from './quickModel'
 
-export function QuickStatEditor({ side, identity, entry, row, stats, language, showPresets = true, setEntry, onDirty }: {
+export function QuickStatEditor({ identity, entry, row, stats, language, showPresets = true, setEntry, onDirty }: {
   side: 'attacker' | 'defender'
   identity: string
   entry: QuickSide

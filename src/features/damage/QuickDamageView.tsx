@@ -9,7 +9,7 @@ import { displayName } from '../../shared/display/formatters'
 import type { QuickDamageProps } from './QuickDamagePanel'
 import type { useQuickDamageState } from './useQuickDamageState'
 export function QuickDamageView(props: QuickDamageProps & ReturnType<typeof useQuickDamageState>) {
-  const { language, tooltipForMove, initialSides, comparisonSlots, comparisonMode = false, entrySelectors, onSaveEntry, onDraftIdentity, onOpponentSpecies, onResetOpponents, opponentResetRevision = 0, movesForSpecies, sharedMoveSpecies } = props
+  const { language, tooltipForMove, initialSides, comparisonSlots, comparisonMode = false, entrySelectors, onSaveEntry, onResetOpponents, opponentResetRevision = 0, sharedMoveSpecies } = props
   const { attacker, defender, attackingRow, defendingRow, conditions, manualFields, pools, selected, attackerSearch, defenderSearch, drafts, activeSlot, dirty, draftStorageFailed, standaloneStorageFailed, moveMetaReady, mySpeedResult, oppSpeedResult, speedVisual, abilityFor, abilityPermitted, calculate, searchOptions } = props.model
   const { setAttacker, setDefender, setConditions, setManualFields, setAttackerSearch, setDefenderSearch, setActiveSlot, setDrafts, setSelected, setDirty, setDraftStorageFailed, setSide, markDirty, selectSide } = props.commands
   const lt = (text: string) => translateText(language, text)

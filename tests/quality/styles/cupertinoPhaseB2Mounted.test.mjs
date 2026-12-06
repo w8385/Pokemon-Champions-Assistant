@@ -47,7 +47,7 @@ test('invalid and unsupported values cannot draw numeric bars', async () => {
 
 test('all eight destinations retain concrete source consumers, not just heading icons', () => {
   const src = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
-  const member = readFileSync(new URL('../../../src/features/party/PartyMemberCard.tsx', import.meta.url), 'utf8'), board = readFileSync(new URL('../../../src/features/party/PartyPresetBoard.tsx', import.meta.url), 'utf8'), editor = readFileSync(new URL('../../../src/features/party/usePartyEditor.ts', import.meta.url), 'utf8')
+  const member = readFileSync(new URL('../../../src/features/party/PartyMemberCard.tsx', import.meta.url), 'utf8'), board = readFileSync(new URL('../../../src/features/party/PartyPresetBoard.tsx', import.meta.url), 'utf8')
   const quickView = readFileSync(new URL('../../../src/features/damage/QuickSideCard.tsx', import.meta.url), 'utf8')
   const detail = readFileSync(new URL('../../../src/features/speedline/SpeedLinePanel.tsx', import.meta.url), 'utf8')
   const ranges = readFileSync(new URL('../../../src/features/speedline/SpeedLineRangesPanel.tsx', import.meta.url), 'utf8')
@@ -65,7 +65,7 @@ test('all eight destinations retain concrete source consumers, not just heading 
 
 test('actual Quick and sample bilateral consumers share the visual without replacing action handlers', () => {
   const src = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
-  const member = readFileSync(new URL('../../../src/features/party/PartyMemberCard.tsx', import.meta.url), 'utf8'), board = readFileSync(new URL('../../../src/features/party/PartyPresetBoard.tsx', import.meta.url), 'utf8'), editor = readFileSync(new URL('../../../src/features/party/usePartyEditor.ts', import.meta.url), 'utf8')
+  const board = readFileSync(new URL('../../../src/features/party/PartyPresetBoard.tsx', import.meta.url), 'utf8'), editor = readFileSync(new URL('../../../src/features/party/usePartyEditor.ts', import.meta.url), 'utf8')
   const quickView = readFileSync(new URL('../../../src/features/damage/QuickSideCard.tsx', import.meta.url), 'utf8')
   assert.match(quickView, /quick-move-preview[\s\S]*?<DamageRangeMeter[^>]*damage=\{preview\.damage\}/)
   assert.match(src, /entry\.forwardMoves\.find[\s\S]*?<DamageRangeMeter[^>]*damage=\{result\.damage\}/)

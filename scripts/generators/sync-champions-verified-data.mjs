@@ -228,7 +228,7 @@ function buildRow({ key, canonicalFormSlug, name_ko, name_en, name_ja, types, ab
   }
 }
 
-function canonicalForBase(nameEn) {
+function canonicalForBase() {
   return 'base'
 }
 

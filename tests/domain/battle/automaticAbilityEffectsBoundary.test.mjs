@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import ts from 'typescript'
 import { createSsrServer } from '../../support/ssrServer.mjs'
-import { weatherFromAbility, terrainFromAbility, deriveAutoWeatherFromAbilities, deriveAutoTerrainFromAbilities } from '../../../src/domain/battle/moveEffects.ts'
+import { deriveAutoWeatherFromAbilities, deriveAutoTerrainFromAbilities } from '../../../src/domain/battle/moveEffects.ts'
 
 const source = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
 const ast = ts.createSourceFile('App.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
@@ -130,7 +130,7 @@ try {
     assert.equal(actualVariable('effectivenessValue', input, source.indexOf('  const sampleDamageCalcs =')), '')
   })
   test('actual auto field effects clear a previous automatic field without overwriting a manual field', () => {
-    for (const [marker, previous, setter] of [['const previousAutoWeather', 'rain', 'setCalcWeather'], ['const previousAutoTerrain', 'electric', 'setCalcTerrain']]) {
+    for (const [marker, previous] of [['const previousAutoWeather', 'rain'], ['const previousAutoTerrain', 'electric']]) {
       for (const [current, expected] of [[previous, 'none'], ['sun', null]]) {
         const ref = { current: previous }, changes = []
         const ctx = { autoWeatherRef: ref, autoTerrainRef: ref, autoWeatherFromAbilities: 'none', autoTerrainFromAbilities: 'none', calcWeather: current, calcTerrain: current, setCalcWeather: value => changes.push(value), setCalcTerrain: value => changes.push(value) }

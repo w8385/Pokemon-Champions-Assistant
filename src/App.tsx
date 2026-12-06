@@ -10,31 +10,31 @@ import { QuickDamagePanel } from './features/damage/QuickDamagePanel'
 import { FeedbackWidget } from './features/feedback/FeedbackWidget'
 import { useOpponentEntries } from './features/single/useOpponentEntries'
 import type { MovePoolState, SharedPoolState } from './adapters/catalog/learnsetState.ts'
-import { learnsetStatusText, recordedLearnsetText, quickKoVerdict, quickKoLabels, conciseSpeedLabels } from './features/damage/quickPresentation.ts'
-import { QuickBattle, QuickSide, QuickConditions, quickBlankBattle, quickBlank, quickDefaultConditions, quickSide, restoredComparisonSide, quickStat } from './features/damage/quickModel.ts'
+import { learnsetStatusText, recordedLearnsetText, conciseSpeedLabels } from './features/damage/quickPresentation.ts'
+
 import { sanitizeEvs, applyChampionsEffort, clampEv, totalEffortPoints, remainingEffortPoints } from './domain/champions/effortProjection'
 import { natureById, boostedStatForNature, SELECTABLE_NATURES } from './shared/display/naturePresentation'
 import { heldAbilityError, resolveSelectedAbility, abilityDisplayName, selectedAbilityDisplayName } from './shared/display/abilityPresentation.ts'
-import { lookupMoveMeta, findMatchingMoveOption, resolveMoveType, resolveMoveMeta, filterMoveOptions } from './adapters/catalog/movePresentation.ts'
-import { MEGA_STONE_SPRITE_BY_KEY, canonicalChampionsItemName, megaStoneForKey, isAllowedChampionsItem, heldItemError, itemSpriteSrc, matchesLooseQuery, displayItemLabel, filterItemOptions, itemAutocompleteSecondaryLabel, itemAutocompletePrimaryLabel } from './shared/display/itemPresentation.ts'
+import { lookupMoveMeta, resolveMoveType, resolveMoveMeta, filterMoveOptions } from './adapters/catalog/movePresentation.ts'
+import { canonicalChampionsItemName, megaStoneForKey, isAllowedChampionsItem, heldItemError, itemSpriteSrc, matchesLooseQuery, displayItemLabel, filterItemOptions, itemAutocompleteSecondaryLabel, itemAutocompletePrimaryLabel } from './shared/display/itemPresentation.ts'
 import { TYPE_KO_BY_KEY } from './domain/champions/typeLabels.ts'
-import { statLabel, statThemeClass, moveTypeThemeClass, natureLabel, displayMoveCategoryName, displayName, searchDisplayLabel } from './shared/display/formatters.ts'
-import { speedTemplate, makeFormRow, baseRows, baseIndexByKey, extraFormRows, rows, indexByKey, speciesOptions } from './adapters/catalog/roster.ts'
-import { UI_TRANSLATIONS, translateText } from './shared/display/translation.ts'
-import { typeChart, normalizedTypeChart, typeEffectiveness, effectiveDefenderAbility, abilityAdjustedTypeEffectiveness } from './domain/battle/typeEffectiveness.ts'
-import { battleStageMultiplier, knockOffPowerMultiplier, isDamageGrounded, resolveDamageModifiers } from './domain/battle/modifierRules.ts'
+import { statThemeClass, moveTypeThemeClass, natureLabel, displayMoveCategoryName, displayName, searchDisplayLabel } from './shared/display/formatters.ts'
+import { rows, indexByKey } from './adapters/catalog/roster.ts'
+import { translateText } from './shared/display/translation.ts'
+import { abilityAdjustedTypeEffectiveness } from './domain/battle/typeEffectiveness.ts'
+import { resolveDamageModifiers } from './domain/battle/modifierRules.ts'
 import { BATTLE_STAT_STAGE_OPTIONS, battleStatStageLabel } from './domain/battle/statStages'
 import { opponentSpeedValue, partySpeedValue, buildPartyBattleStats, buildOpponentBattleStats, attackingFormRow, battleFormRow, isChoiceScarfItem } from './domain/battle/statProjection.ts'
-import { ConditionalMovePowerRule, CONDITIONAL_MOVE_POWER_RULES, normalizeConditionalPowerValue, applyConditionalMovePower, weightBasedMovePower, applyTargetWeightMovePower, multiHitOptions, resolveMultiHitMeta, multiHitSummary } from './domain/battle/movePower.ts'
-import { resolveCalculableMoveMeta, resolveAbilityAdjustedTypes, resolveStabMultiplier, weatherFromAbility, deriveAutoWeatherFromAbilities, terrainFromAbility, deriveAutoTerrainFromAbilities } from './domain/battle/moveEffects.ts'
-import { PUNCH_MOVE_NAMES, BITE_MOVE_NAMES, PULSE_MOVE_NAMES, SOUND_MOVE_NAMES, SLICING_MOVE_NAMES, CONTACT_MOVE_NAMES, RECKLESS_MOVE_NAMES, SHEER_FORCE_MOVE_NAMES, DOUBLE_SPREAD_MOVE_NAMES, moveMatchesTaggedSet, protectionDamageMultiplier } from './domain/battle/moveTags.ts'
-import { MOVE_NAME_ALIASES, MOVE_NAME_ALIASES_BY_NORMALIZED, moveNameCandidates } from './domain/battle/moveAliases.ts'
+import { CONDITIONAL_MOVE_POWER_RULES, normalizeConditionalPowerValue, applyConditionalMovePower, applyTargetWeightMovePower, multiHitOptions, resolveMultiHitMeta, multiHitSummary } from './domain/battle/movePower.ts'
+import { resolveCalculableMoveMeta, resolveAbilityAdjustedTypes, resolveStabMultiplier, deriveAutoWeatherFromAbilities, deriveAutoTerrainFromAbilities } from './domain/battle/moveEffects.ts'
+import { DOUBLE_SPREAD_MOVE_NAMES, protectionDamageMultiplier } from './domain/battle/moveTags.ts'
+import { moveNameCandidates } from './domain/battle/moveAliases.ts'
 import { abilityNoteLabel, titleCaseSlug } from './domain/battle/abilityNoteLabel.ts'
 import React from 'react'
-import { CHAMPIONS_ITEM_ALIASES, CHAMPIONS_ITEM_OPTIONS, CHAMPIONS_ITEM_SPRITE_MAP, localizedChampionsItemLabel, type ChampionsItem } from './domain/champions/championsItems'
-import { canonicalHeldItem, classifyHeldItem, requiredMegaStone, itemForSpeciesSelection, isCalculableHeldItem } from './domain/champions/itemIdentity'
+import { CHAMPIONS_ITEM_OPTIONS, localizedChampionsItemLabel, type ChampionsItem } from './domain/champions/championsItems'
+import { requiredMegaStone, itemForSpeciesSelection, isCalculableHeldItem } from './domain/champions/itemIdentity'
 import { sampleMoves } from './domain/samples/sampleMoves'
-import { dataSourcePolicy } from './domain/champions/dataSources'
+
 import { defaultEvs } from './domain/samples/myPartyChampionsSamples'
 import type { EffortValues } from './domain/champions/effortModel'
 import { catalog, canImportCreatorSample, createLinkDraft, filterCreatorSamples, filterCreatorSources, groupCreatorSources, individualCreatorSources, relatedCreatorParties, sanitizeLinkDrafts, type CreatorSample, type LibraryFormat, type LibraryLanguage, type LinkDraft } from './domain/samples/creatorSampleLibrary'
@@ -51,41 +51,41 @@ import { emptySlotLabel, savedSampleCountLabel, natureChipLabel, resolveItemInpu
 import { UiIcon } from './shared/display/UiIcon'
 import { DamageRangeMeter } from './shared/display/DamageRangeMeter'
 import { libraryDetailHref, libraryListHref, type LibraryViewContext } from './app/libraryViewRoute'
-import { quickItem, quickSpeedState, quickStatNature, quickMoveSupported, readQuickSaved, restoreQuickMoves, replaceQuickMove, quickBattleStages, quickStagePair } from './domain/battle/quickDamageState'
+
 import { sampleBattle, sampleBattleAtForm, sampleConditions, sampleMoveKey, sampleMoveStats, type SampleBattle } from './domain/battle/sampleDamageProjection'
 import { fixedSampleOpponentMoves, replaceSampleOpponentMove, sampleDamageMoveGate } from './domain/battle/sampleDamageMoves'
-import { comparisonSides, type ComparisonSeed } from './domain/party/unifiedComparisonAdapter'
-import { commitComparisonEntry } from './domain/party/singleInlineEntry'
-import { readDraft, writeDraft, forgetDraft } from './adapters/persistence/comparisonDraftState'
-import { natureMultiplier, knownNature, CHAMPIONS_EFFORT_CAP, CHAMPIONS_EFFORT_PER_STAT_CAP, validEffort, validCompleteEfforts } from './domain/champions/buildRules'
+
+
+
+import { natureMultiplier, CHAMPIONS_EFFORT_PER_STAT_CAP, validEffort, validCompleteEfforts } from './domain/champions/buildRules'
 import { NATURES } from './domain/champions/natures'
-import { registerOpponentSpecies, soleAbilityForSelectedSpecies, hasOpponentEntryData } from './domain/party/singleOpponentRegistration'
-import { snapshotDefenderDrafts, removeDefenderDrafts } from './adapters/persistence/defenderDrafts'
-import { pairTarget, resetPairAssumptions } from './domain/party/comparisonPairState'
-import { effectiveComparisonSpeed } from './domain/battle/unifiedComparisonSpeed'
+
+
+
+
 import { presentDoubleActionOrder } from './domain/battle/doubleOrderPresentation'
-import { compareSpeedVisual } from './domain/battle/speedVisual'
+
 import { EffortTuningModal } from './shared/display/EffortTuningModal'
 import { effortMagicProjection, magicEffortCandidate, magicEffortMarkers } from './domain/champions/effortMagic'
-import { getTypeBadgeLabel, getTypeBadgeSrc } from './shared/display/typeBadges'
-import { analyzePartyMatchups } from './domain/party/partyAnalysis'
-import { PartyAnalysisPanel } from './features/party/PartyAnalysisPanel'
-import { getJaName, getJaTypes } from './shared/display/jaLabels'
+
+
+
+import { getJaTypes } from './shared/display/jaLabels'
 import { actualStat } from './domain/champions/statMechanics'
 import { STAT_PRESENTATION as EFFORT_STAT_OPTIONS } from './shared/display/statPresentation'
-import { getSpeedAbility, speedActivationAllowed } from './domain/battle/speed/speedAbilities'
+import { getSpeedAbility } from './domain/battle/speed/speedAbilities'
 import { compareSingleSpeed, type SingleSpeedNature, type SingleSpeedItem } from './domain/battle/singleSpeedComparison'
-import { PokemonCardHeading, PokemonStatGrid, ReadonlyPokemonCard, MoveSlotsEditor, MoveCandidateRow, MoveUsageSuggestions, isFocusEnteringMoveUsageRail, createReadonlyCardStats, type CardStat } from './shared/display/PokemonCardOverview'
+import { PokemonCardHeading, ReadonlyPokemonCard, MoveSlotsEditor, MoveCandidateRow, MoveUsageSuggestions, isFocusEnteringMoveUsageRail, createReadonlyCardStats, type CardStat } from './shared/display/PokemonCardOverview'
 import SpeedLinePanel from './features/speedline/SpeedLinePanel'
 import PokemonSearchField from './shared/search/PokemonSearchField'
 import SearchCombobox from './shared/search/SearchCombobox'
-import { byDisplayName, compareDisplayName } from './shared/search/displayOrder'
-import { loadFormLearnset, loadMoveLearners, choicesForPool, eligibleMoveRecommendations, moveInPool, resolveEligibleMoveInput, commitRecordedMoveInput, recordedMoveSnapshotState, LEARNSET_SOURCE, type FormLearnset } from './domain/champions/sharedLearnsets'
+import { byDisplayName } from './shared/search/displayOrder'
+import { loadFormLearnset, loadMoveLearners, choicesForPool, eligibleMoveRecommendations, moveInPool, resolveEligibleMoveInput, commitRecordedMoveInput, LEARNSET_SOURCE } from './domain/champions/sharedLearnsets'
 
 import { DexBrowseGrid, type DexBrowseCard } from './features/dex/DexBrowseGrid'
 import { DEX_PAGE_SIZE, dexNextPage, dexPageScope, dexScrollRestoreReady, dexVisibleCount, type DexPage, type DexScrollRestore } from './features/dex/dexPagination'
 import { DexMovePoolSection } from './features/dex/DexMovePoolSection'
-import { loadDexGameLearnset, loadDexGameMoveLearners, DEX_GAME_LEARNSET_SOURCE, type DexLearnsetProvenance } from './domain/champions/dexGameLearnsets'
+import { DEX_GAME_LEARNSET_SOURCE, type DexLearnsetProvenance } from './domain/champions/dexGameLearnsets'
 import { getDexGameMove } from './domain/champions/dexGameMoveIndex'
 import { getMoveMetadata } from './domain/champions/moveMetadata'
 import { sourceBackedCardAbility } from './domain/samples/creatorCardAbility'
@@ -99,25 +99,25 @@ import { mergeSpeedLineRoute, speedLineRouteAfterEdit } from './features/speedli
 import { validateBackup } from './adapters/persistence/backupValidation'
 import { STORAGE_KEY, loadPersistedState, persistWorkspace } from './adapters/persistence/appV1'
 import { initializeWorkspace, uniquePartyId, fourMoves, runGuardedOcrImport } from './domain/party/partyWorkspace'
-import { additionalFormSpecs, championsData } from './domain/champions/effectiveRoster'
-import verifiedAbilityLabels from './canonical-data/champions/verifiedAbilityLabels.json'
-import typeKoLabels from './assets/typeKoLabels.json'
-import { abilityForSpeciesSelection, abilityIndex, isCalculableAbility, localizedAbilityLabel, resolveFormAbility } from './domain/champions/abilityIdentity'
 
-import { calcDamage, engineMovePower, type BattleStatBlock, type DamageCalcModifiers } from './domain/battle/damageCore'
+import verifiedAbilityLabels from './canonical-data/champions/verifiedAbilityLabels.json'
+
+import { abilityForSpeciesSelection, abilityIndex, localizedAbilityLabel, resolveFormAbility } from './domain/champions/abilityIdentity'
+
+import { calcDamage, engineMovePower } from './domain/battle/damageCore'
 import { decisionPowerIndex, durabilityIndices, formatBattleIndex } from './domain/battle/battleIndices'
-import type { AutocompleteHighlight, CropRect, DexDescriptionBundle, DexSearchMode, DoubleBoardSlot, HoverTooltipCard, ImportExportPayload, ItemFieldTarget, MainSection, MainTab, MoveFieldTarget, MoveFilter, OcrImportedPartyMember, OcrStatKey, OpponentBulkPreset, OpponentOffensePreset, PersistedState, SampleDamageTarget, SampleSpeedTarget, SampleWorkbenchTab, SavedSample, ViewState } from './app/types'
+import type { AutocompleteHighlight, DexSearchMode, DoubleBoardSlot, HoverTooltipCard, ImportExportPayload, ItemFieldTarget, MainSection, MainTab, MoveFieldTarget, MoveFilter, OcrImportedPartyMember, OcrStatKey, OpponentBulkPreset, OpponentOffensePreset, PersistedState, SampleDamageTarget, SampleSpeedTarget, SampleWorkbenchTab, SavedSample } from './app/types'
 import type { DamageTerrain, DamageWeather, RivalryMode } from './domain/battle/battleConditions'
 import type { EffortStatKey } from './domain/champions/effortModel'
 import type { MemberConfig, OpponentState, PartyMember, PartyTuning, SavedPartyPreset } from './domain/party/partyDraftModel'
-import type { NatureId, StatKey } from './domain/champions/natures'
+import type { NatureId } from './domain/champions/natures'
 import type { Row } from './domain/champions/rosterModel'
 import type { SiteLanguage } from './shared/localization/siteLanguage'
-import type { CalcMode, MoveCategory, MoveMeta, MoveOption } from './domain/champions/moveModel'
+import type { MoveCategory, MoveMeta, MoveOption } from './domain/champions/moveModel'
 import type { ConditionalPowerValue } from './domain/battle/movePower'
 import { dexSelectionId, localizedDexText, parseDexSelectionId } from './features/dex/helpers'
 import { ABILITY_INDEX, filterDexItemOptions, filterDexMoveOptions, filterDexAbilityOptions, buildDexAllResults, resolveDexSelectedResult, buildDexBrowseResults } from './features/dex/searchResults'
-import { abilityDescriptionFor, getDexDescriptionsSync, itemDescriptionFor, loadDexDescriptions, loadMoveMetaByName, loadSpriteHashIndex, loadUsageTopMovesByKey, moveDescriptionFor, resolveItemInfo, usageTopMovesForKey } from './adapters/catalog/data'
+import { abilityDescriptionFor, getDexDescriptionsSync, itemDescriptionFor, loadDexDescriptions, loadMoveMetaByName, loadUsageTopMovesByKey, moveDescriptionFor, resolveItemInfo, usageTopMovesForKey } from './adapters/catalog/data'
 type OpponentBulkConfig = {
   hpEv: number
   defenseEv: number
@@ -156,9 +156,6 @@ function slotNumberLabel(index: number, language: SiteLanguage) {
   return language === 'en' ? `Slot ${index + 1}` : language === 'ja' ? `${index + 1}番` : `${index + 1}번`
 }
 
-function applyToSlotLabel(index: number, language: SiteLanguage) {
-  return language === 'en' ? `Apply to Slot ${index + 1}` : language === 'ja' ? `${index + 1}番に適用` : `${index + 1}번 슬롯에 적용`
-}
 
 function putInPartySlotLabel(index: number, language: SiteLanguage) {
   return language === 'en' ? `Put in party slot ${index + 1}` : language === 'ja' ? `パーティ${index + 1}番スロットに入れる` : `파티 ${index + 1}번 슬롯에 넣기`
@@ -294,23 +291,7 @@ function detectOpponentOffensePreset(state: OpponentOffenseState): OpponentOffen
   return 'custom'
 }
 
-function opponentBulkLabel(state: OpponentBulkState, preset: OpponentBulkPreset) {
-  if (preset !== 'custom') return OPPONENT_BULK_PRESETS[preset].label
-  const natureBits = [
-    state.defenseNature > 1 ? '+방어' : null,
-    state.spDefenseNature > 1 ? '+특수방어' : null,
-  ].filter(Boolean)
-  return `체력 ${state.hpEv} · 방어 ${state.defenseEv} · 특수방어 ${state.spDefenseEv}${natureBits.length ? ` · ${natureBits.join(' / ')}` : ''}`
-}
 
-function opponentOffenseLabel(state: OpponentOffenseState, preset: OpponentOffensePreset) {
-  if (preset !== 'custom') return OPPONENT_OFFENSE_PRESETS[preset].label
-  const natureBits = [
-    state.attackNature > 1 ? '+공격' : null,
-    state.spAttackNature > 1 ? '+특수공격' : null,
-  ].filter(Boolean)
-  return `공격 ${state.attackEv} · 특수공격 ${state.spAttackEv}${natureBits.length ? ` · ${natureBits.join(' / ')}` : ''}`
-}
 const starterKeys = ['mega-lopunny', 'mega-delphox', 'garchomp', 'toxapex', 'corviknight', 'kingambit']
 function normalizeItemForKey(key: string, item: string) {
   return itemForSpeciesSelection(key, item)
@@ -643,7 +624,6 @@ const OCR_EFFORT_PATTERNS = Object.fromEntries(
   ]),
 ) as Record<OcrStatKey, RegExp[]>
 
-const MAX_SPRITE_HASH_DISTANCE = 72
 const ITEM_EFFECT_SUMMARIES: Record<string, Record<SiteLanguage, string>> = {
   'いのちのたま': { ko: '공격 기술의 대미지 30% 증가. 공격 후 최대 HP의 10%를 잃음.', en: 'Boosts damaging moves by 30%, then costs 10% of max HP after attacking.', ja: '攻撃技のダメージが30%上がり 攻撃後に最大HPの10%を失う。' },
   'おうじゃのしるし': { ko: '공격 기술 명중 시 10% 확률로 상대를 풀죽게 함.', en: 'Damaging moves have a 10% chance to make the target flinch.', ja: '攻撃技が当たると10%の確率で相手をひるませる。' },
@@ -703,7 +683,6 @@ const ITEM_EFFECT_SUMMARIES: Record<string, Record<SiteLanguage, string>> = {
   'グラスシード': { ko: '그래스필드에서 방어가 1단계 상승하고 소모됨.', en: 'Raises Defense by 1 stage in Grassy Terrain, then is consumed.', ja: 'グラスフィールドで 防御が1段階上がり消費される。' },
 }
 
-const moveMetaCache = new Map<string, Promise<MoveOption>>()
 
 
 
@@ -735,39 +714,7 @@ function megaBaseKey(key: string) {
   return matched?.key ?? rawBaseKey
 }
 
-function pokemonApiCandidates(key: string) {
-  const candidates = [key]
-  if (key.startsWith('mega-')) {
-    const rawBase = megaRawBaseKey(key)
-    const base = megaBaseKey(key)
-    candidates.push(`${rawBase}-mega`, rawBase)
-    if (base !== rawBase) candidates.push(base)
-  }
-  const regionalPrefixes: Record<string, string> = {
-    alolan: 'alola',
-    galarian: 'galar',
-    hisuian: 'hisui',
-    paldean: 'paldea',
-  }
-  const [first, ...rest] = key.split('-')
-  if (regionalPrefixes[first] && rest.length) {
-    const base = rest.join('-')
-    candidates.push(`${base}-${regionalPrefixes[first]}`, base)
-  }
-  return Array.from(new Set(candidates))
-}
 
-function relatedMovePoolKeys(key: string) {
-  const keys = [key]
-  if (key.startsWith('mega-')) {
-    keys.push(megaBaseKey(key))
-    const rawBase = megaRawBaseKey(key)
-    if (rawBase !== megaBaseKey(key)) keys.push(rawBase)
-  }
-  const [first, ...rest] = key.split('-')
-  if (['alolan', 'galarian', 'hisuian', 'paldean'].includes(first) && rest.length) keys.push(rest.join('-'))
-  return Array.from(new Set(keys))
-}
 
 function megaCandidateKeysForBase(baseKey: string) {
   return rows
@@ -791,50 +738,7 @@ function megaToggleLabel(key: string, language: SiteLanguage) {
 }
 
 
-async function fetchMoveMeta(url: string) {
-  if (!moveMetaCache.has(url)) {
-    moveMetaCache.set(url, fetch(url)
-      .then((res) => {
-        if (!res.ok) throw new Error(`move ${res.status}`)
-        return res.json()
-      })
-      .then((json) => {
-        const ko = json.names?.find((entry: any) => entry.language?.name === 'ko')?.name
-        return {
-          name: ko || json.names?.find((entry: any) => entry.language?.name === 'en')?.name || json.name,
-          type: typeof json.type?.name === 'string' ? json.type.name : null,
-        }
-      })
-      .catch(() => {
-        const slug = url.split('/').filter(Boolean).pop() || ''
-        return {
-          name: slug.split('-').map((chunk) => chunk.charAt(0).toUpperCase() + chunk.slice(1)).join(' '),
-          type: null,
-        }
-      }))
-  }
-  return moveMetaCache.get(url)!
-}
 
-async function fetchPokemonMovePool(key: string) {
-  let pokemonJson: any = null
-  for (const candidate of pokemonApiCandidates(key)) {
-    const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${candidate}`)
-    if (res.ok) {
-      pokemonJson = await res.json()
-      break
-    }
-  }
-  if (!pokemonJson) throw new Error(`move pool not found for ${key}`)
-
-  const moveUrls = Array.from(new Set((pokemonJson.moves ?? []).map((entry: any) => entry.move?.url).filter(Boolean))) as string[]
-  const moves = await Promise.all(moveUrls.map((url) => fetchMoveMeta(url)))
-  const byName = new Map<string, MoveOption>()
-  for (const move of moves) {
-    if (!byName.has(move.name)) byName.set(move.name, move)
-  }
-  return Array.from(byName.values()).sort((a, b) => a.name.localeCompare(b.name, 'ko'))
-}
 
 
 function sanitizeMemberConfig(input: unknown, key = ''): MemberConfig {
@@ -852,9 +756,6 @@ function sanitizeMemberConfig(input: unknown, key = ''): MemberConfig {
 
 export function classifyAbilityForKey(key: string, raw: string) {
   return resolveFormAbility(indexByKey.get(key), raw, abilityDescriptionFor, rows)
-}
-function abilityMatchesKey(key: string, ability: string) {
-  return classifyAbilityForKey(key, ability).status === 'allowed'
 }
 function sanitizeAbilityForKey(_key: string, ability: unknown, _fallbackToDefault = false) {
   // A read boundary never substitutes a form's ability for original evidence.
@@ -1143,19 +1044,6 @@ function opponentScenarioSpeed(row: Row, speedPoints: number, boosted: boolean, 
   return value
 }
 
-function opponentScenarioNeeds(row: Row, mySpeed: number, boosted: boolean, scarf: boolean, speedStage: number) {
-  let tieEffort: number | null = null
-  let passEffort: number | null = null
-
-  for (let points = 0; points <= CHAMPIONS_EFFORT_PER_STAT_CAP; points += 1) {
-    const speed = opponentScenarioSpeed(row, points, boosted, scarf, speedStage)
-    if (tieEffort === null && speed === mySpeed) tieEffort = points
-    if (passEffort === null && speed > mySpeed) passEffort = points
-    if (tieEffort !== null && passEffort !== null) break
-  }
-
-  return { tieEffort, passEffort }
-}
 
 const DOUBLE_SPEED_ABILITY_SLUGS = ['swift-swim', 'sand-rush', 'chlorophyll', 'slush-rush', 'surge-surfer', 'unburden'] as const
 
@@ -1299,34 +1187,7 @@ function variablePowerHint(moveName: string, lt: (key: string) => string, option
   }
 }
 
-function matchupHints(attacker: Row, defender: Row) {
-  const attackOptions = attacker.types.map((type, idx) => ({
-    type,
-    typeKo: attacker.types_ko[idx] ?? type,
-    multiplier: typeEffectiveness(type, defender.types),
-  }))
-  const defenseOptions = defender.types.map((type, idx) => ({
-    type,
-    typeKo: defender.types_ko[idx] ?? type,
-    multiplier: typeEffectiveness(type, attacker.types),
-  }))
 
-  const bestAttack = [...attackOptions].sort((a, b) => b.multiplier - a.multiplier)[0]
-  const worstDefense = [...defenseOptions].sort((a, b) => b.multiplier - a.multiplier)[0]
-  const resistAttack = [...attackOptions].sort((a, b) => a.multiplier - b.multiplier)[0]
-
-  return { bestAttack, worstDefense, resistAttack }
-}
-
-function togglePicked<T extends { key: string; picked: boolean }>(list: T[], idx: number, maxPicks = 3) {
-  const next = [...list]
-  const current = next[idx]
-  if (!current || !current.key) return list
-  const pickedCount = next.filter((item) => item.picked).length
-  if (!current.picked && pickedCount >= maxPicks) return list
-  next[idx] = { ...current, picked: !current.picked }
-  return next
-}
 
 function battleIndexTooltipData(kind: 'power' | 'physical-bulk' | 'special-bulk', language: SiteLanguage, rows: HoverTooltipCard['rows']): HoverTooltipCard {
   const labels = language === 'ja'
@@ -1384,33 +1245,7 @@ function resolveAbilityInput(options: string[], raw: string) {
   return filterAbilityOptions(options, raw)[0] ?? options[0] ?? ''
 }
 
-function filterNatureOptions(query: string, language: SiteLanguage = 'ko') {
-  const normalized = query.trim().toLowerCase()
-  const options = SELECTABLE_NATURES.map((nature) => ({
-    id: nature.id,
-    shortLabel: natureChipLabel(nature.id, language),
-    fullLabel: natureLabel(nature.id, language),
-  }))
-  if (!normalized) return options
-  return options
-    .map((option) => {
-      const candidates = [option.id, option.shortLabel, option.fullLabel].map((entry) => entry.toLowerCase())
-      const score = candidates.reduce<number>((best, candidate) => {
-        if (candidate === normalized) return Math.min(best, 0)
-        if (candidate.startsWith(normalized)) return Math.min(best, 1)
-        if (candidate.includes(normalized)) return Math.min(best, 2)
-        if (matchesLooseQuery(candidate, normalized)) return Math.min(best, 3)
-        return best
-      }, Number.POSITIVE_INFINITY)
-      return Number.isFinite(score) ? { ...option, score } : null
-    })
-    .filter((entry): entry is { id: NatureId; shortLabel: string; fullLabel: string; score: number } => Boolean(entry))
-    .sort((a, b) => a.score - b.score || a.shortLabel.localeCompare(b.shortLabel, 'ko'))
-}
 
-function resolveNatureInput(raw: string, language: SiteLanguage = 'ko') {
-  return filterNatureOptions(raw, language)[0]?.id ?? 'hardy'
-}
 
 function displayTypeName(type: string | null | undefined, language: SiteLanguage) {
   if (!type) return translateText(language, '없음')
@@ -1537,119 +1372,14 @@ function defaultAbilityLabelForKey(key: string, abilityKey: string) {
   return row.abilities_ko[idx] ?? defaultAbilityForKey(key)
 }
 
-function cropRect(imageWidth: number, imageHeight: number, rect: CropRect) {
-  const x = Math.max(0, Math.min(imageWidth, rect.x))
-  const y = Math.max(0, Math.min(imageHeight, rect.y))
-  const width = Math.max(1, Math.min(imageWidth - x, rect.width))
-  const height = Math.max(1, Math.min(imageHeight - y, rect.height))
-  return { x, y, width, height }
-}
 
-function createCanvas(width: number, height: number) {
-  const canvas = document.createElement('canvas')
-  canvas.width = Math.max(1, Math.round(width))
-  canvas.height = Math.max(1, Math.round(height))
-  return canvas
-}
 
-async function loadImageElement(file: File) {
-  const url = URL.createObjectURL(file)
-  try {
-    await new Promise<void>((resolve, reject) => {
-      const image = new Image()
-      image.crossOrigin = 'anonymous'
-      image.onload = () => {
-        resolve()
-      }
-      image.onerror = () => reject(new Error(`image load failed: ${file.name}`))
-      image.src = url
-      Object.assign(file, { __openclawImageEl: image })
-    })
-    return (file as File & { __openclawImageEl?: HTMLImageElement }).__openclawImageEl!
-  } finally {
-    URL.revokeObjectURL(url)
-  }
-}
 
-function renderImageRegion(image: HTMLImageElement, rect: CropRect, targetWidth = rect.width, targetHeight = rect.height) {
-  const safeRect = cropRect(image.naturalWidth || image.width, image.naturalHeight || image.height, rect)
-  const canvas = createCanvas(targetWidth, targetHeight)
-  const ctx = canvas.getContext('2d')
-  if (!ctx) return canvas
-  ctx.fillStyle = '#ffffff'
-  ctx.fillRect(0, 0, canvas.width, canvas.height)
-  ctx.drawImage(image, safeRect.x, safeRect.y, safeRect.width, safeRect.height, 0, 0, canvas.width, canvas.height)
-  return canvas
-}
 
-function computeCanvasDHash(canvas: HTMLCanvasElement) {
-  const scaled = createCanvas(16, 16)
-  const ctx = scaled.getContext('2d', { willReadFrequently: true })
-  if (!ctx) return ''
-  ctx.fillStyle = '#ffffff'
-  ctx.fillRect(0, 0, 16, 16)
-  ctx.drawImage(canvas, 0, 0, 16, 16)
-  const { data } = ctx.getImageData(0, 0, 16, 16)
-  const grayscale: number[] = []
-  for (let idx = 0; idx < data.length; idx += 4) {
-    grayscale.push(Math.round((data[idx] * 0.299) + (data[idx + 1] * 0.587) + (data[idx + 2] * 0.114)))
-  }
-  const bits: string[] = []
-  for (let y = 0; y < 16; y += 1) {
-    for (let x = 0; x < 15; x += 1) {
-      const left = grayscale[(y * 16) + x]
-      const right = grayscale[(y * 16) + x + 1]
-      bits.push(left > right ? '1' : '0')
-    }
-  }
-  let hash = ''
-  for (let idx = 0; idx < bits.length; idx += 4) {
-    hash += Number.parseInt(bits.slice(idx, idx + 4).join(''), 2).toString(16)
-  }
-  return hash
-}
 
-function hammingDistanceHex(left: string, right: string) {
-  if (!left || !right || left.length !== right.length) return Number.POSITIVE_INFINITY
-  let distance = 0
-  for (let idx = 0; idx < left.length; idx += 1) {
-    const xor = Number.parseInt(left[idx], 16) ^ Number.parseInt(right[idx], 16)
-    distance += xor.toString(2).replace(/0/g, '').length
-  }
-  return distance
-}
 
-async function matchSpeciesBySpriteCanvas(canvas: HTMLCanvasElement) {
-  const hash = computeCanvasDHash(canvas)
-  const spriteHashIndex = await loadSpriteHashIndex()
-  const best = spriteHashIndex.reduce<{ key: string; distance: number } | null>((currentBest, entry) => {
-    const distance = hammingDistanceHex(hash, entry.hash)
-    if (!Number.isFinite(distance)) return currentBest
-    if (!currentBest || distance < currentBest.distance) return { key: entry.key, distance }
-    return currentBest
-  }, null)
-  return best
-}
 
-function estimatePartyRowRects(imageWidth: number, imageHeight: number) {
-  const top = imageHeight * 0.06
-  const usableHeight = imageHeight * 0.88
-  const rowHeight = usableHeight / 6
-  return Array.from({ length: 6 }, (_, idx) => ({
-    x: imageWidth * 0.02,
-    y: top + (rowHeight * idx),
-    width: imageWidth * 0.96,
-    height: rowHeight,
-  }))
-}
 
-function estimateSpriteRects(rowRect: CropRect) {
-  return [
-    { x: rowRect.x + (rowRect.width * 0.02), y: rowRect.y + (rowRect.height * 0.08), width: rowRect.width * 0.24, height: rowRect.height * 0.82 },
-    { x: rowRect.x + (rowRect.width * 0.05), y: rowRect.y + (rowRect.height * 0.06), width: rowRect.width * 0.26, height: rowRect.height * 0.84 },
-    { x: rowRect.x, y: rowRect.y + (rowRect.height * 0.04), width: rowRect.width * 0.3, height: rowRect.height * 0.88 },
-  ]
-}
 
 function parseOcrNature(lines: string[]) {
   for (const line of lines) {
@@ -1776,23 +1506,6 @@ function parseOcrImportedMember(lines: string[], speciesOverride?: string | null
   return { member, lockedMoves: lockedMoves.slice(0, 4), rawLines: normalizedLines }
 }
 
-function parseOcrImportedParty(text: string): OcrImportedPartyMember[] {
-  const lines = text.split(/\r?\n/).map(cleanOcrLine).filter(Boolean)
-  if (!lines.length) return []
-  const anchors = lines
-    .map((line, idx) => {
-      const species = findBestOcrSpeciesMatch(line)
-      return species && species.score <= 2 ? { idx, key: species.key } : null
-    })
-    .filter((entry): entry is { idx: number; key: string } => entry !== null)
-    .filter((entry, idx, list) => idx === 0 || entry.idx !== list[idx - 1].idx)
-  if (!anchors.length) return []
-  const members = anchors.slice(0, 6).map((anchor, anchorIdx) => {
-    const nextIdx = anchors[anchorIdx + 1]?.idx ?? lines.length
-    return parseOcrImportedMember(lines.slice(anchor.idx, nextIdx), anchor.key)
-  })
-  return members.filter((entry): entry is OcrImportedPartyMember => entry !== null)
-}
 
 function parseOcrImportedPartyDocuments(texts: string[]) {
   const orderedKeys: string[] = []
@@ -1819,26 +1532,6 @@ function parseOcrImportedPartyDocuments(texts: string[]) {
   return imported.filter((entry): entry is OcrImportedPartyMember => entry !== null)
 }
 
-async function inferImportedPartyFromSpriteGuidedImage(file: File, recognize: (image: HTMLCanvasElement, logger?: (message: { status: string; progress?: number }) => void) => Promise<string>, status?: (message: string) => void) {
-  const image = await loadImageElement(file)
-  const rowRects = estimatePartyRowRects(image.naturalWidth || image.width, image.naturalHeight || image.height)
-  const imported: OcrImportedPartyMember[] = []
-  for (const [idx, rowRect] of rowRects.entries()) {
-    const rowCanvas = renderImageRegion(image, rowRect, 1280, 200)
-    const spriteMatches = (await Promise.all(
-      estimateSpriteRects(rowRect)
-        .map((rect) => matchSpeciesBySpriteCanvas(renderImageRegion(image, rect, 96, 96)))
-    ))
-      .filter((entry): entry is { key: string; distance: number } => entry !== null)
-      .sort((left, right) => left.distance - right.distance)
-    const bestSpriteMatch = spriteMatches[0] ?? null
-    status?.(`${file.name} · ${idx + 1}/6 ${translateText('ko', 'OCR 추출 중...')}`)
-    const text = await recognize(rowCanvas)
-    const fallbackMember = parseOcrImportedMember(text.split(/\r?\n/), bestSpriteMatch && bestSpriteMatch.distance <= MAX_SPRITE_HASH_DISTANCE ? bestSpriteMatch.key : null)
-    if (fallbackMember?.member.key) imported.push(fallbackMember)
-  }
-  return imported
-}
 
 function displayTypes(row: Row, language: SiteLanguage) {
   if (language === 'en') return row.types
@@ -1847,17 +1540,7 @@ function displayTypes(row: Row, language: SiteLanguage) {
 }
 
 
-function abilitiesForKey(key: string, language: SiteLanguage) {
-  const row = indexByKey.get(key)
-  if (!row) return [] as string[]
-  return displayAbilities(row, language)
-}
 
-function itemOptionsForKey(key: string) {
-  const fixed = megaStoneForKey(key)
-  if (fixed) return [fixed]
-  return CHAMPIONS_ITEM_OPTIONS.filter((item) => isAllowedChampionsItem(key, item))
-}
 
 function defaultAbilityForKey(key: string) {
   return abilityForSpeciesSelection(indexByKey.get(key), '', key, '')
@@ -1874,25 +1557,7 @@ function nextAutocompleteIndex(current: number, length: number, direction: -1 | 
   return (current + direction + length) % length
 }
 
-function menuLabelForTab(tab: MainTab, language: SiteLanguage = 'ko') {
-  switch (tab) {
-    case 'party': return translateText(language, '내 파티 관리')
-    case 'pick': return translateText(language, '상대 엔트리')
-    case 'speed': return translateText(language, '스피드 계산')
-    case 'power': return translateText(language, '대미지 계산')
-  }
-}
 
-function menuLabelForSection(section: MainSection, activeTab: MainTab, language: SiteLanguage = 'ko') {
-  if (section === 'home') return translateText(language, '홈')
-  if (section === 'party') return translateText(language, '내 파티 관리')
-  if (section === 'sample') return translateText(language, '포켓몬 샘플 깎기')
-  if (section === 'speedLine') return translateText(language, '실능 스피드라인')
-  if (section === 'quickDamage') return translateText(language, '간단 대미지')
-  if (section === 'dex') return translateText(language, '도감')
-  if (section === 'double') return translateText(language, '더블배틀 메뉴')
-  return menuLabelForTab(activeTab, language)
-}
 
 
 
@@ -1946,7 +1611,7 @@ export default function App() {
     onDismissOpponentItem: () => setActiveItemField(null),
     onFocusOpponentItem: idx => setActiveItemField({ scope: 'opponent', idx }),
     onCloseOpponentMove: key => setActiveMoveField(prev => prev?.scope === 'opponent' && prev.key === key ? null : prev) })
-  const { opponents, selectedOpp, singleDraftIdentity, opponentResetRevision, opponentSearch, opponentItemDrafts, opponentAbilityDrafts, opponentMoveDraft, calcOpponentMoveDraft, opponentMoveNotice, activeOpponentAbilityField, opponentQuickSearch, opponentQuickInputRef, setSelectedOpp, setOpponentSearch, setOpponentItemDrafts, setOpponentAbilityDrafts, setOpponentMoveDraft, setCalcOpponentMoveDraft, setActiveOpponentAbilityField, setOpponentQuickSearch, setSingleDraftIdentity, selectOpponentItemOption, commitOpponentItemInput, commitOpponentAbilityInput, selectOpponentAbilityOption, clearOpponentAbilityInput, clearOpponentItemInput, selectOpponentSpecies, nextOpponentSlotIndex, commitOpponentQuickSearch, resetOpponentsForFreshEntry, registerSingleOpponentSpecies, resetSingleOpponentEntry, clearOpponentSlot, addOpponentRevealedMove, commitOpponentMoveDraft, commitCalcOpponentMoveDraft, removeOpponentRevealedMove, setOpponentField, toggleOpponentPicked, updateDoubleOpponentBulkAt, updateDoubleOpponentEffortAt, nudgeDoubleOpponentEffortAt, importOpponentEntries, saveComparisonOpponent, resetRegisteredOpponents, setOpponentDraftIdentity } = opponentEntries
+  const { opponents, selectedOpp, opponentResetRevision, opponentSearch, calcOpponentMoveDraft, opponentMoveNotice, opponentQuickSearch, opponentQuickInputRef, setSelectedOpp, setCalcOpponentMoveDraft, setOpponentQuickSearch, selectOpponentSpecies, commitOpponentQuickSearch, resetOpponentsForFreshEntry, registerSingleOpponentSpecies, resetSingleOpponentEntry, clearOpponentSlot, addOpponentRevealedMove, commitCalcOpponentMoveDraft, removeOpponentRevealedMove, updateDoubleOpponentBulkAt, updateDoubleOpponentEffortAt, nudgeDoubleOpponentEffortAt, importOpponentEntries, saveComparisonOpponent, resetRegisteredOpponents, setOpponentDraftIdentity } = opponentEntries
   const initialDoubleParty = React.useMemo(() => initialWorkspace.party, [initialWorkspace])
   const initialDoubleOpponents = React.useMemo(() => sanitizeOpponents(persisted?.opponents), [persisted])
   const defaultDoubleMyLeft = React.useMemo(() => firstFilledIndex(initialDoubleParty, 0), [initialDoubleParty])
@@ -1960,16 +1625,16 @@ export default function App() {
   const [doubleTrickRoom, setDoubleTrickRoom] = React.useState(() => Boolean(persisted?.doubleTrickRoom))
   const [doubleTailwindMy, setDoubleTailwindMy] = React.useState(() => Boolean(persisted?.doubleTailwindMy))
   const [doubleTailwindOpp, setDoubleTailwindOpp] = React.useState(() => Boolean(persisted?.doubleTailwindOpp))
-  const [doubleFriendGuardMy, setDoubleFriendGuardMy] = React.useState(() => Boolean(persisted?.doubleFriendGuardMy))
+  const [doubleFriendGuardMy] = React.useState(() => Boolean(persisted?.doubleFriendGuardMy))
   const [doubleFriendGuardOpp, setDoubleFriendGuardOpp] = React.useState(() => Boolean(persisted?.doubleFriendGuardOpp))
-  const [doubleWideGuardMy, setDoubleWideGuardMy] = React.useState(() => Boolean(persisted?.doubleWideGuardMy))
-  const [doubleWideGuardOpp, setDoubleWideGuardOpp] = React.useState(() => Boolean(persisted?.doubleWideGuardOpp))
+  const [doubleWideGuardMy] = React.useState(() => Boolean(persisted?.doubleWideGuardMy))
+  const [doubleWideGuardOpp] = React.useState(() => Boolean(persisted?.doubleWideGuardOpp))
   const [doubleAttackerSlot, setDoubleAttackerSlot] = React.useState<DoubleBoardSlot>(() => persisted?.doubleAttackerSlot === 'myLeft' || persisted?.doubleAttackerSlot === 'myRight' || persisted?.doubleAttackerSlot === 'oppLeft' || persisted?.doubleAttackerSlot === 'oppRight' ? persisted.doubleAttackerSlot : 'myLeft')
   const [doubleDefenderSlot, setDoubleDefenderSlot] = React.useState<DoubleBoardSlot>(() => persisted?.doubleDefenderSlot === 'myLeft' || persisted?.doubleDefenderSlot === 'myRight' || persisted?.doubleDefenderSlot === 'oppLeft' || persisted?.doubleDefenderSlot === 'oppRight' ? persisted.doubleDefenderSlot : 'oppLeft')
   const [doubleSpreadMove, setDoubleSpreadMove] = React.useState(() => Boolean(persisted?.doubleSpreadMove))
   const [doubleMoveName, setDoubleMoveName] = React.useState(() => typeof persisted?.doubleMoveName === 'string' ? persisted.doubleMoveName : '')
-  const [doubleProtectMyLeft, setDoubleProtectMyLeft] = React.useState(() => Boolean(persisted?.doubleProtectMyLeft))
-  const [doubleProtectMyRight, setDoubleProtectMyRight] = React.useState(() => Boolean(persisted?.doubleProtectMyRight))
+  const [doubleProtectMyLeft] = React.useState(() => Boolean(persisted?.doubleProtectMyLeft))
+  const [doubleProtectMyRight] = React.useState(() => Boolean(persisted?.doubleProtectMyRight))
   const [doubleProtectOppLeft, setDoubleProtectOppLeft] = React.useState(() => Boolean(persisted?.doubleProtectOppLeft))
   const [doubleProtectOppRight, setDoubleProtectOppRight] = React.useState(() => Boolean(persisted?.doubleProtectOppRight))
   const [doubleActionMoveMyLeft, setDoubleActionMoveMyLeft] = React.useState(() => typeof persisted?.doubleActionMoveMyLeft === 'string' ? persisted.doubleActionMoveMyLeft : '')
@@ -2061,9 +1726,9 @@ export default function App() {
   const [calcOppMegaKey, setCalcOppMegaKey] = React.useState<string | null>(null)
   const [singleSpeedAssumption, setSingleSpeedAssumption] = React.useState<{ identity: string; nature: SingleSpeedNature; item: SingleSpeedItem; abilityActive: boolean } | null>(null)
   const [singleSpeedOwnScarfChoice, setSingleSpeedOwnScarf] = React.useState<{ identity: string; scarf: boolean } | null>(null)
-  const [moveFilter, setMoveFilter] = React.useState<MoveFilter>('all')
+  const [moveFilter] = React.useState<MoveFilter>('all')
   const [sampleMoveFilter, setSampleMoveFilter] = React.useState<MoveFilter>('core')
-  const [moveSearch, setMoveSearch] = React.useState('')
+  const [moveSearch] = React.useState('')
   const [activeMoveField, setActiveMoveField] = React.useState<MoveFieldTarget>(null)
   const [moveInputDraft, setMoveInputDraft] = React.useState<string | null>(null)
   const [moveCommitNotice, setMoveCommitNotice] = React.useState<MoveFieldTarget>(null)
@@ -2084,7 +1749,7 @@ export default function App() {
       if (selectedMy === idx) setSelectedMy(0)
     },
   })
-  const { partySearch, setPartySearch, partyItemDrafts, setPartyItemDrafts, partyPresetLabelDraft, setPartyPresetLabelDraft, partyNameDraft, setPartyNameDraft, activePartyLabel, applyPartyPreset, createNewParty, renamePartyPreset, resetPartyForFreshEntry, clearPartySlot, selectPartySpecies } = partyEditor
+  const { partySearch, setPartySearch, setPartyItemDrafts, setPartyPresetLabelDraft, activePartyLabel, applyPartyPreset, selectPartySpecies } = partyEditor
   const [sampleForge, setSampleForge] = React.useState<PartyMember>(() => persisted?.sampleForge ? sanitizeParty([persisted.sampleForge])[0] ?? defaultSampleForge() : defaultSampleForge())
   const [sampleLockedMoves, setSampleLockedMoves] = React.useState<string[]>(() => persisted?.sampleLockedMoves ? sanitizeMoveSlotList(persisted.sampleLockedMoves) : sanitizeConfirmedMovesByKey(persisted?.confirmedMovesByKey)[(persisted?.sampleForge ? sanitizeParty([persisted.sampleForge])[0] ?? defaultSampleForge() : defaultSampleForge()).key] ?? [])
   const [sampleSearch, setSampleSearch] = React.useState(() => searchDisplayLabel((persisted?.sampleForge ? sanitizeParty([persisted.sampleForge])[0] : defaultSampleForge()).key, 'ko'))
@@ -2139,13 +1804,13 @@ export default function App() {
   const [sampleDamageSearch, setSampleDamageSearch] = React.useState('')
 
   const [sampleTuningModalOpen, setSampleTuningModalOpen] = React.useState(false)
-  const [sampleTuningIdentity, setSampleTuningIdentity] = React.useState<string | null>(null)
+  const [sampleTuningIdentity] = React.useState<string | null>(null)
   const sampleTuningOpener = React.useRef<HTMLElement | null>(null)
   React.useEffect(() => {
     setSampleTuningModalOpen(false)
   }, [mainSection, sampleWorkbenchTab === 'library', sampleForge.key])
   const [sampleLabelDraft, setSampleLabelDraft] = React.useState('')
-  const [sampleItemDraft, setSampleItemDraft] = React.useState(() => displayItemLabel(visibleChampionsItem((persisted?.sampleForge ? sanitizeParty([persisted.sampleForge])[0] : defaultSampleForge()).key, (persisted?.sampleForge ? sanitizeParty([persisted.sampleForge])[0] : defaultSampleForge()).item), 'ko'))
+  const [, setSampleItemDraft] = React.useState(() => displayItemLabel(visibleChampionsItem((persisted?.sampleForge ? sanitizeParty([persisted.sampleForge])[0] : defaultSampleForge()).key, (persisted?.sampleForge ? sanitizeParty([persisted.sampleForge])[0] : defaultSampleForge()).item), 'ko'))
   const [dexMoveLearnerResult, setDexMoveLearnerResult] = React.useState<{ name: string; status: 'loading' | 'ready' | 'missing' | 'error'; keys: string[] } | null>(null)
   const [asyncDataVersion, setAsyncDataVersion] = React.useState(0)
   const fileInputRef = React.useRef<HTMLInputElement | null>(null)
@@ -2465,8 +2130,7 @@ export default function App() {
     return meta.option?.row ? displayName(meta.option.row, siteLanguage) : meta.label
   }, [doubleSlotMeta, siteLanguage])
   const doubleDamageAttackerMeta = doubleSlotMeta[doubleAttackerSlot]
-  const doubleDamageDefenderMeta = doubleSlotMeta[doubleDefenderSlot]
-  const doubleOpponentIndexBySlot: Partial<Record<DoubleBoardSlot, number>> = { oppLeft: doubleOppLeft, oppRight: doubleOppRight }
+    const doubleOpponentIndexBySlot: Partial<Record<DoubleBoardSlot, number>> = { oppLeft: doubleOppLeft, oppRight: doubleOppRight }
   const updateDoubleOpponentBulk = React.useCallback((slot: DoubleBoardSlot, patch: Partial<Pick<OpponentState, 'hpEv' | 'defenseEv' | 'spDefenseEv' | 'speedEv' | 'natureBoost' | 'scarf' | 'speedStage' | 'defenseNature' | 'spDefenseNature'>>) => {
     const idx = doubleOpponentIndexBySlot[slot]
     if (idx === undefined) return
@@ -2713,9 +2377,7 @@ export default function App() {
     return presentDoubleActionOrder(entries, doubleTrickRoom)
   }, [doubleActionMoveBySlot, doubleActionOptionsBySlot, doubleSlotMeta, doubleSpeedBySlot, doubleTrickRoom, lt, movePoolByKey, siteLanguage])
   const doubleFocusedActionTarget = doubleActionTargetBySlot[doubleActionFocusSlot]
-  const doubleFocusedActionMeta = doubleSlotMeta[doubleActionFocusSlot]
-  const doubleFocusedTargetMeta = doubleSlotMeta[doubleFocusedActionTarget]
-  const doubleFocusedActionMove = doubleActionMoveBySlot[doubleActionFocusSlot] || ''
+      const doubleFocusedActionMove = doubleActionMoveBySlot[doubleActionFocusSlot] || ''
   const doubleActionCards = React.useMemo(() => {
     return (['myLeft', 'myRight', 'oppLeft', 'oppRight'] as DoubleBoardSlot[]).map((slot) => {
       const meta = doubleSlotMeta[slot]
@@ -3227,11 +2889,9 @@ export default function App() {
     if (idx % 2 === 1) return 'label-left'
     return 'label-right'
   }
-  const myMoveSet = sampleMoves.find((entry) => entry.key === myMember.key)
-  const myMovePool = movePoolByKey[myMember.key]
+    const myMovePool = movePoolByKey[myMember.key]
   const myMoveOptions = choicesForPool(myMovePool)
-  const oppMoveSet = sampleMoves.find((entry) => entry.key === oppMember.key)
-  const oppMovePool = movePoolByKey[oppMember.key]
+    const oppMovePool = movePoolByKey[oppMember.key]
   const oppMoveOptions = choicesForPool(oppMovePool)
   const revealedMoveCandidates = (query: string) => oppMovePool?.status === 'ready-verified' && oppMember.revealedMoves.length < 4 && query.trim()
     ? filterMoveOptions(query, oppMoveOptions).filter(option => !oppMember.revealedMoves.includes(option.name)).slice(0, 8)
@@ -3252,8 +2912,7 @@ export default function App() {
     ? (selectedMyAbility?.slug ?? '')
     : (selectedOppAbility?.slug ?? '')
   const selectedAttackAbility = attackFromOpponent ? selectedOppAbility : selectedMyAbility
-  const selectedDefenseAbility = attackFromOpponent ? selectedMyAbility : selectedOppAbility
-  const attackerBattleStats = attackFromOpponent
+    const attackerBattleStats = attackFromOpponent
     ? (oppRow ? buildOpponentBattleStats(attackingFormRow(oppRow, attackerAbilityValue), opponentBulkState, opponentOffenseState) : null)
     : buildPartyBattleStats(attackingFormRow(myRow, attackerAbilityValue), myMember)
   const defenderBattleStats = attackFromOpponent ? myBattleStats : oppBattleStats
@@ -3377,14 +3036,7 @@ export default function App() {
     const normalized = normalizeConditionalPowerValue(activeDamageMoveRule, value)
     setCalcConditionalPowerValues((prev) => ({ ...prev, [activeDamageMove]: normalized }))
   }
-  const toggleConfirmedMove = (key: string, move: string) => {
-    setConfirmedMovesByKey((prev) => {
-      const current = prev[key] ?? []
-      const next = current.includes(move) ? current.filter((item) => item !== move) : [...current, move]
-      return { ...prev, [key]: next }
-    })
-  }
-  const setConfirmedMoveSlot = (key: string, slotIdx: number, move: string) => {
+    const setConfirmedMoveSlot = (key: string, slotIdx: number, move: string) => {
     setConfirmedMovesByKey((prev) => {
       const current = [...(prev[key] ?? [])]
       while (current.length < 4) current.push('')
@@ -3392,33 +3044,7 @@ export default function App() {
       return { ...prev, [key]: normalizeMoveSlots(current) }
     })
   }
-  const clearConfirmedMoveSlot = (key: string, slotIdx: number) => {
-    setConfirmedMovesByKey((prev) => {
-      const current = [...(prev[key] ?? [])]
-      while (current.length < 4) current.push('')
-      current[slotIdx] = ''
-      return { ...prev, [key]: normalizeMoveSlots(current) }
-    })
-  }
-  const shiftConfirmedMoveSlot = (key: string, slotIdx: number, direction: -1 | 1) => {
-    setConfirmedMovesByKey((prev) => {
-      const current = [...(prev[key] ?? [])]
-      while (current.length < 4) current.push('')
-      const targetIdx = slotIdx + direction
-      if (targetIdx < 0 || targetIdx >= 4) return prev
-      ;[current[slotIdx], current[targetIdx]] = [current[targetIdx], current[slotIdx]]
-      return { ...prev, [key]: normalizeMoveSlots(current) }
-    })
-    const targetIdx = slotIdx + direction
-    if (targetIdx >= 0 && targetIdx < 4) setActiveMoveField({ key, slotIdx: targetIdx, scope: 'sample' })
-  }
-  const commitTopMoveOption = (key: string, slotIdx: number, rawQuery: string, options: MoveOption[]) => {
-    const top = filterMoveOptions(rawQuery, options)[0]
-    if (!top) return false
-    setConfirmedMoveSlot(key, slotIdx, top.name)
-    return true
-  }
-  const applyMoveToSlot = (key: string, move: string, preferredSlotIdx?: number) => {
+        const applyMoveToSlot = (key: string, move: string, preferredSlotIdx?: number) => {
     const current = confirmedMovesByKey[key] ?? []
     const currentSlots = Array.from({ length: 4 }, (_, index) => current[index] ?? '')
     const firstEmptyIdx = currentSlots.findIndex((entry) => !entry.trim())
@@ -3693,21 +3319,7 @@ export default function App() {
     setActiveMoveField({ key: sampleForge.key, slotIdx, scope: 'sample' })
     window.setTimeout(() => document.getElementById(`sample-move-${sampleForge.key}-${slotIdx}`)?.focus(), 0)
   }
-  const commitSampleMoveOption = (slotIdx: number, rawQuery: string) => {
-    const top = filterMoveOptions(rawQuery, sampleMoveOptions)[0]
-    if (!top) return false
-    const nextMoves = [...sampleRegisteredMoves]
-    nextMoves[slotIdx] = top.name
-    setSampleLockedMoves((prev) => {
-      const current = [...prev]
-      while (current.length < 4) current.push('')
-      current[slotIdx] = top.name
-      return normalizeMoveSlots(current)
-    })
-    focusSampleSlot(nextOpenMoveSlot(nextMoves, slotIdx))
-    return true
-  }
-  const selectSampleMoveOption = (slotIdx: number, moveName: string) => {
+    const selectSampleMoveOption = (slotIdx: number, moveName: string) => {
     const accepted = resolveEligibleMoveInput(moveName, sampleMovePool)
     setMoveInputDraft(null)
     setMoveCommitNotice(accepted ? null : { key: sampleForge.key, slotIdx, scope: 'sample' })
@@ -3837,8 +3449,7 @@ export default function App() {
   const sampleCalcConfig = sampleFixedMegaStone ? { ...sampleForge.config, scarf: false } : sampleForge.config
   const sampleCalcMember = sampleFixedMegaStone ? { ...sampleForge, config: sampleCalcConfig } : sampleForge
   const sampleCurrentItem = visibleChampionsItem(sampleForge.key, sampleForge.item)
-  const sampleEvTotal = Object.values(sampleForge.evs).reduce((sum, value) => sum + value, 0)
-  const sampleSpeedValueNow = partySpeedValue(sampleRow, sampleCalcMember)
+    const sampleSpeedValueNow = partySpeedValue(sampleRow, sampleCalcMember)
   const sampleSpeedAbilityLine = sampleRow ? mySpeedAbilityMarker(sampleRow, sampleCalcMember, siteLanguage, calcWeather, calcTerrain) : null
   const sampleSpeedSearchResults = filterSpeciesOptions(sampleSpeedSearch, { includeMega: true })
     .filter((option) => !sampleSpeedTargets.some((target) => target.key === option.key))
@@ -3965,21 +3576,11 @@ export default function App() {
       notes: modifiers.notes,
     }
   })
-  const sampleUsesTypeChangeStabAbility = sampleAttackerAbilityValue === 'protean' || sampleAttackerAbilityValue === 'libero' || sampleAttackerAbilityValue === '변환자재'
-  const sampleDamageDefenderAbilitySlugs = sampleDamageTargets.map((member) => {
+    const sampleDamageDefenderAbilitySlugs = sampleDamageTargets.map((member) => {
     const row = member.key ? (indexByKey.get(member.key) ?? null) : null
     return row ? (resolveSelectedAbility(row, member.ability, siteLanguage)?.slug ?? '') : ''
   })
-  const sampleShowAttackerLowHpToggle = ['blaze', 'torrent', 'overgrow', 'swarm'].includes(sampleAttackerAbilityValue)
-  const sampleShowTargetPoisonedToggle = sampleAttackerAbilityValue === 'merciless'
-  const sampleShowMovedAfterTargetToggle = sampleAttackerAbilityValue === 'analytic'
-  const sampleShowFaintedAlliesInput = sampleAttackerAbilityValue === 'supreme-overlord'
-  const sampleShowRivalryModeInput = sampleAttackerAbilityValue === 'rivalry'
-  const sampleShowParentalBondToggle = sampleAttackerAbilityValue === 'parental-bond'
-  const sampleShowElectromorphosisToggle = sampleAttackerAbilityValue === 'electromorphosis'
-  const sampleShowDefenderStatusedToggle = sampleDamageDefenderAbilitySlugs.includes('marvel-scale')
-  const sampleShowDefenderFullHpToggle = sampleDamageDefenderAbilitySlugs.some((ability) => ability === 'multiscale' || ability === 'shadow-shield')
-  const sampleShowDefenderDisguiseToggle = sampleDamageDefenderAbilitySlugs.some((ability) => ability === 'disguise' || ability === '탈')
+                    const sampleShowDefenderDisguiseToggle = sampleDamageDefenderAbilitySlugs.some((ability) => ability === 'disguise' || ability === '탈')
   React.useEffect(() => {
     if (sampleShowDefenderDisguiseToggle) {
       setCalcDefenderDisguise(true)
@@ -4234,18 +3835,6 @@ export default function App() {
     setSampleDamageTargets((prev) => prev.filter((_, entryIdx) => entryIdx !== idx))
   }
 
-  const scrollToSampleSection = (sectionId: string) => {
-    if (typeof document === 'undefined') return
-    if (sampleWorkbenchTab !== 'builder') {
-      setSampleWorkbenchTab('builder')
-      window.setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }, 0)
-      return
-    }
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-
   const applyMemberToPartySlot = (member: PartyMember, slotIdx: number, lockedMoves?: string[]) => {
     const target = party[slotIdx]
     if (!target) return
@@ -4318,23 +3907,6 @@ export default function App() {
 
   const applySampleToPartySlot = (slotIdx: number) => {
     confirmPartySlotReplacement(sampleForge, slotIdx, sampleLockedMoves.filter(Boolean).slice(0, 4))
-  }
-
-  const updateTuningEffortFromPointer = (slotIdx: number, stat: EffortStatKey, availableCap: number, clientX: number, element: HTMLDivElement) => {
-    const rect = element.getBoundingClientRect()
-    if (rect.width <= 0) return
-    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width))
-    const nextValue = Math.round(ratio * availableCap)
-    const next = [...party]
-    next[slotIdx] = { ...next[slotIdx], evs: applyChampionsEffort(next[slotIdx].evs, stat, nextValue) }
-    setParty(next)
-  }
-
-  const nudgeTuningEffort = (slotIdx: number, stat: EffortStatKey, delta: number, availableCap: number) => {
-    const next = [...party]
-    const current = next[slotIdx].evs[stat]
-    next[slotIdx] = { ...next[slotIdx], evs: applyChampionsEffort(next[slotIdx].evs, stat, Math.max(0, Math.min(availableCap, current + delta))) }
-    setParty(next)
   }
 
   const focusEffortRange = (element: HTMLDivElement) => {

@@ -10,8 +10,6 @@ const owner = ts.createSourceFile('useOpponentEntries.ts', readFileSync(new URL(
 const pick = ts.createSourceFile('OpponentsPickView.tsx', readFileSync(new URL('../../../src/features/single/OpponentsPickView.tsx', import.meta.url), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
 const rows = JSON.parse(readFileSync(new URL('../../../src/canonical-data/champions/pokemon_champions_verified_data.json', import.meta.url))).rows
 const descriptions = JSON.parse(readFileSync(new URL('../../../src/canonical-data/dex/dexDescriptions.json', import.meta.url))).abilities
-const maushold = rows.find(row => row.key === 'maushold')
-const garchomp = rows.find(row => row.key === 'garchomp')
 const compile = text => ts.transpileModule(text, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None, jsx: ts.JsxEmit.React } }).outputText
 let cardsMemo, availabilityMemo, select, checkbox, legacyNames
 let setOpponentField
