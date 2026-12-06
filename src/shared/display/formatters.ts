@@ -1,10 +1,8 @@
-import typeKoLabels from '../../assets/typeKoLabels.json'
 import { natureById } from './naturePresentation'
 import { StatKey, SiteLanguage, EffortStatKey, NatureId, MoveCategory, Row } from '../../app/types'
 import { translateText } from './translation.ts'
 import { getJaName } from './jaLabels'
 import { indexByKey } from '../../adapters/catalog/roster.ts'
-export const TYPE_KO_BY_KEY: Record<string, string> = typeKoLabels
 
 export function statLabel(stat: StatKey, language: SiteLanguage = 'ko') {
   switch (stat) {

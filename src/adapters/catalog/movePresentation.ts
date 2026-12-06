@@ -2,7 +2,7 @@ import { getMoveMetadata } from '../../domain/champions/moveMetadata'
 import { MoveOption, MoveMeta } from '../../app/types'
 import { moveNameCandidates } from '../../domain/battle/moveAliases'
 import { normalizeSearchText } from '../../shared/search/pokemonSearch'
-import { MovePoolState } from '../../features/damage/quickPresentation.ts'
+import type { MovePoolState } from './learnsetState'
 import { searchMoves } from '../../shared/search/moveSearch'
 import { moveDescriptionFor } from './data'
 export function lookupMoveMeta(name: string) {

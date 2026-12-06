@@ -1,4 +1,5 @@
-import { MovePoolState, learnsetStatusText, recordedLearnsetText, quickKoVerdict, quickKoLabels } from './quickPresentation.ts'
+import type { MovePoolState } from '../../adapters/catalog/learnsetState'
+import { learnsetStatusText, recordedLearnsetText, quickKoVerdict, quickKoLabels } from './quickPresentation.ts'
 import { QuickSide, quickHpFacts, quickMoveConditionKey, quickPositiveStageTotal, quickStat, quickStatused } from './quickModel.ts'
 import { heldAbilityError, selectedAbilityDisplayName } from '../../shared/display/abilityPresentation.ts'
 import { resolveMoveMeta, filterMoveOptions } from '../../adapters/catalog/movePresentation.ts'

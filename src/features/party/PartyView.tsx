@@ -13,7 +13,7 @@ import { resolveAbilityAdjustedMoveMeta } from '../../domain/battle/moveEffects'
 import { displayName } from '../../shared/display/formatters'
 import { analyzePartyMatchups } from '../../domain/party/partyAnalysis'
 import { normalizedTypeChart, abilityAdjustedTypeEffectiveness } from '../../domain/battle/typeEffectiveness'
-import type { SharedPoolState } from '../damage/quickPresentation'
+import type { SharedPoolState } from '../../adapters/catalog/learnsetState'
 
 type Workspace = ReturnType<typeof usePartyWorkspace>['workspace']
 type Editor = ReturnType<typeof usePartyEditor>

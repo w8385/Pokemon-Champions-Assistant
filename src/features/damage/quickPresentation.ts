@@ -1,9 +1,6 @@
-import { FormLearnset, LEARNSET_SOURCE, recordedMoveSnapshotState } from '../../domain/champions/sharedLearnsets'
-import { MoveOption, SiteLanguage } from '../../app/types'
-export type MovePoolState = { status: 'idle' | 'loading' | 'ready' | 'error' | FormLearnset['status']; moves: MoveOption[] }
-
-export type SharedPoolState = FormLearnset | { status: 'loading' | 'load-error'; moves: MoveOption[]; moveIds: number[]; provenance: typeof LEARNSET_SOURCE }
-
+import { recordedMoveSnapshotState } from '../../domain/champions/sharedLearnsets'
+import type { SiteLanguage } from '../../app/types'
+import type { SharedPoolState } from '../../adapters/catalog/learnsetState'
 export function learnsetStatusText(pool: SharedPoolState | undefined, language: SiteLanguage) {
   const messages = {
     ko: { loading: '폼별 기술 스냅샷 로딩 중', ready: '', missing: '폼별 기술 출처 미확인 · 기존 기록 유지', error: '폼별 기술 로딩 실패 · 기존 기록 유지', legacy: '폼별 기술 출처 미검증' },

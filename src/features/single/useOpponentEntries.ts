@@ -1,6 +1,6 @@
 import React from 'react'
 import type { OpponentState, SiteLanguage, EffortStatKey } from '../../app/types'
-import type { SharedPoolState } from '../damage/quickPresentation'
+import type { SharedPoolState } from '../../adapters/catalog/learnsetState'
 import type { QuickSide } from '../damage/quickModel'
 import { indexByKey } from '../../adapters/catalog/roster'
 import { filterSpeciesOptions } from '../../shared/search/speciesOptions'

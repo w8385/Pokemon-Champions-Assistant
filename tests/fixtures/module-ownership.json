@@ -2,6 +2,7 @@
   "stage1Files": [
     "src/App.tsx",
     "src/adapters/catalog/data.ts",
+    "src/adapters/catalog/learnsetState.ts",
     "src/adapters/catalog/movePresentation.ts",
     "src/adapters/catalog/roster.ts",
     "src/adapters/persistence/appV1.ts",
@@ -79,6 +80,7 @@
     "src/domain/champions/natures.ts",
     "src/domain/champions/sharedLearnsets.ts",
     "src/domain/champions/statMechanics.ts",
+    "src/domain/champions/typeLabels.ts",
     "src/domain/party/comparisonPairState.ts",
     "src/domain/party/creatorPartyImport.ts",
     "src/domain/party/moveSlots.ts",

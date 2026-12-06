@@ -1,5 +1,5 @@
 import type { QuickSide, QuickConditions } from './quickModel'
-import type { SharedPoolState, MovePoolState } from './quickPresentation'
+import type { SharedPoolState, MovePoolState } from '../../adapters/catalog/learnsetState'
 import type { ConditionalPowerValue, SiteLanguage, Row } from '../../app/types'
 import type { BattleStatBlock } from '../../domain/battle/damageCore'
 import { indexByKey, rows } from '../../adapters/catalog/roster'
