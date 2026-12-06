@@ -16,6 +16,14 @@
         {
           "name": "writer preserves exact key/serialization order and catches direct/factory/getter/JSON errors",
           "nesting": 0
+        },
+        {
+          "name": "per-instance controller owns actual I/O outcomes, dedupes snapshots and unsubscribes",
+          "nesting": 0
+        },
+        {
+          "name": "controller catches denied getter and serialization without phantom success or writes",
+          "nesting": 0
         }
       ]
     },
@@ -3077,6 +3085,22 @@
         },
         {
           "name": "mounted preset commands retain blank/unknown fields, copy isolation and last-record fallback",
+          "nesting": 0
+        },
+        {
+          "name": "App persistence state declaration precedes the party owner callback capture",
+          "nesting": 0
+        },
+        {
+          "name": "App owner initializer and callback preserve saving and recovery on real party edits",
+          "nesting": 0
+        },
+        {
+          "name": "App persistence effect writes through real I/O owner without React status setter and keeps recovery gates",
+          "nesting": 0
+        },
+        {
+          "name": "mounted party edits persist via real controller and read failure needs approval before writes",
           "nesting": 0
         }
       ]

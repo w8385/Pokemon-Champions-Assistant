@@ -18,3 +18,27 @@ export function loadPersistedState(): { value: PersistedState | null; error: boo
 export function persistWorkspace(storage: Pick<Storage, 'setItem'> | (() => Pick<Storage, 'setItem'>), key: string, payload: object): boolean {
   try { (typeof storage === 'function' ? storage() : storage).setItem(key,JSON.stringify(payload)); return true } catch { return false }
 }
+
+export type PersistenceStatus = 'saving' | 'saved' | 'failed' | 'read-failed'
+
+export function createPersistenceController(storage: () => Pick<Storage, 'setItem'>, key: string, readFailed: boolean) {
+  let status: PersistenceStatus = readFailed ? 'read-failed' : 'saving'
+  const listeners = new Set<() => void>()
+  const publish = (next: PersistenceStatus) => {
+    if (Object.is(status, next)) return
+    status = next
+    listeners.forEach(listener => listener())
+  }
+  return {
+    getSnapshot: () => status,
+    // keep: SSR and initial hydration must share a window-free status.
+    getServerSnapshot: (): PersistenceStatus => 'saving',
+    subscribe: (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener) } },
+    markPendingWrite: () => publish('saving'),
+    persist: (payload: object) => {
+      const saved = persistWorkspace(storage, key, payload)
+      publish(saved ? 'saved' : 'failed')
+      return saved
+    },
+  }
+}

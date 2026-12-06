@@ -97,7 +97,7 @@ import { applyChoiceScarf, applySpeedModifiers, applySpeedStage } from './domain
 import { defaultSpeedLineState } from './features/speedline/speedLineState'
 import { mergeSpeedLineRoute, speedLineRouteAfterEdit } from './features/speedline/speedLineRouteRestore'
 import { validateBackup } from './adapters/persistence/backupValidation'
-import { STORAGE_KEY, loadPersistedState, persistWorkspace } from './adapters/persistence/appV1'
+import { STORAGE_KEY, loadPersistedState, createPersistenceController } from './adapters/persistence/appV1'
 import { initializeWorkspace, uniquePartyId, fourMoves, runGuardedOcrImport } from './domain/party/partyWorkspace'
 
 import verifiedAbilityLabels from './canonical-data/champions/verifiedAbilityLabels.json'
@@ -1593,15 +1593,16 @@ export default function App() {
     savedPartyPresets: sanitizeSavedPartyPresets(persisted?.savedPartyPresets),
     activePartyPresetId: persisted?.activePartyPresetId,
   }, sanitizeParty(undefined)), [persisted])
+  const [persistenceController] = React.useState(() => createPersistenceController(() => window.localStorage, STORAGE_KEY, persistedRead.error))
+  const persistenceStatus = React.useSyncExternalStore(persistenceController.subscribe, persistenceController.getSnapshot, persistenceController.getServerSnapshot)
   const { workspace, setParty, setConfirmedMovesByKey,
     selectPreset, createPreset, renamePreset, addPreset, deletePreset, resetWorkspace, importWorkspace,
     captureSelection, applyImportedBuild } =
     usePartyWorkspace(initialWorkspace, () => {
-      if (persistenceStatus !== 'failed' && persistenceStatus !== 'read-failed') setPersistenceStatus('saving')
+      if (persistenceStatus !== 'failed' && persistenceStatus !== 'read-failed') persistenceController.markPendingWrite()
     })
   const { party, confirmedMovesByKey, savedPartyPresets, activePartyPresetId } = workspace
 
-  const [persistenceStatus, setPersistenceStatus] = React.useState<'saving' | 'saved' | 'failed' | 'read-failed'>(() => persistedRead.error ? 'read-failed' : 'saving')
   const [allowRecoveryWrite, setAllowRecoveryWrite] = React.useState(!persistedRead.error)
   const [retryPersistence, setRetryPersistence] = React.useState(0)
   const viewState = React.useMemo(() => parseViewStateFromUrl(), [])
@@ -2656,8 +2657,8 @@ export default function App() {
       doubleActionTargetOppRight,
       doubleActionFocusSlot,
     }
-    setPersistenceStatus(persistWorkspace(() => window.localStorage, STORAGE_KEY, payload) ? 'saved' : 'failed')
-  }, [allowRecoveryWrite, retryPersistence, activePartyPresetId, party, opponents, selectedMy, selectedOpp, calcSwapSides, calcAttackStage, calcDefenseStage, calcHitCount, calcWeather, calcTerrain, calcBurned, calcCritical, calcAttackerLowHp, calcTargetPoisoned, calcDefenderFullHp, calcDefenderDisguise, calcMovedAfterTarget, calcFaintedAllies, calcRivalryMode, calcParentalBond, calcDefenderStatused, calcElectromorphosisCharged, calcReflect, calcLightScreen, calcAuroraVeil, calcFriendGuard, calcTypeChangeStab, calcConditionalPowerValues, calcOpponentBulkPreset, calcOpponentHpEv, calcOpponentDefenseEv, calcOpponentSpDefenseEv, calcOpponentDefenseNature, calcOpponentSpDefenseNature, calcOpponentOffensePreset, calcOpponentAttackEv, calcOpponentSpAttackEv, calcOpponentAttackNature, calcOpponentSpAttackNature, battleNote, confirmedMovesByKey, mainSection, activeTab, sampleForge, sampleLockedMoves, savedSamples, savedPartyPresets, sampleWorkbenchTab, creatorLinkDrafts, sampleSpeedTargets, sampleDamageTargets, doubleMyLeft, doubleMyRight, doubleOppLeft, doubleOppRight, doubleTrickRoom, doubleTailwindMy, doubleTailwindOpp, doubleFriendGuardMy, doubleFriendGuardOpp, doubleWideGuardMy, doubleWideGuardOpp, doubleAttackerSlot, doubleDefenderSlot, doubleSpreadMove, doubleMoveName, doubleProtectMyLeft, doubleProtectMyRight, doubleProtectOppLeft, doubleProtectOppRight, doubleActionMoveMyLeft, doubleActionMoveMyRight, doubleActionMoveOppLeft, doubleActionMoveOppRight, doubleActionTargetMyLeft, doubleActionTargetMyRight, doubleActionTargetOppLeft, doubleActionTargetOppRight, doubleActionFocusSlot])
+    persistenceController.persist(payload)
+  }, [persistenceController, allowRecoveryWrite, retryPersistence, activePartyPresetId, party, opponents, selectedMy, selectedOpp, calcSwapSides, calcAttackStage, calcDefenseStage, calcHitCount, calcWeather, calcTerrain, calcBurned, calcCritical, calcAttackerLowHp, calcTargetPoisoned, calcDefenderFullHp, calcDefenderDisguise, calcMovedAfterTarget, calcFaintedAllies, calcRivalryMode, calcParentalBond, calcDefenderStatused, calcElectromorphosisCharged, calcReflect, calcLightScreen, calcAuroraVeil, calcFriendGuard, calcTypeChangeStab, calcConditionalPowerValues, calcOpponentBulkPreset, calcOpponentHpEv, calcOpponentDefenseEv, calcOpponentSpDefenseEv, calcOpponentDefenseNature, calcOpponentSpDefenseNature, calcOpponentOffensePreset, calcOpponentAttackEv, calcOpponentSpAttackEv, calcOpponentAttackNature, calcOpponentSpAttackNature, battleNote, confirmedMovesByKey, mainSection, activeTab, sampleForge, sampleLockedMoves, savedSamples, savedPartyPresets, sampleWorkbenchTab, creatorLinkDrafts, sampleSpeedTargets, sampleDamageTargets, doubleMyLeft, doubleMyRight, doubleOppLeft, doubleOppRight, doubleTrickRoom, doubleTailwindMy, doubleTailwindOpp, doubleFriendGuardMy, doubleFriendGuardOpp, doubleWideGuardMy, doubleWideGuardOpp, doubleAttackerSlot, doubleDefenderSlot, doubleSpreadMove, doubleMoveName, doubleProtectMyLeft, doubleProtectMyRight, doubleProtectOppLeft, doubleProtectOppRight, doubleActionMoveMyLeft, doubleActionMoveMyRight, doubleActionMoveOppLeft, doubleActionMoveOppRight, doubleActionTargetMyLeft, doubleActionTargetMyRight, doubleActionTargetOppLeft, doubleActionTargetOppRight, doubleActionFocusSlot])
 
   React.useEffect(() => {
     const restoreRoute = () => {
@@ -5030,8 +5031,8 @@ export default function App() {
           tooltip={{ bindTooltip, abilityTooltipData, itemTooltipData, moveTooltipData }}
           persistenceStatus={persistenceStatus} partyImageImportBusy={partyImageImportBusy} partyImageImportStatus={partyImageImportStatus}
           onOpenImageImport={() => partyImageInputRef.current?.click()}
-          onRetrySave={() => { setPersistenceStatus('saving'); setRetryPersistence(value => value + 1) }}
-          onApproveOverwrite={() => { if (window.confirm(lt('원본 저장 데이터를 덮어쓰고 현재 화면으로 다시 저장할까요?'))) { setPersistenceStatus('saving'); setAllowRecoveryWrite(true) } }}
+          onRetrySave={() => { persistenceController.markPendingWrite(); setRetryPersistence(value => value + 1) }}
+          onApproveOverwrite={() => { if (window.confirm(lt('원본 저장 데이터를 덮어쓰고 현재 화면으로 다시 저장할까요?'))) { persistenceController.markPendingWrite(); setAllowRecoveryWrite(true) } }}
           setParty={setParty} /> : null}
 
         {mainSection === 'home' ? null : ((mainSection === 'single' && activeTab === 'pick') || (mainSection === 'double' && activeTab === 'pick')) ? <OpponentsPickView
