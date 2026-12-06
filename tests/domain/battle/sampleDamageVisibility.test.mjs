@@ -45,7 +45,7 @@ test('each target places four move results beside editable conditions and bulk',
 
 test('sample target uses the shared item editor with the same item validation and damage inputs', () => {
   assert.match(section, /<PokemonBuildFields[^>]*itemOnly/s)
-  assert.match(section, /onItem=\{item => updateSampleDamageTarget\(entry.idx, \{ item: item \? resolveItemInput\(entry.member.key, item, siteLanguage\) : '' \}\)\}/)
+  assert.match(section, /onItem=\{item => updateSampleDamageTarget\(entry.idx, \{ item: item \? resolveItemInput\(entry.member.key, item\) : '' \}\)\}/)
   assert.match(section, /itemOptions=\{query => filterItemOptions\(query, siteLanguage/)
   assert.match(section, /itemError=\{heldItemError\(entry.member.key, entry.member.item, siteLanguage\)\}/)
   assert.match(app, /defenderItem: member.item/)

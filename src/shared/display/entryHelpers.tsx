@@ -26,7 +26,7 @@ export function natureChipLabel(natureId: NatureId, language: SiteLanguage = 'ko
   return translateText(language, natureById.get(natureId)?.label ?? natureId)
 }
 
-export function resolveItemInput(key: string, raw: string, _language: SiteLanguage = 'ko') {
+export function resolveItemInput(key: string, raw: string) {
   const identity = classifyHeldItem(key, raw)
   return identity.status === 'allowed' || identity.status === 'required-stone' ? identity.canonical! : raw
 }

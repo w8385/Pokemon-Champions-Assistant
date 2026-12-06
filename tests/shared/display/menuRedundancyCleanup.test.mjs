@@ -6,7 +6,7 @@ const app = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8
 const quickView = readFileSync(new URL('../../../src/features/damage/QuickDamageView.tsx', import.meta.url), 'utf8')
 const translations = readFileSync(new URL('../../../src/shared/display/translation.ts', import.meta.url), 'utf8')
 const speed = readFileSync(new URL('../../../src/features/speedline/SpeedLinePanel.tsx', import.meta.url), 'utf8')
-const board = readFileSync(new URL('../../../src/features/party/PartyPresetBoard.tsx', import.meta.url), 'utf8'), editorOwner = readFileSync(new URL('../../../src/features/party/usePartyEditor.ts', import.meta.url), 'utf8'), partyView = readFileSync(new URL('../../../src/features/party/PartyView.tsx', import.meta.url), 'utf8')
+const board = readFileSync(new URL('../../../src/features/party/PartyPresetBoard.tsx', import.meta.url), 'utf8'), editorOwner = readFileSync(new URL('../../../src/features/party/usePartyEditor.ts', import.meta.url), 'utf8')
 const region = (begin, end) => app.slice(app.indexOf(begin), app.indexOf(end, app.indexOf(begin)))
 assert.match(app, /<PartyView\b/)
 const party = board

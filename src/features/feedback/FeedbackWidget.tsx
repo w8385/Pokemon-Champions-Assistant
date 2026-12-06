@@ -118,7 +118,11 @@ function pointerType(): FeedbackPointer {
   return 'unknown'
 }
 
-export function FeedbackWidget({ language, view, onBeforeOpen, endpoint = import.meta.env.VITE_FEEDBACK_ENDPOINT?.trim() || `${import.meta.env.BASE_URL}api/feedback` }: {
+const feedbackEndpointEnv: unknown = import.meta.env.VITE_FEEDBACK_ENDPOINT
+const feedbackBaseUrlEnv: unknown = import.meta.env.BASE_URL
+const defaultEndpoint = (typeof feedbackEndpointEnv === 'string' && feedbackEndpointEnv.trim()) || `${typeof feedbackBaseUrlEnv === 'string' ? feedbackBaseUrlEnv : '/'}api/feedback`
+
+export function FeedbackWidget({ language, view, onBeforeOpen, endpoint = defaultEndpoint }: {
   language: SiteLanguage
   view: FeedbackViewInput
   onBeforeOpen?: () => void
@@ -359,7 +363,7 @@ export function FeedbackWidget({ language, view, onBeforeOpen, endpoint = import
           <div className="feedback-complete-actions">
             <button ref={completeActionRef} type="button" className="action-button primary" onClick={closeWidget}>{copy.done}</button>
           </div>
-        </div> : <form className="feedback-form" onSubmit={submit}>
+        </div> : <form className="feedback-form" onSubmit={event => { submit(event).catch(error => { console.warn('[feedback] submission failed', error); submittingRef.current = false; setErrorCode('unavailable'); setStatus('error') }) }}>
           <div className="feedback-screen-chip"><UiIcon name="info" size={16} /><span>{copy.currentScreen}</span><strong>{screenLabel}</strong></div>
 
           <fieldset className="feedback-category-fieldset" disabled={status === 'submitting'}>
@@ -407,7 +411,7 @@ export function FeedbackWidget({ language, view, onBeforeOpen, endpoint = import
 
           <div className={`feedback-actions${errorCode ? ' has-error' : ''}`}>
             <button type="submit" className="action-button primary feedback-submit" disabled={status === 'submitting' || screenshotStatus === 'capturing'}>{status === 'submitting' ? copy.sending : screenshotStatus === 'capturing' ? copy.screenshotCapturing : errorCode ? copy.retry : copy.send}</button>
-            {errorCode ? <button type="button" className="action-button feedback-copy-action" onClick={copyRequest}><UiIcon name="copy" size={16} />{copied ? copy.copied : copy.copy}</button> : null}
+            {errorCode ? <button type="button" className="action-button feedback-copy-action" onClick={() => { copyRequest().catch(error => { console.warn('[feedback] clipboard copy failed', error); setCopied(false) }) }}><UiIcon name="copy" size={16} />{copied ? copy.copied : copy.copy}</button> : null}
           </div>
         </form>}
       </div>

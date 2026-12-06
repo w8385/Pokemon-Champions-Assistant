@@ -63,7 +63,9 @@ test('dialog contract covers focus, escape, scroll lock, status and retry-safe d
 })
 
 test('ordinary submissions stay inside the site and always target the relay', () => {
-  assert.match(widgetSource, /VITE_FEEDBACK_ENDPOINT\?\.trim\(\) \|\| `\$\{import\.meta\.env\.BASE_URL\}api\/feedback`/)
+  assert.match(widgetSource, /const feedbackEndpointEnv: unknown = import\.meta\.env\.VITE_FEEDBACK_ENDPOINT/)
+  assert.match(widgetSource, /const feedbackBaseUrlEnv: unknown = import\.meta\.env\.BASE_URL/)
+  assert.match(widgetSource, /const defaultEndpoint = \(typeof feedbackEndpointEnv === 'string' && feedbackEndpointEnv\.trim\(\)\) \|\| `\$\{typeof feedbackBaseUrlEnv === 'string' \? feedbackBaseUrlEnv : '\/'\}api\/feedback`/)
   assert.match(widgetSource, /feedbackClipboardText\(request\(\), language\)/)
   assert.doesNotMatch(widgetSource, /if \(website\).*setStatus\('sent'\)/)
   assert.doesNotMatch(widgetSource, /github(?:\.com)?|forms\.gle|handoff|openExternal/i)

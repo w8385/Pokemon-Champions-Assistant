@@ -7,7 +7,6 @@ import { prepareCreatorParty } from '../../../src/domain/party/creatorPartyImpor
 import { championsData, supportedSpeciesKeys } from '../../../src/domain/champions/effectiveRoster.ts'
 
 const baseline = JSON.parse(readFileSync(new URL('../../fixtures/catalogBeforeM6.json', import.meta.url)))
-const statKeys = ['hp','attack','defense','spAttack','spDefense','speed']
 const ids = ['blog-eFF4DcKeQM1cwSf-20261010-081058','blog-ebapoke-20261008-223301','blog-pkmn-ys1224-20261008-180309']
 const groups = ids.map(id => groupCreatorSources(catalog).find(s => s.sourceId === id))
 const originalCatalog = catalog.filter(entry => !entry.id.startsWith('blog-m6-'))

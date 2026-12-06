@@ -11,7 +11,6 @@ const statEditor = readFileSync(new URL('../../../src/features/damage/QuickStatE
 const compactEditor = readFileSync(new URL('../../../src/shared/display/CompactStatEditor.tsx', import.meta.url), 'utf8')
 const panel = readFileSync(new URL('../../../src/features/damage/QuickDamageView.tsx', import.meta.url), 'utf8')
 const hook = readFileSync(new URL('../../../src/features/damage/useQuickDamageState.ts', import.meta.url), 'utf8')
-const storage = readFileSync(new URL('../../../src/adapters/persistence/quickDamage.ts', import.meta.url), 'utf8')
 
 test('paired cards and merged Speed lanes stack before controls become cramped', () => {
   assert.match(sharedCss, /@media \(max-width: 760px\)[^]*?\.quick-speed-lanes\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)[^]*?\.quick-sides\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/)

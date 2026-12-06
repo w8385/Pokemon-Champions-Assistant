@@ -177,10 +177,14 @@ function clonePartyList(party: PartyMember[]): PartyMember[] {
   return party.map(clonePartyMember)
 }
 
+function isHistoryStateRecord(input: unknown): input is Record<string, unknown> {
+  return input !== null && typeof input === 'object' && !Array.isArray(input)
+}
+
 function sanitizeLockedMoveSlots(input: unknown, slotCount: number): string[][] {
   if (!Array.isArray(input)) return Array.from({ length: slotCount }, () => [])
   return Array.from({ length: slotCount }, (_, idx) => {
-    const value = input[idx]
+    const value: unknown = input[idx]
     return Array.isArray(value)
       ? value.slice(0, 4).map((move) => typeof move === 'string' ? move : '')
       : []
@@ -757,7 +761,7 @@ function sanitizeMemberConfig(input: unknown, key = ''): MemberConfig {
 export function classifyAbilityForKey(key: string, raw: string) {
   return resolveFormAbility(indexByKey.get(key), raw, abilityDescriptionFor, rows)
 }
-function sanitizeAbilityForKey(_key: string, ability: unknown, _fallbackToDefault = false) {
+function sanitizeAbilityForKey(_key: string, ability: unknown) {
   // A read boundary never substitutes a form's ability for original evidence.
   return typeof ability === 'string' ? ability : ''
 }
@@ -787,7 +791,7 @@ export function sanitizeParty(input: unknown): PartyMember[] {
         evs: sanitizeEvs(raw.evs),
         tuning: sanitizePartyTuning(raw.tuning),
         item: typeof raw.item === 'string' ? raw.item : '',
-        ability: sanitizeAbilityForKey(raw.key, raw.ability, raw.ability === undefined),
+        ability: sanitizeAbilityForKey(raw.key, raw.ability),
       }
     })
     .filter((member): member is PartyMember => Boolean(member))
@@ -806,7 +810,7 @@ function sanitizeOpponents(input: unknown): OpponentState[] {
       return {
         key: raw.key,
         item: typeof raw.item === 'string' ? raw.item : '',
-        ability: sanitizeAbilityForKey(raw.key, raw.ability, false),
+        ability: sanitizeAbilityForKey(raw.key, raw.ability),
         ...(NATURES.some(nature => nature.id === raw.nature) ? { nature: raw.nature } : {}),
         ...(validEffort(raw.attackEv) ? { attackEv: raw.attackEv } : {}),
         ...(validEffort(raw.spAttackEv) ? { spAttackEv: raw.spAttackEv } : {}),
@@ -1070,7 +1074,7 @@ function isSpeedAbilityConditionActive(slug: string, weather: DamageWeather, ter
 }
 
 function mySpeedAbilityMarker(row: Row, member: PartyMember, language: SiteLanguage, weather: DamageWeather, terrain: DamageTerrain) {
-  const sanitizedAbility = sanitizeAbilityForKey(row.key, member.ability, true)
+  const sanitizedAbility = sanitizeAbilityForKey(row.key, member.ability)
   const ability = resolveSelectedAbility(row, sanitizedAbility, language)
   if (!ability) return null
   const effect = MY_SPEED_ABILITY_MARKERS[ability.slug]
@@ -1986,8 +1990,11 @@ export default function App() {
     const parsed = parseDexSelectionId(id)
     if (!parsed) return
     const url = new URL(event.currentTarget.href)
-    window.history.replaceState({ ...window.history.state, dexListScroll: window.scrollY, dexListCount: dexCount, dexListScope: dexScope }, '', window.location.href)
-    window.history.pushState({ ...window.history.state, dexFromList: true }, '', url)
+    const historyState: unknown = window.history.state
+    const state = isHistoryStateRecord(historyState) ? historyState : {}
+    const listState = { ...state, dexListScroll: window.scrollY, dexListCount: dexCount, dexListScope: dexScope }
+    window.history.replaceState(listState, '', window.location.href)
+    window.history.pushState({ ...listState, dexFromList: true }, '', url)
     restoringDexRoute.current = { mode: parsed.kind, query: dexUnifiedSearchDraft.trim(), selection: id }
     setDexSelectedValue(id)
     window.scrollTo({ top: 0, behavior: 'auto' })
@@ -1995,7 +2002,8 @@ export default function App() {
   const navigateDexBack = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return
     event.preventDefault()
-    if (window.history.state?.dexFromList) { window.history.back(); return }
+    const historyState: unknown = window.history.state
+    if (isHistoryStateRecord(historyState) && historyState.dexFromList) { window.history.back(); return }
     restoringDexRoute.current = { mode: dexSearchMode, query: dexUnifiedSearchDraft.trim(), selection: null }
     window.history.pushState(null, '', event.currentTarget.href)
     setDexSelectedValue(null)
@@ -2673,8 +2681,10 @@ export default function App() {
       setLibraryFormat(route.libraryFormat ?? 'all')
       setLibraryQuery(route.libraryQuery ?? '')
       setLibraryContentKind(route.libraryContentKind ?? 'party')
+      const historyState: unknown = window.history.state
+      const restoredHistory = isHistoryStateRecord(historyState) ? historyState : null
       if (route.mainSection === 'sample' && route.sampleWorkbenchTab === 'library' && !route.librarySourceId) {
-        const scroll = window.history.state?.libraryScroll
+        const scroll = restoredHistory?.libraryScroll
         if (typeof scroll === 'number' && Number.isFinite(scroll)) libraryScrollRef.current = scroll
       }
       restoringDexRoute.current = route.mainSection === 'dex'
@@ -2688,9 +2698,9 @@ export default function App() {
       pendingDexScrollRestore.current = null
       if (route.mainSection === 'dex' && !route.dexSelectedValue) {
         const scope = dexPageScope(route.dexSearchMode ?? 'pokemon', normalizeSearchText(route.dexUnifiedSearch ?? route.dexSearch ?? ''))
-        const savedCount = window.history.state?.dexListCount
-        const savedScroll = window.history.state?.dexListScroll
-        if (window.history.state?.dexListScope === scope && typeof savedCount === 'number' && Number.isFinite(savedCount) && savedCount >= DEX_PAGE_SIZE) {
+        const savedCount = restoredHistory?.dexListCount
+        const savedScroll = restoredHistory?.dexListScroll
+        if (restoredHistory?.dexListScope === scope && typeof savedCount === 'number' && Number.isFinite(savedCount) && savedCount >= DEX_PAGE_SIZE) {
           setDexPagination({ scope, count: savedCount })
           if (typeof savedScroll === 'number' && Number.isFinite(savedScroll) && savedScroll >= 0) {
             pendingDexScrollRestore.current = { scope, count: savedCount, y: savedScroll }
@@ -3920,7 +3930,7 @@ export default function App() {
     itemOptions={query => filterItemOptions(query, siteLanguage, { fallbackToAll: false }).filter(value => isAllowedChampionsItem(sampleForge.key, value)).slice(0, 8).map(value => ({ value, label: itemAutocompletePrimaryLabel(value, siteLanguage), secondary: itemAutocompleteSecondaryLabel(value, siteLanguage), sprite: itemSpriteSrc(sampleForge.key, value) }))}
     onAbility={ability => setSampleForge(prev => ({ ...prev, ability }))}
     onNature={nature => setSampleForge(prev => ({ ...prev, config: { ...prev.config, nature: nature as NatureId } }))}
-    onItem={item => setSampleForge(prev => ({ ...prev, item: item ? resolveItemInput(prev.key, item, siteLanguage) : '' }))}
+    onItem={item => setSampleForge(prev => ({ ...prev, item: item ? resolveItemInput(prev.key, item) : '' }))}
     labels={{ ability: lt('특성'), nature: lt('성격'), item: lt('도구'), none: lt('미선택'), itemPlaceholder: lt('사용 가능 도구 선택') }}
     itemLabel={value => displayItemLabel(value, siteLanguage)} itemSprite={value => itemSpriteSrc(sampleForge.key, value)}
   />
@@ -4371,8 +4381,8 @@ export default function App() {
             </div>
           </div>
         </div>
-        <input ref={fileInputRef} type="file" accept="application/json" className="hidden-file" onChange={importState} />
-        <input ref={partyImageInputRef} type="file" accept="image/*" multiple className="hidden-file" onChange={importPartyFromImage} />
+        <input ref={fileInputRef} type="file" accept="application/json" className="hidden-file" onChange={event => { importState(event).catch(error => { console.error(error); window.alert(lt('불러오기 실패: JSON 형식을 확인하세요.')) }) }} />
+        <input ref={partyImageInputRef} type="file" accept="image/*" multiple className="hidden-file" onChange={event => { importPartyFromImage(event).catch(error => { console.error(error); setPartyImageImportBusy(false); setPartyImageImportStatus(lt('사진 IMPORT 실패')); window.alert(lt('사진 IMPORT에 실패했습니다. 잠시 후 다시 시도해 주세요.')) }) }} />
       </header>
 
       {doubleBulkEditorSlot !== null ? (() => {
@@ -5153,7 +5163,7 @@ export default function App() {
                 itemOptions={query => filterItemOptions(query, siteLanguage, { fallbackToAll: false }).filter(value => isAllowedChampionsItem(sampleForge.key, value)).slice(0, 8).map(value => ({ value, label: itemAutocompletePrimaryLabel(value, siteLanguage), secondary: itemAutocompleteSecondaryLabel(value, siteLanguage), sprite: itemSpriteSrc(sampleForge.key, value) }))}
                 onAbility={ability => setSampleForge(prev => ({ ...prev, ability }))}
                 onNature={nature => setSampleForge(prev => ({ ...prev, config: { ...prev.config, nature: nature as NatureId } }))}
-                onItem={item => setSampleForge(prev => ({ ...prev, item: item ? resolveItemInput(prev.key, item, siteLanguage) : '' }))}
+                onItem={item => setSampleForge(prev => ({ ...prev, item: item ? resolveItemInput(prev.key, item) : '' }))}
                 labels={{ ability: lt('특성'), nature: lt('성격'), item: lt('도구'), none: lt('미선택'), itemPlaceholder: lt('사용 가능 도구 선택'), fixed: lt('메가스톤 고정'), clear: lt('지우기') }}
                 itemLabel={value => displayItemLabel(value, siteLanguage)} itemSprite={value => itemSpriteSrc(sampleForge.key, value)} fixedItem={sampleFixedMegaStone}
                 itemError={heldItemError(sampleForge.key, sampleForge.item, siteLanguage)} repairLabel={siteLanguage === 'ko' ? `${sampleFixedMegaStone} 장착` : siteLanguage === 'ja' ? `${sampleFixedMegaStone} を装備` : `Equip ${sampleFixedMegaStone}`}
@@ -5490,7 +5500,7 @@ export default function App() {
                               ability={entry.member.ability} nature="hardy" item={entry.member.item} abilities={[]} natures={[]}
                               itemOptions={query => filterItemOptions(query, siteLanguage, { fallbackToAll: false }).filter(value => isAllowedChampionsItem(entry.member.key, value)).slice(0, 8).map(value => ({ value, label: itemAutocompletePrimaryLabel(value, siteLanguage), secondary: itemAutocompleteSecondaryLabel(value, siteLanguage), sprite: itemSpriteSrc(entry.member.key, value) }))}
                               onAbility={() => {}} onNature={() => {}}
-                              onItem={item => updateSampleDamageTarget(entry.idx, { item: item ? resolveItemInput(entry.member.key, item, siteLanguage) : '' })}
+                              onItem={item => updateSampleDamageTarget(entry.idx, { item: item ? resolveItemInput(entry.member.key, item) : '' })}
                               labels={{ ability: lt('특성'), nature: lt('성격'), item: lt('상대 도구'), none: lt('미선택'), itemPlaceholder: lt('사용 가능 도구 선택'), fixed: lt('메가스톤 고정'), clear: lt('지우기') }}
                               itemLabel={value => displayItemLabel(value, siteLanguage)} itemSprite={value => itemSpriteSrc(entry.member.key, value)} fixedItem={requiredMegaStone(entry.member.key)}
                               itemError={heldItemError(entry.member.key, entry.member.item, siteLanguage)} repairLabel={requiredMegaStone(entry.member.key) ?? ''}

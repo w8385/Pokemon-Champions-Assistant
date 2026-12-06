@@ -1,7 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-const app = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
 const screen = readFileSync(new URL('../../../src/features/damage/QuickDamageView.tsx', import.meta.url), 'utf8')
 const card = readFileSync(new URL('../../../src/features/damage/QuickSideCard.tsx', import.meta.url), 'utf8')
 const statEditor = readFileSync(new URL('../../../src/features/damage/QuickStatEditor.tsx', import.meta.url), 'utf8')

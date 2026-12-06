@@ -2,7 +2,6 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { compareSpeedVisual } from '../../../src/domain/battle/speedVisual.ts'
-const app = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
 const panel = readFileSync(new URL('../../../src/features/damage/QuickSideCard.tsx', import.meta.url), 'utf8')
 const quickView = readFileSync(new URL('../../../src/features/damage/QuickSpeedPresentation.tsx', import.meta.url), 'utf8')
 const quickState = readFileSync(new URL('../../../src/features/damage/useQuickDamageState.ts', import.meta.url), 'utf8')

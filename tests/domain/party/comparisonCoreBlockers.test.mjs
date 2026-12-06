@@ -65,7 +65,6 @@ test('saved seed build updates keep pair target and opposite draft; changed targ
 })
 
 test('paired editor consumes target reconciliation and failed-write status', () => {
-  const source = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
   const quick = readFileSync(new URL('../../../src/features/damage/useQuickDamageState.ts', import.meta.url), 'utf8')
   const quickView = readFileSync(new URL('../../../src/features/damage/QuickDamageView.tsx', import.meta.url), 'utf8')
   assert.match(quick, /previousTargets\.current\[index\]/)

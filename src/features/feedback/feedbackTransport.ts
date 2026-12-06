@@ -104,9 +104,9 @@ export async function postFeedback(request: FeedbackRequestV1, options: {
     })
     if (response.status === 202) {
       try {
-        const body = await response.json() as { ok?: unknown; receiptId?: unknown }
-        if (body?.ok !== true) return { ok: false, code: 'unavailable', retryable: true }
-        const receiptId = typeof body.receiptId === 'string' ? body.receiptId.slice(0, 100) : undefined
+        const body: unknown = await response.json()
+        if (body === null || typeof body !== 'object' || Array.isArray(body) || !('ok' in body) || body.ok !== true || ('receiptId' in body && typeof body.receiptId !== 'string')) return { ok: false, code: 'unavailable', retryable: true }
+        const receiptId = 'receiptId' in body && typeof body.receiptId === 'string' ? body.receiptId.slice(0, 100) : undefined
         return { ok: true, ...(receiptId ? { receiptId } : {}) }
       } catch {
         return { ok: false, code: 'unavailable', retryable: true }

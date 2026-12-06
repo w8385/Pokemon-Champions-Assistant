@@ -10,6 +10,21 @@ const ts = createRequire(import.meta.url)('typescript')
 const app = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
 const route = readFileSync(new URL('../../../src/app/routeState.ts', import.meta.url), 'utf8')
 
+test('history state guard retains valid navigation fields including explicit zero and ignores non-record states', () => {
+  const tree = ts.createSourceFile('App.tsx', app, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  const guard = tree.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === 'isHistoryStateRecord')
+  assert.ok(guard, 'navigation uses a real unknown-input guard')
+  const script = ts.transpileModule(`${guard.getText(tree)}\nglobalThis.guard = isHistoryStateRecord`, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText
+  const context = {}
+  vm.runInNewContext(script, context)
+  for (const value of [null, undefined, 0, false, '', [], ['dex']]) assert.equal(context.guard(value), false)
+  const state = { dexFromList: true, dexListCount: 32, dexListScroll: 0, dexListScope: 'pokemon:', libraryScroll: 0 }
+  assert.equal(context.guard(state), true)
+  assert.equal(state.dexListScroll, 0)
+  assert.match(app, /const historyState: unknown = window\.history\.state/)
+  assert.match(app, /isHistoryStateRecord\(historyState\)/)
+})
+
 test('backup rejects unsupported version and malformed top-level shape', () => {
   for (const input of [null, [], {}, { version: 999, party: [], opponents: [] }, { version: 1, party: {}, opponents: [] }, { version: 1, party: [], opponents: 'bad' }, { version: 1, party: [null], opponents: [] }, { version: 1, party: [], opponents: [], savedSamples: {} }, { version: 1, party: [], opponents: [], sampleForge: [] }, { version: 1, party: [], opponents: [], mainSection: 'garbage' }, { version: 1, party: [], opponents: [], savedSamples: [null] }]) {
     assert.throws(() => validateBackup(input), /backup/i)
@@ -88,20 +103,24 @@ test('saved entries require exported metadata and complete member fields', () =>
   const sample = { id: 's1', label: 'Sample', member: member('pikachu'), lockedMoves: [] }
   const preset = { id: 'p1', label: 'Party', party: [member('pikachu')], lockedMovesBySlot: [[]] }
   for (const field of ['id', 'label', 'lockedMoves']) {
-    const { [field]: removed, ...incomplete } = sample
+    const incomplete = { ...sample }
+    delete incomplete[field]
     assert.throws(() => validateBackup(backup({ savedSamples: [incomplete] })), /backup savedSamples/i, `sample missing ${field}`)
   }
   for (const field of ['id', 'label', 'lockedMovesBySlot']) {
-    const { [field]: removed, ...incomplete } = preset
+    const incomplete = { ...preset }
+    delete incomplete[field]
     assert.throws(() => validateBackup(backup({ savedPartyPresets: [incomplete] })), /backup savedPartyPresets/i, `preset missing ${field}`)
   }
   for (const field of ['config', 'evs', 'tuning', 'picked', 'item', 'ability']) {
-    const { [field]: removed, ...incomplete } = sample.member
+    const incomplete = { ...sample.member }
+    delete incomplete[field]
     assert.throws(() => validateBackup(backup({ savedSamples: [{ ...sample, member: incomplete }] })), /backup savedSamples/i, `member missing ${field}`)
   }
   for (const [field, keys] of [['config', ['nature', 'scarf', 'speedStage']], ['evs', ['hp', 'attack', 'defense', 'spAttack', 'spDefense', 'speed']], ['tuning', ['magicNumber', 'maxValue']]]) {
     for (const key of keys) {
-      const { [key]: removed, ...incomplete } = sample.member[field]
+      const incomplete = { ...sample.member[field] }
+      delete incomplete[key]
       assert.throws(() => validateBackup(backup({ savedSamples: [{ ...sample, member: { ...sample.member, [field]: incomplete } }] })), /backup savedSamples/i, `member missing ${field}.${key}`)
     }
   }

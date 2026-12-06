@@ -94,6 +94,7 @@ test('only the Worker 202 JSON success contract is accepted', async t => {
     ['empty 204', new Response(null, { status: 204 })],
     ['malformed 202', new Response('{', { status: 202, headers: { 'content-type': 'application/json' } })],
     ['negative 202', new Response(JSON.stringify({ ok: false }), { status: 202, headers: { 'content-type': 'application/json' } })],
+    ['invalid receipt 202', new Response(JSON.stringify({ ok: true, receiptId: { forged: true } }), { status: 202, headers: { 'content-type': 'application/json' } })],
   ]
   for (const [name, response] of cases) await t.test(name, async () => {
     const result = await transport.postFeedback(request(), {

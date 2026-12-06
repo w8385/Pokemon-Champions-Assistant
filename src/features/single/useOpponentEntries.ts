@@ -141,7 +141,7 @@ export function useOpponentEntries({ initialOpponents, initialSelectedOpp, empty
   const selectOpponentItemOption = (idx: number, itemName: string) => {
     const member = opponents[idx]
     if (!member) return
-    const resolved = resolveItemInput(member.key, itemName, siteLanguage)
+    const resolved = resolveItemInput(member.key, itemName)
     const next = [...opponents]
     next[idx] = { ...member, item: resolved }
     setOpponents(next)
@@ -163,7 +163,7 @@ export function useOpponentEntries({ initialOpponents, initialSelectedOpp, empty
       setOpponentItemDrafts(prev => prev.map((value, slot) => slot === idx ? displayItemLabel(member.item, siteLanguage) : value))
       return false
     }
-    const resolved = resolveItemInput(member.key, draft, siteLanguage)
+    const resolved = resolveItemInput(member.key, draft)
     const next = [...opponents]
     next[idx] = { ...member, item: resolved }
     setOpponents(next)

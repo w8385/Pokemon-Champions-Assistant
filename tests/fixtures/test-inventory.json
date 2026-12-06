@@ -2836,6 +2836,10 @@
           "nesting": 1
         },
         {
+          "name": "invalid receipt 202",
+          "nesting": 1
+        },
+        {
           "name": "timeout aborts the relay request and remains retryable",
           "nesting": 0
         },
@@ -4747,6 +4751,10 @@
       "id": "tests/qaRegressions.test.mjs",
       "path": "tests/shared/display/qaRegressions.test.mjs",
       "titles": [
+        {
+          "name": "history state guard retains valid navigation fields including explicit zero and ignores non-record states",
+          "nesting": 0
+        },
         {
           "name": "backup rejects unsupported version and malformed top-level shape",
           "nesting": 0

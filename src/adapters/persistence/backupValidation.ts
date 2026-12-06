@@ -43,7 +43,7 @@ const damageTarget = (input: unknown): boolean => opponent(input) && record(inpu
   sampleConditions,
 })
 const roster = (input: unknown, check: (value: unknown) => boolean): input is Record<string, unknown>[] =>
-  Array.isArray(input) && input.every(check) && input.filter(entry => entry.picked === true).length <= 3
+  Array.isArray(input) && input.every((entry: unknown) => record(entry) && check(entry)) && input.filter((entry: unknown) => record(entry) && entry.picked === true).length <= 3
 const entries = (input: unknown, check: (value: unknown) => boolean) => Array.isArray(input) && input.every(check)
 const savedSample = (input: unknown): boolean => record(input) && completeMember(input.member) &&
   record(input.member) && input.member.key !== '' && requiredFields(input, {

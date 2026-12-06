@@ -8,7 +8,6 @@ const compact = readFileSync(new URL('../../../src/shared/display/CompactStatEdi
 const view = readFileSync(new URL('../../../src/features/damage/QuickDamageView.tsx', import.meta.url), 'utf8')
 const quick = readFileSync(new URL('../../../src/features/damage/QuickSideCard.tsx', import.meta.url), 'utf8')
 const quickCalc = readFileSync(new URL('../../../src/features/damage/calculateQuickDamage.ts', import.meta.url), 'utf8')
-const quickHook = readFileSync(new URL('../../../src/features/damage/useQuickDamageState.ts', import.meta.url), 'utf8')
 test('party tuning shares the compact editor and its canonical magic projection', () => {
   assert.match(member, /<CompactStatEditor/)
   assert.match(member, /effortMagicProjection\(row, member\.evs, member\.config\.nature\)/)

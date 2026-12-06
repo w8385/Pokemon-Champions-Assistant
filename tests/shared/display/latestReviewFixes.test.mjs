@@ -9,7 +9,7 @@ const quickModel = readFileSync(new URL('../../../src/features/damage/quickModel
 const app = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
 const single = readFileSync(new URL('../../../src/features/single/SingleEntryComparison.tsx', import.meta.url), 'utf8')
 const route = readFileSync(new URL('../../../src/app/routeState.ts', import.meta.url), 'utf8')
-const partyView = readFileSync(new URL('../../../src/features/party/PartyView.tsx', import.meta.url), 'utf8'), member = readFileSync(new URL('../../../src/features/party/PartyMemberCard.tsx', import.meta.url), 'utf8'), board = readFileSync(new URL('../../../src/features/party/PartyPresetBoard.tsx', import.meta.url), 'utf8'), editorOwner = readFileSync(new URL('../../../src/features/party/usePartyEditor.ts', import.meta.url), 'utf8')
+const partyView = readFileSync(new URL('../../../src/features/party/PartyView.tsx', import.meta.url), 'utf8'), member = readFileSync(new URL('../../../src/features/party/PartyMemberCard.tsx', import.meta.url), 'utf8'), board = readFileSync(new URL('../../../src/features/party/PartyPresetBoard.tsx', import.meta.url), 'utf8')
 test('saved localized Libero is canonical for selection and damage, source stays Korean', () => {
  const source=structuredClone(fixture.party[0]); const [own]=comparisonSides([source], [],0,0,{},(key,raw)=>raw==='리베로'?'libero':raw)
  assert.equal(own.ability,'libero'); assert.equal(source.ability,'리베로')
