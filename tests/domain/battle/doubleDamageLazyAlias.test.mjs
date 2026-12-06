@@ -12,17 +12,18 @@ const roster = JSON.parse(readFileSync(new URL('../../../src/canonical-data/cham
 const descriptions = JSON.parse(readFileSync(new URL('../../../src/canonical-data/dex/dexDescriptions.json', import.meta.url))).abilities
 const nodes = {}
 function visit(node) {
-  if (ts.isVariableDeclaration(node) && ['buildDoubleDamageContext', 'doubleDamageContext', 'doubleActionCards', 'doubleCombinedDamageSummary'].includes(node.name.getText(source))) nodes[node.name.getText(source)] = node.initializer
+  if (ts.isVariableDeclaration(node) && ['buildDoubleDamageContext', 'doubleActionCards', 'doubleCombinedDamageSummary'].includes(node.name.getText(source))) nodes[node.name.getText(source)] = node.initializer
   if (ts.isFunctionDeclaration(node) && node.name?.text === 'heldAbilityError') nodes.heldAbilityError = node
   ts.forEachChild(node, visit)
 }
 visit(source)
 nodes.heldAbilityError = abilitySource.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === 'heldAbilityError')
-for (const name of ['buildDoubleDamageContext', 'doubleDamageContext', 'doubleActionCards', 'doubleCombinedDamageSummary', 'heldAbilityError']) assert.ok(nodes[name])
+for (const name of ['buildDoubleDamageContext', 'doubleActionCards', 'doubleCombinedDamageSummary', 'heldAbilityError']) assert.ok(nodes[name])
 const compile = code => ts.transpileModule(code, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText
 const SLOT = ['myLeft', 'myRight', 'oppLeft', 'oppRight']
 
 test('lazy alias refreshes actual memoized Double damage callback and individual/action/combined consumers without changing raw build', async () => {
+  assert.doesNotMatch(text, /const doubleDamageContext =/, 'unused standalone calculation must not run during render')
   const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { classifyAbilityForKey } = await server.ssrLoadModule('/src/App.tsx')
@@ -68,13 +69,13 @@ test('lazy alias refreshes actual memoized Double damage callback and individual
       resolveDamageVerdictTone: () => 'neutral',
     })
     vm.runInContext(compile(nodes.heldAbilityError.getText(abilitySource).replace(/^export /, '')), context)
-    const declarations = ['buildDoubleDamageContext', 'doubleDamageContext', 'doubleActionCards', 'doubleCombinedDamageSummary'].map(name => `const ${name} = ${nodes[name].getText(source)}; globalThis.${name} = ${name};`).join('\n')
+    const declarations = ['buildDoubleDamageContext', 'doubleActionCards', 'doubleCombinedDamageSummary'].map(name => `const ${name} = ${nodes[name].getText(source)}; globalThis.${name} = ${name};`).join('\n')
     function render(version) {
       context.asyncDataVersion = version
       vm.runInContext(compile(`(() => { ${declarations} })()`), context)
       return {
         callback: context.buildDoubleDamageContext,
-        individual: context.doubleDamageContext,
+        individual: context.doubleCombinedDamageSummary.find(item => item.defenderSlot === 'oppLeft').contributions.find(item => item.attackerSlot === 'myLeft').preview,
         action: context.doubleActionCards[0].moveRows[0].enemyTargets[0].previewText,
         combined: context.doubleCombinedDamageSummary.find(item => item.defenderSlot === 'oppLeft'),
       }
@@ -115,8 +116,9 @@ test('lazy alias refreshes actual memoized Double damage callback and individual
     context.doubleFriendGuardOpp = false
     assert.equal(render(1).individual.friendGuard, false)
     assert.ok(sequence >= 2)
-    for (const name of ['doubleDamageContext', 'doubleActionCards', 'doubleCombinedDamageSummary']) {
+    for (const name of ['doubleActionCards', 'doubleCombinedDamageSummary']) {
       assert.ok(nodes[name].arguments[1].elements.some(item => item.getText(source) === 'buildDoubleDamageContext'), `${name} must depend on refreshed callback`)
     }
+    assert.match(nodes.doubleCombinedDamageSummary.getText(source), /buildDoubleDamageContext\(attackerSlot, defenderSlot, moveName, spreadMove\)/, 'live individual contribution must invoke refreshed callback')
   } finally { await server.close() }
 })

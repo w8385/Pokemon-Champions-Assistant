@@ -13,7 +13,7 @@ const roster = JSON.parse(readFileSync(new URL('../../../src/canonical-data/cham
 const labels = JSON.parse(readFileSync(new URL('../../../src/canonical-data/champions/verifiedAbilityLabels.json', import.meta.url))).abilities
 
 test('party and builder explicitly reselecting the same key retain every manually edited build field', () => {
-  const callback = app.slice(app.indexOf('const selectSpecies = ('), app.indexOf('const trackedKeys ='))
+  const callback = app.slice(app.indexOf('const selectSpecies = ('), app.indexOf('const effectiveCalcMode ='))
   assert.match(app, /selectPartySpecies\(idx, key\)/)
   assert.match(member, /onSelect=\{key => selectPartySpecies\(idx, key\)\}/)
   assert.match(editor, /const selectPartySpecies = /)

@@ -81,7 +81,7 @@ test('Double caller uses resolved effectiveness including defensive ability immu
   const double=candidates.find(node=>node.getText(app).includes('attackerStats, defenderStats'))
   assert.ok(double)
   assert.match(double.arguments[5].getText(app),/^modifiers!?\.effectiveness$/)
-  const callback = text.slice(text.indexOf('const buildDoubleDamageContext ='),text.indexOf('const doubleDamageContext ='))
+  const callback = text.slice(text.indexOf('const buildDoubleDamageContext ='),text.indexOf('const doubleSpeedOrder ='))
   assert.match(callback,/friendGuard, effectiveness: modifiers\?\.effectiveness \?\? effectiveness/)
   for(const [ability,type] of [['water-absorb','water'],['flash-fire','fire'],['earth-eater','ground']]) {
     const hit=run('탁쳐서떨구기',{defenderAbility:ability,baseMoveType:type,moveType:type})

@@ -86,7 +86,7 @@ test('every live App damage caller blocks bad raw before modifiers or calcDamage
   const sample = app.slice(app.indexOf('const sampleDamageCalcs ='), app.indexOf('const addSampleSpeedTarget ='))
   assert.match(sample, /isCalculableHeldItem\(sampleForge\.key, sampleForge\.item\)/)
   assert.match(sample, /isCalculableHeldItem\(member\.key, member\.item\)/)
-  const double = app.slice(app.indexOf('const buildDoubleDamageContext ='), app.indexOf('const doubleDamageContext ='))
+  const double = app.slice(app.indexOf('const buildDoubleDamageContext ='), app.indexOf('const doubleSpeedOrder ='))
   assert.match(double, /isCalculableHeldItem\(attackerKey, attackerItem\)/)
   assert.match(double, /isCalculableHeldItem\(defenderKey, defenderItem\)/)
   const doubleSpeed = app.slice(app.indexOf('const doubleSpeedOrder ='), app.indexOf('const doubleSpeedBySlot ='))

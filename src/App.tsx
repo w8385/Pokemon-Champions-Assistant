@@ -1731,9 +1731,7 @@ export default function App() {
   const [calcOppMegaKey, setCalcOppMegaKey] = React.useState<string | null>(null)
   const [singleSpeedAssumption, setSingleSpeedAssumption] = React.useState<{ identity: string; nature: SingleSpeedNature; item: SingleSpeedItem; abilityActive: boolean } | null>(null)
   const [singleSpeedOwnScarfChoice, setSingleSpeedOwnScarf] = React.useState<{ identity: string; scarf: boolean } | null>(null)
-  const [moveFilter] = React.useState<MoveFilter>('all')
   const [sampleMoveFilter, setSampleMoveFilter] = React.useState<MoveFilter>('core')
-  const [moveSearch] = React.useState('')
   const [activeMoveField, setActiveMoveField] = React.useState<MoveFieldTarget>(null)
   const [moveInputDraft, setMoveInputDraft] = React.useState<string | null>(null)
   const [moveCommitNotice, setMoveCommitNotice] = React.useState<MoveFieldTarget>(null)
@@ -1803,7 +1801,6 @@ export default function App() {
             opponent: sampleBattle({ attackStage: member.reverseAttackStage, burned: member.reverseBurned }) } }))
   }, [sampleForge.key])
   const [sampleOpponentMoveDraft, setSampleOpponentMoveDraft] = React.useState<{ targetIdx: number; key: string; index: number; text: string } | null>(null)
-  const [sampleMoveHitCounts, setSampleMoveHitCounts] = React.useState<Record<string, number>>({})
   const [sampleSpeedSearch, setSampleSpeedSearch] = React.useState('')
 
   const [sampleDamageSearch, setSampleDamageSearch] = React.useState('')
@@ -2280,7 +2277,6 @@ export default function App() {
     const reason = blockedByProtection && guardedByWide ? lt('와이드가드로 차단됨') : blockedByProtection && protectedTarget ? lt('방어로 막힘') : moveMeta?.category === 'status' ? lt('변화기는 대미지 계산 대상이 아님') : baseMoveMeta && !moveMeta ? lt('이 기술은 현재 계산 조건에서 지원되지 않습니다.') : null
     return { attackerRow, defenderRow, defenderHp: defenderStats.hp, moveType, moveMeta, damage, reason, guardedByWide, protectedTarget, friendGuard, effectiveness: modifiers?.effectiveness ?? effectiveness }
   }, [doubleFriendGuardMy, doubleFriendGuardOpp, doubleProtectBySlot, doubleSlotMeta, doubleWideGuardMy, doubleWideGuardOpp, lt, movePoolByKey, asyncDataVersion])
-  const doubleDamageContext = React.useMemo(() => buildDoubleDamageContext(doubleAttackerSlot, doubleDefenderSlot, doubleMoveName, doubleSpreadMove), [buildDoubleDamageContext, doubleAttackerSlot, doubleDefenderSlot, doubleMoveName, doubleSpreadMove])
   const doubleSpeedOrder = React.useMemo(() => {
     const entries = ([
       { slot: 'myLeft' as const, side: 'my' as const, label: lt('내 좌측'), option: doubleBoardSlots.myLeft, tailwind: doubleTailwindMy },
@@ -2861,10 +2857,7 @@ export default function App() {
   }, [calcSwapSides, confirmedMovesByKey, myMember.key, oppMember.key, oppMember.revealedMoves, selectedDamageMove])
 
 
-  const mySpeed = partySpeedValue(myRow, myMember)
   const mySpeedAbilityLine = myRow ? mySpeedAbilityMarker(myRow, myMember, siteLanguage, calcWeather, calcTerrain) : null
-  const oppSpeed = oppRow ? opponentSpeedValue(oppRow, oppMember) : null
-  const pickedOpponents = opponents.filter((member) => member.picked)
   // Assumptions belong to this screen only; an opponent slot/form switch starts fresh.
   const singleSpeedIdentity = `${selectedOpp}:${oppMember.key}:${oppRow?.key ?? ''}`
   const singleSpeedOwnIdentity = `${selectedMy}:${myMember.key}:${myRow.key}`
@@ -3123,21 +3116,6 @@ export default function App() {
       setSampleSearch(searchDisplayLabel(key, siteLanguage))
     }
   }
-  const trackedKeys = Array.from(new Set([...party.map((member) => member.key), ...opponents.map((member) => member.key)]))
-  const moveCards = trackedKeys
-    .map((key) => {
-      const moveSet = sampleMoves.find((entry) => entry.key === key)
-      const row = indexByKey.get(key)
-      if (!moveSet || !row) return null
-      const buckets = [
-        moveFilter === 'all' || moveFilter === 'core' ? moveSet.core.map((move) => ({ move, kind: 'core' as const })) : [],
-        moveFilter === 'all' || moveFilter === 'options' ? (moveSet.options ?? []).map((move) => ({ move, kind: 'options' as const })) : [],
-        moveFilter === 'all' || moveFilter === 'utility' ? (moveSet.utility ?? []).map((move) => ({ move, kind: 'utility' as const })) : [],
-      ].flat().filter((entry) => !moveSearch || entry.move.includes(moveSearch))
-      if (!buckets.length && moveSearch) return null
-      return { key, row, moveSet, buckets, confirmed: confirmedMovesByKey[key] ?? [] }
-    })
-    .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
   const effectiveCalcMode = activeDamageMoveCategory ?? 'special'
   const effectiveMovePower = activeDamageMovePower ?? 0
   const damageModifiers = singleItemError ? null : resolveDamageModifiers({
@@ -3458,9 +3436,7 @@ export default function App() {
   const sampleFixedMegaStone = megaStoneForKey(sampleForge.key)
   const sampleCalcConfig = sampleFixedMegaStone ? { ...sampleForge.config, scarf: false } : sampleForge.config
   const sampleCalcMember = sampleFixedMegaStone ? { ...sampleForge, config: sampleCalcConfig } : sampleForge
-  const sampleCurrentItem = visibleChampionsItem(sampleForge.key, sampleForge.item)
     const sampleSpeedValueNow = partySpeedValue(sampleRow, sampleCalcMember)
-  const sampleSpeedAbilityLine = sampleRow ? mySpeedAbilityMarker(sampleRow, sampleCalcMember, siteLanguage, calcWeather, calcTerrain) : null
   const sampleSpeedSearchResults = filterSpeciesOptions(sampleSpeedSearch, { includeMega: true })
     .filter((option) => !sampleSpeedTargets.some((target) => target.key === option.key))
     .slice(0, 8)
