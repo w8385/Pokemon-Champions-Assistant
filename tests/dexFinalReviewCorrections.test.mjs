@@ -6,7 +6,7 @@ import vm from 'node:vm'
 import ts from 'typescript'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { dexSelectionId } from '../src/features/dex/helpers.ts'
 
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
@@ -53,7 +53,7 @@ test('ID 747 resolves synchronously on a fresh direct URL but unknown identity r
   assert.equal(source.sourceKo,'볼가득넣기')
   assert.equal(source.type,'normal')
   assert.equal(api.getDexGameMove('실제로없는기술'),null)
-  const server = await createServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
+  const server = await createSsrServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
   let getMoveMetadata
   try { ({getMoveMetadata} = await server.ssrLoadModule('/src/domain/champions/moveMetadata.ts'))
   const projected = getMoveMetadata('볼가득넣기').meta
@@ -99,7 +99,7 @@ test('all 510 pinned source move types agree in lazy pool and small fresh-route 
 })
 
 test('rendered game pool badges and type filters use source type over legacy metadata', async () => {
-  const server = await createServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
+  const server = await createSsrServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
   try {
     const {DexMovePoolSection} = await server.ssrLoadModule('/src/features/dex/DexMovePoolSection.tsx')
     const html = renderToStaticMarkup(React.createElement(DexMovePoolSection,{

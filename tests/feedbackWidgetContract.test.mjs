@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import React, { act } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Window } from 'happy-dom'
@@ -20,7 +20,7 @@ let server
 let FeedbackWidget
 
 test.before(async () => {
-  server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
+  server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
   ;({ FeedbackWidget } = await server.ssrLoadModule('/src/features/feedback/FeedbackWidget.tsx'))
 })
 

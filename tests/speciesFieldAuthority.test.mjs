@@ -4,7 +4,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import vm from 'node:vm'
 import ts from 'typescript'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { championsData, additionalFormSpecs, supportedSpeciesKeys } from '../src/domain/champions/effectiveRoster.ts'
 import { actualStat } from '../src/domain/champions/statMechanics.ts'
 import { applyChoiceScarf } from '../src/domain/battle/speed/speedModifiers.ts'
@@ -27,7 +27,7 @@ let server, app, validateBackup, buildRules, typeLabels
 
 test.before(async () => {
   typeLabels = JSON.parse(await source('src/assets/typeKoLabels.json'))
-  server = await createServer({ root, server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent', plugins: [{ name: 'test-export-real-app-roster', enforce: 'pre', transform(code, id) {
+  server = await createSsrServer({ root, server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent', plugins: [{ name: 'test-export-real-app-roster', enforce: 'pre', transform(code, id) {
     if (path.resolve(id) === path.join(root, 'src/App.tsx')) return `${code}\nexport { rows as authorityRows, indexByKey as authorityIndex, megaBaseKey as authorityMegaBaseKey, filterSpeciesOptions as authoritySearch };`
   } }] })
   app = await server.ssrLoadModule('/src/App.tsx')

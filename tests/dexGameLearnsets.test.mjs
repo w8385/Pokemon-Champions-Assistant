@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { readFileSync } from 'node:fs'
 
 const data = JSON.parse(readFileSync(new URL('../src/canonical-data/champions/dexGameLearnsets.json', import.meta.url), 'utf8'))
@@ -36,7 +36,7 @@ test('pinned source and exhaustive mapped roster preserve exact form identity', 
 })
 
 test('loader projects all moves including status and four source spelling discrepancies without guessed aliases', async () => {
-  const server = await createServer({ server:{ middlewareMode:true }, appType:'custom', logLevel:'silent' })
+  const server = await createSsrServer({ server:{ middlewareMode:true }, appType:'custom', logLevel:'silent' })
   try {
     const {loadDexGameLearnset} = await server.ssrLoadModule('/src/domain/champions/dexGameLearnsets.ts')
     const result = await loadDexGameLearnset('rotom-wash')
@@ -57,7 +57,7 @@ test('loader projects all moves including status and four source spelling discre
 })
 
 test('ambiguous or unknown forms never inherit base moves or masquerade as ready empty', async () => {
-  const server = await createServer({ server:{ middlewareMode:true }, appType:'custom', logLevel:'silent' })
+  const server = await createSsrServer({ server:{ middlewareMode:true }, appType:'custom', logLevel:'silent' })
   try {
     const {loadDexGameLearnset} = await server.ssrLoadModule('/src/domain/champions/dexGameLearnsets.ts')
     for (const key of ['mega-meowstic','tauros-paldean']) {

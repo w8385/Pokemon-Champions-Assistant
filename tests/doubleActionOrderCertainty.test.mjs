@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import ts from 'typescript'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const text = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
 const source = ts.createSourceFile('App.tsx', text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
@@ -34,7 +34,7 @@ function textOf(node) {
 }
 
 async function actualOrder(occupied, speeds, trickRoom = false) {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { presentDoubleActionOrder } = await server.ssrLoadModule('/src/domain/battle/doubleOrderPresentation.ts')
     const context = vm.createContext({

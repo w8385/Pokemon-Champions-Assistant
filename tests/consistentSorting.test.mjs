@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import ts from 'typescript'
@@ -51,7 +51,7 @@ test('blank move selections and relevance ties are 가나다; exact and initials
 })
 
 test('per-form Dex move rows render alphabetically while preserving source pool identity and count', async () => {
-  const server = await createServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
+  const server = await createSsrServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
   try {
     const {DexMovePoolSection} = await server.ssrLoadModule('/src/features/dex/DexMovePoolSection.tsx')
     const moves = [{name:'화염볼',type:'fire'},{name:'가드',type:'normal'},{name:'아쿠아제트',type:'water'}]

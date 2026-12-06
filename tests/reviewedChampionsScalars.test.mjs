@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { calcDamage } from '../src/domain/battle/damageCore.ts'
 import { reviewedChampionsScalars, FIXTURE } from '../scripts/reviewed-champions-scalars.mjs'
 
@@ -39,7 +39,7 @@ test('exact 18 reviewed fields and no other field or row change, including alias
 })
 
 test('actual producer metadata reaches catalog lookup and named First Impression damage',async()=>{
-  const server=await createServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
+  const server=await createSsrServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
   try {
     const [{getMoveMetadata},{lookupMoveMeta},{MOVE_META_BY_NAME}] = await Promise.all([
       server.ssrLoadModule('/src/domain/champions/moveMetadata.ts'),

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import ts from 'typescript'
 import React from 'react'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { Window } from 'happy-dom'
 
 const source = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
@@ -41,7 +41,7 @@ test.before(async () => {
   Object.assign(globalThis, { window: win, document: win.document, HTMLElement: win.HTMLElement, IS_REACT_ACT_ENVIRONMENT: true })
   ;({ createRoot: root } = await import('react-dom/client'))
   ;({ act } = await import('react'))
-  server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
+  server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
   Field = (await server.ssrLoadModule('/src/shared/search/PokemonSearchField.tsx')).default
 })
 test.after(async () => { await server?.close(); await win.happyDOM.abort() })

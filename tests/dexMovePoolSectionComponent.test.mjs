@@ -2,11 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { readFileSync } from 'node:fs'
 
 test('ready form pool renders every canonical move with distinct total/display counts and unverified warning', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { DexMovePoolSection } = await server.ssrLoadModule('/src/features/dex/DexMovePoolSection.tsx')
     const moves = [{name:'섀도볼',type:'ghost'}, {name:'도깨비불',type:'fire'}, ...Array.from({length:24}, (_,i)=>({name:`기술${i}`,type:null}))]
@@ -28,7 +28,7 @@ test('ready form pool renders every canonical move with distinct total/display c
 })
 
 test('pool loading, missing, error and genuine ready-empty remain distinct without fabricated zero counts', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { DexMovePoolSection } = await server.ssrLoadModule('/src/features/dex/DexMovePoolSection.tsx')
     const render = (status, language='ko') => renderToStaticMarkup(React.createElement(DexMovePoolSection, {
@@ -60,7 +60,7 @@ test('pool and browse styles provide unbounded multi-column cards and table-loca
 })
 
 test('pinned game provenance distinguishes historical snapshot and ambiguous form from seed warning', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { DexMovePoolSection } = await server.ssrLoadModule('/src/features/dex/DexMovePoolSection.tsx')
     const props = {

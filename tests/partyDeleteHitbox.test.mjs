@@ -3,12 +3,12 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import ts from 'typescript'
 
 let server, Heading
 test.before(async () => {
-  server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
+  server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
   Heading = (await server.ssrLoadModule('/src/shared/display/PokemonCardOverview.tsx')).PokemonCardHeading
 })
 test.after(async () => { await server?.close() })

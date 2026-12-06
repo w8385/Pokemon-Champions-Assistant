@@ -2,11 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import React, { act } from 'react'
 import { Window } from 'happy-dom'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 const browser = new Window({url:'http://localhost/#/sample-builder?sampleTab=damage'})
 Object.assign(globalThis,{window:browser,document:browser.document,localStorage:browser.localStorage,HTMLElement:browser.HTMLElement,IS_REACT_ACT_ENVIRONMENT:true})
 const {createRoot} = await import('react-dom/client')
-const server = await createServer({server:{middlewareMode:true,hmr:false},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'silent'})
+const server = await createSsrServer({server:{middlewareMode:true,hmr:false},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'silent'})
 const App = (await server.ssrLoadModule('/src/App.tsx')).default
 const {loadFormLearnset} = await server.ssrLoadModule('/src/domain/champions/sharedLearnsets.ts')
 const {loadMoveMetaByName} = await server.ssrLoadModule('/src/adapters/catalog/data.ts')

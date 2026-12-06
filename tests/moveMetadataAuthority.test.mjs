@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import ts from 'typescript'
 import vm from 'node:vm'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { presentDoubleActionOrder } from '../src/domain/battle/doubleOrderPresentation.ts'
 import { moveNameCandidates } from '../src/domain/battle/moveAliases.ts'
 import { normalizeSearchText } from '../src/domain/battle/moveKey.ts'
@@ -18,7 +18,7 @@ const aliases = JSON.parse(readFileSync(new URL('../src/canonical-data/champions
 const reviewedFields = new Map(JSON.parse(readFileSync(new URL('./fixtures/champions-reviewed-scalars/manifest.json',import.meta.url),'utf8')).reviewedRows.map(row=>[`${row.name}.${row.field}`,row.value]))
 function fn(name) { const owner = ['findMatchingMoveOption','lookupMoveMeta','resolveMoveType','resolveMoveMeta'].includes(name) ? moveAst : ast; const found=owner.statements.find(node=>ts.isFunctionDeclaration(node)&&node.name?.text===name); assert.ok(found,name); return found.getText(owner).replace(/^export /, '') }
 async function runtime() {
-  const server=await createServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
+  const server=await createSsrServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
   try {
     const [{getDexGameMove,getDexGameMoveNames,getDexGameMoveIdentity},{getMoveMetadata}, {searchMoves}, {MOVE_META_BY_NAME}] = await Promise.all([
       server.ssrLoadModule('/src/domain/champions/dexGameMoveIndex.ts'),server.ssrLoadModule('/src/domain/champions/moveMetadata.ts'),server.ssrLoadModule('/src/shared/search/moveSearch.ts'),server.ssrLoadModule('/src/adapters/catalog/data.ts')])

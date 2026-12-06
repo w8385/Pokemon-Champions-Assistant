@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const quickView = readFileSync(new URL('../src/features/damage/QuickSideCard.tsx', import.meta.url), 'utf8')
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
@@ -21,7 +21,7 @@ test('party, quick, sample, own subtab nature and sample target use the input-ow
 })
 
 test('shared fields render original values and three labeled buttons', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { PokemonBuildFields } = await server.ssrLoadModule('/src/shared/display/PokemonBuildFields.tsx')
     const html = renderToStaticMarkup(React.createElement(PokemonBuildFields, {
@@ -37,7 +37,7 @@ test('shared fields render original values and three labeled buttons', async () 
 })
 
 test('blank held item renders no broken image while a selected item keeps its sprite', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { PokemonBuildFields } = await server.ssrLoadModule('/src/shared/display/PokemonBuildFields.tsx')
     let spriteCalls = 0
@@ -79,7 +79,7 @@ test('escape restores focus without a background-tab animation frame', () => {
 })
 
 test('recorded unknown item takes display precedence over required mega item', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { PokemonBuildFields } = await server.ssrLoadModule('/src/shared/display/PokemonBuildFields.tsx')
     const html = renderToStaticMarkup(React.createElement(PokemonBuildFields, {

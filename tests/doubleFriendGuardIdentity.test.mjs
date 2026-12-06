@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import ts from 'typescript'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const source = ts.createSourceFile('App.tsx', readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
 const owner = ts.createSourceFile('useOpponentEntries.ts', readFileSync(new URL('../src/features/single/useOpponentEntries.ts', import.meta.url), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
@@ -50,7 +50,7 @@ function evaluate(raw, key, classifyAbilityForKey) {
 }
 
 test('actual opponent selector stores canonical Friend Guard and Double control uses form authority', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { classifyAbilityForKey } = await server.ssrLoadModule('/src/App.tsx')
     const selected = evaluate('', 'maushold', classifyAbilityForKey)

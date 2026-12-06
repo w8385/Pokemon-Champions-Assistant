@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
@@ -10,7 +10,7 @@ const labels = JSON.parse(readFileSync(new URL('../src/canonical-data/champions/
 const descriptions = JSON.parse(readFileSync(new URL('../src/canonical-data/dex/dexDescriptions.json', import.meta.url))).abilities
 
 async function withAuthority(run) {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try { return await run(await server.ssrLoadModule('/src/domain/champions/abilityIdentity.ts')) }
   finally { await server.close() }
 }
@@ -75,7 +75,7 @@ test('colliding localized aliases have no global authority and resolve only on a
 }))
 
 test('late description load makes Japanese alias resolvable without converting missing metadata into an invalid slug', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { classifyAbilityForKey, selectedAbilityDisplayName } = await (async () => Object.assign({}, ...await Promise.all(["/src/App.tsx", "/src/shared/display/abilityPresentation.ts"].map(path => server.ssrLoadModule(path)))))()
     const { loadDexDescriptions, abilityDescriptionFor } = await server.ssrLoadModule('/src/adapters/catalog/data.ts')
@@ -95,7 +95,7 @@ test('late description load makes Japanese alias resolvable without converting m
 })
 
 test('App read boundary preserves raw evidence and distinguishes blocked calculations from explicit blank', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { classifyAbilityForKey, selectedAbilityDisplayName } = await (async () => Object.assign({}, ...await Promise.all(["/src/App.tsx", "/src/shared/display/abilityPresentation.ts"].map(path => server.ssrLoadModule(path)))))()
     const row = roster.rows.find(entry => entry.key === 'mega-starmie')
@@ -108,7 +108,7 @@ test('App read boundary preserves raw evidence and distinguishes blocked calcula
 })
 
 test('shared ability field warns without substituting the sole-form label', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { PokemonBuildFields } = await server.ssrLoadModule('/src/shared/display/PokemonBuildFields.tsx')
     const html = renderToStaticMarkup(React.createElement(PokemonBuildFields, {
@@ -125,7 +125,7 @@ test('shared ability field warns without substituting the sole-form label', asyn
 })
 
 test('actual Party and Quick hydration retain unknown and explicit blank', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { sanitizeParty, quickSide } = await (async () => Object.assign({}, ...await Promise.all(["/src/App.tsx", "/src/features/damage/quickModel.ts"].map(path => server.ssrLoadModule(path)))))()
     for (const raw of ['creator-original', '']) {
@@ -137,7 +137,7 @@ test('actual Party and Quick hydration retain unknown and explicit blank', async
 })
 
 test('actual Quick entry shows invalid ability and an explicit repair path', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   const before = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: () => null } })
   try {

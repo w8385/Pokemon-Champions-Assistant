@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 
 import vm from 'node:vm'
 import ts from 'typescript'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const appUrl = new URL('../src/App.tsx', import.meta.url)
 const app = readFileSync(appUrl, 'utf8')
@@ -18,7 +18,7 @@ visit(source)
 assert.ok(callback, 'actual mounted Dex pool effect exists')
 
 async function runEffect(key) {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
   const primary = await server.ssrLoadModule('/src/domain/champions/sharedLearnsets.ts')
   let state = {}

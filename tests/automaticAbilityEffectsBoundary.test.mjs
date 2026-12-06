@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import ts from 'typescript'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { weatherFromAbility, terrainFromAbility, deriveAutoWeatherFromAbilities, deriveAutoTerrainFromAbilities } from '../src/domain/battle/moveEffects.ts'
 
 const source = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
@@ -49,7 +49,7 @@ function actualAutoEffect(marker, context) {
   return evaluate(`return ${callback.getText(ast)}`, context)
 }
 
-const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
 try {
   const { resolveFormAbility, localizedAbilityLabel, isCalculableAbility } = await server.ssrLoadModule('/src/domain/champions/abilityIdentity.ts')
   const abilityDescriptionFor = slug => descriptions[slug] ?? null

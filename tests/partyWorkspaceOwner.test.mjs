@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import React, { act } from 'react'
 import { Window } from 'happy-dom'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const slot = key => ({key, ability:'', item:'', picked:false, config:{nature:'hardy',scarf:false,speedStage:0}, evs:{hp:0,attack:0,defense:0,spAttack:0,spDefense:0,speed:0}, tuning:{magicNumber:0,maxValue:0}})
 const party = key => [slot(key)]
@@ -20,7 +20,7 @@ test.before(async () => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true
   ;({ createRoot } = await import('react-dom/client'))
   container = document.createElement('div'); document.body.append(container)
-  server = await createServer({server:{middlewareMode:true,hmr:false},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]}})
+  server = await createSsrServer({server:{middlewareMode:true,hmr:false},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]}})
   ;({usePartyWorkspace} = await server.ssrLoadModule('/src/features/party/usePartyWorkspace.ts'))
   ;({initializeWorkspace,runGuardedOcrImport} = await server.ssrLoadModule('/src/domain/party/partyWorkspace.ts'))
 })

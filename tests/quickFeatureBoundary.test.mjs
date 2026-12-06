@@ -86,8 +86,8 @@ test('pure calculator traverses real production runtime imports without IO or Re
 })
 
 test('Quick standalone storage is a single adapter, not an App or comparison draft key', async () => {
-  const { createServer } = await import('vite')
-  const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
+  const { createSsrServer } = await import('./support/ssrServer.mjs')
+  const server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
   try {
   const { QUICK_KEY, readQuickStandalone, writeQuickStandalone } = await server.ssrLoadModule('/src/adapters/persistence/quickDamage.ts')
   assert.equal(QUICK_KEY, 'pokemon-champions-quick-damage:v1')

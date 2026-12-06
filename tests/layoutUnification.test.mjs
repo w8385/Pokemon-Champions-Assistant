@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { routeGroups } from '../src/app/navigation.ts'
@@ -51,7 +51,7 @@ test('mobile groups use aligned tracks and allow long localized link labels to w
 })
 
 test('shared page heading is a semantic heading with optional action lane', async () => {
-  const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
+  const server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
   try {
     const { PageHeading } = await server.ssrLoadModule('/src/shared/display/PageHeading.tsx')
     const markup = renderToStaticMarkup(React.createElement(PageHeading, { title: '계산기', actions: React.createElement('button', null, '바꾸기') }))

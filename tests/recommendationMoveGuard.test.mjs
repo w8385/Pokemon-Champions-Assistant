@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import ts from 'typescript'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import React from 'react'
 import { Window } from 'happy-dom'
 
@@ -24,7 +24,7 @@ assert.deepEqual([...declarations.keys()].sort(), [...names].sort())
 const callbacks = ts.transpileModule(declarations.values().toArray().map(declaration => `const ${declaration};`).join('\n') + '\nglobalThis.handlers = { ' + names.join(', ') + ' }', { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText
 
 async function fixture(key, initial) {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const provider = await server.ssrLoadModule('/src/domain/champions/sharedLearnsets.ts')
     const pool = await provider.loadFormLearnset(key)
@@ -115,7 +115,7 @@ test('opponent usage and picker callback cannot add unverified move while retain
   const saved = Object.fromEntries(keys.map(key => [key, globalThis[key]]))
   for (const key of keys) if (key === 'navigator') Object.defineProperty(globalThis, key, { configurable: true, value: dom.navigator }); else globalThis[key] = key === 'IS_REACT_ACT_ENVIRONMENT' ? true : key === 'localStorage' ? dom.localStorage : dom[key]
   const { createRoot } = await import('react-dom/client')
-  const server = await createServer({ server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true, include: [] }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true, include: [] }, appType: 'custom', logLevel: 'silent' })
   let root, node
   try {
     const { useOpponentEntries } = await server.ssrLoadModule('/src/features/single/useOpponentEntries.ts')
@@ -157,7 +157,7 @@ test('every selectable usage rail is projected through the shared exact-form gat
 })
 
 test('pending, missing and failed pools reject recommendations, while an evidenced alias normalizes only on explicit choice', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { resolveEligibleMoveInput, eligibleMoveRecommendations, loadFormLearnset, commitRecordedMoveInput } = await server.ssrLoadModule('/src/domain/champions/sharedLearnsets.ts')
     const pool = await loadFormLearnset('mega-lopunny')

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createServer } from 'vite'
-const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
+import { createSsrServer } from './support/ssrServer.mjs'
+const server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
 test.after(async () => server.close())
 test('pure Quick calculation preserves independent side direction and four-slot gap with real metadata and rules', async () => {
   const [{ calculateQuickDamage }, { prepareQuickDamageInput }, { quickSide }, { loadFormLearnset }, { loadMoveMetaByName }] = await Promise.all([

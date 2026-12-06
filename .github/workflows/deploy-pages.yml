@@ -46,7 +46,7 @@ jobs:
         run: npm run typecheck
 
       - name: Test authority and regression contracts
-        run: node --test tests/*.test.mjs
+        run: npm run test:all
 
       - name: Verify offline move metadata
         run: node scripts/build-champions-move-meta.mjs --offline --check

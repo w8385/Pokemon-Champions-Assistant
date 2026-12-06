@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import React, { act } from 'react'
 let createRoot
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { Window } from 'happy-dom'
 
 let server, App, browser
@@ -11,7 +11,7 @@ test.before(async () => {
   browser = new Window({ url: 'http://localhost/#/party' })
   Object.assign(globalThis, { window: browser, document: browser.document, HTMLElement: browser.HTMLElement, IS_REACT_ACT_ENVIRONMENT: true })
   ;({ createRoot } = await import('react-dom/client'))
-  server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
+  server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
   App = (await server.ssrLoadModule('/src/App.tsx')).default
 })
 test.after(async () => { await browser?.happyDOM?.whenAsyncComplete?.(); await server?.close(); await browser?.happyDOM?.abort?.() })

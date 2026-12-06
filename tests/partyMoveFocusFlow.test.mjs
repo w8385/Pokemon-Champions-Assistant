@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import React, { act } from 'react'
 import { Window } from 'happy-dom'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const browser = new Window({ url: 'http://localhost/#/party' })
 Object.assign(globalThis, {
@@ -16,7 +16,7 @@ Object.assign(globalThis, {
 })
 Object.defineProperty(globalThis, 'navigator', { configurable: true, value: browser.navigator })
 const { createRoot } = await import('react-dom/client')
-const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
+const server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
 const { PartyMemberCard } = await server.ssrLoadModule('/src/features/party/PartyMemberCard.tsx')
 const { loadFormLearnset } = await server.ssrLoadModule('/src/domain/champions/sharedLearnsets.ts')
 const { loadUsageTopMovesByKey } = await server.ssrLoadModule('/src/adapters/catalog/data.ts')

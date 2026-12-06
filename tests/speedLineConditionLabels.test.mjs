@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 let server, Panel
 const rows = [{ key: 'swimmer', name_ko: '수영', name_en: 'Swimmer', speed: 102, types: [], abilities: ['swift-swim'] }]
@@ -12,7 +12,7 @@ const render = (patch, language) => renderToStaticMarkup(React.createElement(Pan
 const nodes = (tree, found = []) => { if (Array.isArray(tree)) tree.forEach(x => nodes(x, found)); else if (tree?.props) { found.push(tree); nodes(tree.props.children, found) }; return found }
 const capture = onChange => { let tree; function Capture() { tree = Panel(props({}, 'ko', onChange)); return tree }; renderToStaticMarkup(React.createElement(Capture)); return nodes(tree) }
 
-test.before(async () => { server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } }); Panel = (await server.ssrLoadModule('/src/features/speedline/SpeedLinePanel.tsx')).default })
+test.before(async () => { server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } }); Panel = (await server.ssrLoadModule('/src/features/speedline/SpeedLinePanel.tsx')).default })
 test.after(async () => server?.close())
 
 test('Scarf and ability controls have distinct, non-repeating Korean labels and a readable current summary', () => {

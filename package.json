@@ -8,7 +8,7 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.tools.json",
     "lint": "npm run lint:js && npm run lint:python",
-    "lint:js": "eslint src scripts tests/*.mjs feedback-relay/worker.mjs vite.config.ts eslint.config.mjs --max-warnings 0",
+    "lint:js": "eslint src scripts \"tests/**/*.mjs\" feedback-relay/worker.mjs vite.config.ts eslint.config.mjs --max-warnings 0",
     "lint:python": ".venv/bin/ruff check scripts tests/shellDexHistory.browser.py",
     "typecheck:python": ".venv/bin/pyright",
     "preview": "vite preview",
@@ -26,7 +26,8 @@
     "build:champions-item-whitelist": "node scripts/build-champions-item-whitelist.mjs",
     "sync:item-sprites": "node scripts/sync-item-sprites.mjs",
     "build:champion-sprite-hashes": "node scripts/build-champion-sprite-hashes.mjs",
-    "check:ui-consistency": "python3 scripts/check-ui-consistency-harness.py"
+    "check:ui-consistency": "python3 scripts/check-ui-consistency-harness.py",
+    "test:all": "node scripts/run-tests.mjs"
   },
   "dependencies": {
     "html2canvas-pro": "^2.4.3",

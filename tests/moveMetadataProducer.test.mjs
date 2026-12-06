@@ -6,7 +6,7 @@ import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const read = p => JSON.parse(readFileSync(path.join(root,p),'utf8'))
@@ -54,7 +54,7 @@ test('pinned IDs drive generated type while all 731 historical non-type fields a
   assert.equal(original['집게덫'].type,'grass')
   assert.equal(generated['성장'].type,'grass')
   assert.equal(generated['집게덫'].type,'steel')
-  const server=await createServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
+  const server=await createSsrServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
   try {
     const [{getMoveMetadata},{getDexGameMoveIdentity},{MOVE_META_BY_NAME}]=await Promise.all([server.ssrLoadModule('/src/domain/champions/moveMetadata.ts'),server.ssrLoadModule('/src/domain/champions/dexGameMoveIndex.ts'),server.ssrLoadModule('/src/adapters/catalog/data.ts')])
     Object.assign(MOVE_META_BY_NAME,generated) // Match the lazy catalog after it becomes ready.

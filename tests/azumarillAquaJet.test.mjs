@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 const owner_0 = readFileSync(new URL('../src/features/damage/QuickSideCard.tsx', import.meta.url), 'utf8')
 const calculator = readFileSync(new URL('../src/features/damage/calculateQuickDamage.ts', import.meta.url), 'utf8')
 const owner_5 = readFileSync(new URL('../src/features/damage/prepareQuickDamageInput.ts', import.meta.url), 'utf8')
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { quickMoveSupported, quickMoveSuggestions, restoreQuickMoves } from '../src/domain/battle/quickDamageState.ts'
 
 const readJson = name => JSON.parse(readFileSync(new URL(`../src/canonical-data/champions/${name}`, import.meta.url), 'utf8'))
@@ -23,7 +23,7 @@ const sourceLearners = [
 ]
 
 async function withResolver(callback) {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { loadFormLearnset } = await server.ssrLoadModule('/src/domain/champions/sharedLearnsets.ts')
     const current = Object.fromEntries(await Promise.all(Object.keys(game.forms).map(async key => [key, (await loadFormLearnset(key)).moves])))

@@ -5,7 +5,7 @@ import { readFileSync, mkdtempSync, writeFileSync, statSync, rmSync } from 'node
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import vm from 'node:vm'
 import ts from 'typescript'
 import { requiredMegaStone } from '../src/domain/champions/itemIdentity.ts'
@@ -101,7 +101,7 @@ test('actual Dex item option producer browses all required stones and searches l
 })
 
 test('live lazy accessor reaches every canonical key and evidenced alias', async () => {
-  const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' })
+  const server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' })
   try {
     const { loadDexDescriptions, resolveItemInfo, itemDescriptionFor } = await server.ssrLoadModule('/src/adapters/catalog/data.ts')
     await loadDexDescriptions()

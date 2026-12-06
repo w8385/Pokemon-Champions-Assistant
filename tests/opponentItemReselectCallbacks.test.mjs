@@ -5,9 +5,9 @@ import vm from 'node:vm'
 import ts from 'typescript'
 import { itemForSpeciesSelection } from '../src/domain/champions/itemIdentity.ts'
 import { championsData } from '../src/domain/champions/effectiveRoster.ts'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
-const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
 const { abilityForSpeciesSelection } = await server.ssrLoadModule('/src/domain/champions/abilityIdentity.ts')
 await server.close()
 

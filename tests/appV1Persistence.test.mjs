@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 let server, io
 const source = name => readFileSync(new URL(name, import.meta.url), 'utf8')
 test.before(async () => {
-  server = await createServer({server:{middlewareMode:true,hmr:false},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]}})
+  server = await createSsrServer({server:{middlewareMode:true,hmr:false},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]}})
   io = await server.ssrLoadModule('/src/adapters/persistence/appV1.ts')
 })
 test.after(async () => { await server?.close() })

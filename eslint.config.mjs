@@ -4,7 +4,7 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 const sourceFiles = ['src/**/*.{ts,tsx}']
-const toolFiles = ['scripts/**/*.mjs', 'tests/*.mjs', 'feedback-relay/*.mjs']
+const toolFiles = ['scripts/**/*.mjs', 'tests/**/*.mjs', 'feedback-relay/*.mjs']
 
 export default [
   { ignores: ['node_modules/**', 'dist/**', 'tests/fixtures/**', 'reports/**'] },
@@ -21,7 +21,7 @@ export default [
     },
   },
   {
-    files: ['tests/*.mjs'],
+    files: ['tests/**/*.mjs'],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
   {

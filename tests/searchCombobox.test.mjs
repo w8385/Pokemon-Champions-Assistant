@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { Window } from 'happy-dom'
 
 let server, Combobox, Field, Slot, createRoot, act
@@ -13,7 +13,7 @@ test.before(async () => {
   Object.assign(globalThis, { window, document: window.document, HTMLElement: window.HTMLElement, IS_REACT_ACT_ENVIRONMENT: true })
   ;({ createRoot } = await import('react-dom/client'))
   ;({ act } = await import('react'))
-  server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
+  server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
   Combobox = (await server.ssrLoadModule('/src/shared/search/SearchCombobox.tsx')).default
   Field = (await server.ssrLoadModule('/src/shared/search/PokemonSearchField.tsx')).default
   Slot = (await server.ssrLoadModule('/src/shared/display/PokemonCardOverview.tsx')).RegisteredMoveSlot

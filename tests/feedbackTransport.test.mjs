@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 let server
 let transport
@@ -26,7 +26,7 @@ function request(overrides = {}) {
 }
 
 test.before(async () => {
-  server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
+  server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
   transport = await server.ssrLoadModule('/src/features/feedback/feedbackTransport.ts')
 })
 

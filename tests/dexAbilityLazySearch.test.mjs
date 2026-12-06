@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import ts from 'typescript'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const source = ts.createSourceFile('App.tsx', readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
 const roster = JSON.parse(readFileSync(new URL('../src/canonical-data/champions/pokemon_champions_verified_data.json', import.meta.url))).rows
@@ -17,7 +17,7 @@ visit(source)
 assert.ok(found.abilitySearchCandidates && found.filterDexAbilityOptions && found.memo)
 
 test('Dex ability search memo refreshes a newly loaded shared Japanese alias on unchanged query', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { abilityIndex, abilityAliases } = await server.ssrLoadModule('/src/domain/champions/abilityIdentity.ts')
     const { abilityDescriptionFor, loadDexDescriptions } = await server.ssrLoadModule('/src/adapters/catalog/data.ts')

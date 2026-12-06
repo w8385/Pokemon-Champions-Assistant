@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 const owner_14 = readFileSync(new URL('../src/adapters/catalog/movePresentation.ts', import.meta.url), 'utf8')
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
@@ -36,7 +36,7 @@ test('sample damage uses the same real species picker; Dex and list filters do n
 })
 
 test('filter mode renders one searchbox with no duplicate listbox', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { default: SearchCombobox } = await server.ssrLoadModule('/src/shared/search/SearchCombobox.tsx')
     const props = { id: 'dex-unified-search', mode: 'filter', value: '전기', options: [{ key: '볼트태클', label: '볼트태클' }], onChange() {}, onSelect() {} }
@@ -48,7 +48,7 @@ test('filter mode renders one searchbox with no duplicate listbox', async () => 
 })
 
 test('all move searches honor legal pool, initials and loaded multilingual labels', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { searchMoves } = await server.ssrLoadModule('/src/shared/search/moveSearch.ts')
     const pool = [{ name: '얼음엄니' }, { name: '볼트태클' }, { name: '불꽃펀치' }]

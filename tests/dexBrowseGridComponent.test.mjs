@@ -2,10 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 test('four real Dex preview cards render once as native detail links with existing preview classes', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { DexBrowseGrid } = await server.ssrLoadModule('/src/features/dex/DexBrowseGrid.tsx')
     const items = [
@@ -23,7 +23,7 @@ test('four real Dex preview cards render once as native detail links with existi
 })
 
 test('browse links preserve native href and compose item tooltip with parent navigation', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { DexBrowseGrid } = await server.ssrLoadModule('/src/features/dex/DexBrowseGrid.tsx')
     const events = []

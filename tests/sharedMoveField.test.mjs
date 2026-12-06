@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
 const card = readFileSync(new URL('../src/shared/display/PokemonCardOverview.tsx', import.meta.url), 'utf8')
@@ -35,7 +35,7 @@ test('one shared field owns the input; all three callers supply tooltip-bound pr
 })
 
 test('ReactDOM renders the same accessible input and metadata for editable and readonly moves', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { RegisteredMoveSlot } = await server.ssrLoadModule('/src/shared/display/PokemonCardOverview.tsx')
     const labels = { slot: '번', category: v => v, power: '위력', accuracy: '명중', pp: 'PP', unknown: '미확인' }
@@ -53,7 +53,7 @@ test('ReactDOM renders the same accessible input and metadata for editable and r
 })
 
 test('shared move input composes focus and blur tooltips with editor handlers', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { RegisteredMoveSlot } = await server.ssrLoadModule('/src/shared/display/PokemonCardOverview.tsx')
     const calls = []

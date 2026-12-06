@@ -6,7 +6,7 @@ import vm from 'node:vm'
 import React, { act } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Window } from 'happy-dom'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { fixedSampleOpponentMoves, replaceSampleOpponentMove, sampleDamageMoveGate, SAMPLE_CONDITIONAL_POWER_MOVES } from '../src/domain/battle/sampleDamageMoves.ts'
 import { CONDITIONAL_MOVE_POWER_RULES } from '../src/domain/battle/movePower.ts'
 
@@ -25,7 +25,7 @@ const backup = record => ({ version: 1, party: [], opponents: [], sampleDamageTa
 const snapshot = value => JSON.parse(JSON.stringify(value))
 
 test('actual hydration + actual selection callback keep positional four slots through export/import', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
   const { resolveEligibleMoveInput, loadFormLearnset } = await server.ssrLoadModule('/src/domain/champions/sharedLearnsets.ts')
   const callback = app.match(/const selectSampleOpponentMove = \(idx: number, slot: number, move: string\) => \{[\s\S]*?\n  \}/)?.[0]
@@ -102,7 +102,7 @@ test('sample conditional connection derives all 36 names from the shared power r
 })
 
 test('mounted actual registered editor renders four inputs and edits a slot', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { RegisteredMoveSlot } = await server.ssrLoadModule('/src/shared/display/PokemonCardOverview.tsx')
     const labels = { slot: '번', category: value => value, power: '위력', accuracy: '명중', pp: 'PP', unknown: '미확인' }

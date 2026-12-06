@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 import {
   CONDITIONAL_MOVE_POWER_RULES,
@@ -19,7 +19,7 @@ import {
 import { resolveAbilityAdjustedMoveMeta, resolveCalculableMoveMeta } from '../src/domain/battle/moveEffects.ts'
 import { knockOffPowerMultiplier, resolveDamageModifiers } from '../src/domain/battle/modifierRules.ts'
 import { quickMoveSupported } from '../src/domain/battle/quickDamageState.ts'
-const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
+const server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
 const {
   quickBlank,
   quickDefaultConditions,

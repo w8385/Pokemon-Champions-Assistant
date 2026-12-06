@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const usage = JSON.parse(readFileSync(new URL('../src/canonical-data/champions/championsUsageTopMoves.json', import.meta.url), 'utf8'))
 const moveIndex = JSON.parse(readFileSync(new URL('../src/canonical-data/champions/dexGameMoveIndex.json', import.meta.url), 'utf8'))
@@ -46,7 +46,7 @@ test('stored usage recommendations use canonical names without conflating First 
 })
 
 test('every ready-form usage recommendation passes the shared gate except the reviewed Archaludon conflict', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { loadFormLearnset, resolveEligibleMoveInput } = await server.ssrLoadModule('/src/domain/champions/sharedLearnsets.ts')
     const rejected = []

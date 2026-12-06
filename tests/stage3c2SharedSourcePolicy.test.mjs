@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import ts from 'typescript'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const files = ['src/App.tsx', 'src/features/single/OpponentsPickView.tsx', 'src/features/single/SingleEntryComparison.tsx']
 const owners = {
@@ -37,7 +37,7 @@ test('single actual definition for nine policies; App and extracted views import
   }
 })
 test('actual exported finite guard and slot normalization preserve original boundaries', async () => {
-  const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
+  const vite = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
   try {
     const { clampNonNegativeInt, clampSpeedStage, MAX_OPPONENTS, SPEED_STAGE_OPTIONS } = await vite.ssrLoadModule('/src/shared/input/opponentInputPolicy.ts')
     for (const [input, max, result] of [

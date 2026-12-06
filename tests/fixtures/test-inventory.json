@@ -1,0 +1,4927 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "id": "tests/abilityIdentityAuthority.test.mjs",
+      "path": "tests/abilityIdentityAuthority.test.mjs",
+      "titles": [
+        {
+          "name": "every roster form recognizes its own slug and localized labels without altering recorded text",
+          "nesting": 0
+        },
+        {
+          "name": "same raw has unavailable, unknown, or explicit-empty state rather than a sole-form fallback",
+          "nesting": 0
+        },
+        {
+          "name": "verified lazy description aliases are recognized only for abilities actually owned by the form",
+          "nesting": 0
+        },
+        {
+          "name": "colliding localized aliases have no global authority and resolve only on a uniquely owning form",
+          "nesting": 0
+        },
+        {
+          "name": "late description load makes Japanese alias resolvable without converting missing metadata into an invalid slug",
+          "nesting": 0
+        },
+        {
+          "name": "App read boundary preserves raw evidence and distinguishes blocked calculations from explicit blank",
+          "nesting": 0
+        },
+        {
+          "name": "shared ability field warns without substituting the sole-form label",
+          "nesting": 0
+        },
+        {
+          "name": "actual Party and Quick hydration retain unknown and explicit blank",
+          "nesting": 0
+        },
+        {
+          "name": "actual Quick entry shows invalid ability and an explicit repair path",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/abilityQaRegressions.test.mjs",
+      "path": "tests/abilityQaRegressions.test.mjs",
+      "titles": [
+        {
+          "name": "party and builder explicitly reselecting the same key retain every manually edited build field",
+          "nesting": 0
+        },
+        {
+          "name": "known historic KO ability labels render in EN/JA without rewriting their saved value",
+          "nesting": 0
+        },
+        {
+          "name": "party and builder use the same verified ability resolver for chips, retaining original storage",
+          "nesting": 0
+        },
+        {
+          "name": "actual row resolver maps only known persisted ability values in each locale",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/additionalCreatorSamples.test.mjs",
+      "path": "tests/additionalCreatorSamples.test.mjs",
+      "titles": [
+        {
+          "name": "new sources preserve presentation taxonomy, slot order and explicit party size",
+          "nesting": 0
+        },
+        {
+          "name": "sparse source builds have field evidence, no synthesized effort or actual stats, and cannot import",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/aegislashForms.test.mjs",
+      "path": "tests/aegislashForms.test.mjs",
+      "titles": [
+        {
+          "name": "Quick attacks project Blade offense and complete bulk without changing canonical identity",
+          "nesting": 0
+        },
+        {
+          "name": "raw Shield actual does not leak into Blade but HP override stays shared",
+          "nesting": 0
+        },
+        {
+          "name": "unknown offensive investment blocks cross-form projection, not known shield hit",
+          "nesting": 0
+        },
+        {
+          "name": "actual party comparison permits known zero effort Shadow Sneak in Blade form",
+          "nesting": 0
+        },
+        {
+          "name": "partial offensive knowledge permits only the consumed move stat",
+          "nesting": 0
+        },
+        {
+          "name": "actual Quick damage changes with both hit forms and reverse direction",
+          "nesting": 0
+        },
+        {
+          "name": "sample battle hit-time form is scoped to each side and preserved on sanitization",
+          "nesting": 0
+        },
+        {
+          "name": "sample damage manual actual overrides stay on their recorded form",
+          "nesting": 0
+        },
+        {
+          "name": "Quick side exposes two explicit hit-time forms without changing species identity",
+          "nesting": 0
+        },
+        {
+          "name": "status, wrong species, or invalid ability never transforms",
+          "nesting": 0
+        },
+        {
+          "name": "Foul Play requires known Aegislash Attack in both hit forms unless an actual of that form is given",
+          "nesting": 0
+        },
+        {
+          "name": "sample result rows show the applied form only when a real damage result exists",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/appV1Persistence.test.mjs",
+      "path": "tests/appV1Persistence.test.mjs",
+      "titles": [
+        {
+          "name": "single main-v1 owner is imported by the real App and party domain is I/O-free",
+          "nesting": 0
+        },
+        {
+          "name": "reader accepts absent, empty and arbitrary object without migration, rejects invalid JSON and non-object roots",
+          "nesting": 0
+        },
+        {
+          "name": "writer preserves exact key/serialization order and catches direct/factory/getter/JSON errors",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/architectureAuthority.test.mjs",
+      "path": "tests/architectureAuthority.test.mjs",
+      "titles": [
+        {
+          "name": "module ownership manifest matches actual source files; root stays at staged entrypoints",
+          "nesting": 0
+        },
+        {
+          "name": "resolved runtime graph keeps domain away from app, adapters, features and React",
+          "nesting": 0
+        },
+        {
+          "name": "large canonical catalogues are lazy, not statically reachable at startup",
+          "nesting": 0
+        },
+        {
+          "name": "canonical JSON byte hashes and parsed namespaces remain unchanged",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/automaticAbilityEffectsBoundary.test.mjs",
+      "path": "tests/automaticAbilityEffectsBoundary.test.mjs",
+      "titles": [
+        {
+          "name": "unverified Mega Starmie Drizzle cannot set automatic rain on either Single direction or Builder baseline",
+          "nesting": 0
+        },
+        {
+          "name": "wrong-form terrain and contextual defender effects do not escape the canonical boundary",
+          "nesting": 0
+        },
+        {
+          "name": "only verified form aliases drive effects, blanks remain neutral, and explicit repair restores effects",
+          "nesting": 0
+        },
+        {
+          "name": "unknown inputs still block Single and Builder damage rather than becoming confirmed neutral",
+          "nesting": 0
+        },
+        {
+          "name": "Builder sample effectiveness consumes the Builder attacker identity, not the unrelated Single attacker",
+          "nesting": 0
+        },
+        {
+          "name": "actual auto field effects clear a previous automatic field without overwriting a manual field",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/azumarillAquaJet.test.mjs",
+      "path": "tests/azumarillAquaJet.test.mjs",
+      "titles": [
+        {
+          "name": "pinned exact missing game forms learn enabled Aqua Jet (move 453)",
+          "nesting": 0
+        },
+        {
+          "name": "all 26 pinned Aqua Jet learner forms have the direct battle move and actual resolver eligibility",
+          "nesting": 0
+        },
+        {
+          "name": "actual battle resolver includes Aqua Jet once for Azumarill, preserving the rest of its pool",
+          "nesting": 0
+        },
+        {
+          "name": "real move picker finds Azumarill Aqua Jet with full name and \uc544\uc82f, but not for unrelated forms",
+          "nesting": 0
+        },
+        {
+          "name": "selected Aqua Jet remains valid and passes the actual physical-damage support gate",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/battleWorkspace.test.mjs",
+      "path": "tests/battleWorkspace.test.mjs",
+      "titles": [
+        {
+          "name": "header renders named visible groups with native direct anchors, including home",
+          "nesting": 0
+        },
+        {
+          "name": "saved-party selector moves inside the single left entry pane without creating records",
+          "nesting": 0
+        },
+        {
+          "name": "party screen keeps its matchup link while single removes the edit detour",
+          "nesting": 0
+        },
+        {
+          "name": "slot focus scrolls the editing input into view instead of centering a tall card",
+          "nesting": 0
+        },
+        {
+          "name": "effective Speed comparison leaves base Speed in the lower stat tile",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/builderSharedHeadingActions.test.mjs",
+      "path": "tests/builderSharedHeadingActions.test.mjs",
+      "titles": [
+        {
+          "name": "Builder calls the real shared heading with its sole existing searchable name",
+          "nesting": 0
+        },
+        {
+          "name": "Builder heading and relocated actions have scoped, narrow-safe surfaces",
+          "nesting": 0
+        },
+        {
+          "name": "the one unchanged save/apply block follows both editors before Speed, excluding library",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/builderSpeciesItemHistory.test.mjs",
+      "path": "tests/builderSpeciesItemHistory.test.mjs",
+      "titles": [
+        {
+          "name": "Builder selected Mega to ordinary clears incompatible stone before saving",
+          "nesting": 0
+        },
+        {
+          "name": "Builder selected Mega to different Mega equips destination stone",
+          "nesting": 0
+        },
+        {
+          "name": "Builder ordinary legal item survives selecting another ordinary species",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/buildFields.test.mjs",
+      "path": "tests/buildFields.test.mjs",
+      "titles": [
+        {
+          "name": "party, quick, sample, own subtab nature and sample target use the input-owning shared editor",
+          "nesting": 0
+        },
+        {
+          "name": "shared fields render original values and three labeled buttons",
+          "nesting": 0
+        },
+        {
+          "name": "blank held item renders no broken image while a selected item keeps its sprite",
+          "nesting": 0
+        },
+        {
+          "name": "shared popover keyboard navigation focuses options and ignores composition",
+          "nesting": 0
+        },
+        {
+          "name": "shared popover closes on outside pointer without relying on blur",
+          "nesting": 0
+        },
+        {
+          "name": "ability option focus composes highlight and tooltip callbacks",
+          "nesting": 0
+        },
+        {
+          "name": "escape restores focus without a background-tab animation frame",
+          "nesting": 0
+        },
+        {
+          "name": "recorded unknown item takes display precedence over required mega item",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/catalogOwnership.test.mjs",
+      "path": "tests/catalogOwnership.test.mjs",
+      "titles": [
+        {
+          "name": "resolved imports have single owners and remove the roster-formatters runtime cycle",
+          "nesting": 0
+        },
+        {
+          "name": "structural contract rejects old type owner, duplicate owner, and the old runtime edge",
+          "nesting": 0
+        },
+        {
+          "name": "all 18 type labels and form row output remain identical to source JSON",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/championsOnlyItems.test.mjs",
+      "path": "tests/championsOnlyItems.test.mjs",
+      "titles": [
+        {
+          "name": "pinned namespace and explicit approval produce exact 81/81 without promoting source-only berries",
+          "nesting": 0
+        },
+        {
+          "name": "offline approval check is byte/mtime invariant; historical 82-item report is retained",
+          "nesting": 0
+        },
+        {
+          "name": "opponent item input rejects newly typed unknown without mutating restored raw",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/compactLayoutRegression.test.mjs",
+      "path": "tests/compactLayoutRegression.test.mjs",
+      "titles": [
+        {
+          "name": "party cards use their parent gap instead of stacking child margins",
+          "nesting": 0
+        },
+        {
+          "name": "mobile build fields give the item a full row",
+          "nesting": 0
+        },
+        {
+          "name": "mobile matchup stacks the party and opponent panes at full width",
+          "nesting": 0
+        },
+        {
+          "name": "the sample builder keeps the shared two-column stat density on narrow screens",
+          "nesting": 0
+        },
+        {
+          "name": "the shared stat editor owns one tile and slider geometry in every screen",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/comparisonCoreBlockers.test.mjs",
+      "path": "tests/comparisonCoreBlockers.test.mjs",
+      "titles": [
+        {
+          "name": "target identity distinguishes species/form and slot, not seed build edits; A\u2192B\u2192A resets again",
+          "nesting": 0
+        },
+        {
+          "name": "either target change resets both temporary sides without discarding opposite dirty build or seed knownness",
+          "nesting": 0
+        },
+        {
+          "name": "dirty nature follows edited build while pair assumptions clear",
+          "nesting": 0
+        },
+        {
+          "name": "saved seed build updates keep pair target and opposite draft; changed target resets both",
+          "nesting": 0
+        },
+        {
+          "name": "paired editor consumes target reconciliation and failed-write status",
+          "nesting": 0
+        },
+        {
+          "name": "draft quota/security failures return false, do not throw, and preserve live build",
+          "nesting": 0
+        },
+        {
+          "name": "successful empty removal and forget report success without touching another draft",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/comparisonDraftState.test.mjs",
+      "path": "tests/comparisonDraftState.test.mjs",
+      "titles": [
+        {
+          "name": "comparison draft restores only dirty build fields for compatible slot and seed",
+          "nesting": 0
+        },
+        {
+          "name": "invalid payload rejected, sibling slot preserved, explicit empty ability retained",
+          "nesting": 0
+        },
+        {
+          "name": "species-only replacement restores its blank ability and moves without leaking prior species",
+          "nesting": 0
+        },
+        {
+          "name": "invalid new effort and nature writes reject without replacing a readable draft or sibling",
+          "nesting": 0
+        },
+        {
+          "name": "merged seed budget and all six explicit species replacement values are validated",
+          "nesting": 0
+        },
+        {
+          "name": "serialization and storage failures return false without throwing or removing prior draft",
+          "nesting": 0
+        },
+        {
+          "name": "sparse payload rejects unclaimed effort objects rather than treating them as dirty fields",
+          "nesting": 0
+        },
+        {
+          "name": "shared Speed precedes cards, with per-move damage below stats and one opponent search near slot",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/consistentSorting.test.mjs",
+      "path": "tests/consistentSorting.test.mjs",
+      "titles": [
+        {
+          "name": "entire effective roster is shown in \uac00\ub098\ub2e4 order without changing authoritative IDs",
+          "nesting": 0
+        },
+        {
+          "name": "blank species catalog and equally ranked hits use Korean names, without mutating source or ranking speed",
+          "nesting": 0
+        },
+        {
+          "name": "blank move selections and relevance ties are \uac00\ub098\ub2e4; exact and initials outrank tie order",
+          "nesting": 0
+        },
+        {
+          "name": "per-form Dex move rows render alphabetically while preserving source pool identity and count",
+          "nesting": 0
+        },
+        {
+          "name": "item and ability option defaults sort visible labels without changing search score or sources",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/creatorCardAbility.test.mjs",
+      "path": "tests/creatorCardAbility.test.mjs",
+      "titles": [
+        {
+          "name": "unknown Mega ability stays unknown despite its sole canonical option",
+          "nesting": 0
+        },
+        {
+          "name": "source-confirmed Mega ability maps only when matching canonical option or a source-backed pre-Mega ability",
+          "nesting": 0
+        },
+        {
+          "name": "explicit source mismatch is not silently overwritten; toggled pre-Mega ability remains sourced",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/creatorCardFormsAndMoves.test.mjs",
+      "path": "tests/creatorCardFormsAndMoves.test.mjs",
+      "titles": [
+        {
+          "name": "every transcribed Korean creator move resolves to canonical type, category, power and accuracy",
+          "nesting": 0
+        },
+        {
+          "name": "creator and party render the SAME registered move component and read-only creator cards show metadata",
+          "nesting": 0
+        },
+        {
+          "name": "source-recorded stats are displayed only on the matching form, with other form calculated from its base row",
+          "nesting": 0
+        },
+        {
+          "name": "pre-mega abilities use source choices or matching recorded ability, never the mega-only ability",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/creatorCardRecordedStats.test.mjs",
+      "path": "tests/creatorCardRecordedStats.test.mjs",
+      "titles": [
+        {
+          "name": "complete source cards retain recorded stats alongside the confirmed build and known-effort metadata",
+          "nesting": 0
+        },
+        {
+          "name": "a complete or fully evidenced partial build computes another form; sparse source unknowns remain null",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/creatorConfirmedEfforts.test.mjs",
+      "path": "tests/creatorConfirmedEfforts.test.mjs",
+      "titles": [
+        {
+          "name": "all six explicit effort values enable other-form calculation without a post-Mega ability or import build",
+          "nesting": 0
+        },
+        {
+          "name": "incomplete, inferred, or invalid investments never gain a calculated alternate-form stat",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/creatorLibraryIntegration.test.mjs",
+      "path": "tests/creatorLibraryIntegration.test.mjs",
+      "titles": [
+        {
+          "name": "library has navigable sample tab and route without replacing builder",
+          "nesting": 0
+        },
+        {
+          "name": "link entry is explicitly partial and import is gated",
+          "nesting": 0
+        },
+        {
+          "name": "ranker legacy links normalize but no ranker menu remains",
+          "nesting": 0
+        },
+        {
+          "name": "sample cards show verified partial fields and separate source-only leads",
+          "nesting": 0
+        },
+        {
+          "name": "creator cards prefer recorded actual stats while retaining effort and moves independently of roster support",
+          "nesting": 0
+        },
+        {
+          "name": "library separates compact source rows from full detail cards and provenance",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/creatorPartyImport.test.mjs",
+      "path": "tests/creatorPartyImport.test.mjs",
+      "titles": [
+        {
+          "name": "prepares six independent source builds and their four moves without changing the source",
+          "nesting": 0
+        },
+        {
+          "name": "rejects partial, duplicate, unsupported and invalid builds atomically",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/creatorPartyImportRoute.test.mjs",
+      "path": "tests/creatorPartyImportRoute.test.mjs",
+      "titles": [
+        {
+          "name": "creator whole-party import saves a preset then routes to the actual party manager without applying it",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/creatorPartyPlacement.test.mjs",
+      "path": "tests/creatorPartyPlacement.test.mjs",
+      "titles": [
+        {
+          "name": "all 13 source-level claims preserve original 78 member identities and provenance",
+          "nesting": 0
+        },
+        {
+          "name": "world rank and S-6 conflict never become a final-season claim",
+          "nesting": 0
+        },
+        {
+          "name": "conflicting member rank/format/evidence fails closed instead of promoting first member",
+          "nesting": 0
+        },
+        {
+          "name": "party strip and both list/detail badges use the same source projection",
+          "nesting": 0
+        },
+        {
+          "name": "13 source badges render equally for list and direct detail; six stable slots tolerate a missing sprite and long title",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/creatorSampleLibrary.test.mjs",
+      "path": "tests/creatorSampleLibrary.test.mjs",
+      "titles": [
+        {
+          "name": "catalog keeps the three original uploads and all six blog party members",
+          "nesting": 0
+        },
+        {
+          "name": "document taxonomy groups the original six under one party and all are importable",
+          "nesting": 0
+        },
+        {
+          "name": "content-kind filter matches member search yet retains all members in one party document",
+          "nesting": 0
+        },
+        {
+          "name": "\ub208\ud30c\ud2f0 image-backed Pinsir details cite each field without inferring battle format",
+          "nesting": 0
+        },
+        {
+          "name": "\ubaa8\ub178 six members have source-backed fields, pre-Mega stat forms and distinct supported import keys",
+          "nesting": 0
+        },
+        {
+          "name": "source stat arrows establish nature and recorded actual stats without substituting Mega Scizor stats",
+          "nesting": 0
+        },
+        {
+          "name": "Mono HAS Mega Gyarados is one individual source, not an importable rental party",
+          "nesting": 0
+        },
+        {
+          "name": "Mono six recorded slots remain individually findable, with only Gyarados featured in the presentation",
+          "nesting": 0
+        },
+        {
+          "name": "individual index contains every recorded member once regardless of source presentation",
+          "nesting": 0
+        },
+        {
+          "name": "related Mono rental six can prepare a separate party without changing catalog taxonomy or entries",
+          "nesting": 0
+        },
+        {
+          "name": "original Chemie video has six detailed partial cards with unknown nature and effort, never importable",
+          "nesting": 0
+        },
+        {
+          "name": "only the six-member blog prepares a Mono party, not the individual Mono video",
+          "nesting": 0
+        },
+        {
+          "name": "ranker menu requires independently recorded rank evidence",
+          "nesting": 0
+        },
+        {
+          "name": "filters by region, format, Pok\u00e9mon and free text",
+          "nesting": 0
+        },
+        {
+          "name": "only complete, source-verified, valid Champions builds import",
+          "nesting": 0
+        },
+        {
+          "name": "submitted links are partial local drafts, require web URLs, and survive safe parsing",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/cupertinoPhaseA.test.mjs",
+      "path": "tests/cupertinoPhaseA.test.mjs",
+      "titles": [
+        {
+          "name": "all seven real destinations have typed decorative icons and native hrefs in both mounted call sites",
+          "nesting": 0
+        },
+        {
+          "name": "PageHeading mounts a real icon beside its short visible title and keeps action owner",
+          "nesting": 0
+        },
+        {
+          "name": "home and header actually consume the shared destination renderer without changing ownership or unknown data",
+          "nesting": 0
+        },
+        {
+          "name": "dark common tokens and final scoped control states leave semantic palettes intact",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/cupertinoPhaseAMounted.test.mjs",
+      "path": "tests/cupertinoPhaseAMounted.test.mjs",
+      "titles": [
+        {
+          "name": "mounted home and header share seven native destinations, visible labels and decorative icons",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/cupertinoPhaseB1Mounted.test.mjs",
+      "path": "tests/cupertinoPhaseB1Mounted.test.mjs",
+      "titles": [
+        {
+          "name": "shared geometric icons stay decorative and the input-owning search retains callbacks, ref and keyboard",
+          "nesting": 0
+        },
+        {
+          "name": "shared build popover preserves raw unknown and only explicit repair or clear commits",
+          "nesting": 0
+        },
+        {
+          "name": "effort dialog retains six gauges, 66/32 budget, checkpoints, nature and focus return",
+          "nesting": 0
+        },
+        {
+          "name": "purpose segments decorate existing native controls without replacing handlers or URLs",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/cupertinoPhaseB2Mounted.test.mjs",
+      "path": "tests/cupertinoPhaseB2Mounted.test.mjs",
+      "titles": [
+        {
+          "name": "real mounted damage meter uses a common 0\u2013100 HP axis, exact numbers and truthful a11y",
+          "nesting": 0
+        },
+        {
+          "name": "invalid and unsupported values cannot draw numeric bars",
+          "nesting": 0
+        },
+        {
+          "name": "all eight destinations retain concrete source consumers, not just heading icons",
+          "nesting": 0
+        },
+        {
+          "name": "actual Quick and sample bilateral consumers share the visual without replacing action handlers",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/cupertinoSafety.test.mjs",
+      "path": "tests/cupertinoSafety.test.mjs",
+      "titles": [
+        {
+          "name": "a direct Dex detail omits the rejected global snapshot banner without changing source metadata",
+          "nesting": 0
+        },
+        {
+          "name": "Home project information keeps project contacts without the retired feedback form",
+          "nesting": 0
+        },
+        {
+          "name": "global reset cancellation preserves all raw storage and keeps the settings menu open",
+          "nesting": 0
+        },
+        {
+          "name": "confirmed global reset clears the stated records but preserves standalone calculator data",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/damageCallerGrounding.test.mjs",
+      "path": "tests/damageCallerGrounding.test.mjs",
+      "titles": [
+        {
+          "name": "each real resolver call carries attacker identity; only Double passes Doubles format",
+          "nesting": 0
+        },
+        {
+          "name": "airborne, Levitate and Air Balloon do not receive attacker terrain power",
+          "nesting": 0
+        },
+        {
+          "name": "Gravity and Iron Ball ground otherwise airborne damage participants",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/damageCoreOwnership.test.mjs",
+      "path": "tests/damageCoreOwnership.test.mjs",
+      "titles": [
+        {
+          "name": "real damage core owns identical frozen function bodies; App calls its actual exports",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/damageExceptions.test.mjs",
+      "path": "tests/damageExceptions.test.mjs",
+      "titles": [
+        {
+          "name": "Knock Off ordinary item vs required stone preserves full rolls",
+          "nesting": 0
+        },
+        {
+          "name": "\ud2b8\ub9ad\ud50c\ub77c\uc6cc guaranteed critical shares one authority through screens, stages, armor",
+          "nesting": 0
+        },
+        {
+          "name": "\uc5bc\uc74c\uc228\uacb0 guaranteed critical shares one authority through screens, stages, armor",
+          "nesting": 0
+        },
+        {
+          "name": "\uc5c5\uc5b4\ud6c4\ub9ac\uae30 guaranteed critical shares one authority through screens, stages, armor",
+          "nesting": 0
+        },
+        {
+          "name": "\uae68\ud2b8\ub9ac\ub2e4 bypasses all screens this hit, retains other reductions",
+          "nesting": 0
+        },
+        {
+          "name": "\uc0ac\uc774\ucf54\ud33d bypasses all screens this hit, retains other reductions",
+          "nesting": 0
+        },
+        {
+          "name": "manual and Merciless critical obey armor; Sniper applies only to effective critical",
+          "nesting": 0
+        },
+        {
+          "name": "ordinary physical and special moves still take matching screen reduction; Infiltrator only bypasses",
+          "nesting": 0
+        },
+        {
+          "name": "Double caller uses resolved effectiveness including defensive ability immunity",
+          "nesting": 0
+        },
+        {
+          "name": "actual Double callback passes ability immunity into all sixteen rolls",
+          "nesting": 0
+        },
+        {
+          "name": "all actual resolver call sites propagate post-transformation metadata",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/damageReferenceParity.test.mjs",
+      "path": "tests/damageReferenceParity.test.mjs",
+      "titles": [
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: neutral",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: expert-belt",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: dry-skin-fire",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: grassy-terrain",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: double-water-absorb",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: double-flash-fire",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: double-earth-eater",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: manual-crit",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: reflect",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: burn",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: no-stab",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: sun",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: rain",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: double-reflect",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: mold-breaker-shell-armor-crit",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: mold-breaker-water-absorb",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: mold-breaker-levitate",
+          "nesting": 0
+        },
+        {
+          "name": "pinned full calculateChampions 16-roll fixture: guts-burn",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/darkPalette.test.mjs",
+      "path": "tests/darkPalette.test.mjs",
+      "titles": [
+        {
+          "name": "entry picker uses a dark surface token and selected control keeps an outline",
+          "nesting": 0
+        },
+        {
+          "name": "library detail back and provenance links have readable normal and visited states",
+          "nesting": 0
+        },
+        {
+          "name": "speed-line informative secondary text and badges meet normal-text contrast",
+          "nesting": 0
+        },
+        {
+          "name": "empty input and textarea placeholders including sample override are readable",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/dexAbilityLazySearch.test.mjs",
+      "path": "tests/dexAbilityLazySearch.test.mjs",
+      "titles": [
+        {
+          "name": "Dex ability search memo refreshes a newly loaded shared Japanese alias on unchanged query",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/dexBrowseGridComponent.test.mjs",
+      "path": "tests/dexBrowseGridComponent.test.mjs",
+      "titles": [
+        {
+          "name": "four real Dex preview cards render once as native detail links with existing preview classes",
+          "nesting": 0
+        },
+        {
+          "name": "browse links preserve native href and compose item tooltip with parent navigation",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/dexCrossLinks.test.mjs",
+      "path": "tests/dexCrossLinks.test.mjs",
+      "titles": [
+        {
+          "name": "openDexMoveDetail commits category, target query and canonical selection together",
+          "nesting": 0
+        },
+        {
+          "name": "openDexPokemonDetail commits category, target query and canonical selection together",
+          "nesting": 0
+        },
+        {
+          "name": "openDexAbilityDetail commits category, target query and canonical selection together",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/dexDetailHistory.test.mjs",
+      "path": "tests/dexDetailHistory.test.mjs",
+      "titles": [
+        {
+          "name": "Dex detail chips preserve atomic category/query/selection and Back/Forward, without a keystroke entry",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/dexFinalReviewCorrections.test.mjs",
+      "path": "tests/dexFinalReviewCorrections.test.mjs",
+      "titles": [
+        {
+          "name": "actual pool link opens move category on a fresh native tab with destination query",
+          "nesting": 0
+        },
+        {
+          "name": "ID 747 resolves synchronously on a fresh direct URL but unknown identity remains missing",
+          "nesting": 0
+        },
+        {
+          "name": "all 510 pinned source move types agree in lazy pool and small fresh-route index",
+          "nesting": 0
+        },
+        {
+          "name": "rendered game pool badges and type filters use source type over legacy metadata",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/dexGameLearnsetAppIntegration.test.mjs",
+      "path": "tests/dexGameLearnsetAppIntegration.test.mjs",
+      "titles": [
+        {
+          "name": "the actual App Dex effect loads the dated game learnset rather than historical seed",
+          "nesting": 0
+        },
+        {
+          "name": "the actual App Dex effect does not turn an ambiguous form into a historical ready pool",
+          "nesting": 0
+        },
+        {
+          "name": "explicit failed-module retry reloads the same route rather than reusing a rejected import",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/dexGameLearnsets.test.mjs",
+      "path": "tests/dexGameLearnsets.test.mjs",
+      "titles": [
+        {
+          "name": "pinned source and exhaustive mapped roster preserve exact form identity",
+          "nesting": 0
+        },
+        {
+          "name": "loader projects all moves including status and four source spelling discrepancies without guessed aliases",
+          "nesting": 0
+        },
+        {
+          "name": "ambiguous or unknown forms never inherit base moves or masquerade as ready empty",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/dexInfiniteScroll.test.mjs",
+      "path": "tests/dexInfiniteScroll.test.mjs",
+      "titles": [
+        {
+          "name": "all four actual Dex option projections keep every canonical source match",
+          "nesting": 0
+        },
+        {
+          "name": "unified queried results retain every kind past previous per-kind and global caps",
+          "nesting": 0
+        },
+        {
+          "name": "scope pagination resets only when category or committed normalized query changes",
+          "nesting": 0
+        },
+        {
+          "name": "deep-detail return waits for the exact list scope, settled query and loaded cards",
+          "nesting": 0
+        },
+        {
+          "name": "route restoration defers Dex scroll to a cancellable effect after render, not popstate frames",
+          "nesting": 0
+        },
+        {
+          "name": "actual grid displays count, manual fallback and honest completion without replacing preview links",
+          "nesting": 0
+        },
+        {
+          "name": "list stores visible batch beside native history scroll and route keeps original URL keys",
+          "nesting": 0
+        },
+        {
+          "name": "sentinel consumes one intersection per page, disconnects and has no-observer fallback",
+          "nesting": 0
+        },
+        {
+          "name": "page transition from a new category can advance before its scope effect, without duplicate callbacks",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/dexItemDetailSelection.test.mjs",
+      "path": "tests/dexItemDetailSelection.test.mjs",
+      "titles": [
+        {
+          "name": "Japanese item card opens detail with pinned primary text",
+          "nesting": 0
+        },
+        {
+          "name": "documented KO and EN item aliases resolve without changing the source selection",
+          "nesting": 0
+        },
+        {
+          "name": "a description-backed entry and a roster-only item outside search results remain selectable",
+          "nesting": 0
+        },
+        {
+          "name": "unknown token and mismatched category show recovery instead of selecting another item",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/dexMoveBrowseSource.test.mjs",
+      "path": "tests/dexMoveBrowseSource.test.mjs",
+      "titles": [
+        {
+          "name": "shared Dex blank and queried options prefer source type without changing legacy metadata",
+          "nesting": 0
+        },
+        {
+          "name": "ID 747 is in actual blank and unified search results with reviewed status metadata",
+          "nesting": 0
+        },
+        {
+          "name": "historical legacy-only Dex move stays searchable",
+          "nesting": 0
+        },
+        {
+          "name": "actual Dex card projection labels missing category as unconfirmed rather than none",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/dexMovePoolSectionComponent.test.mjs",
+      "path": "tests/dexMovePoolSectionComponent.test.mjs",
+      "titles": [
+        {
+          "name": "ready form pool renders every canonical move with distinct total/display counts and unverified warning",
+          "nesting": 0
+        },
+        {
+          "name": "pool loading, missing, error and genuine ready-empty remain distinct without fabricated zero counts",
+          "nesting": 0
+        },
+        {
+          "name": "pool and browse styles provide unbounded multi-column cards and table-local mobile scrolling",
+          "nesting": 0
+        },
+        {
+          "name": "pinned game provenance distinguishes historical snapshot and ambiguous form from seed warning",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/dexReverseGameLearners.test.mjs",
+      "path": "tests/dexReverseGameLearners.test.mjs",
+      "titles": [
+        {
+          "name": "ID 747 returns exactly four forms from the dated snapshot",
+          "nesting": 0
+        },
+        {
+          "name": "every one of 510 canonical moves reverses the exact 339 form pools, including forms and sparse moves",
+          "nesting": 0
+        },
+        {
+          "name": "unknown name is missing, not an asserted zero-learner ready pool",
+          "nesting": 0
+        },
+        {
+          "name": "actual Dex detail effect calls canonical reverse loader and renders only its keyed result",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/dexRouteIntegration.test.mjs",
+      "path": "tests/dexRouteIntegration.test.mjs",
+      "titles": [
+        {
+          "name": "unselected Dex renders the actual one grid instead of old duplicate result buttons",
+          "nesting": 0
+        },
+        {
+          "name": "selected Dex renders original four detail panels with back and full form-aware pool",
+          "nesting": 0
+        },
+        {
+          "name": "explicit selection resolves independently of current search results and no automatic first selection",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/dexSelectedScope.test.mjs",
+      "path": "tests/dexSelectedScope.test.mjs",
+      "titles": [
+        {
+          "name": "Dex selected detail is scoped to the active category, including fallback IDs",
+          "nesting": 0
+        },
+        {
+          "name": "blank-query and unified results share one projected card grid without duplicate rendering",
+          "nesting": 0
+        },
+        {
+          "name": "pending unified-query input cannot commit an old Enter result; explicit detail remains stable",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/quickDamageState.test.mjs",
+      "path": "tests/domain/battle/quickDamageState.test.mjs",
+      "titles": [
+        {
+          "name": "restored null, arrays and primitives are empty records",
+          "nesting": 0
+        },
+        {
+          "name": "restored Quick items retain incompatible, explicit blank and unknown originals",
+          "nesting": 0
+        },
+        {
+          "name": "registered contextual, variable-hit and target-weight moves remain selectable without admitting unknown variable power",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/doubleAbilitySpeedAuthority.test.mjs",
+      "path": "tests/doubleAbilitySpeedAuthority.test.mjs",
+      "titles": [
+        {
+          "name": "actual Double speed callback rejects unknown and another form ability before computing or ordering numbers",
+          "nesting": 0
+        },
+        {
+          "name": "actual Double speed callback accepts explicit blank and a known localized form ability",
+          "nesting": 0
+        },
+        {
+          "name": "Double speed memo refreshes when lazy ability aliases become available",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/doubleActionOrderCertainty.test.mjs",
+      "path": "tests/doubleActionOrderCertainty.test.mjs",
+      "titles": [
+        {
+          "name": "occupied unknown Speed removes every overall rank and does not present a guessed partial order",
+          "nesting": 0
+        },
+        {
+          "name": "known participating Speeds retain ordered ranks despite unselected board positions",
+          "nesting": 0
+        },
+        {
+          "name": "repairing an unknown Speed restores normal and Trick Room ranks",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/doubleDamageLazyAlias.test.mjs",
+      "path": "tests/doubleDamageLazyAlias.test.mjs",
+      "titles": [
+        {
+          "name": "lazy alias refreshes actual memoized Double damage callback and individual/action/combined consumers without changing raw build",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/doubleFriendGuardIdentity.test.mjs",
+      "path": "tests/doubleFriendGuardIdentity.test.mjs",
+      "titles": [
+        {
+          "name": "actual opponent selector stores canonical Friend Guard and Double control uses form authority",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/effortMagicPath.test.mjs",
+      "path": "tests/effortMagicPath.test.mjs",
+      "titles": [
+        {
+          "name": "named boosted stat uses actual eleven-multiples, not fixed checkpoints",
+          "nesting": 0
+        },
+        {
+          "name": "zero achievement, exhausted budget and first reachable target",
+          "nesting": 0
+        },
+        {
+          "name": "canonical magic scale keeps every 0\u201332 position and reachability together",
+          "nesting": 0
+        },
+        {
+          "name": "Quick may identify a named-nature magic target only with complete nature and no actual override",
+          "nesting": 0
+        },
+        {
+          "name": "Quick compact editor supplies magic projection, while double bulk uses only active boosted rows",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/explicitAbilityDefault.test.mjs",
+      "path": "tests/explicitAbilityDefault.test.mjs",
+      "titles": [
+        {
+          "name": "every explicit new form defaults only its sole ability through both authority and actual App wrapper",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/feedbackContext.test.mjs",
+      "path": "tests/feedbackContext.test.mjs",
+      "titles": [
+        {
+          "name": "every application view maps to a canonical feedback screen without user state",
+          "nesting": 0
+        },
+        {
+          "name": "legacy doubles speed state is normalized to its supported damage view",
+          "nesting": 0
+        },
+        {
+          "name": "context has an exact privacy-minimal schema and drops arbitrary private markers",
+          "nesting": 0
+        },
+        {
+          "name": "viewport and build tokens are bounded and normalized",
+          "nesting": 0
+        },
+        {
+          "name": "screen labels are localized from canonical state only",
+          "nesting": 0
+        },
+        {
+          "name": "context module never reads URL, storage, DOM copy, or browser identity",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/feedbackRelay.test.mjs",
+      "path": "tests/feedbackRelay.test.mjs",
+      "titles": [
+        {
+          "name": "tracked Worker route owns only the feedback API path and contains no webhook secret",
+          "nesting": 0
+        },
+        {
+          "name": "valid feedback is relayed once with mentions disabled and privacy-minimal context",
+          "nesting": 0
+        },
+        {
+          "name": "validated screenshot is forwarded to Discord as a fixed-name multipart attachment",
+          "nesting": 0
+        },
+        {
+          "name": "mixed-case multipart boundary is preserved while parsing",
+          "nesting": 0
+        },
+        {
+          "name": "duplicate screenshot submission is forwarded to Discord only once",
+          "nesting": 0
+        },
+        {
+          "name": "multipart screenshot rejects unsafe types, bytes, dimensions, size and extra fields",
+          "nesting": 0
+        },
+        {
+          "name": "mime",
+          "nesting": 1
+        },
+        {
+          "name": "signature",
+          "nesting": 1
+        },
+        {
+          "name": "dimensions",
+          "nesting": 1
+        },
+        {
+          "name": "size",
+          "nesting": 1
+        },
+        {
+          "name": "extra field",
+          "nesting": 1
+        },
+        {
+          "name": "missing IDAT",
+          "nesting": 1
+        },
+        {
+          "name": "missing IEND",
+          "nesting": 1
+        },
+        {
+          "name": "trailing bytes",
+          "nesting": 1
+        },
+        {
+          "name": "bad CRC",
+          "nesting": 1
+        },
+        {
+          "name": "truncated chunk",
+          "nesting": 1
+        },
+        {
+          "name": "origin, content type, body size, category and canonical screens are strictly checked",
+          "nesting": 0
+        },
+        {
+          "name": "oversized multipart body is cancelled before it is fully consumed",
+          "nesting": 0
+        },
+        {
+          "name": "honeypot is a quiet success and OPTIONS exposes only the approved CORS contract",
+          "nesting": 0
+        },
+        {
+          "name": "multipart honeypot is a quiet success without Discord delivery",
+          "nesting": 0
+        },
+        {
+          "name": "per-isolate IP throttle returns a retry hint and Discord failures stay generic",
+          "nesting": 0
+        },
+        {
+          "name": "Cloudflare rate-limit binding blocks before parsing or Discord delivery",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/feedbackTransport.test.mjs",
+      "path": "tests/feedbackTransport.test.mjs",
+      "titles": [
+        {
+          "name": "successful relay uses privacy-preserving fetch options and an explicit payload",
+          "nesting": 0
+        },
+        {
+          "name": "screenshot submission uses multipart without overriding its boundary",
+          "nesting": 0
+        },
+        {
+          "name": "HTTP failures map to stable user-facing result codes without reading server bodies",
+          "nesting": 0
+        },
+        {
+          "name": "400",
+          "nesting": 1
+        },
+        {
+          "name": "422",
+          "nesting": 1
+        },
+        {
+          "name": "413",
+          "nesting": 1
+        },
+        {
+          "name": "429",
+          "nesting": 1
+        },
+        {
+          "name": "500",
+          "nesting": 1
+        },
+        {
+          "name": "504",
+          "nesting": 1
+        },
+        {
+          "name": "only the Worker 202 JSON success contract is accepted",
+          "nesting": 0
+        },
+        {
+          "name": "HTML 200",
+          "nesting": 1
+        },
+        {
+          "name": "JSON 200",
+          "nesting": 1
+        },
+        {
+          "name": "empty 204",
+          "nesting": 1
+        },
+        {
+          "name": "malformed 202",
+          "nesting": 1
+        },
+        {
+          "name": "negative 202",
+          "nesting": 1
+        },
+        {
+          "name": "timeout aborts the relay request and remains retryable",
+          "nesting": 0
+        },
+        {
+          "name": "invalid client input is rejected before fetch and Unicode length counts code points",
+          "nesting": 0
+        },
+        {
+          "name": "request construction and recovery text retain only safe context",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/feedbackWidgetContract.test.mjs",
+      "path": "tests/feedbackWidgetContract.test.mjs",
+      "titles": [
+        {
+          "name": "App mounts exactly one global widget after the main workspace",
+          "nesting": 0
+        },
+        {
+          "name": "closed launcher is localized and exposes dialog semantics without rendering a hidden dialog",
+          "nesting": 0
+        },
+        {
+          "name": "dialog contract covers focus, escape, scroll lock, status and retry-safe draft UX",
+          "nesting": 0
+        },
+        {
+          "name": "ordinary submissions stay inside the site and always target the relay",
+          "nesting": 0
+        },
+        {
+          "name": "privacy disclosure is localized and feedback code does not inspect sensitive browser state",
+          "nesting": 0
+        },
+        {
+          "name": "screen capture is lazy, bounded, previewable and removable before multipart submission",
+          "nesting": 0
+        },
+        {
+          "name": "overlay styles preserve layout, safe areas, mobile sheet density and layer order",
+          "nesting": 0
+        },
+        {
+          "name": "explicit screenshot removal survives closing and reopening an otherwise empty draft",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/finalInfoQaCorrections.test.mjs",
+      "path": "tests/finalInfoQaCorrections.test.mjs",
+      "titles": [
+        {
+          "name": "filtered library context survives real URL roundtrip and direct-detail list-return href",
+          "nesting": 0
+        },
+        {
+          "name": "Dex emitted cross-category detail href carries destination query for direct reload",
+          "nesting": 0
+        },
+        {
+          "name": "Japanese home party eyebrow uses the actual translated label",
+          "nesting": 0
+        },
+        {
+          "name": "Dex detail cross-category chips emit native hrefs for fresh-tab navigation",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/generatorSafety.test.mjs",
+      "path": "tests/generatorSafety.test.mjs",
+      "titles": [
+        {
+          "name": "usage generator failure preserves the previous artifact",
+          "nesting": 0
+        },
+        {
+          "name": "move-whitelist upstream failure preserves all four previous artifacts",
+          "nesting": 0
+        },
+        {
+          "name": "sprite hash download failure cannot replace a nonempty index",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/headerNavigationDismiss.test.mjs",
+      "path": "tests/headerNavigationDismiss.test.mjs",
+      "titles": [
+        {
+          "name": "all header destinations are direct native anchors without opening a group or toggle",
+          "nesting": 0
+        },
+        {
+          "name": "library destination has explicit English and Japanese translations",
+          "nesting": 0
+        },
+        {
+          "name": "header keeps an accessible name and working utilities without a duplicated visible page title or description",
+          "nesting": 0
+        },
+        {
+          "name": "home preserves provenance and project links in an ordinary visible section",
+          "nesting": 0
+        },
+        {
+          "name": "project information has no closed-disclosure hiding rules",
+          "nesting": 0
+        },
+        {
+          "name": "project disclosure label is localized like the existing project links",
+          "nesting": 0
+        },
+        {
+          "name": "single matchup does not announce a removed selection-estimate flow",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/itemDescriptionProducer.test.mjs",
+      "path": "tests/itemDescriptionProducer.test.mjs",
+      "titles": [
+        {
+          "name": "pinned producer checks offline and 162 identities preserve 43 historical entries",
+          "nesting": 0
+        },
+        {
+          "name": "generator is byte-stable; check does not write and rejects stale/mutated inputs",
+          "nesting": 0
+        },
+        {
+          "name": "actual Dex item option producer browses all required stones and searches localized aliases",
+          "nesting": 0
+        },
+        {
+          "name": "live lazy accessor reaches every canonical key and evidenced alias",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/itemIdentityAuthority.test.mjs",
+      "path": "tests/itemIdentityAuthority.test.mjs",
+      "titles": [
+        {
+          "name": "original held item is classified before Mega stone normalization",
+          "nesting": 0
+        },
+        {
+          "name": "all ordinary options stay valid independently of missing description metadata",
+          "nesting": 0
+        },
+        {
+          "name": "Mega X/Y/Z and Starmie exact forms resolve their own stones",
+          "nesting": 0
+        },
+        {
+          "name": "Quick restoration keeps incompatible and unknown raw; explicit selection repairs",
+          "nesting": 0
+        },
+        {
+          "name": "source-evidenced Japanese Mega Stones remain valid without rewriting raw spelling",
+          "nesting": 0
+        },
+        {
+          "name": "every live App damage caller blocks bad raw before modifiers or calcDamage",
+          "nesting": 0
+        },
+        {
+          "name": "single and Builder speed outcomes do not report numbers for bad restored items",
+          "nesting": 0
+        },
+        {
+          "name": "App and Quick consume raw authority at restoration and before calculation",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/latestReviewFixes.test.mjs",
+      "path": "tests/latestReviewFixes.test.mjs",
+      "titles": [
+        {
+          "name": "saved localized Libero is canonical for selection and damage, source stays Korean",
+          "nesting": 0
+        },
+        {
+          "name": "opponent recorded defense and special defense modifiers remain independent of speed and effort",
+          "nesting": 0
+        },
+        {
+          "name": "activation registry covers seven prerequisites and status, not active by default",
+          "nesting": 0
+        },
+        {
+          "name": "unburden held scarf is rejected before comparing speed",
+          "nesting": 0
+        },
+        {
+          "name": "comparison speed assumptions and nature travel with side, not role",
+          "nesting": 0
+        },
+        {
+          "name": "default single party starts with pair, not wizard; quick remains independent",
+          "nesting": 0
+        },
+        {
+          "name": "party route owns the original editor and real callbacks, not a copied comparison panel",
+          "nesting": 0
+        },
+        {
+          "name": "empty Singles comparison sends party registration to party management and retains explicit build apply",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/layoutUnification.test.mjs",
+      "path": "tests/layoutUnification.test.mjs",
+      "titles": [
+        {
+          "name": "home and header derive the same four ordered destination groups",
+          "nesting": 0
+        },
+        {
+          "name": "one reusable page heading precedes the content of every visible menu",
+          "nesting": 0
+        },
+        {
+          "name": "home destination labels and the effort-cutoff description stay localized",
+          "nesting": 0
+        },
+        {
+          "name": "navigation uses quiet unboxed groups and a single 44px active destination",
+          "nesting": 0
+        },
+        {
+          "name": "mobile groups use aligned tracks and allow long localized link labels to wrap",
+          "nesting": 0
+        },
+        {
+          "name": "shared page heading is a semantic heading with optional action lane",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/learnsetPolicy.test.mjs",
+      "path": "tests/learnsetPolicy.test.mjs",
+      "titles": [
+        {
+          "name": "runtime move eligibility declares the pinned exact-form snapshot, not historical PokeAPI pools",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/libraryExperience.test.mjs",
+      "path": "tests/libraryExperience.test.mjs",
+      "titles": [
+        {
+          "name": "library search uses the shared multilingual species matcher for member identities",
+          "nesting": 0
+        },
+        {
+          "name": "member actions and field evidence stay beside their shared card, not after the lineup",
+          "nesting": 0
+        },
+        {
+          "name": "companion party is a compact separate section and own links are not public results",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/libraryMoveTooltip.test.mjs",
+      "path": "tests/libraryMoveTooltip.test.mjs",
+      "titles": [
+        {
+          "name": "library shared move slot uses the same input surface and tooltip binding as party, read-only not disabled",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/libraryRoutesUi.test.mjs",
+      "path": "tests/libraryRoutesUi.test.mjs",
+      "titles": [
+        {
+          "name": "library list links canonical source IDs to a separate detail route, without full cards",
+          "nesting": 0
+        },
+        {
+          "name": "detail resolves source ID from full catalog independent of list filters and has back route",
+          "nesting": 0
+        },
+        {
+          "name": "rankers legacy route redirects to unified library without ranker menu entry",
+          "nesting": 0
+        },
+        {
+          "name": "unknown nature or effort displays species/form base stats, not calculated actual stats or fake EV",
+          "nesting": 0
+        },
+        {
+          "name": "every confirmed member can appear in individual index without changing party source taxonomy",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/libraryViewRoute.test.mjs",
+      "path": "tests/libraryViewRoute.test.mjs",
+      "titles": [
+        {
+          "name": "library view URL round trips region, format, query and kind without touching Dex params",
+          "nesting": 0
+        },
+        {
+          "name": "invalid and absent library context normalize to safe all-region party list",
+          "nesting": 0
+        },
+        {
+          "name": "all region is a union of source and individual records, and filtering preserves source identity",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/lintConfiguration.test.mjs",
+      "path": "tests/lintConfiguration.test.mjs",
+      "titles": [
+        {
+          "name": "source and untyped tools receive applicable lint rules",
+          "nesting": 0
+        },
+        {
+          "name": "inline suppression cannot hide a violation",
+          "nesting": 0
+        },
+        {
+          "name": "types and scripts both fail on invalid code",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/liveQuickFields.test.mjs",
+      "path": "tests/liveQuickFields.test.mjs",
+      "titles": [
+        {
+          "name": "mounted matchup uses canonical valid weather/terrain in visible conditions, not legacy stored fields",
+          "nesting": 0
+        },
+        {
+          "name": "manual weather and terrain can return to automatic ownership",
+          "nesting": 0
+        },
+        {
+          "name": "Aegislash actual-stat form is selectable and persisted independently of hit form",
+          "nesting": 0
+        },
+        {
+          "name": "wrong-form raw ability never activates either field and remains blocked",
+          "nesting": 0
+        },
+        {
+          "name": "manual sun and explicit none survive ability removal; automatic-only fields clear",
+          "nesting": 0
+        },
+        {
+          "name": "pair change and opponent reset clear manual provenance on both fields",
+          "nesting": 0
+        },
+        {
+          "name": "each move preview uses the visible automatic field in both battle directions",
+          "nesting": 0
+        },
+        {
+          "name": "standalone calculator stores manual none separately, not in matchup records",
+          "nesting": 0
+        },
+        {
+          "name": "standalone species selection preserves manual weather and terrain with their ownership",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/m6TopTenSamples.test.mjs",
+      "path": "tests/m6TopTenSamples.test.mjs",
+      "titles": [
+        {
+          "name": "seven primary whole-party sources add exactly 42 distinct members to immutable original 50",
+          "nesting": 0
+        },
+        {
+          "name": "new records expose four source moves, only printed investments, and field-specific evidence",
+          "nesting": 0
+        },
+        {
+          "name": "source distinctions: author claim, true Heat Rotom form, physical Mega Lucario and final-day Floette",
+          "nesting": 0
+        },
+        {
+          "name": "metadata-backed Japanese moves and abilities become localized without losing raw source evidence",
+          "nesting": 0
+        },
+        {
+          "name": "fully evidenced non-Mega rows with canonical resolver matches become importable while unknowns stay gated",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/matchupAlignmentCleanup.test.mjs",
+      "path": "tests/matchupAlignmentCleanup.test.mjs",
+      "titles": [
+        {
+          "name": "one shared top card splits party and opponent entry into equal internal panes",
+          "nesting": 0
+        },
+        {
+          "name": "short visible reset keeps full destructive scope in accessible title and existing handler",
+          "nesting": 0
+        },
+        {
+          "name": "remove only repeated source-assumption badge strip while retaining field status and editors",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/megaFloetteCalculation.test.mjs",
+      "path": "tests/megaFloetteCalculation.test.mjs",
+      "titles": [
+        {
+          "name": "canonical Mega Floette base stats and derived level-50 speed metrics differ from Eternal Floette",
+          "nesting": 0
+        },
+        {
+          "name": "Mono recorded pre-Mega numbers remain unchanged while Mega numbers calculate from its own base",
+          "nesting": 0
+        },
+        {
+          "name": "real effective roster accepts six Mono builds with canonical Mega abilities",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/menuRedundancyCleanup.test.mjs",
+      "path": "tests/menuRedundancyCleanup.test.mjs",
+      "titles": [
+        {
+          "name": "saved party card selects directly, while distinct actions remain separate",
+          "nesting": 0
+        },
+        {
+          "name": "builder removes only secondary build echoes and keeps tuning, calculation and saved-card identity",
+          "nesting": 0
+        },
+        {
+          "name": "speed investment retains target and numbers but not duplicated effort/nature; reset wording matches scope",
+          "nesting": 0
+        },
+        {
+          "name": "distinct import and export destinations have scoped Korean keys and EN/JA translations",
+          "nesting": 0
+        },
+        {
+          "name": "entry actions identify which master record is changed, not temporary assumptions",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/mobileSavedActionTargets.test.mjs",
+      "path": "tests/mobileSavedActionTargets.test.mjs",
+      "titles": [
+        {
+          "name": "mobile saved party and sample actions use the shared 44px main-action minimum",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/moldBreakerCaller.test.mjs",
+      "path": "tests/moldBreakerCaller.test.mjs",
+      "titles": [
+        {
+          "name": "real Double callback, actual type projection: legal Excadrill Earthquake hits Rotom only with Mold Breaker; raw record retained",
+          "nesting": 0
+        },
+        {
+          "name": "real Double callback: legal Mega Gyarados + Waterfall ignores Vaporeon Water Absorb only with required stone",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/moldBreakerDamage.test.mjs",
+      "path": "tests/moldBreakerDamage.test.mjs",
+      "titles": [
+        {
+          "name": "actual type helper precedes resolver: Mold Breaker bypasses Levitate, not natural Flying/Air Balloon",
+          "nesting": 0
+        },
+        {
+          "name": "ignored armor and defensive power effects differ from a nonignored supported ability",
+          "nesting": 0
+        },
+        {
+          "name": "Mold Breaker bypasses ally Friend Guard while retaining nonbreakable effects",
+          "nesting": 0
+        },
+        {
+          "name": "pinned grounding order: Levitate removed before defender terrain check, but Flying remains airborne",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/moveMetadataAuthority.test.mjs",
+      "path": "tests/moveMetadataAuthority.test.mjs",
+      "titles": [
+        {
+          "name": "real App readers agree with pinned types for conflict moves including tooltip and browse",
+          "nesting": 0
+        },
+        {
+          "name": "source-only 747 keeps its reviewed status classification and unknown scalar metadata",
+          "nesting": 0
+        },
+        {
+          "name": "510 source identities and all historical-only rows survive without invented IDs",
+          "nesting": 0
+        },
+        {
+          "name": "evidenced aliases resolve in either direction; source-less component remains unresolved",
+          "nesting": 0
+        },
+        {
+          "name": "occupied selected move with unknown priority never receives a definite Double rank",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/moveMetadataProducer.test.mjs",
+      "path": "tests/moveMetadataProducer.test.mjs",
+      "titles": [
+        {
+          "name": "reviewed Champions First Impression is 100 in generated metadata",
+          "nesting": 0
+        },
+        {
+          "name": "pinned IDs drive generated type while all 731 historical non-type fields and raw rows remain evidence",
+          "nesting": 0
+        },
+        {
+          "name": "offline producer replays byte-identically, check is read-only and stale output fails without HTTP",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/movePickerFinalSlice.test.mjs",
+      "path": "tests/movePickerFinalSlice.test.mjs",
+      "titles": [
+        {
+          "name": "all editable callers use shared candidate row, including sample damage and both legacy adders",
+          "nesting": 0
+        },
+        {
+          "name": "shared candidate renders type, known and unknown metadata; hover/focus and IME guards remain mounted",
+          "nesting": 0
+        },
+        {
+          "name": "item label uses loaded localized source name only as registry fallback",
+          "nesting": 0
+        },
+        {
+          "name": "actual lazy source names localize both canonical and raw alias without changing identity",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/movePoolFailureState.test.mjs",
+      "path": "tests/movePoolFailureState.test.mjs",
+      "titles": [
+        {
+          "name": "Party/Builder move-pool failure settles instead of refetching on its own state update",
+          "nesting": 0
+        },
+        {
+          "name": "verified, missing, loading and failed entries do not start duplicate pool loads",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/moveSlotsEditor.test.mjs",
+      "path": "tests/moveSlotsEditor.test.mjs",
+      "titles": [
+        {
+          "name": "every editable owner and library mount the actual four-slot shell, not separate grids",
+          "nesting": 0
+        },
+        {
+          "name": "one named-container grid policy and tile shell serve every parent width",
+          "nesting": 0
+        },
+        {
+          "name": "all editable four-slot owners mount the shared usage rail while readonly source cards do not",
+          "nesting": 0
+        },
+        {
+          "name": "mounted shell retains four positional blanks, owner state, selection, readOnly, tooltip and IME",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/narrowMoveInputs.test.mjs",
+      "path": "tests/narrowMoveInputs.test.mjs",
+      "titles": [
+        {
+          "name": "party registered moves use the shared named-container policy and root spacing rhythm",
+          "nesting": 0
+        },
+        {
+          "name": "shared usage moves flow through two narrow rows and become a wide 5x2 grid",
+          "nesting": 0
+        },
+        {
+          "name": "builder registered moves use the same shared named-container policy",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/natureProjection.test.mjs",
+      "path": "tests/natureProjection.test.mjs",
+      "titles": [
+        {
+          "name": "nature axes resolve to the canonical persisted NatureId",
+          "nesting": 0
+        },
+        {
+          "name": "each nature arrow click applies the requested axis immediately",
+          "nesting": 0
+        },
+        {
+          "name": "every direct nature arrow transition preserves the clicked intent",
+          "nesting": 0
+        },
+        {
+          "name": "every stat tile keeps both direct nature arrows available without an expanded editor",
+          "nesting": 0
+        },
+        {
+          "name": "compact tile renders only actual stat, nature arrows, slider, and current effort number",
+          "nesting": 0
+        },
+        {
+          "name": "compact effort slider distinguishes the 32 cap from quiet magic ticks without a nearest target",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/navigation.test.mjs",
+      "path": "tests/navigation.test.mjs",
+      "titles": [
+        {
+          "name": "navigation exposes the exact party-first flat menu order, while doubles remain deep-link only",
+          "nesting": 0
+        },
+        {
+          "name": "party is its own route while old double links remain loadable",
+          "nesting": 0
+        },
+        {
+          "name": "quick damage deep link resolves independently",
+          "nesting": 0
+        },
+        {
+          "name": "speed line heading and list label match the direct menu destination",
+          "nesting": 0
+        },
+        {
+          "name": "invalid deep-link tabs normalize to visible default content",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/newMegaAbilitySelection.test.mjs",
+      "path": "tests/newMegaAbilitySelection.test.mjs",
+      "titles": [
+        {
+          "name": "new Mega ability names use game-text Korean labels and survive roster regeneration",
+          "nesting": 0
+        },
+        {
+          "name": "explicit new Mega form selection resolves one canonical ability, not a base-form or multi-ability guess",
+          "nesting": 0
+        },
+        {
+          "name": "actual Single registration and both Quick search callbacks use the form-specific selection only at explicit commit",
+          "nesting": 0
+        },
+        {
+          "name": "verified labels resolve in the shared form authority and actual saved-field boundary without inventing descriptions",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/novemberFinalFixes.test.mjs",
+      "path": "tests/novemberFinalFixes.test.mjs",
+      "titles": [
+        {
+          "name": "actual opponent item JSX selects visible highlighted approved candidate for partial query",
+          "nesting": 0
+        },
+        {
+          "name": "actual opponent item handler uses first visible candidate without an arrow and guards closed/IME/unknown/blank/old raw",
+          "nesting": 0
+        },
+        {
+          "name": "actual lazy provider and App description memo update same direct ordinary item selection on settled load, retain EN/JA and unknown recovery",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/opponentItemReselectCallbacks.test.mjs",
+      "path": "tests/opponentItemReselectCallbacks.test.mjs",
+      "titles": [
+        {
+          "name": "detail species picker: reselecting identical ordinary form retains unknown raw item and full recorded build",
+          "nesting": 0
+        },
+        {
+          "name": "detail species picker: reselecting identical Mega form retains blank raw item and build",
+          "nesting": 0
+        },
+        {
+          "name": "detail species picker: reselecting identical Mega form retains \u3053\u3060\u308f\u308a\u30b9\u30ab\u30fc\u30d5 raw item and build",
+          "nesting": 0
+        },
+        {
+          "name": "detail species picker: actual form change equips required stone without moving slot or dropping other fields",
+          "nesting": 0
+        },
+        {
+          "name": "quick opponent search: reselecting identical ordinary form retains unknown raw item and full recorded build",
+          "nesting": 0
+        },
+        {
+          "name": "quick opponent search: reselecting identical Mega form retains blank raw item and build",
+          "nesting": 0
+        },
+        {
+          "name": "quick opponent search: reselecting identical Mega form retains \u3053\u3060\u308f\u308a\u30b9\u30ab\u30fc\u30d5 raw item and build",
+          "nesting": 0
+        },
+        {
+          "name": "quick opponent search: actual form change equips required stone without moving slot or dropping other fields",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/opponentResetBlockers.test.mjs",
+      "path": "tests/opponentResetBlockers.test.mjs",
+      "titles": [
+        {
+          "name": "failed storage read is reported before confirming or mutating master",
+          "nesting": 0
+        },
+        {
+          "name": "failed removal of seed-compatible dirty defender draft keeps empty master reset uncommitted and reload draft intact",
+          "nesting": 0
+        },
+        {
+          "name": "midway remove failure restores previously removed drafts without touching own, Quick, catalog or master",
+          "nesting": 0
+        },
+        {
+          "name": "rollback failure is explicitly distinguishable from restored failure",
+          "nesting": 0
+        },
+        {
+          "name": "successful reset removes six drafts only, including invalid JSON, and canceled confirmation does not remove any",
+          "nesting": 0
+        },
+        {
+          "name": "already-empty master revision clears both temporary sides, closes any modal and preserves dirty own build",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/opponentSpeciesSearchUnification.test.mjs",
+      "path": "tests/opponentSpeciesSearchUnification.test.mjs",
+      "titles": [
+        {
+          "name": "legacy strip, quick-entry and selected-slot editor use real shared input with distinct IDs and owner callbacks",
+          "nesting": 0
+        },
+        {
+          "name": "quick entry chooses one ranked option, advances and focuses the same visible input; IME/dismiss never advances",
+          "nesting": 0
+        },
+        {
+          "name": "detailed species picker commits only explicit selection to the current slot, preserving other partial records",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/partyAnalysis.test.mjs",
+      "path": "tests/partyAnalysis.test.mjs",
+      "titles": [
+        {
+          "name": "party analysis runs registered-move, six-slot and canonical-chart fixture assertions in CI",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/partyAnalysisMatrix.test.mjs",
+      "path": "tests/partyAnalysisMatrix.test.mjs",
+      "titles": [
+        {
+          "name": "pure matchup cells preserve actual slots, abilities, dual types and best verified attacks",
+          "nesting": 0
+        },
+        {
+          "name": "display metadata keeps dynamic moves in party coverage while calculation-only gates stay in App",
+          "nesting": 0
+        },
+        {
+          "name": "SSR renders two semantic 18-row tables, six fixed slot headings and numeric cells",
+          "nesting": 0
+        },
+        {
+          "name": "count colors distinguish 0\u20136 and invert meaning between defensive weakness and offensive coverage",
+          "nesting": 0
+        },
+        {
+          "name": "selected partial and loading offense details retain the matrix uncertainty markers",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/partyAnalysisPosition.test.mjs",
+      "path": "tests/partyAnalysisPosition.test.mjs",
+      "titles": [
+        {
+          "name": "saved party, all six editable cards, and the sole analysis panel appear in DOM order",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/partyDeleteHitbox.test.mjs",
+      "path": "tests/partyDeleteHitbox.test.mjs",
+      "titles": [
+        {
+          "name": "shared card heading reserves a separate normal-flow lane for the real clear button",
+          "nesting": 0
+        },
+        {
+          "name": "clear control has a visible 44px target without absolute positioning or hidden hit-area pseudo elements",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/partyMoveFocusFlow.test.mjs",
+      "path": "tests/partyMoveFocusFlow.test.mjs",
+      "titles": [
+        {
+          "name": "party move picker skips occupied gaps and keeps focus in the clicked card",
+          "nesting": 0
+        },
+        {
+          "name": "party usage suggestion preserves the focused target and retires its draft before advancing",
+          "nesting": 0
+        },
+        {
+          "name": "party usage suggestion preserves the intended slot through keyboard focus",
+          "nesting": 0
+        },
+        {
+          "name": "leaving the party usage rail commits its pending draft and clears the target",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/partyNameDraft.test.mjs",
+      "path": "tests/partyNameDraft.test.mjs",
+      "titles": [
+        {
+          "name": "clearing live name permits replacement without prefix but never stores a blank label",
+          "nesting": 0
+        },
+        {
+          "name": "selection swaps the name draft and reload restores the selected record",
+          "nesting": 0
+        },
+        {
+          "name": "mounted autosave reports throwing localStorage getter and retry persists latest record",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/partyViewOwnership.test.mjs",
+      "path": "tests/partyViewOwnership.test.mjs",
+      "titles": [
+        {
+          "name": "Party and Double-party mount one extracted view; shared context bar remains in App",
+          "nesting": 0
+        },
+        {
+          "name": "editor lives at the unconditional App root and reuses the workspace authority",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/partyWorkspace.test.mjs",
+      "path": "tests/partyWorkspace.test.mjs",
+      "titles": [
+        {
+          "name": "migration selects matching record, restores divergent working draft once, and never guesses a missing party",
+          "nesting": 0
+        },
+        {
+          "name": "missing legacy moves map uses matching record rather than making a false recovery",
+          "nesting": 0
+        },
+        {
+          "name": "App initializes party-facing drafts and selection from the restored active record",
+          "nesting": 0
+        },
+        {
+          "name": "live rename preserves the space typed before the next word and refuses blank labels",
+          "nesting": 0
+        },
+        {
+          "name": "rapid select/edit/select snapshots only active record, including sparse moves",
+          "nesting": 0
+        },
+        {
+          "name": "duplicate species conflicting slot moves survive unrelated edits; direct move edit shares within active party",
+          "nesting": 0
+        },
+        {
+          "name": "new empty, rename, delete active and last, reset retain editable identity",
+          "nesting": 0
+        },
+        {
+          "name": "v1 backup accepts optional active ID and an empty editable record",
+          "nesting": 0
+        },
+        {
+          "name": "OCR build and moves commit together without changing another record",
+          "nesting": 0
+        },
+        {
+          "name": "App routes OCR and selected record mutations through atomic workspace actions",
+          "nesting": 0
+        },
+        {
+          "name": "storage exception keeps memory and retry writes latest selected record",
+          "nesting": 0
+        },
+        {
+          "name": "late OCR recognition after A to B switch aborts without touching either record or UI draft",
+          "nesting": 0
+        },
+        {
+          "name": "OCR recognition applies normally only to the captured record",
+          "nesting": 0
+        },
+        {
+          "name": "storage getter exception is caught and retry succeeds with latest state",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/partyWorkspaceOwner.test.mjs",
+      "path": "tests/partyWorkspaceOwner.test.mjs",
+      "titles": [
+        {
+          "name": "mounted owner synchronously composes same-tick functional edits, moves and preset transitions",
+          "nesting": 0
+        },
+        {
+          "name": "mounted owner retains failed status, active deletion fallback and OCR revision stale guard",
+          "nesting": 0
+        },
+        {
+          "name": "mounted preset commands retain blank/unknown fields, copy isolation and last-record fallback",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/pokemonSearchField.test.mjs",
+      "path": "tests/pokemonSearchField.test.mjs",
+      "titles": [
+        {
+          "name": "shared search field owns input and accessible listbox options with sprites",
+          "nesting": 0
+        },
+        {
+          "name": "initial ArrowUp highlights the last option and both directions wrap",
+          "nesting": 0
+        },
+        {
+          "name": "Escape prevents native search clearing and cannot commit after list closes",
+          "nesting": 0
+        },
+        {
+          "name": "Enter commits first visible option without arrow navigation and not twice",
+          "nesting": 0
+        },
+        {
+          "name": "composition, keyCode 229, disabled and blank input suppress selection",
+          "nesting": 0
+        },
+        {
+          "name": "invalid numeric draft disables selection without changing query",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/pokemonSearchStateMvp2.test.mjs",
+      "path": "tests/pokemonSearchStateMvp2.test.mjs",
+      "titles": [
+        {
+          "name": "normalization and Japanese resolver reuse existing aliases and scoring",
+          "nesting": 0
+        },
+        {
+          "name": "empty search uses Korean alphabetical order without mutating caller rows or reference searches",
+          "nesting": 0
+        },
+        {
+          "name": "v1 and later omitted items default normal; explicit historical choices remain intact",
+          "nesting": 0
+        },
+        {
+          "name": "v3 roundtrip persists committed target identity and item but never drafts or affects slots",
+          "nesting": 0
+        },
+        {
+          "name": "invalid values warn and default without discarding unknown keys",
+          "nesting": 0
+        },
+        {
+          "name": "orphan invalid target item warns but does not select a target",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/previousSeasonRankerSamples.test.mjs",
+      "path": "tests/previousSeasonRankerSamples.test.mjs",
+      "titles": [
+        {
+          "name": "append exactly three M-6 original documents with six source-ordered members each",
+          "nesting": 0
+        },
+        {
+          "name": "all old records remain byte-equivalent as JSON objects",
+          "nesting": 0
+        },
+        {
+          "name": "published original claims and member fields have precise primary evidence, without independent-rank wording",
+          "nesting": 0
+        },
+        {
+          "name": "rank 2 keeps source x investments absent; only Mega Dragonite has all six explicit efforts",
+          "nesting": 0
+        },
+        {
+          "name": "source-mechanics conflict stays explicit and Shield stats never use Blade values",
+          "nesting": 0
+        },
+        {
+          "name": "rank 41 has six complete evidenced builds and existing whole-party import preserves slots, effort and source moves",
+          "nesting": 0
+        },
+        {
+          "name": "rank 71 keeps unprinted investment absent and Snow Warning source ability visible yet blocked",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/qaRegressions.test.mjs",
+      "path": "tests/qaRegressions.test.mjs",
+      "titles": [
+        {
+          "name": "backup rejects unsupported version and malformed top-level shape",
+          "nesting": 0
+        },
+        {
+          "name": "damage-target backup accepts and retains complete bidirectional scenario; malformed fields fail before import",
+          "nesting": 0
+        },
+        {
+          "name": "actual damage-target hydration projects reverse fields without consuming legacy selection",
+          "nesting": 0
+        },
+        {
+          "name": "backup rejects malformed nested roster primitives and shapes before mutation",
+          "nesting": 0
+        },
+        {
+          "name": "backup rejects malformed nested saved entries instead of manufacturing defaults",
+          "nesting": 0
+        },
+        {
+          "name": "saved entries require exported metadata and complete member fields",
+          "nesting": 0
+        },
+        {
+          "name": "unsupported species are rejected rather than silently replaced; intentional blanks and extra forms survive",
+          "nesting": 0
+        },
+        {
+          "name": "actual UI-exported backup JSON passes validation and JSON roundtrip",
+          "nesting": 0
+        },
+        {
+          "name": "backup rejects more than three picked members on either side",
+          "nesting": 0
+        },
+        {
+          "name": "version 1 exported shape roundtrips without mutating source or nested values",
+          "nesting": 0
+        },
+        {
+          "name": "import validates before its first state write",
+          "nesting": 0
+        },
+        {
+          "name": "double speed deep link resolves to planner power before rendering",
+          "nesting": 0
+        },
+        {
+          "name": "own-party management has no pick toggle while opponent picks retain their limiter",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/quickCategoryStages.test.mjs",
+      "path": "tests/quickCategoryStages.test.mjs",
+      "titles": [
+        {
+          "name": "physical attack rank never modifies special attack",
+          "nesting": 0
+        },
+        {
+          "name": "physical defense rank never modifies special bulk",
+          "nesting": 0
+        },
+        {
+          "name": "Body Press takes own defense rank and Foul Play takes target attack rank",
+          "nesting": 0
+        },
+        {
+          "name": "old attackStage migrates physical only and special stays independent",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/quickConditionalMoves.test.mjs",
+      "path": "tests/quickConditionalMoves.test.mjs",
+      "titles": [
+        {
+          "name": "the contextual power registry keeps the reviewed 36 rules and original five",
+          "nesting": 0
+        },
+        {
+          "name": "toggle rules preserve base power when off and apply their exact multiplier when on",
+          "nesting": 0
+        },
+        {
+          "name": "counted rules clamp and truncate Last Respects, positive boosts, Rage Fist, and Stockpile",
+          "nesting": 0
+        },
+        {
+          "name": "low-HP moves use every integer percentage boundary",
+          "nesting": 0
+        },
+        {
+          "name": "current-HP moves scale from one percent through full HP",
+          "nesting": 0
+        },
+        {
+          "name": "target-weight power changes at every documented boundary",
+          "nesting": 0
+        },
+        {
+          "name": "user-to-target weight ratio selects Heavy Slam and Heat Crash power",
+          "nesting": 0
+        },
+        {
+          "name": "Heavy Metal and Light Metal feed every automatic weight-based move",
+          "nesting": 0
+        },
+        {
+          "name": "Electro Ball and Gyro Ball cover exact speed-ratio boundaries",
+          "nesting": 0
+        },
+        {
+          "name": "Terrain Pulse changes type only for a grounded user on active terrain",
+          "nesting": 0
+        },
+        {
+          "name": "Weather Ball is the fortieth reviewed contextual mechanic and stays automatic",
+          "nesting": 0
+        },
+        {
+          "name": "Knock Off boosts only a removable target item",
+          "nesting": 0
+        },
+        {
+          "name": "reviewed active move exceptions use their real effectiveness, stage, and category rules",
+          "nesting": 0
+        },
+        {
+          "name": "reviewed physical exceptions preserve contact, including Shell Side Arm only on its physical branch",
+          "nesting": 0
+        },
+        {
+          "name": "Gravity makes every active gravity-flag damaging move unavailable instead of returning fake damage",
+          "nesting": 0
+        },
+        {
+          "name": "Raging Bull resolves the attacker breed type and removes screens before its own damage",
+          "nesting": 0
+        },
+        {
+          "name": "Shell Side Arm tie exposes the exact union while Aura Wheel refuses an unrecorded form guess",
+          "nesting": 0
+        },
+        {
+          "name": "normalization clamps count rules while toggle rules remain booleans",
+          "nesting": 0
+        },
+        {
+          "name": "status facts drive the correct conditional moves in the real Quick calculation",
+          "nesting": 0
+        },
+        {
+          "name": "turn-history facts drive each corresponding move in the real Quick calculation",
+          "nesting": 0
+        },
+        {
+          "name": "shared HP and count facts feed every dependent move calculation",
+          "nesting": 0
+        },
+        {
+          "name": "automatic item, weight, speed, weather, and terrain facts reach the real calculation",
+          "nesting": 0
+        },
+        {
+          "name": "contextual null and zero-power attacks pass the Quick support gate",
+          "nesting": 0
+        },
+        {
+          "name": "positive-stage and status facts are shared per side without losing seven-stage coverage",
+          "nesting": 0
+        },
+        {
+          "name": "HP facts stay canonical and obsolete hidden actual overrides are discarded on hydration",
+          "nesting": 0
+        },
+        {
+          "name": "slot-local condition keys keep both directions, slots, and duplicate moves independent",
+          "nesting": 0
+        },
+        {
+          "name": "persisted slot-local values are bounded and malformed entries are discarded",
+          "nesting": 0
+        },
+        {
+          "name": "unknown moves and null metadata remain untouched by the resolver",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/quickDamageScreen.test.mjs",
+      "path": "tests/quickDamageScreen.test.mjs",
+      "titles": [
+        {
+          "name": "standalone damage reuses real picker and engine without changing party entries",
+          "nesting": 0
+        },
+        {
+          "name": "both swapped cards keep every damage-relevant stat visible and repairable",
+          "nesting": 0
+        },
+        {
+          "name": "move previews use the shared verdict guard instead of presenting exact multihit KO probability",
+          "nesting": 0
+        },
+        {
+          "name": "Quick distinguishes unsupported damage moves from status moves and resolves Facade",
+          "nesting": 0
+        },
+        {
+          "name": "move-only conditions and hit counts live inside their move tile, not the common condition panel",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/quickDamageSlots.test.mjs",
+      "path": "tests/quickDamageSlots.test.mjs",
+      "titles": [
+        {
+          "name": "legacy scalar migrates without erasing an unknown historical move",
+          "nesting": 0
+        },
+        {
+          "name": "four independent slots preserve recorded moves even outside the pinned snapshot",
+          "nesting": 0
+        },
+        {
+          "name": "suggestions only expose known catalog entries and ranked prefix hits",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/quickFeatureBoundary.test.mjs",
+      "path": "tests/quickFeatureBoundary.test.mjs",
+      "titles": [
+        {
+          "name": "Quick panel and Quick-only declarations have one feature owner; both actual App callers import it",
+          "nesting": 0
+        },
+        {
+          "name": "duplicate selected result owner is removed while every move tile retains damage presentation",
+          "nesting": 0
+        },
+        {
+          "name": "retargeted Quick view, state, calculation and standalone IO form the actual import graph",
+          "nesting": 0
+        },
+        {
+          "name": "pure calculator traverses real production runtime imports without IO or React",
+          "nesting": 0
+        },
+        {
+          "name": "Quick standalone storage is a single adapter, not an App or comparison draft key",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/quickFeatureCalculation.test.mjs",
+      "path": "tests/quickFeatureCalculation.test.mjs",
+      "titles": [
+        {
+          "name": "pure Quick calculation preserves independent side direction and four-slot gap with real metadata and rules",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/quickLearnsetRace.test.mjs",
+      "path": "tests/quickLearnsetRace.test.mjs",
+      "titles": [
+        {
+          "name": "Quick A\u2192C keeps pending B load and caches A by its original key",
+          "nesting": 0
+        },
+        {
+          "name": "Quick A\u2192B\u2192A never strands either pending pool or reissues a pending load",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/quickMoveCorpusGuard.test.mjs",
+      "path": "tests/quickMoveCorpusGuard.test.mjs",
+      "titles": [
+        {
+          "name": "all 510 active Champions moves have a category after the source-only status correction",
+          "nesting": 0
+        },
+        {
+          "name": "every active damaging move passes the calculation gate or has one exact reviewed unsupported reason",
+          "nesting": 0
+        },
+        {
+          "name": "fixture callback capabilities are implemented or reason-blocked by the same registry",
+          "nesting": 0
+        },
+        {
+          "name": "implemented active move exceptions remain calculable while form-ambiguous Aura Wheel is blocked",
+          "nesting": 0
+        },
+        {
+          "name": "all active damaging moves blocked by Gravity share one contextual reason",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/quickResultPriority.test.mjs",
+      "path": "tests/quickResultPriority.test.mjs",
+      "titles": [
+        {
+          "name": "standalone damage keeps Speed before the cards and damage inside each filled move",
+          "nesting": 0
+        },
+        {
+          "name": "entry comparison keeps Speed before the cards and damage inside each filled move",
+          "nesting": 0
+        },
+        {
+          "name": "a one-hit verdict keeps inclusive min/max boundaries and the move preview is the only result surface",
+          "nesting": 0
+        },
+        {
+          "name": "both modes keep each move range primary with concise target HP context",
+          "nesting": 0
+        },
+        {
+          "name": "non-KO, unsupported, and multihit moves stay concise without a false one-hit verdict",
+          "nesting": 0
+        },
+        {
+          "name": "meter-equipped move preview still selects the opposite direction through the real callback",
+          "nesting": 0
+        },
+        {
+          "name": "merged Speed controls expose only rank while nature stays in the shared stat editor",
+          "nesting": 0
+        },
+        {
+          "name": "shared Speed nature arrow immediately drives both the build tile and comparison result",
+          "nesting": 0
+        },
+        {
+          "name": "shared build chip keeps the compact nature name instead of repeating its stat axes",
+          "nesting": 0
+        },
+        {
+          "name": "legacy comparison-only nature overrides are discarded during hydration",
+          "nesting": 0
+        },
+        {
+          "name": "standalone calculator keeps 1/2 card identity but uses species names in shared summaries",
+          "nesting": 0
+        },
+        {
+          "name": "multi-hit decision power stays visible and every legal hit count is a direct horizontal choice",
+          "nesting": 0
+        },
+        {
+          "name": "ordinary damaging moves show decision power without needing an extra condition",
+          "nesting": 0
+        },
+        {
+          "name": "decision power excludes target bulk modifiers while actual damage still applies them",
+          "nesting": 0
+        },
+        {
+          "name": "Foul Play decision power uses the target Attack stat without importing target bulk",
+          "nesting": 0
+        },
+        {
+          "name": "fixed and Skill Link hit counts stay read-only beside the visible decision power",
+          "nesting": 0
+        },
+        {
+          "name": "Triple Axel decision power follows its escalating per-hit powers",
+          "nesting": 0
+        },
+        {
+          "name": "Population Bomb starts at the visible one-hit choice instead of the legacy global two-hit default",
+          "nesting": 0
+        },
+        {
+          "name": "choosing a move opens the next empty slot inside the same card, including gaps and wraparound",
+          "nesting": 0
+        },
+        {
+          "name": "quick usage suggestion preserves the intended slot through keyboard focus",
+          "nesting": 0
+        },
+        {
+          "name": "legacy Speed and reverse lab labels omit assumption wording without changing source ownership",
+          "nesting": 0
+        },
+        {
+          "name": "KO labels are localized once in the owning move preview",
+          "nesting": 0
+        },
+        {
+          "name": "an immune move, unsupported move, and multihit move do not claim a one-hit KO",
+          "nesting": 0
+        },
+        {
+          "name": "immunity is visible and announced with the same zero range in KO/EN/JA",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/quickSelectionRecovery.test.mjs",
+      "path": "tests/quickSelectionRecovery.test.mjs",
+      "titles": [
+        {
+          "name": "first move selection prefers the requested side, falls back across sides, and has a stable empty state",
+          "nesting": 0
+        },
+        {
+          "name": "slot-local moveHits are the only hit-count condition authority",
+          "nesting": 0
+        },
+        {
+          "name": "standalone restore selects the first actual saved move instead of an empty slot zero",
+          "nesting": 0
+        },
+        {
+          "name": "a selected slot removed by a comparison seed update recovers to the first filled move",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/quickSpeedRestore.test.mjs",
+      "path": "tests/quickSpeedRestore.test.mjs",
+      "titles": [
+        {
+          "name": "stat tiles and modal checkpoints use the same Speed nature as comparison",
+          "nesting": 0
+        },
+        {
+          "name": "speed assumptions and stages survive a quick reload",
+          "nesting": 0
+        },
+        {
+          "name": "invalid speed restore values use safe validated defaults",
+          "nesting": 0
+        },
+        {
+          "name": "Speed comparison has no second nature state and legacy overrides are ignored",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/quickStorageFailureMounted.test.mjs",
+      "path": "tests/quickStorageFailureMounted.test.mjs",
+      "titles": [
+        {
+          "name": "blocked standalone storage degrades to in-memory state without overwriting",
+          "nesting": 0
+        },
+        {
+          "name": "comparison mode never reads the standalone quick key",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/quickWorkspaceResponsive.test.mjs",
+      "path": "tests/quickWorkspaceResponsive.test.mjs",
+      "titles": [
+        {
+          "name": "paired cards and merged Speed lanes stack before controls become cramped",
+          "nesting": 0
+        },
+        {
+          "name": "populated desktop cards share identity, stat, and move rows without affecting empty or mobile cards",
+          "nesting": 0
+        },
+        {
+          "name": "both modes retain independent state owners and condition controls after layout change",
+          "nesting": 0
+        },
+        {
+          "name": "one merged Speed comparison owns both lanes without base stat or scarf editors",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/recommendationMoveGuard.test.mjs",
+      "path": "tests/recommendationMoveGuard.test.mjs",
+      "titles": [
+        {
+          "name": "Party recommendation cannot overwrite a recorded move with an outside-snapshot candidate",
+          "nesting": 0
+        },
+        {
+          "name": "Builder curated candidate cannot replace recorded raw slot with unrecognized recommendation",
+          "nesting": 0
+        },
+        {
+          "name": "all explicit choices share source identity gate; valid learned Aqua Jet enters selected slot",
+          "nesting": 0
+        },
+        {
+          "name": "Party recommendation fills the first sparse slot instead of replacing a later move",
+          "nesting": 0
+        },
+        {
+          "name": "Party recommendation keeps the canonical trimmed shape after filling an empty build",
+          "nesting": 0
+        },
+        {
+          "name": "removing a Party recommendation preserves every other sparse slot",
+          "nesting": 0
+        },
+        {
+          "name": "opponent usage and picker callback cannot add unverified move while retaining revealed history",
+          "nesting": 0
+        },
+        {
+          "name": "every selectable usage rail is projected through the shared exact-form gate",
+          "nesting": 0
+        },
+        {
+          "name": "pending, missing and failed pools reject recommendations, while an evidenced alias normalizes only on explicit choice",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/recordedLearnsetPresentation.test.mjs",
+      "path": "tests/recordedLearnsetPresentation.test.mjs",
+      "titles": [
+        {
+          "name": "saved four slots keep raw strings and show outside/unknown provenance in three locales",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/researchLabLibraryRoute.test.mjs",
+      "path": "tests/researchLabLibraryRoute.test.mjs",
+      "titles": [
+        {
+          "name": "research lab exposes exclusive build, speed and damage panels with saved actions owned by build",
+          "nesting": 0
+        },
+        {
+          "name": "library has independent draft language and restores four validated URL filters",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/reviewBlockers.test.mjs",
+      "path": "tests/reviewBlockers.test.mjs",
+      "titles": [
+        {
+          "name": "party tuning shares the compact editor and its canonical magic projection",
+          "nesting": 0
+        },
+        {
+          "name": "quick battle statuses and screens stay attached to their Pok\u00e9mon without a standalone swap action",
+          "nesting": 0
+        },
+        {
+          "name": "builder Enter chooses from the same ranked visible results",
+          "nesting": 0
+        },
+        {
+          "name": "shared modal traps focus and restores connected opener; quick uses floating tooltip",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/reviewDamageRegressions.test.mjs",
+      "path": "tests/reviewDamageRegressions.test.mjs",
+      "titles": [
+        {
+          "name": "registered ordinary multi-hit moves accumulate every hit",
+          "nesting": 0
+        },
+        {
+          "name": "Skill Link chooses the registered maximum and summaries keep that result",
+          "nesting": 0
+        },
+        {
+          "name": "one hit-count authority supplies defaults, stored choices, and Skill Link",
+          "nesting": 0
+        },
+        {
+          "name": "Water Bubble and Mold Breaker use the correct offensive and defensive paths",
+          "nesting": 0
+        },
+        {
+          "name": "ally and field abilities apply from every double-battle slot",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/reviewedChampionsScalars.test.mjs",
+      "path": "tests/reviewedChampionsScalars.test.mjs",
+      "titles": [
+        {
+          "name": "exact 18 reviewed fields and no other field or row change, including alias 152",
+          "nesting": 0
+        },
+        {
+          "name": "actual producer metadata reaches catalog lookup and named First Impression damage",
+          "nesting": 0
+        },
+        {
+          "name": "pinned inputs and reviewed manifest reject corruption without executing upstream TS",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/rotomMovePool.test.mjs",
+      "path": "tests/rotomMovePool.test.mjs",
+      "titles": [
+        {
+          "name": "real embedded resolver gives Wash base moves and only its verified signature",
+          "nesting": 0
+        },
+        {
+          "name": "every Rotom form has only its own signature; base form gains none",
+          "nesting": 0
+        },
+        {
+          "name": "actual move search resolves abbreviation and full name inside the eligible Wash pool",
+          "nesting": 0
+        },
+        {
+          "name": "resolver does not broaden unrelated forms or invent moves for unknown keys",
+          "nesting": 0
+        },
+        {
+          "name": "battle callers select from shared source and distinguish missing from loading and failure",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/routeStateOwner.test.mjs",
+      "path": "tests/routeStateOwner.test.mjs",
+      "titles": [
+        {
+          "name": "actual route module owns unchanged parser and serializer bodies; App consumes without ghosts",
+          "nesting": 0
+        },
+        {
+          "name": "SSR and malformed route retain null parser and no-op writer",
+          "nesting": 0
+        },
+        {
+          "name": "route parse retains aliases, raw keys, invalid warnings, and slot values",
+          "nesting": 0
+        },
+        {
+          "name": "single battle tabs parse and serialize through the URL",
+          "nesting": 0
+        },
+        {
+          "name": "writer keeps parameter order, original placeholder, replace semantics, no-op and party edit",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/runnerInventory.test.mjs",
+      "path": "tests/runnerInventory.test.mjs",
+      "titles": [
+        {
+          "name": "runner explicitly preserves parallel file execution rather than hiding shared-resource races",
+          "nesting": 0
+        },
+        {
+          "name": "recursive discovery excludes support and fixture files and rejects empty trees",
+          "nesting": 0
+        },
+        {
+          "name": "inventory fails missing file, duplicate id, duplicate path and unexpected test path",
+          "nesting": 0
+        },
+        {
+          "name": "actual event multiset refuses missing title even if a new test compensates",
+          "nesting": 0
+        },
+        {
+          "name": "actual event multiset rejects skipped, failed, malformed summaries and nesting changes",
+          "nesting": 0
+        },
+        {
+          "name": "runner rejects ENOSPC diagnostics instead of ignoring resource exhaustion",
+          "nesting": 0
+        },
+        {
+          "name": "baseline titles retain multiplicity and permit only explicitly recorded new tests",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/sampleBidirectionalDamage.test.mjs",
+      "path": "tests/sampleBidirectionalDamage.test.mjs",
+      "titles": [
+        {
+          "name": "legacy forward move remains separate from opponent registered moves on restore and backup",
+          "nesting": 0
+        },
+        {
+          "name": "opponent uses exact-form confirmed pool and shared registered slots without selecting an attack",
+          "nesting": 0
+        },
+        {
+          "name": "reverse damage owns opponent attack and own HP and reports a separate verdict",
+          "nesting": 0
+        },
+        {
+          "name": "reverse conditions have independent owners and editable controls",
+          "nesting": 0
+        },
+        {
+          "name": "four forward and reverse damage previews use distinct numerical outputs from the existing engine",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/sampleCorrectiveA.test.mjs",
+      "path": "tests/sampleCorrectiveA.test.mjs",
+      "titles": [
+        {
+          "name": "actual hydration + actual selection callback keep positional four slots through export/import",
+          "nesting": 0
+        },
+        {
+          "name": "symmetric source eligibility and mechanics support keep unknown/unsupported numbers out",
+          "nesting": 0
+        },
+        {
+          "name": "sample conditional connection derives all 36 names from the shared power registry",
+          "nesting": 0
+        },
+        {
+          "name": "mounted actual registered editor renders four inputs and edits a slot",
+          "nesting": 0
+        },
+        {
+          "name": "multihit sample verdict uses bounds, not an invented percentage",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/sampleCorrectiveB.test.mjs",
+      "path": "tests/sampleCorrectiveB.test.mjs",
+      "titles": [
+        {
+          "name": "Body Press and Foul Play stat and stage owners are direction independent",
+          "nesting": 0
+        },
+        {
+          "name": "App projects both directions through owner-aware stats and local move conditions",
+          "nesting": 0
+        },
+        {
+          "name": "move conditional keys encode source, target, direction and move without collision",
+          "nesting": 0
+        },
+        {
+          "name": "canonical App engine changes independently with Body Press and Foul Play actual stats and ranks in both directions",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/sampleCorrectiveBMounted.test.mjs",
+      "path": "tests/sampleCorrectiveBMounted.test.mjs",
+      "titles": [
+        {
+          "name": "mounted App projects both direction owner ranks and persisted target conditions",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/sampleDamageVisibility.test.mjs",
+      "path": "tests/sampleDamageVisibility.test.mjs",
+      "titles": [
+        {
+          "name": "sample damage shows the real condition controls without a disclosure or repeated condition summaries",
+          "nesting": 0
+        },
+        {
+          "name": "each target places four move results beside editable conditions and bulk",
+          "nesting": 0
+        },
+        {
+          "name": "sample target uses the shared item editor with the same item validation and damage inputs",
+          "nesting": 0
+        },
+        {
+          "name": "battle indices have one domain implementation shared by App and quick damage",
+          "nesting": 0
+        },
+        {
+          "name": "Knock Off power depends on an allowed removable target item, not no item or its required Mega Stone",
+          "nesting": 0
+        },
+        {
+          "name": "Knock Off item branches feed the existing damage and decision-power engines",
+          "nesting": 0
+        },
+        {
+          "name": "sample-only layout gives the item a full track, usable bulk numbers, and places compact results before bulk",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/sampleFlowRefactor.test.mjs",
+      "path": "tests/sampleFlowRefactor.test.mjs",
+      "titles": [
+        {
+          "name": "builder reuses the inline compact six-stat editor instead of a tuning popup",
+          "nesting": 0
+        },
+        {
+          "name": "library uses one filtered visible list and a separate source detail",
+          "nesting": 0
+        },
+        {
+          "name": "research lab keeps save and apply actions while library does not render them",
+          "nesting": 0
+        },
+        {
+          "name": "home sample builder card explicitly selects builder tab",
+          "nesting": 0
+        },
+        {
+          "name": "English and Japanese translate link format and unrecorded actual stats",
+          "nesting": 0
+        },
+        {
+          "name": "source provenance stays visible beside each detail card with import gate",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/sampleMenuFixes.test.mjs",
+      "path": "tests/sampleMenuFixes.test.mjs",
+      "titles": [
+        {
+          "name": "builder exact Korean name and slug select base ahead of Mega alias",
+          "nesting": 0
+        },
+        {
+          "name": "builder exact Mega query selects Mega while partial options preserve keyboard order",
+          "nesting": 0
+        },
+        {
+          "name": "detail route uses normalized tab before persisted fallback",
+          "nesting": 0
+        },
+        {
+          "name": "detail strings exist in both language dictionaries and source data remains untouched",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/sampleMoveFocusFlow.test.mjs",
+      "path": "tests/sampleMoveFocusFlow.test.mjs",
+      "titles": [
+        {
+          "name": "sample and sample-opponent usage rails preserve keyboard targets and commit drafts only on rail exit",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/sampleMovesExactForm.test.mjs",
+      "path": "tests/sampleMovesExactForm.test.mjs",
+      "titles": [
+        {
+          "name": "every curated sample move is the canonical label in its exact-form learnset",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/sampleNatureSubtab.test.mjs",
+      "path": "tests/sampleNatureSubtab.test.mjs",
+      "titles": [
+        {
+          "name": "both sample own effort cards share the full nature picker and compact direct stat editor",
+          "nesting": 0
+        },
+        {
+          "name": "real nature portal commits selected value only, preserves owner, labels, focus, identity and existing full/item layouts",
+          "nesting": 0
+        },
+        {
+          "name": "mounted speed/damage tabs commit own nature through App and retain draft fields",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/searchCombobox.test.mjs",
+      "path": "tests/searchCombobox.test.mjs",
+      "titles": [
+        {
+          "name": "adapter and registered slot both render the same real combobox input, with metadata and one list",
+          "nesting": 0
+        },
+        {
+          "name": "visible options feed highlight, Enter and click exactly once; closed Escape, Tab and blur cannot commit",
+          "nesting": 0
+        },
+        {
+          "name": "IME and keyCode 229, blank query, disabled and readonly suppress commits",
+          "nesting": 0
+        },
+        {
+          "name": "empty move focus shows legal options without hidden Enter commit",
+          "nesting": 0
+        },
+        {
+          "name": "move search composes tooltip/editor events and preserves readonly legacy input",
+          "nesting": 0
+        },
+        {
+          "name": "filter mode keeps caller-owned results and forwards native keyboard/composition events",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/searchIntegration.test.mjs",
+      "path": "tests/searchIntegration.test.mjs",
+      "titles": [
+        {
+          "name": "all editable move slots delegate the real input and option selection to one combobox",
+          "nesting": 0
+        },
+        {
+          "name": "sample damage uses the same real species picker; Dex and list filters do not add popups",
+          "nesting": 0
+        },
+        {
+          "name": "filter mode renders one searchbox with no duplicate listbox",
+          "nesting": 0
+        },
+        {
+          "name": "all move searches honor legal pool, initials and loaded multilingual labels",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/selectableNatures.test.mjs",
+      "path": "tests/selectableNatures.test.mjs",
+      "titles": [
+        {
+          "name": "UI projection offers 21 natures, while canonical validation and neutral calculations retain all 25",
+          "nesting": 0
+        },
+        {
+          "name": "all candidate producers use the one UI projection, not a clone of canonical options",
+          "nesting": 0
+        },
+        {
+          "name": "mounted build picker represents legacy neutral without commit; explicit Hardy selection commits once; invalid is visible",
+          "nesting": 0
+        },
+        {
+          "name": "mounted effort modal represents legacy neutral without commit; choice still emits Hardy",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/sharedSearchMatching.test.mjs",
+      "path": "tests/shared/search/sharedSearchMatching.test.mjs",
+      "titles": [
+        {
+          "name": "Korean initials, curated short names and exact base outrank form aliases",
+          "nesting": 0
+        },
+        {
+          "name": "query normalization keeps initials, handles punctuation and does not match punctuation-only",
+          "nesting": 0
+        },
+        {
+          "name": "move matching accepts caller-provided multilingual labels without expanding its pool",
+          "nesting": 0
+        },
+        {
+          "name": "quick move suggestions abbreviate within caller-provided legal pool only",
+          "nesting": 0
+        },
+        {
+          "name": "an exact Korean-initial match precedes longer names with the same initial prefix",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/sharedDesignContract.test.mjs",
+      "path": "tests/sharedDesignContract.test.mjs",
+      "titles": [
+        {
+          "name": "Party and Builder mount the input-owning shared species picker and keep their select callbacks",
+          "nesting": 0
+        },
+        {
+          "name": "Research Lab mounts real effort modal in its editing screen on matching species",
+          "nesting": 0
+        },
+        {
+          "name": "selected preset owns a live editable name; copy/overwrite controls are absent",
+          "nesting": 0
+        },
+        {
+          "name": "Common semantic tokens are consumed by actual navigation, actions, search and panels",
+          "nesting": 0
+        },
+        {
+          "name": "quick calculation and Sample do not render a redundant workflow shell or sample tabs",
+          "nesting": 0
+        },
+        {
+          "name": "reused widgets retain combobox semantics and a dialog with nature, effort budget and gauge",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/sharedLearnsets.test.mjs",
+      "path": "tests/sharedLearnsets.test.mjs",
+      "titles": [
+        {
+          "name": "all mapped forms return exact canonical IDs and reverse the same source, including sparse metadata",
+          "nesting": 0
+        },
+        {
+          "name": "unresolved forms do not inherit base pools or erase recorded moves",
+          "nesting": 0
+        },
+        {
+          "name": "recorded moves distinguish pending, missing, source member and outside-snapshot; metadata is independent",
+          "nesting": 0
+        },
+        {
+          "name": "all four battle choices and both Dex directions use the canonical provider, not recommendations as eligibility",
+          "nesting": 0
+        },
+        {
+          "name": "legacy recorded four move slots remain intact independent of source pool",
+          "nesting": 0
+        },
+        {
+          "name": "recorded Low Kick alias shares Mega Lopunny snapshot identity and reverse learners without rewriting it",
+          "nesting": 0
+        },
+        {
+          "name": "evidenced aliases resolve to the same source identity in either direction without rewriting raw history",
+          "nesting": 0
+        },
+        {
+          "name": "Quick calculator gates a recorded alias through shared pool identity",
+          "nesting": 0
+        },
+        {
+          "name": "new editor text requires exact form evidence while unchanged raw history and explicit clear survive",
+          "nesting": 0
+        },
+        {
+          "name": "Party and Builder edit drafts are not persisted until validated at commit",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/sharedMoveField.test.mjs",
+      "path": "tests/sharedMoveField.test.mjs",
+      "titles": [
+        {
+          "name": "one shared field owns the input; all three callers supply tooltip-bound props, not input children",
+          "nesting": 0
+        },
+        {
+          "name": "ReactDOM renders the same accessible input and metadata for editable and readonly moves",
+          "nesting": 0
+        },
+        {
+          "name": "shared move input composes focus and blur tooltips with editor handlers",
+          "nesting": 0
+        },
+        {
+          "name": "creator card does not calculate actual stats or invent zero EV from incomplete evidence",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/singleFlowLayout.test.mjs",
+      "path": "tests/singleFlowLayout.test.mjs",
+      "titles": [
+        {
+          "name": "single pair has no saved-record editing detour",
+          "nesting": 0
+        },
+        {
+          "name": "one merged Speed comparison, compact provenance and battle conditions are expanded by default",
+          "nesting": 0
+        },
+        {
+          "name": "same card contains shared build, effort and adaptively compact move inputs",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/singleInlineEntry.test.mjs",
+      "path": "tests/singleInlineEntry.test.mjs",
+      "titles": [
+        {
+          "name": "legacy pick lands on unified matchup",
+          "nesting": 0
+        },
+        {
+          "name": "legacy speed lands on unified matchup",
+          "nesting": 0
+        },
+        {
+          "name": "legacy power lands on unified matchup",
+          "nesting": 0
+        },
+        {
+          "name": "legacy party lands on unified matchup",
+          "nesting": 0
+        },
+        {
+          "name": "opponent metadata-only save retains unknown nature/offense and recorded defense",
+          "nesting": 0
+        },
+        {
+          "name": "explicit opponent full nature and offense effort survive independent metadata edits",
+          "nesting": 0
+        },
+        {
+          "name": "own slot save changes only edited build and moves without writing battle assumptions",
+          "nesting": 0
+        },
+        {
+          "name": "changing species clears previous species build and unknown assumptions",
+          "nesting": 0
+        },
+        {
+          "name": "actual ability sanitizer preserves explicit blank even for a one-ability species",
+          "nesting": 0
+        },
+        {
+          "name": "source knownness distinguishes absent offense from explicitly recorded zero and full nature",
+          "nesting": 0
+        },
+        {
+          "name": "own species-only save preserves existing shared-species move catalog",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/singleInputFlow.test.mjs",
+      "path": "tests/singleInputFlow.test.mjs",
+      "titles": [
+        {
+          "name": "Single exposes party slot identity, not an inner own-species search; Quick retains both free searches",
+          "nesting": 0
+        },
+        {
+          "name": "Quick selected attacker moves keyboard focus to the existing defender search",
+          "nesting": 0
+        },
+        {
+          "name": "Single has explicit opponent reset and commits species to registered slots",
+          "nesting": 0
+        },
+        {
+          "name": "one-on-one damage hides ally-only Friend Guard and ignores stale persisted flag",
+          "nesting": 0
+        },
+        {
+          "name": "full-health labels use precise HP 100% wording without renaming battle state",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/singleOpponentMounted.test.mjs",
+      "path": "tests/singleOpponentMounted.test.mjs",
+      "titles": [
+        {
+          "name": "mounted owner preserves same-key raw record and selected A\u2192B\u2192A; batched effort edits compose",
+          "nesting": 0
+        },
+        {
+          "name": "mounted reset snapshots then confirms then removes; canceled/failed preserve slots, revision and other keys",
+          "nesting": 0
+        },
+        {
+          "name": "registration, raw same-key identity, pick cap and Double mutation share owner",
+          "nesting": 0
+        },
+        {
+          "name": "read failure and partial remove rollback keep registered state and revision",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/singleOpponentOwner.test.mjs",
+      "path": "tests/singleOpponentOwner.test.mjs",
+      "titles": [
+        {
+          "name": "actual App imports and always mounts the one registered opponent owner",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/singleOpponentRegistration.test.mjs",
+      "path": "tests/singleOpponentRegistration.test.mjs",
+      "titles": [
+        {
+          "name": "commit stores the selected species and advances cyclically to the next empty slot",
+          "nesting": 0
+        },
+        {
+          "name": "all slots full leaves selection in place and never overwrites another slot",
+          "nesting": 0
+        },
+        {
+          "name": "replacing species clears its old build; same species keeps known fields and duplicate keys are independent",
+          "nesting": 0
+        },
+        {
+          "name": "reset confirmation considers saved slots, any draft, and uncommitted search input",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/singleSpeedComparison.test.mjs",
+      "path": "tests/singleSpeedComparison.test.mjs",
+      "titles": [
+        {
+          "name": "normal to scarf changes the verdict; neutral to fast changes target without editing entries",
+          "nesting": 0
+        },
+        {
+          "name": "strict pass minimum has a non-passing predecessor and reports increment from current investment",
+          "nesting": 0
+        },
+        {
+          "name": "unreachable high target reports cap, and mega scarf is unavailable",
+          "nesting": 0
+        },
+        {
+          "name": "own Mega Z with a base Scarf is blocked before any computed values",
+          "nesting": 0
+        },
+        {
+          "name": "conditional ability activation changes selected target and verdict, but not inactive comparison",
+          "nesting": 0
+        },
+        {
+          "name": "ability plus scarf uses combined fixed point rounding and excludes unburden with scarf",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/singleSpeedScreen.test.mjs",
+      "path": "tests/singleSpeedScreen.test.mjs",
+      "titles": [
+        {
+          "name": "actual opponent ability label resolver uses canonical labels in all languages",
+          "nesting": 0
+        },
+        {
+          "name": "single speed screen owns independent assumption controls and derives its verdict and graph from them",
+          "nesting": 0
+        },
+        {
+          "name": "screen assumptions reset on every target identity and route exit",
+          "nesting": 0
+        },
+        {
+          "name": "conditional opponent ability control explicitly feeds selected verdict and graph",
+          "nesting": 0
+        },
+        {
+          "name": "every single speed screen string has English and Japanese parity",
+          "nesting": 0
+        },
+        {
+          "name": "both existing cards show matching at-a-glance speed rows and card-local assumptions",
+          "nesting": 0
+        },
+        {
+          "name": "own screen-only scarf choice drives comparison and graph and resets on slot, form and route",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/singleUiRefactor.test.mjs",
+      "path": "tests/singleUiRefactor.test.mjs",
+      "titles": [
+        {
+          "name": "one Speed card precedes inline cards whose move tiles own damage results",
+          "nesting": 0
+        },
+        {
+          "name": "Speed values and source uncertainty render once beside their real controls",
+          "nesting": 0
+        },
+        {
+          "name": "common speed tracks use equal label and numeric lanes rather than intrinsic label widths",
+          "nesting": 0
+        },
+        {
+          "name": "new concise state and condition labels have explicit English and Japanese text",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/singleWorkspaceContract.test.mjs",
+      "path": "tests/singleWorkspaceContract.test.mjs",
+      "titles": [
+        {
+          "name": "entry selectors render inside the actual comparison panel and calculator omits the side-swap action",
+          "nesting": 0
+        },
+        {
+          "name": "unknown sources are localized beside build values and temporary battle controls remain visible",
+          "nesting": 0
+        },
+        {
+          "name": "single speed shares one scale and build cards own every damage result without a selected duplicate",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/siteBrand.test.mjs",
+      "path": "tests/siteBrand.test.mjs",
+      "titles": [
+        {
+          "name": "live title and sharing surfaces use the practical calculator brand",
+          "nesting": 0
+        },
+        {
+          "name": "localized live brand has no legacy battle-assistant title",
+          "nesting": 0
+        },
+        {
+          "name": "sharing preview is a broadly compatible static 1536 by 1024 PNG",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/sourceItemAlias.test.mjs",
+      "path": "tests/sourceItemAlias.test.mjs",
+      "titles": [
+        {
+          "name": "raw screen spelling survives preparation and resolves through the supported item alias",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speciesFieldAuthority.test.mjs",
+      "path": "tests/speciesFieldAuthority.test.mjs",
+      "titles": [
+        {
+          "name": "both actual KO label producers consume the same 18-entry input and generator buildRow uses it",
+          "nesting": 0
+        },
+        {
+          "name": "backup opponent nature membership delegates to the shared 25-nature rule without restricting archived party builds",
+          "nesting": 0
+        },
+        {
+          "name": "runtime effort exports and generator Speed template read one JSON limit input",
+          "nesting": 0
+        },
+        {
+          "name": "real App index, rendered 332+9 forms, accepted backup keys and form fields have the same identities",
+          "nesting": 0
+        },
+        {
+          "name": "every rendered type label and 1705 cached Speed values follow the shared label input and existing mechanics",
+          "nesting": 0
+        },
+        {
+          "name": "exact-form learnsets remain a 339 mapped + 2 unresolved partition, not a new roster supplier",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedAbilityBundle.test.mjs",
+      "path": "tests/speedAbilityBundle.test.mjs",
+      "titles": [
+        {
+          "name": "speed ability labels match the canonical dex without eagerly shipping its descriptions",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLine.test.mjs",
+      "path": "tests/speedLine.test.mjs",
+      "titles": [
+        {
+          "name": "level-50 Champions actual Speed is sorted descending, with stable ties",
+          "nesting": 0
+        },
+        {
+          "name": "search matches localized names and keys while mega filter is precise",
+          "nesting": 0
+        },
+        {
+          "name": "full verified roster is ordered by computed Speed, not base-stat table order",
+          "nesting": 0
+        },
+        {
+          "name": "independent speed-line route and navigation retain existing menus and shared calculator",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineAbilities.test.mjs",
+      "path": "tests/speedLineAbilities.test.mjs",
+      "titles": [
+        {
+          "name": "registry uses seven verified slugs and localized names from existing dex",
+          "nesting": 0
+        },
+        {
+          "name": "one combined fixed-point modifier rounds after stage, not sequential floors",
+          "nesting": 0
+        },
+        {
+          "name": "base rows remain inactive while explicit ability scenarios carry separate conditions and identities",
+          "nesting": 0
+        },
+        {
+          "name": "unburden cannot combine with held scarf; Z-mega scarf is excluded; ordinary Mega ability scarf is unavailable",
+          "nesting": 0
+        },
+        {
+          "name": "selected reference ability modifies staged reference only when available",
+          "nesting": 0
+        },
+        {
+          "name": "investment enumerates same staged conditional reference and rejects invalid target or ability",
+          "nesting": 0
+        },
+        {
+          "name": "staged conditional inverse finds strict minimum and predecessor at the cap",
+          "nesting": 0
+        },
+        {
+          "name": "v3 roundtrip retains both abilities and null key clearing, while old links remain off",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineAbilityPanel.test.mjs",
+      "path": "tests/speedLineAbilityPanel.test.mjs",
+      "titles": [
+        {
+          "name": "condition scenarios show item and weather, stable IDs, and combined 501 Speed",
+          "nesting": 0
+        },
+        {
+          "name": "clicking condition row selects its full identity and mode switch preserves target",
+          "nesting": 0
+        },
+        {
+          "name": "invalid targets and references never yield a computed Speed or inverse",
+          "nesting": 0
+        },
+        {
+          "name": "reference picker only offers actual abilities and resets ability on change or clear",
+          "nesting": 0
+        },
+        {
+          "name": "all seven known abilities have named condition badges and distinct scenario identifiers",
+          "nesting": 0
+        },
+        {
+          "name": "reference ability applies to reference marker and inversion while actual and effective Speed stay distinct",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineAppIntegration.test.mjs",
+      "path": "tests/speedLineAppIntegration.test.mjs",
+      "titles": [
+        {
+          "name": "sample speed uses the input-owning shared picker and App delegates species search and scarf modifier",
+          "nesting": 0
+        },
+        {
+          "name": "speed-line view uses one controlled state with URL parser/writer and no storage",
+          "nesting": 0
+        },
+        {
+          "name": "large scenario lists defer offscreen layout without removing rows from the DOM",
+          "nesting": 0
+        },
+        {
+          "name": "mobile comparison rows keep actual speed and reference difference visible without a wide scroll-only table",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineAppMarker.test.mjs",
+      "path": "tests/speedLineAppMarker.test.mjs",
+      "titles": [
+        {
+          "name": "party ability marker combines Scarf and active ability once from stage-adjusted Speed",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineCompactUi.test.mjs",
+      "path": "tests/speedLineCompactUi.test.mjs",
+      "titles": [
+        {
+          "name": "reference and list controls appear directly in order without calculation disclosure",
+          "nesting": 0
+        },
+        {
+          "name": "investment appears only for selected targets including invalid targets needing repair",
+          "nesting": 0
+        },
+        {
+          "name": "row leads with actual to effective Speed before base Speed",
+          "nesting": 0
+        },
+        {
+          "name": "actions reuse shared button design while name selection remains compact",
+          "nesting": 0
+        },
+        {
+          "name": "nondefault form, comparison, sort, nature and restored gap remain selected in visible controls",
+          "nesting": 0
+        },
+        {
+          "name": "all three locales keep reference rank and list settings accessible without a summary",
+          "nesting": 0
+        },
+        {
+          "name": "mobile overview and three reference actions retain a single row of 44px targets",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineComparison.test.mjs",
+      "path": "tests/speedLineComparison.test.mjs",
+      "titles": [
+        {
+          "name": "comparison is from reference perspective, including faster filters and same-form different effort",
+          "nesting": 0
+        },
+        {
+          "name": "same settings calculate both sides through actualStat and preserve form key identity",
+          "nesting": 0
+        },
+        {
+          "name": "reference independently uses its effort and nature even when hidden by search and form filter",
+          "nesting": 0
+        },
+        {
+          "name": "comparison, range, query, forms and ascending order compose with stable key ties",
+          "nesting": 0
+        },
+        {
+          "name": "unknown reference does not silently fall back and unselected reference has no comparison",
+          "nesting": 0
+        },
+        {
+          "name": "full effective roster including additional forms is compared without key fallback",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineConditionLabels.test.mjs",
+      "path": "tests/speedLineConditionLabels.test.mjs",
+      "titles": [
+        {
+          "name": "Scarf and ability controls have distinct, non-repeating Korean labels and a readable current summary",
+          "nesting": 0
+        },
+        {
+          "name": "each combination reports the chosen Scarf and ability modes without changing scenario generation",
+          "nesting": 0
+        },
+        {
+          "name": "the two existing selects independently write the unchanged persisted values",
+          "nesting": 0
+        },
+        {
+          "name": "English and Japanese labels separate Scarf from ability activation",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineCoverage.test.mjs",
+      "path": "tests/speedLineCoverage.test.mjs",
+      "titles": [
+        {
+          "name": "canonical actual-Speed inversion preserves ties, strict minimum and impossible cuts",
+          "nesting": 0
+        },
+        {
+          "name": "all 33 efforts partition into unchanged-pass-set groups with monotonic counts and first-opening targets",
+          "nesting": 0
+        },
+        {
+          "name": "same-speed scenarios remain separate identities and changing nature recomputes actual values",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineCoverageInteraction.test.mjs",
+      "path": "tests/speedLineCoverageInteraction.test.mjs",
+      "titles": [
+        {
+          "name": "number draft suppresses stale result; slider, effort group and cut selection persist through the actual state handler",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineInvalidConditions.test.mjs",
+      "path": "tests/speedLineInvalidConditions.test.mjs",
+      "titles": [
+        {
+          "name": "invalid reference slug survives route and blocks reference speed, differences and inverse",
+          "nesting": 0
+        },
+        {
+          "name": "invalid target slug survives route and blocks effective target speed and minimum investment",
+          "nesting": 0
+        },
+        {
+          "name": "restored ordinary Mega + Scarf target stays blocked and offers a repair without changing the reference",
+          "nesting": 0
+        },
+        {
+          "name": "Z-Mega Scarf and Unburden Scarf remain unavailable",
+          "nesting": 0
+        },
+        {
+          "name": "Quick Feet condition describes its paralysis Speed exception in all three languages",
+          "nesting": 0
+        },
+        {
+          "name": "present but empty ability parameters remain invalid and round-trip without normal fallback",
+          "nesting": 0
+        },
+        {
+          "name": "empty refAbility shows visible invalid selection and repairs to absent ability in every language",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineMvp2.test.mjs",
+      "path": "tests/speedLineMvp2.test.mjs",
+      "titles": [
+        {
+          "name": "odd and even actual Speed receive scarf modifier only after nature flooring",
+          "nesting": 0
+        },
+        {
+          "name": "normal and scarf scenarios have distinct identities and effective differences without mutating species",
+          "nesting": 0
+        },
+        {
+          "name": "item modes, effective sort ties, relation and around filter compose",
+          "nesting": 0
+        },
+        {
+          "name": "unselected and unknown references do not invent comparisons, but retain scenarios",
+          "nesting": 0
+        },
+        {
+          "name": "investment enumerates normal tie and strict pass with predecessor",
+          "nesting": 0
+        },
+        {
+          "name": "investment uses target scarf effective speed and independently fixed reference nature",
+          "nesting": 0
+        },
+        {
+          "name": "inverse handles jumps, plateaus, minimum zero, and unreachable equality",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineMvp2Panel.test.mjs",
+      "path": "tests/speedLineMvp2Panel.test.mjs",
+      "titles": [
+        {
+          "name": "two distinct selectable rows preserve target identity and render inversion",
+          "nesting": 0
+        },
+        {
+          "name": "hidden target still resolves from full roster while unknown target shows key",
+          "nesting": 0
+        },
+        {
+          "name": "reference jump focuses immediately and recenters after deferred row layout",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLinePanel.test.mjs",
+      "path": "tests/speedLinePanel.test.mjs",
+      "titles": [
+        {
+          "name": "reference picker uses full roster while results filters hide it; reference stats and computed comparison remain",
+          "nesting": 0
+        },
+        {
+          "name": "unselected reference keeps entire listing and disables around control",
+          "nesting": 0
+        },
+        {
+          "name": "empty filtered results show explicit reset with pinned reference",
+          "nesting": 0
+        },
+        {
+          "name": "same form uses independent efforts and cannot be mislabeled a zero difference",
+          "nesting": 0
+        },
+        {
+          "name": "localized controls expose reference viewpoint, actual speed and restored gap without calculation prose",
+          "nesting": 0
+        },
+        {
+          "name": "invalid URL fields are surfaced as a localized repair notice",
+          "nesting": 0
+        },
+        {
+          "name": "unknown reference key stays visibly selected rather than pretending it was cleared",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineRanges.test.mjs",
+      "path": "tests/speedLineRanges.test.mjs",
+      "titles": [
+        {
+          "name": "fresh and legacy coverage URLs normalize to individual detail without losing conditions",
+          "nesting": 0
+        },
+        {
+          "name": "fresh individual mode selects no Scarf; legacy ranges state renders the same detail without mode switch",
+          "nesting": 0
+        },
+        {
+          "name": "legacy filters and invalid URLs remain visible in individual mode",
+          "nesting": 0
+        },
+        {
+          "name": "unknown reference and forbidden Scarf target retain repair path",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineReadFirstUi.test.mjs",
+      "path": "tests/speedLineReadFirstUi.test.mjs",
+      "titles": [
+        {
+          "name": "ranked reference shows actual 168, effective 252, +2 against Charizard scarf 250 and inverse 30/31",
+          "nesting": 0
+        },
+        {
+          "name": "read-first list hides impossible scarf megas, keeps compact row action and preserves unknown selected target",
+          "nesting": 0
+        },
+        {
+          "name": "selected target details open on action, impossible combinations show repair",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineReferenceStage.test.mjs",
+      "path": "tests/speedLineReferenceStage.test.mjs",
+      "titles": [
+        {
+          "name": "stage helper floors after multiplying actual speed and leaves stage zero unchanged",
+          "nesting": 0
+        },
+        {
+          "name": "reference effective speed drives scarf difference, relation, range and hidden reference",
+          "nesting": 0
+        },
+        {
+          "name": "inverse enumerates staged forward speeds for a scarf target and previous effort",
+          "nesting": 0
+        },
+        {
+          "name": "negative stage can make an otherwise reachable target unreachable",
+          "nesting": 0
+        },
+        {
+          "name": "legacy four-argument inversion remains unstaged",
+          "nesting": 0
+        },
+        {
+          "name": "strict refStage parsing warns and defaults for malformed, noninteger, or out-of-range values",
+          "nesting": 0
+        },
+        {
+          "name": "slv1/slv2 old links use stage zero and stage round-trips without changing unrelated params or hidden references",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineRouteRestore.test.mjs",
+      "path": "tests/speedLineRouteRestore.test.mjs",
+      "titles": [
+        {
+          "name": "bad URL warnings survive a second restore of its normalized canonical state",
+          "nesting": 0
+        },
+        {
+          "name": "a new different valid URL clears previous repair warnings",
+          "nesting": 0
+        },
+        {
+          "name": "explicit condition edit clears stale warnings even if canonical URL restores again",
+          "nesting": 0
+        },
+        {
+          "name": "old links migrate to canonical version without losing their warnings or changing defaults",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/speedLineState.test.mjs",
+      "path": "tests/speedLineState.test.mjs",
+      "titles": [
+        {
+          "name": "missing speed-line fields use defaults, independent of legacy my and opp slot indices",
+          "nesting": 0
+        },
+        {
+          "name": "fresh individual calculation defaults to Scarf not applied and writes that choice",
+          "nesting": 0
+        },
+        {
+          "name": "explicit versioned URL round-trips all independent settings without touching my or opp and other keys",
+          "nesting": 0
+        },
+        {
+          "name": "bad numeric strings never coerce and invalid enum values default with warnings",
+          "nesting": 0
+        },
+        {
+          "name": "missing fields on versioned URL still default; invalid version ignores speed-line fields",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/ssrServerFixture.test.mjs",
+      "path": "tests/ssrServerFixture.test.mjs",
+      "titles": [
+        {
+          "name": "SSR server fixture disables HMR and retains middleware lifecycle",
+          "nesting": 0
+        },
+        {
+          "name": "SSR fixture rejects callers requiring HMR or disabling middleware",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/stage2aAuthority.test.mjs",
+      "path": "tests/stage2aAuthority.test.mjs",
+      "titles": [
+        {
+          "name": "generator imports the sole actualStat implementation and keeps speed row projection",
+          "nesting": 0
+        },
+        {
+          "name": "single JSON-free nature owner supplies actual builder, UI, and OCR consumers",
+          "nesting": 0
+        },
+        {
+          "name": "TS/JS producer declarations have one owner and resolved consumer graph reaches it",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/stage2bAuthority.test.mjs",
+      "path": "tests/stage2bAuthority.test.mjs",
+      "titles": [
+        {
+          "name": "App consumes real battle rules and owns no duplicate declarations",
+          "nesting": 0
+        },
+        {
+          "name": "static ability immunity has one declaration and two real consumers",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/stage3c2SharedSourcePolicy.test.mjs",
+      "path": "tests/stage3c2SharedSourcePolicy.test.mjs",
+      "titles": [
+        {
+          "name": "single actual definition for nine policies; App and extracted views import their real owners",
+          "nesting": 0
+        },
+        {
+          "name": "actual exported finite guard and slot normalization preserve original boundaries",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/stage3c2SingleViews.test.mjs",
+      "path": "tests/stage3c2SingleViews.test.mjs",
+      "titles": [
+        {
+          "name": "App mounts real Single entry Quick and shared Pick owners on both original routes",
+          "nesting": 0
+        },
+        {
+          "name": "single view preserves registered own-key guard, four moves and opponent save boundary",
+          "nesting": 0
+        },
+        {
+          "name": "Pick reads existing owner and shared popup controls without local record state",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/stageOneCssOwners.test.mjs",
+      "path": "tests/stageOneCssOwners.test.mjs",
+      "titles": [
+        {
+          "name": "tokens are the sole root and local fallback font policy and load before application CSS",
+          "nesting": 0
+        },
+        {
+          "name": "the header owner holds navigation and utility selectors with no old root definitions",
+          "nesting": 0
+        },
+        {
+          "name": "header declarations have one owner per selector and conditional context",
+          "nesting": 0
+        },
+        {
+          "name": "one native nav exposes all eight direct hrefs with no group descriptions or intermediate controls",
+          "nesting": 0
+        },
+        {
+          "name": "ordinary main links retain normal, visited, hover and focus feedback while home cards keep later exceptions",
+          "nesting": 0
+        },
+        {
+          "name": "mixed icon layout still applies to non-header shared actions and card buttons",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/starmieAquaJet.test.mjs",
+      "path": "tests/starmieAquaJet.test.mjs",
+      "titles": [
+        {
+          "name": "the pinned game source supports Aqua Jet in both exact Starmie forms",
+          "nesting": 0
+        },
+        {
+          "name": "the actual battle pool resolves Aqua Jet for Starmie and Mega without broadening unrelated forms",
+          "nesting": 0
+        },
+        {
+          "name": "the actual move search finds full name and \uc544\uc82f only inside the selected battle pool",
+          "nesting": 0
+        },
+        {
+          "name": "selected Aqua Jet crosses the real calculation eligibility gate with water physical 40 and priority +1",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/statPresentationOrder.test.mjs",
+      "path": "tests/statPresentationOrder.test.mjs",
+      "titles": [
+        {
+          "name": "card and effort dialog share the same row-major stat presentation order",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/statStageOptions.test.mjs",
+      "path": "tests/statStageOptions.test.mjs",
+      "titles": [
+        {
+          "name": "full battle ranks put boosts above neutral and drops below it",
+          "nesting": 0
+        },
+        {
+          "name": "every full-rank selector consumes the shared ordered authority",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/typographyContract.test.mjs",
+      "path": "tests/typographyContract.test.mjs",
+      "titles": [
+        {
+          "name": "the official local Pretendard variable subsets load before site styles",
+          "nesting": 0
+        },
+        {
+          "name": "Pretendard leads the global stack with multilingual local fallbacks",
+          "nesting": 0
+        },
+        {
+          "name": "native form controls inherit the site typeface",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/uiControlConsistency.test.mjs",
+      "path": "tests/uiControlConsistency.test.mjs",
+      "titles": [
+        {
+          "name": "main navigation and header utilities use 44px targets on mobile and desktop",
+          "nesting": 0
+        },
+        {
+          "name": "shared editing triggers keep a 44px clickable area even in compact Builder",
+          "nesting": 0
+        },
+        {
+          "name": "primary actions reuse control height while compact rows and destructive hitboxes retain their own contract",
+          "nesting": 0
+        },
+        {
+          "name": "Builder speed and damage search inputs retain the 40px control floor",
+          "nesting": 0
+        },
+        {
+          "name": "Builder numeric and select controls use the 40px floor without enlarging ranges or checkboxes",
+          "nesting": 0
+        },
+        {
+          "name": "shared text inputs use 40px while the metadata popover retains 46px and focus/disabled rules",
+          "nesting": 0
+        },
+        {
+          "name": "move slot sizing targets only the search field and leaves local condition controls compact",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/unifiedComparisonAdapter.test.mjs",
+      "path": "tests/unifiedComparisonAdapter.test.mjs",
+      "titles": [
+        {
+          "name": "adapter uses selected saved build and registered moves without mutation",
+          "nesting": 0
+        },
+        {
+          "name": "empty selection stays empty rather than falling back to row zero",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/unifiedComparisonMounted.test.mjs",
+      "path": "tests/unifiedComparisonMounted.test.mjs",
+      "titles": [
+        {
+          "name": "single and quick mount the same comparison panel, with independent persistence",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/unifiedComparisonSpeed.test.mjs",
+      "path": "tests/unifiedComparisonSpeed.test.mjs",
+      "titles": [
+        {
+          "name": "actual effort and nature (not hypothetical 32 fast) drive comparison",
+          "nesting": 0
+        },
+        {
+          "name": "scarf and rank apply after actual speed; Mega scarf rejected",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/usageTopMovesCanonical.test.mjs",
+      "path": "tests/usageTopMovesCanonical.test.mjs",
+      "titles": [
+        {
+          "name": "usage builder resolves Japanese names to the pinned canonical move before legacy PokeAPI Korean text",
+          "nesting": 0
+        },
+        {
+          "name": "stored usage recommendations use canonical names without conflating First Impression and Upper Hand",
+          "nesting": 0
+        },
+        {
+          "name": "every ready-form usage recommendation passes the shared gate except the reviewed Archaludon conflict",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/uxComparisonLocale.test.mjs",
+      "path": "tests/uxComparisonLocale.test.mjs",
+      "titles": [
+        {
+          "name": "new comparison disclosures use the actual English and Japanese dictionary",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/uxShellFlows.test.mjs",
+      "path": "tests/uxShellFlows.test.mjs",
+      "titles": [
+        {
+          "name": "dex builder action names builder tab explicitly and slot replacement is confirmed",
+          "nesting": 0
+        },
+        {
+          "name": "sample save and apply have distinct labels and replacement confirmation",
+          "nesting": 0
+        },
+        {
+          "name": "header one row and seven home native destinations",
+          "nesting": 0
+        },
+        {
+          "name": "dex has one editable search with category-scoped results and IME guard",
+          "nesting": 0
+        },
+        {
+          "name": "speed secondary filters are direct controls after reference stats and before rows",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/visualSpeedMoves.test.mjs",
+      "path": "tests/visualSpeedMoves.test.mjs",
+      "titles": [
+        {
+          "name": "paired bars share a zero-based maximum and signed delta",
+          "nesting": 0
+        },
+        {
+          "name": "ties are equal-length and invalid speeds have neither bars nor verdict",
+          "nesting": 0
+        },
+        {
+          "name": "shared panel renders numeric lanes from existing speed results with accessible labels",
+          "nesting": 0
+        },
+        {
+          "name": "each shared speed lane can edit its own Speed stage",
+          "nesting": 0
+        },
+        {
+          "name": "four shared registered slots use compact responsive tiles and advance focus after selection",
+          "nesting": 0
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import ts from 'typescript'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { byDisplayName } from '../src/shared/search/displayOrder.ts'
 
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
@@ -20,7 +20,7 @@ const historicalEvidence = JSON.parse(readFileSync(new URL('../src/canonical-dat
 
 // Execute App's actual shared filter against its real source index, metadata and matcher.
 async function browse() {
-  const server = await createServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
+  const server = await createSsrServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
   try {
     const [{searchMoves},{getDexGameMove,getDexGameMoveNames},{getMoveMetadata},{MOVE_META_BY_NAME}] = await Promise.all([
       server.ssrLoadModule('/src/shared/search/moveSearch.ts'), server.ssrLoadModule('/src/domain/champions/dexGameMoveIndex.ts'),server.ssrLoadModule('/src/domain/champions/moveMetadata.ts'),server.ssrLoadModule('/src/adapters/catalog/data.ts'),

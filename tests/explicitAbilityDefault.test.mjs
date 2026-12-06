@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import ts from 'typescript'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const rows = JSON.parse(readFileSync(new URL('../src/canonical-data/champions/pokemon_champions_verified_data.json', import.meta.url))).rows
 const text = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
@@ -12,7 +12,7 @@ const declaration = source.statements.find(node => ts.isFunctionDeclaration(node
 assert.ok(declaration)
 
 test('every explicit new form defaults only its sole ability through both authority and actual App wrapper', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { abilityForSpeciesSelection } = await server.ssrLoadModule('/src/domain/champions/abilityIdentity.ts')
     const context = vm.createContext({ indexByKey: new Map(rows.map(row => [row.key, row])), abilityForSpeciesSelection })

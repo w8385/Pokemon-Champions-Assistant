@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import ts from 'typescript'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const root = path.resolve(new URL('..', import.meta.url).pathname)
 const catalog = 'src/adapters/catalog/learnsetState.ts'
@@ -67,7 +67,7 @@ test('all 18 type labels and form row output remain identical to source JSON', a
   const expected = JSON.parse(read('src/assets/typeKoLabels.json'))
   let server
   try {
-    server = await createServer({ root, server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
+    server = await createSsrServer({ root, server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
     const { TYPE_KO_BY_KEY } = await server.ssrLoadModule('/' + labels)
     const { makeFormRow, baseRows } = await server.ssrLoadModule('/' + roster)
     assert.deepEqual(TYPE_KO_BY_KEY, expected)

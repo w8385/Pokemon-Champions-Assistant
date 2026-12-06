@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { analyzePartyMatchups } from '../src/domain/party/partyAnalysis.ts'
 import { normalizedTypeChart as chart } from '../src/domain/battle/typeEffectiveness.ts'
 import { resolveAbilityAdjustedMoveMeta } from '../src/domain/battle/moveEffects.ts'
@@ -55,7 +55,7 @@ test('display metadata keeps dynamic moves in party coverage while calculation-o
 })
 
 let server, Panel, totalClass
-test.before(async () => { server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } }); const module = await server.ssrLoadModule('/src/features/party/PartyAnalysisPanel.tsx'); Panel = module.PartyAnalysisPanel; totalClass = module.partyTotalClass })
+test.before(async () => { server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } }); const module = await server.ssrLoadModule('/src/features/party/PartyAnalysisPanel.tsx'); Panel = module.PartyAnalysisPanel; totalClass = module.partyTotalClass })
 test.after(async () => { await server?.close() })
 test('SSR renders two semantic 18-row tables, six fixed slot headings and numeric cells', () => {
   const html = renderToStaticMarkup(React.createElement(Panel, { analysis: analyze(members), language: 'ko', loading: false }))

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
@@ -60,7 +60,7 @@ test('quick calculation and Sample do not render a redundant workflow shell or s
 
 let server, Field, Modal
 test.before(async () => {
-  server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
+  server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
   Field = (await server.ssrLoadModule('/src/shared/search/PokemonSearchField.tsx')).default
   Modal = (await server.ssrLoadModule('/src/shared/display/EffortTuningModal.tsx')).EffortTuningModal
 })

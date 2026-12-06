@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import React from 'react'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { Window } from 'happy-dom'
 import ts from 'typescript'
 import vm from 'node:vm'
@@ -34,7 +34,7 @@ test('shared candidate renders type, known and unknown metadata; hover/focus and
   Object.assign(globalThis, { window, document: window.document, HTMLElement: window.HTMLElement, IS_REACT_ACT_ENVIRONMENT: true })
   const { createRoot } = await import('react-dom/client')
   const { act } = await import('react')
-  const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
+  const vite = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
   try {
     const { RegisteredMoveSlot, MoveCandidateRow } = await vite.ssrLoadModule('/src/shared/display/PokemonCardOverview.tsx')
     const host = document.createElement('div'); document.body.append(host)
@@ -66,7 +66,7 @@ test('item label uses loaded localized source name only as registry fallback', (
 })
 
 test('actual lazy source names localize both canonical and raw alias without changing identity', async () => {
-  const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
+  const vite = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
   try {
     const { loadDexDescriptions, resolveItemInfo } = await vite.ssrLoadModule('/src/adapters/catalog/data.ts')
     const ast = ts.createSourceFile('itemPresentation.ts', itemPresentation, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)

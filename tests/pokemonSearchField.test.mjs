@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Window } from 'happy-dom'
@@ -11,7 +11,7 @@ test.before(async () => {
  Object.assign(globalThis, { window:win, document:win.document, HTMLElement:win.HTMLElement, IS_REACT_ACT_ENVIRONMENT:true })
  ;({ createRoot } = await import('react-dom/client'))
  ;({ act } = await import('react'))
- server = await createServer({ server:{ middlewareMode:true, hmr:false }, appType:'custom', optimizeDeps:{ noDiscovery:true, include:[] } })
+ server = await createSsrServer({ server:{ middlewareMode:true, hmr:false }, appType:'custom', optimizeDeps:{ noDiscovery:true, include:[] } })
  const module = await server.ssrLoadModule('/src/shared/search/PokemonSearchField.tsx'); Field = module.default; nextSearchHighlight = module.nextSearchHighlight
 })
 test.after(async () => { await server?.close(); await window?.happyDOM?.abort?.() })

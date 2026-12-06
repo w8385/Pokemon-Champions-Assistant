@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 const snapshot = JSON.parse(readFileSync(new URL('../src/canonical-data/champions/dexGameLearnsets.json', import.meta.url)))
 const quickCalc = () => readFileSync(new URL('../src/features/damage/prepareQuickDamageInput.ts', import.meta.url), 'utf8')
 const quickView = () => readFileSync(new URL('../src/features/damage/QuickSideCard.tsx', import.meta.url), 'utf8')
@@ -9,7 +9,7 @@ const app = () => readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8
 const member = () => readFileSync(new URL('../src/features/party/PartyMemberCard.tsx', import.meta.url), 'utf8')
 
 async function provider(fn) {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try { return await fn(await server.ssrLoadModule('/src/domain/champions/sharedLearnsets.ts')) } finally { await server.close() }
 }
 

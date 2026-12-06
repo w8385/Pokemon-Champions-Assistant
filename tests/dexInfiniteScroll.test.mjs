@@ -5,7 +5,7 @@ import vm from 'node:vm'
 import ts from 'typescript'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const source = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
 const ast = ts.createSourceFile('App.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
@@ -59,7 +59,7 @@ test('unified queried results retain every kind past previous per-kind and globa
 })
 
 test('scope pagination resets only when category or committed normalized query changes', async () => {
-  const server = await createServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
+  const server = await createSsrServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
   try {
     const {dexPageScope,dexVisibleCount,DEX_PAGE_SIZE} = await server.ssrLoadModule('/src/features/dex/dexPagination.ts')
     const a = dexPageScope('pokemon','  Pikachu  ')
@@ -73,7 +73,7 @@ test('scope pagination resets only when category or committed normalized query c
 })
 
 test('deep-detail return waits for the exact list scope, settled query and loaded cards', async () => {
-  const server = await createServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
+  const server = await createSsrServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
   try {
     const {dexScrollRestoreReady} = await server.ssrLoadModule('/src/features/dex/dexPagination.ts')
     const pending = {scope:'pokemon\u0000mega',count:82,y:6482}
@@ -97,7 +97,7 @@ test('route restoration defers Dex scroll to a cancellable effect after render, 
 })
 
 test('actual grid displays count, manual fallback and honest completion without replacing preview links', async () => {
-  const server = await createServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
+  const server = await createSsrServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
   try {
     const {DexBrowseGrid} = await server.ssrLoadModule('/src/features/dex/DexBrowseGrid.tsx')
     const props = {language:'ko',busy:false,onNavigate(){},renderTypeBadge:()=>null,onLoadMore(){},totalCount:60}
@@ -159,7 +159,7 @@ test('sentinel consumes one intersection per page, disconnects and has no-observ
 })
 
 test('page transition from a new category can advance before its scope effect, without duplicate callbacks', async () => {
-  const server = await createServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
+  const server = await createSsrServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
   try {
     const {dexNextPage,dexPageScope,DEX_PAGE_SIZE} = await server.ssrLoadModule('/src/features/dex/dexPagination.ts')
     const old = {scope:dexPageScope('pokemon',''),count:72}

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import React, { act } from 'react'
 import { Window } from 'happy-dom'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const browser = new Window({ url: 'http://localhost/' })
 Object.assign(globalThis, {
@@ -12,7 +12,7 @@ Object.assign(globalThis, {
   IS_REACT_ACT_ENVIRONMENT: true,
 })
 const { createRoot } = await import('react-dom/client')
-const server = await createServer({
+const server = await createSsrServer({
   server: { middlewareMode: true, hmr: false },
   appType: 'custom',
   optimizeDeps: { noDiscovery: true, include: [] },

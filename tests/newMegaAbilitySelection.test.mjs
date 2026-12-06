@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import * as registration from '../src/domain/party/singleOpponentRegistration.ts'
 
 
@@ -52,7 +52,7 @@ test('verified labels resolve in the shared form authority and actual saved-fiel
   assert.match(app, /displayAbilities\(dexSelectedRow, siteLanguage\)/)
   assert.match(member, /ability=\{member\.ability\} abilityLabel=\{selectedAbilityDisplayName\(row, member\.ability, siteLanguage\)\}/)
   assert.match(app, /dexSelectedAbilityText\?\.detail \|\| dexSelectedAbilityText\?\.summary \|\| lt\('설명 데이터 없음'\)/)
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { abilityIndex, localizedAbilityLabel } = await server.ssrLoadModule('/src/domain/champions/abilityIdentity.ts')
     const { selectedAbilityDisplayName, classifyAbilityForKey } = await (async () => Object.assign({}, ...await Promise.all(["/src/App.tsx", "/src/shared/display/abilityPresentation.ts"].map(path => server.ssrLoadModule(path)))))()

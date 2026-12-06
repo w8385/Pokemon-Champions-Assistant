@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import React, { act } from 'react'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { Window } from 'happy-dom'
 import { routeGroups } from '../src/app/navigation.ts'
 import { readFileSync } from 'node:fs'
@@ -18,7 +18,7 @@ Object.assign(globalThis, { window: browser, document: browser.document, localSt
 
 test.before(async () => {
   ;({ createRoot } = await import('react-dom/client'))
-  server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
+  server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
   App = (await server.ssrLoadModule('/src/App.tsx')).default
 })
 test.after(async () => { await browser?.happyDOM?.whenAsyncComplete?.(); await server?.close(); await browser?.happyDOM?.abort?.() })

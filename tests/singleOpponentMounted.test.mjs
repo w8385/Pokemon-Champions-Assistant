@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Window } from 'happy-dom'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import React from 'react'
 
 const original = Object.fromEntries(['window', 'document', 'navigator', 'HTMLElement', 'HTMLInputElement', 'localStorage', 'IS_REACT_ACT_ENVIRONMENT'].map(key => [key, globalThis[key]]))
@@ -12,7 +12,7 @@ globalThis.localStorage = dom.localStorage
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const { createRoot } = await import('react-dom/client')
 const { act } = React
-const server = await createServer({ server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true, include: [] }, appType: 'custom', logLevel: 'silent' })
+const server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true, include: [] }, appType: 'custom', logLevel: 'silent' })
 try {
   const { useOpponentEntries } = await server.ssrLoadModule('/src/features/single/useOpponentEntries.ts')
   const { draftStorageKey } = await server.ssrLoadModule('/src/adapters/persistence/comparisonDraftState.ts')

@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { knockOffPowerMultiplier } from '../src/domain/battle/modifierRules.ts'
 import { calcDamage, engineMovePower } from '../src/domain/battle/damageCore.ts'
 
-const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
+const server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
 const { decisionPowerIndex, durabilityIndices, formatBattleIndex } = await server.ssrLoadModule('/src/domain/battle/battleIndices.ts')
 test.after(async () => { await server.close() })
 

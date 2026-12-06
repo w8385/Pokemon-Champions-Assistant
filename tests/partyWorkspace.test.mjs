@@ -1,13 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { readFileSync } from 'node:fs'
 
 let server, work, io
 const empty = () => Array.from({length:6}, () => ({key:'',ability:'',item:'',picked:false,config:{nature:'hardy',scarf:false,speedStage:0},evs:{hp:0,attack:0,defense:0,spAttack:0,spDefense:0,speed:0},tuning:{magicNumber:0,maxValue:0}}))
 const team = (key, item = '') => empty().map((slot,i) => i === 0 ? {...slot,key,item} : slot)
 const preset = (id, party, moves = []) => ({id,label:id,party,lockedMovesBySlot:[moves,...Array.from({length:5},()=>[])]})
-test.before(async () => { server = await createServer({server:{middlewareMode:true,hmr:false},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]}}); work = await server.ssrLoadModule('/src/domain/party/partyWorkspace.ts'); io = await server.ssrLoadModule('/src/adapters/persistence/appV1.ts') })
+test.before(async () => { server = await createSsrServer({server:{middlewareMode:true,hmr:false},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]}}); work = await server.ssrLoadModule('/src/domain/party/partyWorkspace.ts'); io = await server.ssrLoadModule('/src/adapters/persistence/appV1.ts') })
 test.after(async () => { await server?.close() })
 test('migration selects matching record, restores divergent working draft once, and never guesses a missing party', () => {
   const a = preset('a',team('a')), b = preset('b',team('b'))

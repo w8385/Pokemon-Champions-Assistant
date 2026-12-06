@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 const owner_10 = readFileSync(new URL('../src/shared/display/abilityPresentation.ts', import.meta.url), 'utf8')
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
 const member = readFileSync(new URL('../src/features/party/PartyMemberCard.tsx', import.meta.url), 'utf8')
@@ -24,7 +24,7 @@ test('party and builder explicitly reselecting the same key retain every manuall
 })
 
 test('known historic KO ability labels render in EN/JA without rewriting their saved value', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { PokemonBuildFields } = await server.ssrLoadModule('/src/shared/display/PokemonBuildFields.tsx')
     for (const [key, storedKo] of [['mega-eelektross', '천정부지'], ['mega-pyroar', '불꽃의갈기']]) {
@@ -61,7 +61,7 @@ test('party and builder use the same verified ability resolver for chips, retain
 })
 
 test('actual row resolver maps only known persisted ability values in each locale', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { selectedAbilityDisplayName } = await (async () => Object.assign({}, ...await Promise.all(["/src/App.tsx", "/src/shared/display/abilityPresentation.ts"].map(path => server.ssrLoadModule(path)))))()
     for (const [key, stored] of [['mega-eelektross', '천정부지'], ['mega-pyroar', '불꽃의갈기']]) {

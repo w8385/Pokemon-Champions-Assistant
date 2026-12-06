@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
 const css = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8')
@@ -23,7 +23,7 @@ const builder = find(tree, node => ts.isJsxElement(node) && attr(node, 'id') && 
 
 let server, Heading, Field
 test.before(async () => {
-  server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
+  server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
   Heading = (await server.ssrLoadModule('/src/shared/display/PokemonCardOverview.tsx')).PokemonCardHeading
   Field = (await server.ssrLoadModule('/src/shared/search/PokemonSearchField.tsx')).default
 })

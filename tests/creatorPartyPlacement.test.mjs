@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { catalog, groupCreatorSources, individualCreatorSources, isVerifiedRankerSample } from '../src/domain/samples/creatorSampleLibrary.ts'
 import { formatSourcePlacement } from '../src/domain/samples/creatorSourcePlacement.ts'
 
@@ -77,7 +77,7 @@ test('party strip and both list/detail badges use the same source projection', (
 })
 
 test('13 source badges render equally for list and direct detail; six stable slots tolerate a missing sprite and long title', async () => {
-  const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
   try {
     const { SourcePlacementBadge } = await server.ssrLoadModule('/src/features/samples/SourcePlacementBadge.tsx')
     const { CreatorPartySpriteStrip } = await server.ssrLoadModule('/src/features/party/CreatorPartySpriteStrip.tsx')

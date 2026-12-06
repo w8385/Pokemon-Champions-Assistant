@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { comparisonSides } from '../src/domain/party/unifiedComparisonAdapter.ts'
 
-const server = await createServer({ server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
+const server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
 test.after(async () => server.close())
 {
   const [{ prepareQuickDamageInput, formStats }, { quickBlank, quickSide }, { indexByKey }, { attackingFormRow }] = await Promise.all([

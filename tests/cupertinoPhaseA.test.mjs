@@ -2,13 +2,13 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { createServer } from 'vite'
+import { createSsrServer } from './support/ssrServer.mjs'
 import { readFileSync } from 'node:fs'
 import { homeRoute, routeGroups, routeIconFor } from '../src/app/navigation.ts'
 
 let server, UiIcon, PageHeading
 test.before(async () => {
-  server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
+  server = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
   UiIcon = (await server.ssrLoadModule('/src/shared/display/UiIcon.tsx')).UiIcon
   PageHeading = (await server.ssrLoadModule('/src/shared/display/PageHeading.tsx')).PageHeading
 })
