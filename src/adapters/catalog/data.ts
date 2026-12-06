@@ -9,17 +9,42 @@ import { connectLegacyMoveMetadata } from '../../domain/champions/moveMetadata'
 // the async catalog. The same object is populated in place at readiness.
 connectLegacyMoveMetadata(name => MOVE_META_BY_NAME[name] ?? null)
 
-let usageTopMovesByKeyCache: Record<string, { moves?: string[], sourceFormat?: string, sourcePokemon?: string, fallback?: boolean }> | null = null
+type UsageTopMovesRecord = Record<string, { moves?: string[], sourceFormat?: string, sourcePokemon?: string, fallback?: boolean }>
+let usageTopMovesByKeyCache: UsageTopMovesRecord | null = null
+const usageTopMovesListeners = new Set<() => void>()
+
+export function getUsageTopMovesSnapshot(): Readonly<UsageTopMovesRecord> | null {
+  return usageTopMovesByKeyCache
+}
+
+export function subscribeUsageTopMoves(listener: () => void): () => void {
+  usageTopMovesListeners.add(listener)
+  return () => { usageTopMovesListeners.delete(listener) }
+}
 
 export async function loadUsageTopMovesByKey() {
   if (usageTopMovesByKeyCache) return usageTopMovesByKeyCache
   const mod = await import('../../canonical-data/champions/championsUsageTopMoves.json')
-  usageTopMovesByKeyCache = mod.default
+  if (!usageTopMovesByKeyCache) {
+    usageTopMovesByKeyCache = mod.default
+    for (const listener of [...usageTopMovesListeners]) {
+      if (!usageTopMovesListeners.has(listener)) continue
+      try {
+        listener()
+      } catch (error) {
+        console.error('Usage top moves listener failed', error)
+      }
+    }
+  }
   return usageTopMovesByKeyCache
 }
 
+export function usageTopMovesFromSnapshot(snapshot: Readonly<UsageTopMovesRecord> | null, key: string, limit = 10) {
+  return (snapshot?.[key]?.moves ?? []).slice(0, limit)
+}
+
 export function usageTopMovesForKey(key: string, limit = 10) {
-  return (usageTopMovesByKeyCache?.[key]?.moves ?? []).slice(0, limit)
+  return usageTopMovesFromSnapshot(usageTopMovesByKeyCache, key, limit)
 }
 
 export const MOVE_META_BY_NAME: Record<string, MoveMeta> = {}

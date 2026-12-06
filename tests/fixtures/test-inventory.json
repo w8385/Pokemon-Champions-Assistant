@@ -5208,6 +5208,32 @@
           "nesting": 0
         }
       ]
+    },
+    {
+      "id": "tests/features/dex/dexUsageSnapshot.test.mjs",
+      "path": "tests/features/dex/dexUsageSnapshot.test.mjs",
+      "titles": [
+        {
+          "name": "usage cache publishes canonical record once to concurrent awaiters and preserves raw lookup semantics",
+          "nesting": 0
+        },
+        {
+          "name": "usage publisher reports a throwing observer without blocking later observers or successful load",
+          "nesting": 0
+        },
+        {
+          "name": "usage publication is finite, skips removed observers, and reentrant loads see the committed record",
+          "nesting": 0
+        },
+        {
+          "name": "failed usage import remains null and never publishes",
+          "nesting": 0
+        },
+        {
+          "name": "mounted App replaces Dex top-move dash with real canonical anchors on usage publication alone",
+          "nesting": 0
+        }
+      ]
     }
   ]
 }

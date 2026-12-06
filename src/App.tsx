@@ -117,7 +117,7 @@ import type { MoveCategory, MoveMeta, MoveOption } from './domain/champions/move
 import type { ConditionalPowerValue } from './domain/battle/movePower'
 import { dexSelectionId, localizedDexText, parseDexSelectionId } from './features/dex/helpers'
 import { ABILITY_INDEX, filterDexItemOptions, filterDexMoveOptions, filterDexAbilityOptions, buildDexAllResults, resolveDexSelectedResult, buildDexBrowseResults } from './features/dex/searchResults'
-import { abilityDescriptionFor, getDexDescriptionsReady, getDexDescriptionsSync, itemDescriptionFor, loadDexDescriptions, loadMoveMetaByName, loadUsageTopMovesByKey, moveDescriptionFor, resolveItemInfo, subscribeDexDescriptions, usageTopMovesForKey } from './adapters/catalog/data'
+import { abilityDescriptionFor, getDexDescriptionsReady, getDexDescriptionsSync, getUsageTopMovesSnapshot, itemDescriptionFor, loadDexDescriptions, loadMoveMetaByName, loadUsageTopMovesByKey, moveDescriptionFor, resolveItemInfo, subscribeDexDescriptions, subscribeUsageTopMoves, usageTopMovesForKey, usageTopMovesFromSnapshot } from './adapters/catalog/data'
 type OpponentBulkConfig = {
   hpEv: number
   defenseEv: number
@@ -1816,6 +1816,7 @@ export default function App() {
   const [dexMoveLearnerResult, setDexMoveLearnerResult] = React.useState<{ name: string; status: 'loading' | 'ready' | 'missing' | 'error'; keys: string[] } | null>(null)
   const [asyncDataVersion, setAsyncDataVersion] = React.useState(0)
   const dexDescriptionsReady = React.useSyncExternalStore(subscribeDexDescriptions, getDexDescriptionsReady, () => false)
+  const usageSnapshot = React.useSyncExternalStore(subscribeUsageTopMoves, getUsageTopMovesSnapshot, () => null)
   const fileInputRef = React.useRef<HTMLInputElement | null>(null)
   const partyImageInputRef = React.useRef<HTMLInputElement | null>(null)
   const lt = React.useCallback((text: string) => translateText(siteLanguage, text), [siteLanguage])
@@ -1930,7 +1931,7 @@ export default function App() {
     // Route/key alone control requests. Failed module imports need an explicit page reload.
   }, [mainSection, dexSelectedRow?.key])
   const dexSelectedPool = dexSelectedRow ? dexPoolByKey[dexSelectedRow.key] : undefined
-  const dexTopMoves = React.useMemo(() => dexSelectedRow ? usageTopMovesForKey(dexSelectedRow.key, 10) : [], [asyncDataVersion, dexSelectedRow])
+  const dexTopMoves = React.useMemo(() => dexSelectedRow ? usageTopMovesFromSnapshot(usageSnapshot, dexSelectedRow.key, 10) : [], [usageSnapshot, dexSelectedRow])
   const dexSelectedMoveDescription = React.useMemo(() => dexDescriptionsReady && dexSelectedMove ? moveDescriptionFor(dexSelectedMove.name) : null, [dexDescriptionsReady, dexSelectedMove])
   const dexSelectedAbilityDescription = React.useMemo(() => dexDescriptionsReady && dexSelectedAbility ? abilityDescriptionFor(dexSelectedAbility.key) : null, [dexDescriptionsReady, dexSelectedAbility])
   const dexSelectedItemDescription = React.useMemo(() => dexDescriptionsReady && dexSelectedItem ? itemDescriptionFor(dexSelectedItem) : null, [dexDescriptionsReady, dexSelectedItem])
