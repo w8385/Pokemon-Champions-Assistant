@@ -114,19 +114,19 @@ function memoExpression(name) {
 test('actual lazy provider and App description memo update same direct ordinary item selection on settled load, retain EN/JA and unknown recovery', async () => {
   const vite = await createSsrServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'silent' })
   try {
-    const { itemDescriptionFor, moveDescriptionFor, abilityDescriptionFor, loadDexDescriptions } = await vite.ssrLoadModule('/src/adapters/catalog/data.ts')
+    const { itemDescriptionFor, moveDescriptionFor, abilityDescriptionFor, loadDexDescriptions, getDexDescriptionsReady } = await vite.ssrLoadModule('/src/adapters/catalog/data.ts')
     const selectedKey = CHAMPIONS_ITEM_OPTIONS[0]
     assert.equal(selectedKey, 'あついいわ')
     assert.equal(itemDescriptionFor(selectedKey), null, 'real provider initially unloaded')
     const memos = new Map()
-    const context = vm.createContext({ dexSelectedItem: selectedKey, dexSelectedMove: null, dexSelectedAbility: null, asyncDataVersion: 0, siteLanguage: 'ko', itemDescriptionFor, moveDescriptionFor, abilityDescriptionFor,
+    const context = vm.createContext({ dexSelectedItem: selectedKey, dexSelectedMove: null, dexSelectedAbility: null, dexDescriptionsReady: getDexDescriptionsReady(), siteLanguage: 'ko', itemDescriptionFor, moveDescriptionFor, abilityDescriptionFor,
       localizedDexText: (entry, language) => entry?.text?.[language] ?? null,
       React: { useMemo(fn, deps) { const previous = memos.get(context.memoName); if (previous && previous.deps.length === deps.length && deps.every((dep, idx) => Object.is(dep, previous.deps[idx]))) return previous.value; const value = fn(); memos.set(context.memoName, { deps, value }); return value } },
     })
     const run = (name) => { context.memoName = name; return vm.runInContext(transpile(`globalThis.result = ${memoExpression(name)};`), context) || context.result }
     assert.equal(run('dexSelectedItemDescription'), null)
     await loadDexDescriptions()
-    context.asyncDataVersion = 1 // actual App Promise.all settle tick, selection unchanged
+    context.dexDescriptionsReady = getDexDescriptionsReady()
     const description = run('dexSelectedItemDescription')
     assert.ok(description?.text?.ko?.summary, 'same selection must leave loading/null state after provider settles')
     assert.ok(description?.nameEn && description?.nameJa)

@@ -27,7 +27,15 @@ export function createPersistenceController(storage: () => Pick<Storage, 'setIte
   const publish = (next: PersistenceStatus) => {
     if (Object.is(status, next)) return
     status = next
-    listeners.forEach(listener => listener())
+
+    for (const listener of [...listeners]) {
+      if (!listeners.has(listener)) continue
+      try {
+        listener()
+      } catch (error) {
+        console.error('Persistence status listener failed', error)
+      }
+    }
   }
   return {
     getSnapshot: () => status,

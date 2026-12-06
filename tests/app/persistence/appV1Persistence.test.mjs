@@ -84,6 +84,35 @@ test('per-instance controller owns actual I/O outcomes, dedupes snapshots and un
   assert.equal(one.getSnapshot(),'saved')
 })
 
+test('controller reports subscriber faults and completes successful write with finite reentrant publication', () => {
+  const writes = [], reports = [], originalError = console.error
+  const controller = io.createPersistenceController(() => ({setItem:(key, raw) => writes.push([key, raw])}), io.STORAGE_KEY, false)
+  const calls = []
+  console.error = (...args) => reports.push(args)
+  try {
+    const failure = Error('listener failure')
+    controller.subscribe(() => {
+      calls.push('bad')
+      controller.subscribe(() => calls.push('added during publication'))
+      stopRemoved()
+      assert.equal(controller.getSnapshot(), 'saved') // state assigned before callbacks
+      throw failure
+    })
+    const stopRemoved = controller.subscribe(() => calls.push('removed during publication'))
+    const stopGood = controller.subscribe(() => calls.push(controller.getSnapshot()))
+    assert.equal(controller.persist({ party: [] }), true)
+    assert.deepEqual(writes, [[io.STORAGE_KEY, '{"party":[]}']])
+    assert.equal(controller.getSnapshot(), 'saved')
+    assert.deepEqual(calls, ['bad', 'saved'])
+    assert.equal(reports.length, 1)
+    assert.match(String(reports[0][0]), /persistence.*listener/i)
+    assert.strictEqual(reports[0][1], failure)
+    stopGood()
+    assert.equal(controller.persist({ party: [] }), true)
+    assert.deepEqual(calls, ['bad', 'saved'], 'unchanged snapshot does not republish')
+  } finally { console.error = originalError }
+})
+
 test('controller catches denied getter and serialization without phantom success or writes', () => {
   let calls = 0
   const denied = io.createPersistenceController(() => { throw Error('denied') },io.STORAGE_KEY,true)

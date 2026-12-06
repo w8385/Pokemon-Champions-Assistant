@@ -32,11 +32,32 @@ export async function loadMoveMetaByName() {
 }
 
 let dexDescriptionsCache: DexDescriptionBundle | null = null
+const dexDescriptionListeners = new Set<() => void>()
+
+export function getDexDescriptionsReady(): boolean {
+  return dexDescriptionsCache !== null
+}
+
+export function subscribeDexDescriptions(listener: () => void): () => void {
+  dexDescriptionListeners.add(listener)
+  return () => { dexDescriptionListeners.delete(listener) }
+}
 
 export async function loadDexDescriptions() {
   if (dexDescriptionsCache) return dexDescriptionsCache
   const mod = await import('../../canonical-data/dex/dexDescriptions.json')
-  dexDescriptionsCache = mod.default
+  if (!dexDescriptionsCache) {
+    dexDescriptionsCache = mod.default
+
+    for (const listener of [...dexDescriptionListeners]) {
+      if (!dexDescriptionListeners.has(listener)) continue
+      try {
+        listener()
+      } catch (error) {
+        console.error('Dex description readiness listener failed', error)
+      }
+    }
+  }
   return dexDescriptionsCache
 }
 

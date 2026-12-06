@@ -117,7 +117,7 @@ import type { MoveCategory, MoveMeta, MoveOption } from './domain/champions/move
 import type { ConditionalPowerValue } from './domain/battle/movePower'
 import { dexSelectionId, localizedDexText, parseDexSelectionId } from './features/dex/helpers'
 import { ABILITY_INDEX, filterDexItemOptions, filterDexMoveOptions, filterDexAbilityOptions, buildDexAllResults, resolveDexSelectedResult, buildDexBrowseResults } from './features/dex/searchResults'
-import { abilityDescriptionFor, getDexDescriptionsSync, itemDescriptionFor, loadDexDescriptions, loadMoveMetaByName, loadUsageTopMovesByKey, moveDescriptionFor, resolveItemInfo, usageTopMovesForKey } from './adapters/catalog/data'
+import { abilityDescriptionFor, getDexDescriptionsReady, getDexDescriptionsSync, itemDescriptionFor, loadDexDescriptions, loadMoveMetaByName, loadUsageTopMovesByKey, moveDescriptionFor, resolveItemInfo, subscribeDexDescriptions, usageTopMovesForKey } from './adapters/catalog/data'
 type OpponentBulkConfig = {
   hpEv: number
   defenseEv: number
@@ -1815,6 +1815,7 @@ export default function App() {
   const [, setSampleItemDraft] = React.useState(() => displayItemLabel(visibleChampionsItem((persisted?.sampleForge ? sanitizeParty([persisted.sampleForge])[0] : defaultSampleForge()).key, (persisted?.sampleForge ? sanitizeParty([persisted.sampleForge])[0] : defaultSampleForge()).item), 'ko'))
   const [dexMoveLearnerResult, setDexMoveLearnerResult] = React.useState<{ name: string; status: 'loading' | 'ready' | 'missing' | 'error'; keys: string[] } | null>(null)
   const [asyncDataVersion, setAsyncDataVersion] = React.useState(0)
+  const dexDescriptionsReady = React.useSyncExternalStore(subscribeDexDescriptions, getDexDescriptionsReady, () => false)
   const fileInputRef = React.useRef<HTMLInputElement | null>(null)
   const partyImageInputRef = React.useRef<HTMLInputElement | null>(null)
   const lt = React.useCallback((text: string) => translateText(siteLanguage, text), [siteLanguage])
@@ -1865,15 +1866,15 @@ export default function App() {
 
   const dexSelectedAllResult = React.useMemo(() => resolveDexSelectedResult(dexSelectedValue, dexSearchMode), [dexSearchMode, dexSelectedValue, asyncDataVersion])
   const dexSelectedRow = dexSelectedAllResult?.kind === 'pokemon' ? dexSelectedAllResult.row : null
-  const dexSelectedMove = dexSelectedAllResult?.kind === 'move'
-    ? { key: dexSelectedAllResult.key, name: dexSelectedAllResult.name, meta: dexSelectedAllResult.meta } : null
+  const dexSelectedMove = React.useMemo(() => dexSelectedAllResult?.kind === 'move'
+    ? { key: dexSelectedAllResult.key, name: dexSelectedAllResult.name, meta: dexSelectedAllResult.meta } : null, [dexSelectedAllResult])
   const dexSelectedMoveName = dexSelectedMove?.name ?? ''
   const dexMoveLearnersStatus = !dexSelectedMoveName ? 'idle' : dexMoveLearnerResult?.name === dexSelectedMoveName ? dexMoveLearnerResult.status : 'loading'
   const dexMoveLearners = dexMoveLearnerResult?.name === dexSelectedMoveName && dexMoveLearnerResult.status === 'ready'
     ? dexMoveLearnerResult.keys.map(key => indexByKey.get(key)).filter((row): row is Row => Boolean(row))
       .sort((a, b) => displayName(a, 'ko').localeCompare(displayName(b, 'ko'), 'ko')) : []
-  const dexSelectedAbility = dexSelectedAllResult?.kind === 'ability'
-    ? { key: dexSelectedAllResult.key, koLabel: dexSelectedAllResult.koLabel, pokemonKeys: dexSelectedAllResult.pokemonKeys } : null
+  const dexSelectedAbility = React.useMemo(() => dexSelectedAllResult?.kind === 'ability'
+    ? { key: dexSelectedAllResult.key, koLabel: dexSelectedAllResult.koLabel, pokemonKeys: dexSelectedAllResult.pokemonKeys } : null, [dexSelectedAllResult])
   const dexSelectedItem = dexSelectedAllResult?.kind === 'item' ? dexSelectedAllResult.item : null
   const dexListHref = React.useMemo(() => {
     const params = new URLSearchParams()
@@ -1930,9 +1931,9 @@ export default function App() {
   }, [mainSection, dexSelectedRow?.key])
   const dexSelectedPool = dexSelectedRow ? dexPoolByKey[dexSelectedRow.key] : undefined
   const dexTopMoves = React.useMemo(() => dexSelectedRow ? usageTopMovesForKey(dexSelectedRow.key, 10) : [], [asyncDataVersion, dexSelectedRow])
-  const dexSelectedMoveDescription = React.useMemo(() => dexSelectedMove ? moveDescriptionFor(dexSelectedMove.name) : null, [dexSelectedMove, asyncDataVersion])
-  const dexSelectedAbilityDescription = React.useMemo(() => dexSelectedAbility ? abilityDescriptionFor(dexSelectedAbility.key) : null, [dexSelectedAbility, asyncDataVersion])
-  const dexSelectedItemDescription = React.useMemo(() => dexSelectedItem ? itemDescriptionFor(dexSelectedItem) : null, [dexSelectedItem, asyncDataVersion])
+  const dexSelectedMoveDescription = React.useMemo(() => dexDescriptionsReady && dexSelectedMove ? moveDescriptionFor(dexSelectedMove.name) : null, [dexDescriptionsReady, dexSelectedMove])
+  const dexSelectedAbilityDescription = React.useMemo(() => dexDescriptionsReady && dexSelectedAbility ? abilityDescriptionFor(dexSelectedAbility.key) : null, [dexDescriptionsReady, dexSelectedAbility])
+  const dexSelectedItemDescription = React.useMemo(() => dexDescriptionsReady && dexSelectedItem ? itemDescriptionFor(dexSelectedItem) : null, [dexDescriptionsReady, dexSelectedItem])
   const dexSelectedMoveText = React.useMemo(() => localizedDexText(dexSelectedMoveDescription, siteLanguage), [dexSelectedMoveDescription, siteLanguage])
   const dexSelectedAbilityText = React.useMemo(() => localizedDexText(dexSelectedAbilityDescription, siteLanguage), [dexSelectedAbilityDescription, siteLanguage])
   const dexSelectedItemText = React.useMemo(() => localizedDexText(dexSelectedItemDescription, siteLanguage), [dexSelectedItemDescription, siteLanguage])

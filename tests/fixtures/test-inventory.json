@@ -22,6 +22,10 @@
           "nesting": 0
         },
         {
+          "name": "controller reports subscriber faults and completes successful write with finite reentrant publication",
+          "nesting": 0
+        },
+        {
           "name": "controller catches denied getter and serialization without phantom success or writes",
           "nesting": 0
         }
@@ -5117,6 +5121,40 @@
         },
         {
           "name": "an exact Korean-initial match precedes longer names with the same initial prefix",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/features/dex/dexDescriptionReadiness.test.mjs",
+      "path": "tests/features/dex/dexDescriptionReadiness.test.mjs",
+      "titles": [
+        {
+          "name": "canonical description cache publishes one readiness transition under concurrent callers, retains identity, and unsubscribes",
+          "nesting": 0
+        },
+        {
+          "name": "a failing readiness subscriber is reported without rejecting canonical loading or suppressing peers",
+          "nesting": 0
+        },
+        {
+          "name": "readiness publication has a finite snapshot and skips subscribers removed before their turn",
+          "nesting": 0
+        },
+        {
+          "name": "a rejected canonical import does not publish false readiness",
+          "nesting": 0
+        },
+        {
+          "name": "mounted App refreshes selected move description on same key and language at canonical readiness",
+          "nesting": 0
+        },
+        {
+          "name": "mounted App refreshes selected ability description on same key and language at canonical readiness",
+          "nesting": 0
+        },
+        {
+          "name": "mounted App refreshes selected item description on same key and language at canonical readiness",
           "nesting": 0
         }
       ]
