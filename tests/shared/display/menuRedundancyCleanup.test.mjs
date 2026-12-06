@@ -24,7 +24,7 @@ test('builder removes only secondary build echoes and keeps tuning, calculation 
   const actionHead = region('className="sample-builder-action-head"', 'className="sample-builder-save-row"')
   assert.doesNotMatch(actionHead, /sampleConfirmedMoves\.length|savedSamples\.length/)
   for (const retained of ["renderSampleForgeStatEditor('speed')", "renderSampleForgeStatEditor('damage')", 'combat-index-strip', 'sample-speed-stage-inline-card', 'sampleDecisionPowerIndices', 'sample-damage-section', 'sample-saved-move-row', 'savedSampleCountLabel(savedSamples.length', 'className="sample-meta-grid"', 'sample-saved-actions']) assert.ok(app.includes(retained), retained)
-  assert.match(lab, /onClick=\{saveCurrentSample\}><UiIcon name="plus"[^>]*\/>\{lt\('샘플 저장'\)\}/)
+  assert.match(lab, /onClick=\{\(\) => saveCurrentSample\(\(\) => Date\.now\(\)\)\}><UiIcon name="plus"[^>]*\/>\{lt\('샘플 저장'\)\}/)
   assert.match(lab, /onClick=\{\(\) => applySampleToPartySlot\(selectedMy\)\}><UiIcon name="check"[^>]*\/>\{putInPartySlotLabel\(selectedMy, siteLanguage\)\}/)
   assert.match(lab, /onClick=\{\(\) => confirmPartySlotReplacement\(entry\.member, selectedMy, entry\.lockedMoves\)\}><UiIcon name="check"[^>]*\/>\{putInPartySlotLabel\(selectedMy, siteLanguage\)\}/)
   assert.match(app, /function putInPartySlotLabel\(index: number, language: SiteLanguage\)/)
@@ -49,7 +49,7 @@ test('distinct import and export destinations have scoped Korean keys and EN/JA 
   }
   assert.doesNotMatch(quickView, /lt\('포켓몬 1·2 바꾸기'\)/)
   assert.match(app, /onClick=\{\(\) => \{ exportState\(\); setSettingsMenuOpen\(false\) \}\}>\s*<strong><UiIcon name="download"[^>]*\/>\{lt\('전체 데이터 내보내기'\)\}/)
-  assert.match(app, /onClick=\{\(\) => importCreatorParty\(librarySource\)\}><UiIcon name="plus"[^>]*\/>\{lt\('저장 파티에 추가'\)\}/)
+  assert.match(app, /onClick=\{\(\) => importCreatorParty\(librarySource, \(\) => Date\.now\(\)\)\}><UiIcon name="plus"[^>]*\/>\{lt\('저장 파티에 추가'\)\}/)
 })
 
 test('entry actions identify which master record is changed, not temporary assumptions', () => {

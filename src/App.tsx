@@ -2043,7 +2043,18 @@ export default function App() {
     setDexSelectedValue(dexSelectionId('ability', resolved.key))
   }, [hideHoverTooltip])
 
-  const bindNavigableTooltip = React.useCallback((card: HoverTooltipCard | null | undefined, onNavigate: () => void) => ({
+  const handleNavigableTooltipClick = (event: React.MouseEvent<HTMLElement>, onNavigate: () => void) => {
+    if (longPressTriggeredRef.current) {
+      event.preventDefault()
+      event.stopPropagation()
+      longPressTriggeredRef.current = false
+      return
+    }
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return
+    event.preventDefault()
+    onNavigate()
+  }
+  const bindNavigableTooltip = React.useCallback((card: HoverTooltipCard | null | undefined) => ({
     ...bindTooltip(card),
     onPointerDown: (event: React.PointerEvent<HTMLElement>) => {
       if (!card || event.pointerType !== 'touch') return
@@ -2074,17 +2085,6 @@ export default function App() {
       if (suppressFocusTooltipRef.current) return
       if (!card) return
       showHoverTooltip(event, card)
-    },
-    onClick: (event: React.MouseEvent<HTMLElement>) => {
-      if (longPressTriggeredRef.current) {
-        event.preventDefault()
-        event.stopPropagation()
-        longPressTriggeredRef.current = false
-        return
-      }
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return
-      event.preventDefault()
-      onNavigate()
     },
   }), [bindTooltip, clearLongPressTimer, showHoverTooltip, showHoverTooltipAtElement])
 
@@ -3855,12 +3855,12 @@ export default function App() {
     setActiveTab('party')
   }
 
-  const importCreatorParty = (source: ReturnType<typeof groupCreatorSources>[number]) => {
+  const importCreatorParty = (source: ReturnType<typeof groupCreatorSources>[number], eventClock: () => number) => {
     // Validate every slot and resolve form-specific abilities before touching state.
     const prepared = prepareCreatorParty(source, key => indexByKey.get(key)?.abilities_ko ?? null)
     if (!prepared) { setCreatorPartyImportError(lt('여섯 슬롯의 검증된 구성을 확인할 수 없습니다.')); return }
     const preset: SavedPartyPreset = {
-      id: `creator-${source.sourceId}-${Date.now()}`,
+      id: `creator-${source.sourceId}-${eventClock()}`,
       label: `${source.creator ?? lt('크리에이터')} · ${source.title}`,
       party: prepared.party,
       lockedMovesBySlot: prepared.lockedMovesBySlot,
@@ -3871,10 +3871,10 @@ export default function App() {
     setActiveTab('party')
   }
 
-  const saveCurrentSample = () => {
+  const saveCurrentSample = (eventClock: () => number) => {
     const label = sampleLabelDraft.trim() || `${displayName(sampleRow, siteLanguage)} · ${natureLabel(sampleForge.config.nature, siteLanguage)}`
     const saved: SavedSample = {
-      id: `sample-${Date.now()}`,
+      id: `sample-${eventClock()}`,
       label,
       member: { ...sampleForge, evs: { ...sampleForge.evs }, config: { ...sampleForge.config }, tuning: { ...sampleForge.tuning } },
       lockedMoves: sampleLockedMoves.filter(Boolean).slice(0, 4),
@@ -4633,13 +4633,13 @@ export default function App() {
                   <div className="dex-detail-panel">
                     <strong>{lt('특성')}</strong>
                     <div className="pick-summary-badges">
-                      {displayAbilities(dexSelectedRow, siteLanguage).map((ability, idx) => { const resolved = resolveAbilityInfo(ability, dexSelectedRow); return <a key={`dex-ability-${dexSelectedRow.key}-${idx}`} href={dexDetailHref('ability', resolved?.key ?? ability, resolved?.koLabel ?? ability)} className="pick-badge subtle dex-chip-button" {...bindNavigableTooltip(abilityTooltipData(ability, siteLanguage, dexSelectedRow), () => openDexAbilityDetail(ability, dexSelectedRow))}>{ability}</a> })}
+                      {displayAbilities(dexSelectedRow, siteLanguage).map((ability, idx) => { const resolved = resolveAbilityInfo(ability, dexSelectedRow); return <a key={`dex-ability-${dexSelectedRow.key}-${idx}`} href={dexDetailHref('ability', resolved?.key ?? ability, resolved?.koLabel ?? ability)} className="pick-badge subtle dex-chip-button" {...bindNavigableTooltip(abilityTooltipData(ability, siteLanguage, dexSelectedRow))} onClick={event => handleNavigableTooltipClick(event, () => openDexAbilityDetail(ability, dexSelectedRow))}>{ability}</a> })}
                     </div>
                   </div>
                   <div className="dex-detail-panel">
                     <strong>{lt('상위 채용 기술')}</strong>
                     <div className="pick-summary-badges">
-                      {dexTopMoves.length ? dexTopMoves.map((move, idx) => <a key={`dex-move-chip-${dexSelectedRow.key}-${idx}`} href={dexDetailHref('move', move)} className="pick-badge dex-chip-button" {...bindNavigableTooltip(moveTooltipData(move, siteLanguage), () => openDexMoveDetail(move))}>{move}</a>) : <span className="pick-badge">-</span>}
+                      {dexTopMoves.length ? dexTopMoves.map((move, idx) => <a key={`dex-move-chip-${dexSelectedRow.key}-${idx}`} href={dexDetailHref('move', move)} className="pick-badge dex-chip-button" {...bindNavigableTooltip(moveTooltipData(move, siteLanguage))} onClick={event => handleNavigableTooltipClick(event, () => openDexMoveDetail(move))}>{move}</a>) : <span className="pick-badge">-</span>}
                     </div>
                   </div>
                   <div className="dex-detail-panel">
@@ -5028,7 +5028,7 @@ export default function App() {
                 <p className="creator-library-trust-note">{lt('구성 확인은 빌드 정보 기준이며, 순위·성적의 공식 검증이 아닙니다.')}</p>
                 <div className="creator-library-source-summary"><a href={librarySource.canonicalUrl} target="_blank" rel="noopener noreferrer"><UiIcon name="info" size={16} />{lt('원본 출처')}</a><span>{lt('원본 ID')}: {librarySource.sourceId}</span></div>
                 {librarySource.contentKind === 'party' ? <div className="creator-library-completeness"><span>{lt('구성 확인')} {librarySource.confirmedMemberCount}/{librarySource.partySize ?? 6}</span><span>{librarySource.completeMemberCount === librarySource.partySize ? lt('전체 파티 구성 확인') : lt('전체 파티 구성 미확인')}</span></div> : null}
-                {librarySource.contentKind === 'party' && librarySource.partySize === 6 && librarySource.completeMemberCount === 6 ? <button type="button" className="action-button creator-library-party-action" onClick={() => importCreatorParty(librarySource)}><UiIcon name="plus" size={17} />{lt('저장 파티에 추가')}</button> : librarySource.contentKind === 'party' ? <p className="muted">{lt('전체 파티 구성 미확인')} · {lt('저장 파티에 추가')} {lt('불가')}</p> : null}
+                {librarySource.contentKind === 'party' && librarySource.partySize === 6 && librarySource.completeMemberCount === 6 ? <button type="button" className="action-button creator-library-party-action" onClick={() => importCreatorParty(librarySource, () => Date.now())}><UiIcon name="plus" size={17} />{lt('저장 파티에 추가')}</button> : librarySource.contentKind === 'party' ? <p className="muted">{lt('전체 파티 구성 미확인')} · {lt('저장 파티에 추가')} {lt('불가')}</p> : null}
                 {creatorPartyImportError ? <p role="alert">{creatorPartyImportError}</p> : null}
                 <div className="creator-library-lineup">{librarySource.members.map(entry => <div key={entry.id} className="creator-library-member-card">
                   {creatorCard(entry)}
@@ -5066,7 +5066,7 @@ export default function App() {
                     <span>{indexByKey.get(member.pokemonKey) ? displayName(indexByKey.get(member.pokemonKey)!, siteLanguage) : member.title}</span>
                     <small>{canImportCreatorSample(member) ? lt('구성 확인') : lt('부분 확인')}</small>
                   </a>)}</div>
-                  {relatedCreatorParties[librarySource.sourceId].completeMemberCount === 6 ? <button type="button" className="action-button" onClick={() => importCreatorParty(relatedCreatorParties[librarySource.sourceId])}><UiIcon name="plus" size={17} />{lt('저장 파티에 추가')}</button> : <p className="muted">{lt('전체 파티 구성 미확인')} · {lt('저장 파티에 추가')} {lt('불가')}</p>}
+                  {relatedCreatorParties[librarySource.sourceId].completeMemberCount === 6 ? <button type="button" className="action-button" onClick={() => importCreatorParty(relatedCreatorParties[librarySource.sourceId], () => Date.now())}><UiIcon name="plus" size={17} />{lt('저장 파티에 추가')}</button> : <p className="muted">{lt('전체 파티 구성 미확인')} · {lt('저장 파티에 추가')} {lt('불가')}</p>}
                   {creatorPartyImportError ? <p role="alert">{creatorPartyImportError}</p> : null}
                 </section> : null}
               </> : <p role="status">{lt('출처를 찾을 수 없습니다.')}</p>}
@@ -5225,7 +5225,7 @@ export default function App() {
             </div>
             <div className="sample-builder-save-row">
               <input className="sample-label-input sample-builder-label-input" value={sampleLabelDraft} placeholder={lt('샘플 이름 예시')} onChange={(e) => setSampleLabelDraft(e.target.value)} />
-              <button type="button" className="action-button sample-save-button sample-builder-save-button" onClick={saveCurrentSample}><UiIcon name="plus" size={17} />{lt('샘플 저장')}</button>
+              <button type="button" className="action-button sample-save-button sample-builder-save-button" onClick={() => saveCurrentSample(() => Date.now())}><UiIcon name="plus" size={17} />{lt('샘플 저장')}</button>
             </div>
             <div className="sample-builder-slot-grid">
               {party.map((member, idx) => {

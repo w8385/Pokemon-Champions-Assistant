@@ -30,7 +30,7 @@ function builder(initialKey, initialItem) {
   })
   const names = ['selectSpecies', 'saveCurrentSample']
   vm.runInContext(transpile(names.filter(name => declarations.has(name)).map(name => declarations.get(name).getText(ast)).join('\n') + '\nglobalThis.select = selectSpecies; globalThis.save = saveCurrentSample;'), context)
-  return { state, select: key => context.select('sample', 0, key), save: () => context.save() }
+  return { state, select: key => context.select('sample', 0, key), save: () => context.save(() => Date.now()) }
 }
 
 test('Builder selected Mega to ordinary clears incompatible stone before saving', () => {

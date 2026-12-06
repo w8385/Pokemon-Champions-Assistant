@@ -3110,6 +3110,28 @@
       ]
     },
     {
+      "id": "tests/appEventBoundary.test.mjs",
+      "path": "tests/features/samples/appEventBoundary.test.mjs",
+      "titles": [
+        {
+          "name": "creator import event validates before consuming clock and preserves payload, error and route",
+          "nesting": 0
+        },
+        {
+          "name": "real import and save button onClick bindings defer clock until accepted action",
+          "nesting": 0
+        },
+        {
+          "name": "sample save event consumes one clock and isolates nested copy, four filtered moves and clears label",
+          "nesting": 0
+        },
+        {
+          "name": "actual dex chip native events defer binder refs and retain pointer/click behavior",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/creatorLibraryIntegration.test.mjs",
       "path": "tests/features/samples/creatorLibraryIntegration.test.mjs",
       "titles": [
