@@ -1,4 +1,6 @@
-import type { MoveMeta, ConditionalPowerValue } from '../../app/types'
+import type { MoveMeta } from '../champions/moveModel'
+
+export type ConditionalPowerValue = number | boolean
 
 export type ConditionalMovePowerRule = {
   kind: 'count' | 'toggle'

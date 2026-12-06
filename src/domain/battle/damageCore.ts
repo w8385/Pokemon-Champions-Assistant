@@ -1,4 +1,4 @@
-import type { CalcMode, MoveMeta } from '../../app/types'
+import type { CalcMode, MoveMeta } from '../champions/moveModel'
 
 export type DamageCalcModifiers = {
   attackMultiplier?: number

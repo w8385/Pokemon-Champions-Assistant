@@ -1,4 +1,4 @@
-import type { MoveOption } from '../../app/types'
+import type { MoveOption } from './moveModel'
 import { getDexGameMoveIdentity } from './dexGameMoveIndex'
 
 /** One dated, exact-form authority for both battle choices and Dex relationships. */

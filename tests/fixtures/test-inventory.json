@@ -3878,6 +3878,36 @@
       ]
     },
     {
+      "id": "tests/quality/architecture/moveTypeOwnership.test.mjs",
+      "path": "tests/quality/architecture/moveTypeOwnership.test.mjs",
+      "titles": [
+        {
+          "name": "five move types have exact canonical declarations and every actual consumer imports its owner",
+          "nesting": 0
+        },
+        {
+          "name": "real domain and adapter import mutations back to app/types are rejected",
+          "nesting": 0
+        },
+        {
+          "name": "duplicate and app re-export mutations cannot create a ghost authority",
+          "nesting": 0
+        },
+        {
+          "name": "private alias, interface and nested declarations cannot duplicate move authorities",
+          "nesting": 0
+        },
+        {
+          "name": "non-app named, renamed, wildcard, namespace and local re-exports cannot barrel move types",
+          "nesting": 0
+        },
+        {
+          "name": "namespace imports locally re-exported from canonical owners cannot barrel selected types",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/quickFeatureBoundary.test.mjs",
       "path": "tests/quality/architecture/quickFeatureBoundary.test.mjs",
       "titles": [

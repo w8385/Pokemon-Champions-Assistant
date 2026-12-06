@@ -1,4 +1,5 @@
-import type { MoveMeta, CalcMode, RivalryMode, DamageWeather, DamageTerrain } from '../../app/types'
+import type { RivalryMode, DamageWeather, DamageTerrain } from '../../app/types'
+import type { MoveMeta, CalcMode } from '../champions/moveModel'
 import { DAMAGE_MOD_SCALE } from './damageCore.ts'
 import { canonicalHeldItem as canonicalChampionsItemName, classifyHeldItem } from '../champions/itemIdentity.ts'
 import { effectiveDefenderAbility } from './typeEffectiveness.ts'

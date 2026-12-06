@@ -1,5 +1,5 @@
 import type { FormLearnset, LEARNSET_SOURCE } from '../../domain/champions/sharedLearnsets'
-import type { MoveOption } from '../../app/types'
+import type { MoveOption } from '../../domain/champions/moveModel'
 
 export type MovePoolState = { status: 'idle' | 'loading' | 'ready' | 'error' | FormLearnset['status']; moves: MoveOption[] }
 

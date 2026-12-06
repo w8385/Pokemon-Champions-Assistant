@@ -1,4 +1,4 @@
-import type { MoveMeta } from '../../app/types'
+import type { MoveMeta } from './moveModel'
 import { getDexGameMove, getDexGameMoveIdentity, getDexGameMoveNames } from './dexGameMoveIndex'
 import moveMetaOverrides from '../../canonical-data/champions/championsMoveMetaOverrides.json'
 

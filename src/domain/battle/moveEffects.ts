@@ -1,4 +1,5 @@
-import type { MoveMeta, DamageWeather, DamageTerrain } from '../../app/types'
+import type { DamageWeather, DamageTerrain } from '../../app/types'
+import type { MoveMeta } from '../champions/moveModel'
 import { normalizeSearchText } from './moveKey.ts'
 import { moveMatchesTaggedSet, SOUND_MOVE_NAMES } from './moveTags.ts'
 import { moveDynamicCategoryRule, moveDynamicTypeRule, quickDamageUnsupportedReason, ragingBullType } from './moveDamageSupport.ts'

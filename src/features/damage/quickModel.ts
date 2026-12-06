@@ -1,6 +1,7 @@
 import { CHAMPIONS_EFFORT_PER_STAT_CAP, CHAMPIONS_EFFORT_CAP, knownNature, natureMultiplier } from '../../domain/champions/buildRules'
 import { EffortValues } from '../../domain/samples/myPartyChampionsSamples'
-import { EffortStatKey, DamageWeather, DamageTerrain, Row, type ConditionalPowerValue } from '../../app/types'
+import { EffortStatKey, DamageWeather, DamageTerrain, Row } from '../../app/types'
+import type { ConditionalPowerValue } from '../../domain/battle/movePower'
 import { ComparisonSeed } from '../../domain/party/unifiedComparisonAdapter'
 import { indexByKey } from '../../adapters/catalog/roster.ts'
 import { quickItem, quickBattleStages, quickSpeedState, quickStatNature } from '../../domain/battle/quickDamageState'

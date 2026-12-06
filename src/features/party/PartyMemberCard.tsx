@@ -1,5 +1,6 @@
 import React from 'react'
-import type { PartyMember, SiteLanguage, MoveFieldTarget, MoveCategory, NatureId, Row, HoverTooltipCard } from '../../app/types'
+import type { PartyMember, SiteLanguage, MoveFieldTarget, NatureId, Row, HoverTooltipCard } from '../../app/types'
+import type { MoveCategory } from '../../domain/champions/moveModel'
 import { rows, indexByKey } from '../../adapters/catalog/roster'
 import { abilityDescriptionFor, usageTopMovesForKey } from '../../adapters/catalog/data'
 import { filterSpeciesOptions } from '../../shared/search/speciesOptions'

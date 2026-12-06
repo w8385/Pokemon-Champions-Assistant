@@ -1,4 +1,5 @@
-import type { DexDescriptionBundle, MoveMeta } from '../../app/types'
+import type { DexDescriptionBundle } from '../../app/types'
+import type { MoveMeta } from '../../domain/champions/moveModel'
 import { CHAMPIONS_ITEM_OPTIONS } from '../../domain/champions/championsItems'
 import { championsData, additionalFormSpecs } from '../../domain/champions/effectiveRoster'
 import { requiredMegaStone } from '../../domain/champions/itemIdentity'

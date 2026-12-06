@@ -76,6 +76,7 @@
     "src/domain/champions/formAwareMovePool.ts",
     "src/domain/champions/itemIdentity.ts",
     "src/domain/champions/moveMetadata.ts",
+    "src/domain/champions/moveModel.ts",
     "src/domain/champions/natureProjection.ts",
     "src/domain/champions/natures.ts",
     "src/domain/champions/sharedLearnsets.ts",

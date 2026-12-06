@@ -1,5 +1,6 @@
 import { natureById } from './naturePresentation'
-import { StatKey, SiteLanguage, EffortStatKey, NatureId, MoveCategory, Row } from '../../app/types'
+import { StatKey, SiteLanguage, EffortStatKey, NatureId, Row } from '../../app/types'
+import type { MoveCategory } from '../../domain/champions/moveModel'
 import { translateText } from './translation.ts'
 import { getJaName } from './jaLabels'
 import { indexByKey } from '../../adapters/catalog/roster.ts'

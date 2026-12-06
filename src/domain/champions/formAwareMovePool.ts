@@ -1,4 +1,4 @@
-import type { MoveOption } from '../../app/types'
+import type { MoveOption } from './moveModel'
 
 // PokeAPI /pokemon/rotom-{wash,heat,frost,fan,mow} each lists the shared
 // Rotom moves plus exactly its appliance move. Labels/types match local move metadata.

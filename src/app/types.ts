@@ -1,3 +1,5 @@
+import type { ConditionalPowerValue } from '../domain/battle/movePower'
+import type { MoveMeta } from '../domain/champions/moveModel'
 import type { EffortValues } from '../domain/samples/myPartyChampionsSamples'
 import type { LinkDraft } from '../domain/samples/creatorSampleLibrary'
 import type { SpeedLineState } from '../features/speedline/speedLineState'
@@ -114,7 +116,6 @@ export type SavedPartyPreset = {
   lockedMovesBySlot: string[][]
 }
 
-export type CalcMode = 'physical' | 'special'
 export type DamageWeather = 'none' | 'sun' | 'rain' | 'sand' | 'snow'
 export type DamageTerrain = 'none' | 'electric' | 'grassy' | 'psychic' | 'misty'
 export type OpponentBulkPreset = 'neutral-0' | 'hp-32' | 'phys-32' | 'spdef-32' | 'custom'
@@ -126,25 +127,7 @@ export type MainSection = 'home' | 'single' | 'party' | 'double' | 'sample' | 'd
 export type SampleWorkbenchTab = 'builder' | 'speed' | 'damage' | 'library'
 export type MainTab = 'party' | 'pick' | 'speed' | 'power'
 export type SiteLanguage = 'ko' | 'en' | 'ja'
-export type MoveCategory = CalcMode | 'status'
-export type MoveOption = { name: string; type: string | null }
-export type ConditionalPowerValue = number | boolean
 export type AutocompleteHighlight = { id: string; index: number } | null
-
-export type MoveMeta = {
-  type: string | null
-  category: MoveCategory | null
-  power: number | null
-  accuracy?: number | null
-  pp?: number | null
-  hits?: number
-  hitPowers?: number[]
-  variablePower?: boolean
-  usesDefenseAsAttack?: boolean
-  targetsDefenseStat?: 'defense' | 'spDefense'
-  alwaysCrit?: boolean
-  priority?: number | null
-}
 
 export type HoverTooltipCard = {
   kind: 'move' | 'ability' | 'item' | 'index'

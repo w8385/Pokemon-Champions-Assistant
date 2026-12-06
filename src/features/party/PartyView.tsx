@@ -1,5 +1,6 @@
 import React from 'react'
-import type { SiteLanguage, MainSection, MoveCategory, MoveFieldTarget, HoverTooltipCard, Row } from '../../app/types'
+import type { SiteLanguage, MainSection, MoveFieldTarget, HoverTooltipCard, Row } from '../../app/types'
+import type { MoveCategory } from '../../domain/champions/moveModel'
 import type { usePartyWorkspace } from './usePartyWorkspace'
 import type { usePartyEditor } from './usePartyEditor'
 import { PartyPresetBoard } from './PartyPresetBoard'

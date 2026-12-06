@@ -1,5 +1,5 @@
 import { getMoveMetadata } from '../../domain/champions/moveMetadata'
-import { MoveOption, MoveMeta } from '../../app/types'
+import type { MoveOption, MoveMeta } from '../../domain/champions/moveModel'
 import { moveNameCandidates } from '../../domain/battle/moveAliases'
 import { normalizeSearchText } from '../../shared/search/pokemonSearch'
 import type { MovePoolState } from './learnsetState'
