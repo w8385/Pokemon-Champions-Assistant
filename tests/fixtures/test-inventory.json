@@ -4658,6 +4658,24 @@
       ]
     },
     {
+      "id": "tests/shared/display/doubleProjectionIdentity.test.mjs",
+      "path": "tests/shared/display/doubleProjectionIdentity.test.mjs",
+      "titles": [
+        {
+          "name": "actual Double projections retain identities on an unrelated mounted rerender",
+          "nesting": 0
+        },
+        {
+          "name": "actual Double projections update only their original slots and setters route independently",
+          "nesting": 0
+        },
+        {
+          "name": "actual Double consumer dependency chain keeps lazy metadata readiness and target-only summary invalidation",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/shared/display/effortTuningModalFocus.test.mjs",
       "path": "tests/shared/display/effortTuningModalFocus.test.mjs",
       "titles": [
