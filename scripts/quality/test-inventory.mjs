@@ -20,6 +20,23 @@ export function discoverTests(root) {
   return found
 }
 
+const ownerFolders = new Set([
+  'domain/battle', 'domain/battle/speed', 'domain/champions', 'domain/party', 'domain/samples',
+  'features/damage', 'features/dex', 'features/feedback', 'features/party', 'features/samples',
+  'features/single', 'features/speedline', 'shared/search', 'shared/display',
+  'app/routing', 'app/persistence', 'quality/architecture', 'quality/tooling', 'quality/styles'
+])
+
+export function validateTestPlacement(files) {
+  for (const file of files) {
+    const owner = file.slice('tests/'.length, file.lastIndexOf('/'))
+    if (!testPath(file) || !ownerFolders.has(owner)) {
+      throw new Error(`Invalid test placement: ${file}; put under tests/{domain,features,shared,app,quality}/.../owner`)
+    }
+  }
+  return true
+}
+
 export function validateInventory(files, entries, { allowNew = false } = {}) {
   if (!Array.isArray(entries) || !entries.length) throw new Error('Empty inventory')
   const ids = new Set(), paths = new Set(), discovered = new Set(files)

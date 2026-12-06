@@ -3,7 +3,7 @@
   "files": [
     {
       "id": "tests/abilityIdentityAuthority.test.mjs",
-      "path": "tests/abilityIdentityAuthority.test.mjs",
+      "path": "tests/domain/champions/abilityIdentityAuthority.test.mjs",
       "titles": [
         {
           "name": "every roster form recognizes its own slug and localized labels without altering recorded text",
@@ -45,7 +45,7 @@
     },
     {
       "id": "tests/abilityQaRegressions.test.mjs",
-      "path": "tests/abilityQaRegressions.test.mjs",
+      "path": "tests/features/party/abilityQaRegressions.test.mjs",
       "titles": [
         {
           "name": "party and builder explicitly reselecting the same key retain every manually edited build field",
@@ -67,7 +67,7 @@
     },
     {
       "id": "tests/additionalCreatorSamples.test.mjs",
-      "path": "tests/additionalCreatorSamples.test.mjs",
+      "path": "tests/domain/samples/additionalCreatorSamples.test.mjs",
       "titles": [
         {
           "name": "new sources preserve presentation taxonomy, slot order and explicit party size",
@@ -81,7 +81,7 @@
     },
     {
       "id": "tests/aegislashForms.test.mjs",
-      "path": "tests/aegislashForms.test.mjs",
+      "path": "tests/features/damage/aegislashForms.test.mjs",
       "titles": [
         {
           "name": "Quick attacks project Blade offense and complete bulk without changing canonical identity",
@@ -135,7 +135,7 @@
     },
     {
       "id": "tests/appV1Persistence.test.mjs",
-      "path": "tests/appV1Persistence.test.mjs",
+      "path": "tests/app/persistence/appV1Persistence.test.mjs",
       "titles": [
         {
           "name": "single main-v1 owner is imported by the real App and party domain is I/O-free",
@@ -153,7 +153,7 @@
     },
     {
       "id": "tests/architectureAuthority.test.mjs",
-      "path": "tests/architectureAuthority.test.mjs",
+      "path": "tests/quality/architecture/architectureAuthority.test.mjs",
       "titles": [
         {
           "name": "module ownership manifest matches actual source files; root stays at staged entrypoints",
@@ -175,7 +175,7 @@
     },
     {
       "id": "tests/automaticAbilityEffectsBoundary.test.mjs",
-      "path": "tests/automaticAbilityEffectsBoundary.test.mjs",
+      "path": "tests/domain/battle/automaticAbilityEffectsBoundary.test.mjs",
       "titles": [
         {
           "name": "unverified Mega Starmie Drizzle cannot set automatic rain on either Single direction or Builder baseline",
@@ -205,7 +205,7 @@
     },
     {
       "id": "tests/azumarillAquaJet.test.mjs",
-      "path": "tests/azumarillAquaJet.test.mjs",
+      "path": "tests/features/damage/azumarillAquaJet.test.mjs",
       "titles": [
         {
           "name": "pinned exact missing game forms learn enabled Aqua Jet (move 453)",
@@ -231,7 +231,7 @@
     },
     {
       "id": "tests/battleWorkspace.test.mjs",
-      "path": "tests/battleWorkspace.test.mjs",
+      "path": "tests/features/damage/battleWorkspace.test.mjs",
       "titles": [
         {
           "name": "header renders named visible groups with native direct anchors, including home",
@@ -257,7 +257,7 @@
     },
     {
       "id": "tests/builderSharedHeadingActions.test.mjs",
-      "path": "tests/builderSharedHeadingActions.test.mjs",
+      "path": "tests/shared/display/builderSharedHeadingActions.test.mjs",
       "titles": [
         {
           "name": "Builder calls the real shared heading with its sole existing searchable name",
@@ -275,7 +275,7 @@
     },
     {
       "id": "tests/builderSpeciesItemHistory.test.mjs",
-      "path": "tests/builderSpeciesItemHistory.test.mjs",
+      "path": "tests/domain/champions/builderSpeciesItemHistory.test.mjs",
       "titles": [
         {
           "name": "Builder selected Mega to ordinary clears incompatible stone before saving",
@@ -293,7 +293,7 @@
     },
     {
       "id": "tests/buildFields.test.mjs",
-      "path": "tests/buildFields.test.mjs",
+      "path": "tests/shared/display/buildFields.test.mjs",
       "titles": [
         {
           "name": "party, quick, sample, own subtab nature and sample target use the input-owning shared editor",
@@ -331,7 +331,7 @@
     },
     {
       "id": "tests/catalogOwnership.test.mjs",
-      "path": "tests/catalogOwnership.test.mjs",
+      "path": "tests/quality/architecture/catalogOwnership.test.mjs",
       "titles": [
         {
           "name": "resolved imports have single owners and remove the roster-formatters runtime cycle",
@@ -349,7 +349,7 @@
     },
     {
       "id": "tests/championsOnlyItems.test.mjs",
-      "path": "tests/championsOnlyItems.test.mjs",
+      "path": "tests/domain/champions/championsOnlyItems.test.mjs",
       "titles": [
         {
           "name": "pinned namespace and explicit approval produce exact 81/81 without promoting source-only berries",
@@ -367,7 +367,7 @@
     },
     {
       "id": "tests/compactLayoutRegression.test.mjs",
-      "path": "tests/compactLayoutRegression.test.mjs",
+      "path": "tests/shared/display/compactLayoutRegression.test.mjs",
       "titles": [
         {
           "name": "party cards use their parent gap instead of stacking child margins",
@@ -393,7 +393,7 @@
     },
     {
       "id": "tests/comparisonCoreBlockers.test.mjs",
-      "path": "tests/comparisonCoreBlockers.test.mjs",
+      "path": "tests/domain/party/comparisonCoreBlockers.test.mjs",
       "titles": [
         {
           "name": "target identity distinguishes species/form and slot, not seed build edits; A→B→A resets again",
@@ -427,7 +427,7 @@
     },
     {
       "id": "tests/comparisonDraftState.test.mjs",
-      "path": "tests/comparisonDraftState.test.mjs",
+      "path": "tests/app/persistence/comparisonDraftState.test.mjs",
       "titles": [
         {
           "name": "comparison draft restores only dirty build fields for compatible slot and seed",
@@ -465,7 +465,7 @@
     },
     {
       "id": "tests/consistentSorting.test.mjs",
-      "path": "tests/consistentSorting.test.mjs",
+      "path": "tests/shared/search/consistentSorting.test.mjs",
       "titles": [
         {
           "name": "entire effective roster is shown in 가나다 order without changing authoritative IDs",
@@ -491,7 +491,7 @@
     },
     {
       "id": "tests/creatorCardAbility.test.mjs",
-      "path": "tests/creatorCardAbility.test.mjs",
+      "path": "tests/domain/samples/creatorCardAbility.test.mjs",
       "titles": [
         {
           "name": "unknown Mega ability stays unknown despite its sole canonical option",
@@ -509,7 +509,7 @@
     },
     {
       "id": "tests/creatorCardFormsAndMoves.test.mjs",
-      "path": "tests/creatorCardFormsAndMoves.test.mjs",
+      "path": "tests/domain/samples/creatorCardFormsAndMoves.test.mjs",
       "titles": [
         {
           "name": "every transcribed Korean creator move resolves to canonical type, category, power and accuracy",
@@ -531,7 +531,7 @@
     },
     {
       "id": "tests/creatorCardRecordedStats.test.mjs",
-      "path": "tests/creatorCardRecordedStats.test.mjs",
+      "path": "tests/domain/samples/creatorCardRecordedStats.test.mjs",
       "titles": [
         {
           "name": "complete source cards retain recorded stats alongside the confirmed build and known-effort metadata",
@@ -545,7 +545,7 @@
     },
     {
       "id": "tests/creatorConfirmedEfforts.test.mjs",
-      "path": "tests/creatorConfirmedEfforts.test.mjs",
+      "path": "tests/domain/samples/creatorConfirmedEfforts.test.mjs",
       "titles": [
         {
           "name": "all six explicit effort values enable other-form calculation without a post-Mega ability or import build",
@@ -559,7 +559,7 @@
     },
     {
       "id": "tests/creatorLibraryIntegration.test.mjs",
-      "path": "tests/creatorLibraryIntegration.test.mjs",
+      "path": "tests/features/samples/creatorLibraryIntegration.test.mjs",
       "titles": [
         {
           "name": "library has navigable sample tab and route without replacing builder",
@@ -589,7 +589,7 @@
     },
     {
       "id": "tests/creatorPartyImport.test.mjs",
-      "path": "tests/creatorPartyImport.test.mjs",
+      "path": "tests/domain/samples/creatorPartyImport.test.mjs",
       "titles": [
         {
           "name": "prepares six independent source builds and their four moves without changing the source",
@@ -603,7 +603,7 @@
     },
     {
       "id": "tests/creatorPartyImportRoute.test.mjs",
-      "path": "tests/creatorPartyImportRoute.test.mjs",
+      "path": "tests/features/party/creatorPartyImportRoute.test.mjs",
       "titles": [
         {
           "name": "creator whole-party import saves a preset then routes to the actual party manager without applying it",
@@ -613,7 +613,7 @@
     },
     {
       "id": "tests/creatorPartyPlacement.test.mjs",
-      "path": "tests/creatorPartyPlacement.test.mjs",
+      "path": "tests/domain/samples/creatorPartyPlacement.test.mjs",
       "titles": [
         {
           "name": "all 13 source-level claims preserve original 78 member identities and provenance",
@@ -639,7 +639,7 @@
     },
     {
       "id": "tests/creatorSampleLibrary.test.mjs",
-      "path": "tests/creatorSampleLibrary.test.mjs",
+      "path": "tests/domain/samples/creatorSampleLibrary.test.mjs",
       "titles": [
         {
           "name": "catalog keeps the three original uploads and all six blog party members",
@@ -709,7 +709,7 @@
     },
     {
       "id": "tests/cupertinoPhaseA.test.mjs",
-      "path": "tests/cupertinoPhaseA.test.mjs",
+      "path": "tests/app/routing/cupertinoPhaseA.test.mjs",
       "titles": [
         {
           "name": "all seven real destinations have typed decorative icons and native hrefs in both mounted call sites",
@@ -731,7 +731,7 @@
     },
     {
       "id": "tests/cupertinoPhaseAMounted.test.mjs",
-      "path": "tests/cupertinoPhaseAMounted.test.mjs",
+      "path": "tests/app/routing/cupertinoPhaseAMounted.test.mjs",
       "titles": [
         {
           "name": "mounted home and header share seven native destinations, visible labels and decorative icons",
@@ -741,7 +741,7 @@
     },
     {
       "id": "tests/cupertinoPhaseB1Mounted.test.mjs",
-      "path": "tests/cupertinoPhaseB1Mounted.test.mjs",
+      "path": "tests/quality/styles/cupertinoPhaseB1Mounted.test.mjs",
       "titles": [
         {
           "name": "shared geometric icons stay decorative and the input-owning search retains callbacks, ref and keyboard",
@@ -763,7 +763,7 @@
     },
     {
       "id": "tests/cupertinoPhaseB2Mounted.test.mjs",
-      "path": "tests/cupertinoPhaseB2Mounted.test.mjs",
+      "path": "tests/quality/styles/cupertinoPhaseB2Mounted.test.mjs",
       "titles": [
         {
           "name": "real mounted damage meter uses a common 0–100 HP axis, exact numbers and truthful a11y",
@@ -785,7 +785,7 @@
     },
     {
       "id": "tests/cupertinoSafety.test.mjs",
-      "path": "tests/cupertinoSafety.test.mjs",
+      "path": "tests/quality/styles/cupertinoSafety.test.mjs",
       "titles": [
         {
           "name": "a direct Dex detail omits the rejected global snapshot banner without changing source metadata",
@@ -807,7 +807,7 @@
     },
     {
       "id": "tests/damageCallerGrounding.test.mjs",
-      "path": "tests/damageCallerGrounding.test.mjs",
+      "path": "tests/domain/battle/damageCallerGrounding.test.mjs",
       "titles": [
         {
           "name": "each real resolver call carries attacker identity; only Double passes Doubles format",
@@ -825,7 +825,7 @@
     },
     {
       "id": "tests/damageCoreOwnership.test.mjs",
-      "path": "tests/damageCoreOwnership.test.mjs",
+      "path": "tests/domain/battle/damageCoreOwnership.test.mjs",
       "titles": [
         {
           "name": "real damage core owns identical frozen function bodies; App calls its actual exports",
@@ -835,7 +835,7 @@
     },
     {
       "id": "tests/damageExceptions.test.mjs",
-      "path": "tests/damageExceptions.test.mjs",
+      "path": "tests/domain/battle/damageExceptions.test.mjs",
       "titles": [
         {
           "name": "Knock Off ordinary item vs required stone preserves full rolls",
@@ -885,7 +885,7 @@
     },
     {
       "id": "tests/damageReferenceParity.test.mjs",
-      "path": "tests/damageReferenceParity.test.mjs",
+      "path": "tests/domain/battle/damageReferenceParity.test.mjs",
       "titles": [
         {
           "name": "pinned full calculateChampions 16-roll fixture: neutral",
@@ -963,7 +963,7 @@
     },
     {
       "id": "tests/darkPalette.test.mjs",
-      "path": "tests/darkPalette.test.mjs",
+      "path": "tests/quality/styles/darkPalette.test.mjs",
       "titles": [
         {
           "name": "entry picker uses a dark surface token and selected control keeps an outline",
@@ -985,7 +985,7 @@
     },
     {
       "id": "tests/dexAbilityLazySearch.test.mjs",
-      "path": "tests/dexAbilityLazySearch.test.mjs",
+      "path": "tests/features/dex/dexAbilityLazySearch.test.mjs",
       "titles": [
         {
           "name": "Dex ability search memo refreshes a newly loaded shared Japanese alias on unchanged query",
@@ -995,7 +995,7 @@
     },
     {
       "id": "tests/dexBrowseGridComponent.test.mjs",
-      "path": "tests/dexBrowseGridComponent.test.mjs",
+      "path": "tests/features/dex/dexBrowseGridComponent.test.mjs",
       "titles": [
         {
           "name": "four real Dex preview cards render once as native detail links with existing preview classes",
@@ -1009,7 +1009,7 @@
     },
     {
       "id": "tests/dexCrossLinks.test.mjs",
-      "path": "tests/dexCrossLinks.test.mjs",
+      "path": "tests/features/dex/dexCrossLinks.test.mjs",
       "titles": [
         {
           "name": "openDexMoveDetail commits category, target query and canonical selection together",
@@ -1027,7 +1027,7 @@
     },
     {
       "id": "tests/dexDetailHistory.test.mjs",
-      "path": "tests/dexDetailHistory.test.mjs",
+      "path": "tests/features/dex/dexDetailHistory.test.mjs",
       "titles": [
         {
           "name": "Dex detail chips preserve atomic category/query/selection and Back/Forward, without a keystroke entry",
@@ -1037,7 +1037,7 @@
     },
     {
       "id": "tests/dexFinalReviewCorrections.test.mjs",
-      "path": "tests/dexFinalReviewCorrections.test.mjs",
+      "path": "tests/features/dex/dexFinalReviewCorrections.test.mjs",
       "titles": [
         {
           "name": "actual pool link opens move category on a fresh native tab with destination query",
@@ -1059,7 +1059,7 @@
     },
     {
       "id": "tests/dexGameLearnsetAppIntegration.test.mjs",
-      "path": "tests/dexGameLearnsetAppIntegration.test.mjs",
+      "path": "tests/features/dex/dexGameLearnsetAppIntegration.test.mjs",
       "titles": [
         {
           "name": "the actual App Dex effect loads the dated game learnset rather than historical seed",
@@ -1077,7 +1077,7 @@
     },
     {
       "id": "tests/dexGameLearnsets.test.mjs",
-      "path": "tests/dexGameLearnsets.test.mjs",
+      "path": "tests/features/dex/dexGameLearnsets.test.mjs",
       "titles": [
         {
           "name": "pinned source and exhaustive mapped roster preserve exact form identity",
@@ -1095,7 +1095,7 @@
     },
     {
       "id": "tests/dexInfiniteScroll.test.mjs",
-      "path": "tests/dexInfiniteScroll.test.mjs",
+      "path": "tests/features/dex/dexInfiniteScroll.test.mjs",
       "titles": [
         {
           "name": "all four actual Dex option projections keep every canonical source match",
@@ -1137,7 +1137,7 @@
     },
     {
       "id": "tests/dexItemDetailSelection.test.mjs",
-      "path": "tests/dexItemDetailSelection.test.mjs",
+      "path": "tests/features/dex/dexItemDetailSelection.test.mjs",
       "titles": [
         {
           "name": "Japanese item card opens detail with pinned primary text",
@@ -1159,7 +1159,7 @@
     },
     {
       "id": "tests/dexMoveBrowseSource.test.mjs",
-      "path": "tests/dexMoveBrowseSource.test.mjs",
+      "path": "tests/features/dex/dexMoveBrowseSource.test.mjs",
       "titles": [
         {
           "name": "shared Dex blank and queried options prefer source type without changing legacy metadata",
@@ -1181,7 +1181,7 @@
     },
     {
       "id": "tests/dexMovePoolSectionComponent.test.mjs",
-      "path": "tests/dexMovePoolSectionComponent.test.mjs",
+      "path": "tests/features/damage/dexMovePoolSectionComponent.test.mjs",
       "titles": [
         {
           "name": "ready form pool renders every canonical move with distinct total/display counts and unverified warning",
@@ -1203,7 +1203,7 @@
     },
     {
       "id": "tests/dexReverseGameLearners.test.mjs",
-      "path": "tests/dexReverseGameLearners.test.mjs",
+      "path": "tests/features/dex/dexReverseGameLearners.test.mjs",
       "titles": [
         {
           "name": "ID 747 returns exactly four forms from the dated snapshot",
@@ -1225,7 +1225,7 @@
     },
     {
       "id": "tests/dexRouteIntegration.test.mjs",
-      "path": "tests/dexRouteIntegration.test.mjs",
+      "path": "tests/features/dex/dexRouteIntegration.test.mjs",
       "titles": [
         {
           "name": "unselected Dex renders the actual one grid instead of old duplicate result buttons",
@@ -1243,7 +1243,7 @@
     },
     {
       "id": "tests/dexSelectedScope.test.mjs",
-      "path": "tests/dexSelectedScope.test.mjs",
+      "path": "tests/features/dex/dexSelectedScope.test.mjs",
       "titles": [
         {
           "name": "Dex selected detail is scoped to the active category, including fallback IDs",
@@ -1279,7 +1279,7 @@
     },
     {
       "id": "tests/doubleAbilitySpeedAuthority.test.mjs",
-      "path": "tests/doubleAbilitySpeedAuthority.test.mjs",
+      "path": "tests/quality/architecture/doubleAbilitySpeedAuthority.test.mjs",
       "titles": [
         {
           "name": "actual Double speed callback rejects unknown and another form ability before computing or ordering numbers",
@@ -1297,7 +1297,7 @@
     },
     {
       "id": "tests/doubleActionOrderCertainty.test.mjs",
-      "path": "tests/doubleActionOrderCertainty.test.mjs",
+      "path": "tests/shared/display/doubleActionOrderCertainty.test.mjs",
       "titles": [
         {
           "name": "occupied unknown Speed removes every overall rank and does not present a guessed partial order",
@@ -1315,7 +1315,7 @@
     },
     {
       "id": "tests/doubleDamageLazyAlias.test.mjs",
-      "path": "tests/doubleDamageLazyAlias.test.mjs",
+      "path": "tests/domain/battle/doubleDamageLazyAlias.test.mjs",
       "titles": [
         {
           "name": "lazy alias refreshes actual memoized Double damage callback and individual/action/combined consumers without changing raw build",
@@ -1325,7 +1325,7 @@
     },
     {
       "id": "tests/doubleFriendGuardIdentity.test.mjs",
-      "path": "tests/doubleFriendGuardIdentity.test.mjs",
+      "path": "tests/shared/display/doubleFriendGuardIdentity.test.mjs",
       "titles": [
         {
           "name": "actual opponent selector stores canonical Friend Guard and Double control uses form authority",
@@ -1335,7 +1335,7 @@
     },
     {
       "id": "tests/effortMagicPath.test.mjs",
-      "path": "tests/effortMagicPath.test.mjs",
+      "path": "tests/domain/champions/effortMagicPath.test.mjs",
       "titles": [
         {
           "name": "named boosted stat uses actual eleven-multiples, not fixed checkpoints",
@@ -1361,7 +1361,7 @@
     },
     {
       "id": "tests/explicitAbilityDefault.test.mjs",
-      "path": "tests/explicitAbilityDefault.test.mjs",
+      "path": "tests/domain/champions/explicitAbilityDefault.test.mjs",
       "titles": [
         {
           "name": "every explicit new form defaults only its sole ability through both authority and actual App wrapper",
@@ -1385,7 +1385,7 @@
     },
     {
       "id": "tests/feedbackContext.test.mjs",
-      "path": "tests/feedbackContext.test.mjs",
+      "path": "tests/features/feedback/feedbackContext.test.mjs",
       "titles": [
         {
           "name": "every application view maps to a canonical feedback screen without user state",
@@ -1415,7 +1415,7 @@
     },
     {
       "id": "tests/feedbackRelay.test.mjs",
-      "path": "tests/feedbackRelay.test.mjs",
+      "path": "tests/features/feedback/feedbackRelay.test.mjs",
       "titles": [
         {
           "name": "tracked Worker route owns only the feedback API path and contains no webhook secret",
@@ -1509,7 +1509,7 @@
     },
     {
       "id": "tests/feedbackTransport.test.mjs",
-      "path": "tests/feedbackTransport.test.mjs",
+      "path": "tests/features/feedback/feedbackTransport.test.mjs",
       "titles": [
         {
           "name": "successful relay uses privacy-preserving fetch options and an explicit payload",
@@ -1587,7 +1587,7 @@
     },
     {
       "id": "tests/feedbackWidgetContract.test.mjs",
-      "path": "tests/feedbackWidgetContract.test.mjs",
+      "path": "tests/features/feedback/feedbackWidgetContract.test.mjs",
       "titles": [
         {
           "name": "App mounts exactly one global widget after the main workspace",
@@ -1625,7 +1625,7 @@
     },
     {
       "id": "tests/finalInfoQaCorrections.test.mjs",
-      "path": "tests/finalInfoQaCorrections.test.mjs",
+      "path": "tests/app/routing/finalInfoQaCorrections.test.mjs",
       "titles": [
         {
           "name": "filtered library context survives real URL roundtrip and direct-detail list-return href",
@@ -1647,7 +1647,7 @@
     },
     {
       "id": "tests/generatorSafety.test.mjs",
-      "path": "tests/generatorSafety.test.mjs",
+      "path": "tests/quality/tooling/generatorSafety.test.mjs",
       "titles": [
         {
           "name": "usage generator failure preserves the previous artifact",
@@ -1665,7 +1665,7 @@
     },
     {
       "id": "tests/headerNavigationDismiss.test.mjs",
-      "path": "tests/headerNavigationDismiss.test.mjs",
+      "path": "tests/app/routing/headerNavigationDismiss.test.mjs",
       "titles": [
         {
           "name": "all header destinations are direct native anchors without opening a group or toggle",
@@ -1699,7 +1699,7 @@
     },
     {
       "id": "tests/itemDescriptionProducer.test.mjs",
-      "path": "tests/itemDescriptionProducer.test.mjs",
+      "path": "tests/quality/tooling/itemDescriptionProducer.test.mjs",
       "titles": [
         {
           "name": "pinned producer checks offline and 162 identities preserve 43 historical entries",
@@ -1721,7 +1721,7 @@
     },
     {
       "id": "tests/itemIdentityAuthority.test.mjs",
-      "path": "tests/itemIdentityAuthority.test.mjs",
+      "path": "tests/quality/architecture/itemIdentityAuthority.test.mjs",
       "titles": [
         {
           "name": "original held item is classified before Mega stone normalization",
@@ -1759,7 +1759,7 @@
     },
     {
       "id": "tests/latestReviewFixes.test.mjs",
-      "path": "tests/latestReviewFixes.test.mjs",
+      "path": "tests/shared/display/latestReviewFixes.test.mjs",
       "titles": [
         {
           "name": "saved localized Libero is canonical for selection and damage, source stays Korean",
@@ -1797,7 +1797,7 @@
     },
     {
       "id": "tests/layoutUnification.test.mjs",
-      "path": "tests/layoutUnification.test.mjs",
+      "path": "tests/shared/display/layoutUnification.test.mjs",
       "titles": [
         {
           "name": "home and header derive the same four ordered destination groups",
@@ -1827,7 +1827,7 @@
     },
     {
       "id": "tests/learnsetPolicy.test.mjs",
-      "path": "tests/learnsetPolicy.test.mjs",
+      "path": "tests/domain/champions/learnsetPolicy.test.mjs",
       "titles": [
         {
           "name": "runtime move eligibility declares the pinned exact-form snapshot, not historical PokeAPI pools",
@@ -1837,7 +1837,7 @@
     },
     {
       "id": "tests/libraryExperience.test.mjs",
-      "path": "tests/libraryExperience.test.mjs",
+      "path": "tests/features/samples/libraryExperience.test.mjs",
       "titles": [
         {
           "name": "library search uses the shared multilingual species matcher for member identities",
@@ -1855,7 +1855,7 @@
     },
     {
       "id": "tests/libraryMoveTooltip.test.mjs",
-      "path": "tests/libraryMoveTooltip.test.mjs",
+      "path": "tests/features/samples/libraryMoveTooltip.test.mjs",
       "titles": [
         {
           "name": "library shared move slot uses the same input surface and tooltip binding as party, read-only not disabled",
@@ -1865,7 +1865,7 @@
     },
     {
       "id": "tests/libraryRoutesUi.test.mjs",
-      "path": "tests/libraryRoutesUi.test.mjs",
+      "path": "tests/app/routing/libraryRoutesUi.test.mjs",
       "titles": [
         {
           "name": "library list links canonical source IDs to a separate detail route, without full cards",
@@ -1891,7 +1891,7 @@
     },
     {
       "id": "tests/libraryViewRoute.test.mjs",
-      "path": "tests/libraryViewRoute.test.mjs",
+      "path": "tests/app/routing/libraryViewRoute.test.mjs",
       "titles": [
         {
           "name": "library view URL round trips region, format, query and kind without touching Dex params",
@@ -1909,7 +1909,7 @@
     },
     {
       "id": "tests/lintConfiguration.test.mjs",
-      "path": "tests/lintConfiguration.test.mjs",
+      "path": "tests/quality/tooling/lintConfiguration.test.mjs",
       "titles": [
         {
           "name": "source and untyped tools receive applicable lint rules",
@@ -1927,7 +1927,7 @@
     },
     {
       "id": "tests/liveQuickFields.test.mjs",
-      "path": "tests/liveQuickFields.test.mjs",
+      "path": "tests/features/damage/liveQuickFields.test.mjs",
       "titles": [
         {
           "name": "mounted matchup uses canonical valid weather/terrain in visible conditions, not legacy stored fields",
@@ -1969,7 +1969,7 @@
     },
     {
       "id": "tests/m6TopTenSamples.test.mjs",
-      "path": "tests/m6TopTenSamples.test.mjs",
+      "path": "tests/domain/samples/m6TopTenSamples.test.mjs",
       "titles": [
         {
           "name": "seven primary whole-party sources add exactly 42 distinct members to immutable original 50",
@@ -1995,7 +1995,7 @@
     },
     {
       "id": "tests/matchupAlignmentCleanup.test.mjs",
-      "path": "tests/matchupAlignmentCleanup.test.mjs",
+      "path": "tests/shared/display/matchupAlignmentCleanup.test.mjs",
       "titles": [
         {
           "name": "one shared top card splits party and opponent entry into equal internal panes",
@@ -2013,7 +2013,7 @@
     },
     {
       "id": "tests/megaFloetteCalculation.test.mjs",
-      "path": "tests/megaFloetteCalculation.test.mjs",
+      "path": "tests/domain/champions/megaFloetteCalculation.test.mjs",
       "titles": [
         {
           "name": "canonical Mega Floette base stats and derived level-50 speed metrics differ from Eternal Floette",
@@ -2031,7 +2031,7 @@
     },
     {
       "id": "tests/menuRedundancyCleanup.test.mjs",
-      "path": "tests/menuRedundancyCleanup.test.mjs",
+      "path": "tests/shared/display/menuRedundancyCleanup.test.mjs",
       "titles": [
         {
           "name": "saved party card selects directly, while distinct actions remain separate",
@@ -2057,7 +2057,7 @@
     },
     {
       "id": "tests/mobileSavedActionTargets.test.mjs",
-      "path": "tests/mobileSavedActionTargets.test.mjs",
+      "path": "tests/shared/display/mobileSavedActionTargets.test.mjs",
       "titles": [
         {
           "name": "mobile saved party and sample actions use the shared 44px main-action minimum",
@@ -2067,7 +2067,7 @@
     },
     {
       "id": "tests/moldBreakerCaller.test.mjs",
-      "path": "tests/moldBreakerCaller.test.mjs",
+      "path": "tests/domain/battle/moldBreakerCaller.test.mjs",
       "titles": [
         {
           "name": "real Double callback, actual type projection: legal Excadrill Earthquake hits Rotom only with Mold Breaker; raw record retained",
@@ -2081,7 +2081,7 @@
     },
     {
       "id": "tests/moldBreakerDamage.test.mjs",
-      "path": "tests/moldBreakerDamage.test.mjs",
+      "path": "tests/domain/battle/moldBreakerDamage.test.mjs",
       "titles": [
         {
           "name": "actual type helper precedes resolver: Mold Breaker bypasses Levitate, not natural Flying/Air Balloon",
@@ -2103,7 +2103,7 @@
     },
     {
       "id": "tests/moveMetadataAuthority.test.mjs",
-      "path": "tests/moveMetadataAuthority.test.mjs",
+      "path": "tests/quality/architecture/moveMetadataAuthority.test.mjs",
       "titles": [
         {
           "name": "real App readers agree with pinned types for conflict moves including tooltip and browse",
@@ -2129,7 +2129,7 @@
     },
     {
       "id": "tests/moveMetadataProducer.test.mjs",
-      "path": "tests/moveMetadataProducer.test.mjs",
+      "path": "tests/quality/tooling/moveMetadataProducer.test.mjs",
       "titles": [
         {
           "name": "reviewed Champions First Impression is 100 in generated metadata",
@@ -2147,7 +2147,7 @@
     },
     {
       "id": "tests/movePickerFinalSlice.test.mjs",
-      "path": "tests/movePickerFinalSlice.test.mjs",
+      "path": "tests/features/damage/movePickerFinalSlice.test.mjs",
       "titles": [
         {
           "name": "all editable callers use shared candidate row, including sample damage and both legacy adders",
@@ -2169,7 +2169,7 @@
     },
     {
       "id": "tests/movePoolFailureState.test.mjs",
-      "path": "tests/movePoolFailureState.test.mjs",
+      "path": "tests/features/damage/movePoolFailureState.test.mjs",
       "titles": [
         {
           "name": "Party/Builder move-pool failure settles instead of refetching on its own state update",
@@ -2183,7 +2183,7 @@
     },
     {
       "id": "tests/moveSlotsEditor.test.mjs",
-      "path": "tests/moveSlotsEditor.test.mjs",
+      "path": "tests/features/damage/moveSlotsEditor.test.mjs",
       "titles": [
         {
           "name": "every editable owner and library mount the actual four-slot shell, not separate grids",
@@ -2205,7 +2205,7 @@
     },
     {
       "id": "tests/narrowMoveInputs.test.mjs",
-      "path": "tests/narrowMoveInputs.test.mjs",
+      "path": "tests/quality/styles/narrowMoveInputs.test.mjs",
       "titles": [
         {
           "name": "party registered moves use the shared named-container policy and root spacing rhythm",
@@ -2223,7 +2223,7 @@
     },
     {
       "id": "tests/natureProjection.test.mjs",
-      "path": "tests/natureProjection.test.mjs",
+      "path": "tests/domain/champions/natureProjection.test.mjs",
       "titles": [
         {
           "name": "nature axes resolve to the canonical persisted NatureId",
@@ -2253,7 +2253,7 @@
     },
     {
       "id": "tests/navigation.test.mjs",
-      "path": "tests/navigation.test.mjs",
+      "path": "tests/app/routing/navigation.test.mjs",
       "titles": [
         {
           "name": "navigation exposes the exact party-first flat menu order, while doubles remain deep-link only",
@@ -2279,7 +2279,7 @@
     },
     {
       "id": "tests/newMegaAbilitySelection.test.mjs",
-      "path": "tests/newMegaAbilitySelection.test.mjs",
+      "path": "tests/domain/champions/newMegaAbilitySelection.test.mjs",
       "titles": [
         {
           "name": "new Mega ability names use game-text Korean labels and survive roster regeneration",
@@ -2301,7 +2301,7 @@
     },
     {
       "id": "tests/novemberFinalFixes.test.mjs",
-      "path": "tests/novemberFinalFixes.test.mjs",
+      "path": "tests/shared/display/novemberFinalFixes.test.mjs",
       "titles": [
         {
           "name": "actual opponent item JSX selects visible highlighted approved candidate for partial query",
@@ -2319,7 +2319,7 @@
     },
     {
       "id": "tests/opponentItemReselectCallbacks.test.mjs",
-      "path": "tests/opponentItemReselectCallbacks.test.mjs",
+      "path": "tests/features/single/opponentItemReselectCallbacks.test.mjs",
       "titles": [
         {
           "name": "detail species picker: reselecting identical ordinary form retains unknown raw item and full recorded build",
@@ -2357,7 +2357,7 @@
     },
     {
       "id": "tests/opponentResetBlockers.test.mjs",
-      "path": "tests/opponentResetBlockers.test.mjs",
+      "path": "tests/app/persistence/opponentResetBlockers.test.mjs",
       "titles": [
         {
           "name": "failed storage read is reported before confirming or mutating master",
@@ -2387,7 +2387,7 @@
     },
     {
       "id": "tests/opponentSpeciesSearchUnification.test.mjs",
-      "path": "tests/opponentSpeciesSearchUnification.test.mjs",
+      "path": "tests/features/single/opponentSpeciesSearchUnification.test.mjs",
       "titles": [
         {
           "name": "legacy strip, quick-entry and selected-slot editor use real shared input with distinct IDs and owner callbacks",
@@ -2405,7 +2405,7 @@
     },
     {
       "id": "tests/partyAnalysis.test.mjs",
-      "path": "tests/partyAnalysis.test.mjs",
+      "path": "tests/quality/tooling/partyAnalysis.test.mjs",
       "titles": [
         {
           "name": "party analysis runs registered-move, six-slot and canonical-chart fixture assertions in CI",
@@ -2415,7 +2415,7 @@
     },
     {
       "id": "tests/partyAnalysisMatrix.test.mjs",
-      "path": "tests/partyAnalysisMatrix.test.mjs",
+      "path": "tests/domain/party/partyAnalysisMatrix.test.mjs",
       "titles": [
         {
           "name": "pure matchup cells preserve actual slots, abilities, dual types and best verified attacks",
@@ -2441,7 +2441,7 @@
     },
     {
       "id": "tests/partyAnalysisPosition.test.mjs",
-      "path": "tests/partyAnalysisPosition.test.mjs",
+      "path": "tests/features/party/partyAnalysisPosition.test.mjs",
       "titles": [
         {
           "name": "saved party, all six editable cards, and the sole analysis panel appear in DOM order",
@@ -2451,7 +2451,7 @@
     },
     {
       "id": "tests/partyDeleteHitbox.test.mjs",
-      "path": "tests/partyDeleteHitbox.test.mjs",
+      "path": "tests/features/party/partyDeleteHitbox.test.mjs",
       "titles": [
         {
           "name": "shared card heading reserves a separate normal-flow lane for the real clear button",
@@ -2465,7 +2465,7 @@
     },
     {
       "id": "tests/partyMoveFocusFlow.test.mjs",
-      "path": "tests/partyMoveFocusFlow.test.mjs",
+      "path": "tests/features/party/partyMoveFocusFlow.test.mjs",
       "titles": [
         {
           "name": "party move picker skips occupied gaps and keeps focus in the clicked card",
@@ -2487,7 +2487,7 @@
     },
     {
       "id": "tests/partyNameDraft.test.mjs",
-      "path": "tests/partyNameDraft.test.mjs",
+      "path": "tests/features/party/partyNameDraft.test.mjs",
       "titles": [
         {
           "name": "clearing live name permits replacement without prefix but never stores a blank label",
@@ -2505,7 +2505,7 @@
     },
     {
       "id": "tests/partyViewOwnership.test.mjs",
-      "path": "tests/partyViewOwnership.test.mjs",
+      "path": "tests/features/party/partyViewOwnership.test.mjs",
       "titles": [
         {
           "name": "Party and Double-party mount one extracted view; shared context bar remains in App",
@@ -2519,7 +2519,7 @@
     },
     {
       "id": "tests/partyWorkspace.test.mjs",
-      "path": "tests/partyWorkspace.test.mjs",
+      "path": "tests/features/party/partyWorkspace.test.mjs",
       "titles": [
         {
           "name": "migration selects matching record, restores divergent working draft once, and never guesses a missing party",
@@ -2581,7 +2581,7 @@
     },
     {
       "id": "tests/partyWorkspaceOwner.test.mjs",
-      "path": "tests/partyWorkspaceOwner.test.mjs",
+      "path": "tests/features/party/partyWorkspaceOwner.test.mjs",
       "titles": [
         {
           "name": "mounted owner synchronously composes same-tick functional edits, moves and preset transitions",
@@ -2599,7 +2599,7 @@
     },
     {
       "id": "tests/pokemonSearchField.test.mjs",
-      "path": "tests/pokemonSearchField.test.mjs",
+      "path": "tests/shared/search/pokemonSearchField.test.mjs",
       "titles": [
         {
           "name": "shared search field owns input and accessible listbox options with sprites",
@@ -2629,7 +2629,7 @@
     },
     {
       "id": "tests/pokemonSearchStateMvp2.test.mjs",
-      "path": "tests/pokemonSearchStateMvp2.test.mjs",
+      "path": "tests/features/speedline/pokemonSearchStateMvp2.test.mjs",
       "titles": [
         {
           "name": "normalization and Japanese resolver reuse existing aliases and scoring",
@@ -2659,7 +2659,7 @@
     },
     {
       "id": "tests/previousSeasonRankerSamples.test.mjs",
-      "path": "tests/previousSeasonRankerSamples.test.mjs",
+      "path": "tests/domain/samples/previousSeasonRankerSamples.test.mjs",
       "titles": [
         {
           "name": "append exactly three M-6 original documents with six source-ordered members each",
@@ -2693,7 +2693,7 @@
     },
     {
       "id": "tests/qaRegressions.test.mjs",
-      "path": "tests/qaRegressions.test.mjs",
+      "path": "tests/shared/display/qaRegressions.test.mjs",
       "titles": [
         {
           "name": "backup rejects unsupported version and malformed top-level shape",
@@ -2751,7 +2751,7 @@
     },
     {
       "id": "tests/quickCategoryStages.test.mjs",
-      "path": "tests/quickCategoryStages.test.mjs",
+      "path": "tests/domain/battle/quickCategoryStages.test.mjs",
       "titles": [
         {
           "name": "physical attack rank never modifies special attack",
@@ -2773,7 +2773,7 @@
     },
     {
       "id": "tests/quickConditionalMoves.test.mjs",
-      "path": "tests/quickConditionalMoves.test.mjs",
+      "path": "tests/features/damage/quickConditionalMoves.test.mjs",
       "titles": [
         {
           "name": "the contextual power registry keeps the reviewed 36 rules and original five",
@@ -2891,7 +2891,7 @@
     },
     {
       "id": "tests/quickDamageScreen.test.mjs",
-      "path": "tests/quickDamageScreen.test.mjs",
+      "path": "tests/features/damage/quickDamageScreen.test.mjs",
       "titles": [
         {
           "name": "standalone damage reuses real picker and engine without changing party entries",
@@ -2917,7 +2917,7 @@
     },
     {
       "id": "tests/quickDamageSlots.test.mjs",
-      "path": "tests/quickDamageSlots.test.mjs",
+      "path": "tests/domain/battle/quickDamageSlots.test.mjs",
       "titles": [
         {
           "name": "legacy scalar migrates without erasing an unknown historical move",
@@ -2935,7 +2935,7 @@
     },
     {
       "id": "tests/quickFeatureBoundary.test.mjs",
-      "path": "tests/quickFeatureBoundary.test.mjs",
+      "path": "tests/quality/architecture/quickFeatureBoundary.test.mjs",
       "titles": [
         {
           "name": "Quick panel and Quick-only declarations have one feature owner; both actual App callers import it",
@@ -2961,7 +2961,7 @@
     },
     {
       "id": "tests/quickFeatureCalculation.test.mjs",
-      "path": "tests/quickFeatureCalculation.test.mjs",
+      "path": "tests/features/damage/quickFeatureCalculation.test.mjs",
       "titles": [
         {
           "name": "pure Quick calculation preserves independent side direction and four-slot gap with real metadata and rules",
@@ -2971,7 +2971,7 @@
     },
     {
       "id": "tests/quickLearnsetRace.test.mjs",
-      "path": "tests/quickLearnsetRace.test.mjs",
+      "path": "tests/features/damage/quickLearnsetRace.test.mjs",
       "titles": [
         {
           "name": "Quick A→C keeps pending B load and caches A by its original key",
@@ -2985,7 +2985,7 @@
     },
     {
       "id": "tests/quickMoveCorpusGuard.test.mjs",
-      "path": "tests/quickMoveCorpusGuard.test.mjs",
+      "path": "tests/domain/battle/quickMoveCorpusGuard.test.mjs",
       "titles": [
         {
           "name": "all 510 active Champions moves have a category after the source-only status correction",
@@ -3011,7 +3011,7 @@
     },
     {
       "id": "tests/quickResultPriority.test.mjs",
-      "path": "tests/quickResultPriority.test.mjs",
+      "path": "tests/features/damage/quickResultPriority.test.mjs",
       "titles": [
         {
           "name": "standalone damage keeps Speed before the cards and damage inside each filled move",
@@ -3113,7 +3113,7 @@
     },
     {
       "id": "tests/quickSelectionRecovery.test.mjs",
-      "path": "tests/quickSelectionRecovery.test.mjs",
+      "path": "tests/features/damage/quickSelectionRecovery.test.mjs",
       "titles": [
         {
           "name": "first move selection prefers the requested side, falls back across sides, and has a stable empty state",
@@ -3135,7 +3135,7 @@
     },
     {
       "id": "tests/quickSpeedRestore.test.mjs",
-      "path": "tests/quickSpeedRestore.test.mjs",
+      "path": "tests/domain/battle/quickSpeedRestore.test.mjs",
       "titles": [
         {
           "name": "stat tiles and modal checkpoints use the same Speed nature as comparison",
@@ -3157,7 +3157,7 @@
     },
     {
       "id": "tests/quickStorageFailureMounted.test.mjs",
-      "path": "tests/quickStorageFailureMounted.test.mjs",
+      "path": "tests/app/persistence/quickStorageFailureMounted.test.mjs",
       "titles": [
         {
           "name": "blocked standalone storage degrades to in-memory state without overwriting",
@@ -3171,7 +3171,7 @@
     },
     {
       "id": "tests/quickWorkspaceResponsive.test.mjs",
-      "path": "tests/quickWorkspaceResponsive.test.mjs",
+      "path": "tests/quality/styles/quickWorkspaceResponsive.test.mjs",
       "titles": [
         {
           "name": "paired cards and merged Speed lanes stack before controls become cramped",
@@ -3193,7 +3193,7 @@
     },
     {
       "id": "tests/recommendationMoveGuard.test.mjs",
-      "path": "tests/recommendationMoveGuard.test.mjs",
+      "path": "tests/features/damage/recommendationMoveGuard.test.mjs",
       "titles": [
         {
           "name": "Party recommendation cannot overwrite a recorded move with an outside-snapshot candidate",
@@ -3235,7 +3235,7 @@
     },
     {
       "id": "tests/recordedLearnsetPresentation.test.mjs",
-      "path": "tests/recordedLearnsetPresentation.test.mjs",
+      "path": "tests/features/dex/recordedLearnsetPresentation.test.mjs",
       "titles": [
         {
           "name": "saved four slots keep raw strings and show outside/unknown provenance in three locales",
@@ -3245,7 +3245,7 @@
     },
     {
       "id": "tests/researchLabLibraryRoute.test.mjs",
-      "path": "tests/researchLabLibraryRoute.test.mjs",
+      "path": "tests/app/routing/researchLabLibraryRoute.test.mjs",
       "titles": [
         {
           "name": "research lab exposes exclusive build, speed and damage panels with saved actions owned by build",
@@ -3259,7 +3259,7 @@
     },
     {
       "id": "tests/reviewBlockers.test.mjs",
-      "path": "tests/reviewBlockers.test.mjs",
+      "path": "tests/shared/display/reviewBlockers.test.mjs",
       "titles": [
         {
           "name": "party tuning shares the compact editor and its canonical magic projection",
@@ -3281,7 +3281,7 @@
     },
     {
       "id": "tests/reviewDamageRegressions.test.mjs",
-      "path": "tests/reviewDamageRegressions.test.mjs",
+      "path": "tests/domain/battle/reviewDamageRegressions.test.mjs",
       "titles": [
         {
           "name": "registered ordinary multi-hit moves accumulate every hit",
@@ -3307,7 +3307,7 @@
     },
     {
       "id": "tests/reviewedChampionsScalars.test.mjs",
-      "path": "tests/reviewedChampionsScalars.test.mjs",
+      "path": "tests/quality/tooling/reviewedChampionsScalars.test.mjs",
       "titles": [
         {
           "name": "exact 18 reviewed fields and no other field or row change, including alias 152",
@@ -3325,7 +3325,7 @@
     },
     {
       "id": "tests/rotomMovePool.test.mjs",
-      "path": "tests/rotomMovePool.test.mjs",
+      "path": "tests/features/damage/rotomMovePool.test.mjs",
       "titles": [
         {
           "name": "real embedded resolver gives Wash base moves and only its verified signature",
@@ -3351,7 +3351,7 @@
     },
     {
       "id": "tests/routeStateOwner.test.mjs",
-      "path": "tests/routeStateOwner.test.mjs",
+      "path": "tests/app/routing/routeStateOwner.test.mjs",
       "titles": [
         {
           "name": "actual route module owns unchanged parser and serializer bodies; App consumes without ghosts",
@@ -3377,7 +3377,7 @@
     },
     {
       "id": "tests/runnerInventory.test.mjs",
-      "path": "tests/runnerInventory.test.mjs",
+      "path": "tests/quality/tooling/runnerInventory.test.mjs",
       "titles": [
         {
           "name": "runner explicitly preserves parallel file execution rather than hiding shared-resource races",
@@ -3411,7 +3411,7 @@
     },
     {
       "id": "tests/sampleBidirectionalDamage.test.mjs",
-      "path": "tests/sampleBidirectionalDamage.test.mjs",
+      "path": "tests/domain/battle/sampleBidirectionalDamage.test.mjs",
       "titles": [
         {
           "name": "legacy forward move remains separate from opponent registered moves on restore and backup",
@@ -3437,7 +3437,7 @@
     },
     {
       "id": "tests/sampleCorrectiveA.test.mjs",
-      "path": "tests/sampleCorrectiveA.test.mjs",
+      "path": "tests/features/damage/sampleCorrectiveA.test.mjs",
       "titles": [
         {
           "name": "actual hydration + actual selection callback keep positional four slots through export/import",
@@ -3463,7 +3463,7 @@
     },
     {
       "id": "tests/sampleCorrectiveB.test.mjs",
-      "path": "tests/sampleCorrectiveB.test.mjs",
+      "path": "tests/domain/battle/sampleCorrectiveB.test.mjs",
       "titles": [
         {
           "name": "Body Press and Foul Play stat and stage owners are direction independent",
@@ -3485,7 +3485,7 @@
     },
     {
       "id": "tests/sampleCorrectiveBMounted.test.mjs",
-      "path": "tests/sampleCorrectiveBMounted.test.mjs",
+      "path": "tests/features/damage/sampleCorrectiveBMounted.test.mjs",
       "titles": [
         {
           "name": "mounted App projects both direction owner ranks and persisted target conditions",
@@ -3495,7 +3495,7 @@
     },
     {
       "id": "tests/sampleDamageVisibility.test.mjs",
-      "path": "tests/sampleDamageVisibility.test.mjs",
+      "path": "tests/domain/battle/sampleDamageVisibility.test.mjs",
       "titles": [
         {
           "name": "sample damage shows the real condition controls without a disclosure or repeated condition summaries",
@@ -3529,7 +3529,7 @@
     },
     {
       "id": "tests/sampleFlowRefactor.test.mjs",
-      "path": "tests/sampleFlowRefactor.test.mjs",
+      "path": "tests/features/samples/sampleFlowRefactor.test.mjs",
       "titles": [
         {
           "name": "builder reuses the inline compact six-stat editor instead of a tuning popup",
@@ -3559,7 +3559,7 @@
     },
     {
       "id": "tests/sampleMenuFixes.test.mjs",
-      "path": "tests/sampleMenuFixes.test.mjs",
+      "path": "tests/features/samples/sampleMenuFixes.test.mjs",
       "titles": [
         {
           "name": "builder exact Korean name and slug select base ahead of Mega alias",
@@ -3581,7 +3581,7 @@
     },
     {
       "id": "tests/sampleMoveFocusFlow.test.mjs",
-      "path": "tests/sampleMoveFocusFlow.test.mjs",
+      "path": "tests/features/samples/sampleMoveFocusFlow.test.mjs",
       "titles": [
         {
           "name": "sample and sample-opponent usage rails preserve keyboard targets and commit drafts only on rail exit",
@@ -3591,7 +3591,7 @@
     },
     {
       "id": "tests/sampleMovesExactForm.test.mjs",
-      "path": "tests/sampleMovesExactForm.test.mjs",
+      "path": "tests/domain/samples/sampleMovesExactForm.test.mjs",
       "titles": [
         {
           "name": "every curated sample move is the canonical label in its exact-form learnset",
@@ -3601,7 +3601,7 @@
     },
     {
       "id": "tests/sampleNatureSubtab.test.mjs",
-      "path": "tests/sampleNatureSubtab.test.mjs",
+      "path": "tests/features/damage/sampleNatureSubtab.test.mjs",
       "titles": [
         {
           "name": "both sample own effort cards share the full nature picker and compact direct stat editor",
@@ -3619,7 +3619,7 @@
     },
     {
       "id": "tests/searchCombobox.test.mjs",
-      "path": "tests/searchCombobox.test.mjs",
+      "path": "tests/shared/search/searchCombobox.test.mjs",
       "titles": [
         {
           "name": "adapter and registered slot both render the same real combobox input, with metadata and one list",
@@ -3649,7 +3649,7 @@
     },
     {
       "id": "tests/searchIntegration.test.mjs",
-      "path": "tests/searchIntegration.test.mjs",
+      "path": "tests/shared/search/searchIntegration.test.mjs",
       "titles": [
         {
           "name": "all editable move slots delegate the real input and option selection to one combobox",
@@ -3671,7 +3671,7 @@
     },
     {
       "id": "tests/selectableNatures.test.mjs",
-      "path": "tests/selectableNatures.test.mjs",
+      "path": "tests/domain/champions/selectableNatures.test.mjs",
       "titles": [
         {
           "name": "UI projection offers 21 natures, while canonical validation and neutral calculations retain all 25",
@@ -3719,7 +3719,7 @@
     },
     {
       "id": "tests/sharedDesignContract.test.mjs",
-      "path": "tests/sharedDesignContract.test.mjs",
+      "path": "tests/shared/display/sharedDesignContract.test.mjs",
       "titles": [
         {
           "name": "Party and Builder mount the input-owning shared species picker and keep their select callbacks",
@@ -3749,7 +3749,7 @@
     },
     {
       "id": "tests/sharedLearnsets.test.mjs",
-      "path": "tests/sharedLearnsets.test.mjs",
+      "path": "tests/quality/tooling/sharedLearnsets.test.mjs",
       "titles": [
         {
           "name": "all mapped forms return exact canonical IDs and reverse the same source, including sparse metadata",
@@ -3795,7 +3795,7 @@
     },
     {
       "id": "tests/sharedMoveField.test.mjs",
-      "path": "tests/sharedMoveField.test.mjs",
+      "path": "tests/shared/display/sharedMoveField.test.mjs",
       "titles": [
         {
           "name": "one shared field owns the input; all three callers supply tooltip-bound props, not input children",
@@ -3817,7 +3817,7 @@
     },
     {
       "id": "tests/singleFlowLayout.test.mjs",
-      "path": "tests/singleFlowLayout.test.mjs",
+      "path": "tests/features/single/singleFlowLayout.test.mjs",
       "titles": [
         {
           "name": "single pair has no saved-record editing detour",
@@ -3835,7 +3835,7 @@
     },
     {
       "id": "tests/singleInlineEntry.test.mjs",
-      "path": "tests/singleInlineEntry.test.mjs",
+      "path": "tests/domain/party/singleInlineEntry.test.mjs",
       "titles": [
         {
           "name": "legacy pick lands on unified matchup",
@@ -3885,7 +3885,7 @@
     },
     {
       "id": "tests/singleInputFlow.test.mjs",
-      "path": "tests/singleInputFlow.test.mjs",
+      "path": "tests/features/single/singleInputFlow.test.mjs",
       "titles": [
         {
           "name": "Single exposes party slot identity, not an inner own-species search; Quick retains both free searches",
@@ -3911,7 +3911,7 @@
     },
     {
       "id": "tests/singleOpponentMounted.test.mjs",
-      "path": "tests/singleOpponentMounted.test.mjs",
+      "path": "tests/features/single/singleOpponentMounted.test.mjs",
       "titles": [
         {
           "name": "mounted owner preserves same-key raw record and selected A→B→A; batched effort edits compose",
@@ -3933,7 +3933,7 @@
     },
     {
       "id": "tests/singleOpponentOwner.test.mjs",
-      "path": "tests/singleOpponentOwner.test.mjs",
+      "path": "tests/features/single/singleOpponentOwner.test.mjs",
       "titles": [
         {
           "name": "actual App imports and always mounts the one registered opponent owner",
@@ -3943,7 +3943,7 @@
     },
     {
       "id": "tests/singleOpponentRegistration.test.mjs",
-      "path": "tests/singleOpponentRegistration.test.mjs",
+      "path": "tests/domain/party/singleOpponentRegistration.test.mjs",
       "titles": [
         {
           "name": "commit stores the selected species and advances cyclically to the next empty slot",
@@ -3965,7 +3965,7 @@
     },
     {
       "id": "tests/singleSpeedComparison.test.mjs",
-      "path": "tests/singleSpeedComparison.test.mjs",
+      "path": "tests/domain/battle/speed/singleSpeedComparison.test.mjs",
       "titles": [
         {
           "name": "normal to scarf changes the verdict; neutral to fast changes target without editing entries",
@@ -3995,7 +3995,7 @@
     },
     {
       "id": "tests/singleSpeedScreen.test.mjs",
-      "path": "tests/singleSpeedScreen.test.mjs",
+      "path": "tests/features/single/singleSpeedScreen.test.mjs",
       "titles": [
         {
           "name": "actual opponent ability label resolver uses canonical labels in all languages",
@@ -4029,7 +4029,7 @@
     },
     {
       "id": "tests/singleUiRefactor.test.mjs",
-      "path": "tests/singleUiRefactor.test.mjs",
+      "path": "tests/features/single/singleUiRefactor.test.mjs",
       "titles": [
         {
           "name": "one Speed card precedes inline cards whose move tiles own damage results",
@@ -4051,7 +4051,7 @@
     },
     {
       "id": "tests/singleWorkspaceContract.test.mjs",
-      "path": "tests/singleWorkspaceContract.test.mjs",
+      "path": "tests/features/single/singleWorkspaceContract.test.mjs",
       "titles": [
         {
           "name": "entry selectors render inside the actual comparison panel and calculator omits the side-swap action",
@@ -4069,7 +4069,7 @@
     },
     {
       "id": "tests/siteBrand.test.mjs",
-      "path": "tests/siteBrand.test.mjs",
+      "path": "tests/shared/display/siteBrand.test.mjs",
       "titles": [
         {
           "name": "live title and sharing surfaces use the practical calculator brand",
@@ -4087,7 +4087,7 @@
     },
     {
       "id": "tests/sourceItemAlias.test.mjs",
-      "path": "tests/sourceItemAlias.test.mjs",
+      "path": "tests/domain/champions/sourceItemAlias.test.mjs",
       "titles": [
         {
           "name": "raw screen spelling survives preparation and resolves through the supported item alias",
@@ -4097,7 +4097,7 @@
     },
     {
       "id": "tests/speciesFieldAuthority.test.mjs",
-      "path": "tests/speciesFieldAuthority.test.mjs",
+      "path": "tests/domain/champions/speciesFieldAuthority.test.mjs",
       "titles": [
         {
           "name": "both actual KO label producers consume the same 18-entry input and generator buildRow uses it",
@@ -4127,7 +4127,7 @@
     },
     {
       "id": "tests/speedAbilityBundle.test.mjs",
-      "path": "tests/speedAbilityBundle.test.mjs",
+      "path": "tests/domain/battle/speed/speedAbilityBundle.test.mjs",
       "titles": [
         {
           "name": "speed ability labels match the canonical dex without eagerly shipping its descriptions",
@@ -4137,7 +4137,7 @@
     },
     {
       "id": "tests/speedLine.test.mjs",
-      "path": "tests/speedLine.test.mjs",
+      "path": "tests/domain/battle/speed/speedLine.test.mjs",
       "titles": [
         {
           "name": "level-50 Champions actual Speed is sorted descending, with stable ties",
@@ -4159,7 +4159,7 @@
     },
     {
       "id": "tests/speedLineAbilities.test.mjs",
-      "path": "tests/speedLineAbilities.test.mjs",
+      "path": "tests/domain/battle/speed/speedLineAbilities.test.mjs",
       "titles": [
         {
           "name": "registry uses seven verified slugs and localized names from existing dex",
@@ -4197,7 +4197,7 @@
     },
     {
       "id": "tests/speedLineAbilityPanel.test.mjs",
-      "path": "tests/speedLineAbilityPanel.test.mjs",
+      "path": "tests/features/speedline/speedLineAbilityPanel.test.mjs",
       "titles": [
         {
           "name": "condition scenarios show item and weather, stable IDs, and combined 501 Speed",
@@ -4227,7 +4227,7 @@
     },
     {
       "id": "tests/speedLineAppIntegration.test.mjs",
-      "path": "tests/speedLineAppIntegration.test.mjs",
+      "path": "tests/features/speedline/speedLineAppIntegration.test.mjs",
       "titles": [
         {
           "name": "sample speed uses the input-owning shared picker and App delegates species search and scarf modifier",
@@ -4249,7 +4249,7 @@
     },
     {
       "id": "tests/speedLineAppMarker.test.mjs",
-      "path": "tests/speedLineAppMarker.test.mjs",
+      "path": "tests/features/speedline/speedLineAppMarker.test.mjs",
       "titles": [
         {
           "name": "party ability marker combines Scarf and active ability once from stage-adjusted Speed",
@@ -4259,7 +4259,7 @@
     },
     {
       "id": "tests/speedLineCompactUi.test.mjs",
-      "path": "tests/speedLineCompactUi.test.mjs",
+      "path": "tests/features/speedline/speedLineCompactUi.test.mjs",
       "titles": [
         {
           "name": "reference and list controls appear directly in order without calculation disclosure",
@@ -4293,7 +4293,7 @@
     },
     {
       "id": "tests/speedLineComparison.test.mjs",
-      "path": "tests/speedLineComparison.test.mjs",
+      "path": "tests/domain/battle/speed/speedLineComparison.test.mjs",
       "titles": [
         {
           "name": "comparison is from reference perspective, including faster filters and same-form different effort",
@@ -4323,7 +4323,7 @@
     },
     {
       "id": "tests/speedLineConditionLabels.test.mjs",
-      "path": "tests/speedLineConditionLabels.test.mjs",
+      "path": "tests/features/speedline/speedLineConditionLabels.test.mjs",
       "titles": [
         {
           "name": "Scarf and ability controls have distinct, non-repeating Korean labels and a readable current summary",
@@ -4345,7 +4345,7 @@
     },
     {
       "id": "tests/speedLineCoverage.test.mjs",
-      "path": "tests/speedLineCoverage.test.mjs",
+      "path": "tests/domain/battle/speed/speedLineCoverage.test.mjs",
       "titles": [
         {
           "name": "canonical actual-Speed inversion preserves ties, strict minimum and impossible cuts",
@@ -4363,7 +4363,7 @@
     },
     {
       "id": "tests/speedLineCoverageInteraction.test.mjs",
-      "path": "tests/speedLineCoverageInteraction.test.mjs",
+      "path": "tests/features/speedline/speedLineCoverageInteraction.test.mjs",
       "titles": [
         {
           "name": "number draft suppresses stale result; slider, effort group and cut selection persist through the actual state handler",
@@ -4373,7 +4373,7 @@
     },
     {
       "id": "tests/speedLineInvalidConditions.test.mjs",
-      "path": "tests/speedLineInvalidConditions.test.mjs",
+      "path": "tests/features/speedline/speedLineInvalidConditions.test.mjs",
       "titles": [
         {
           "name": "invalid reference slug survives route and blocks reference speed, differences and inverse",
@@ -4407,7 +4407,7 @@
     },
     {
       "id": "tests/speedLineMvp2.test.mjs",
-      "path": "tests/speedLineMvp2.test.mjs",
+      "path": "tests/domain/battle/speed/speedLineMvp2.test.mjs",
       "titles": [
         {
           "name": "odd and even actual Speed receive scarf modifier only after nature flooring",
@@ -4441,7 +4441,7 @@
     },
     {
       "id": "tests/speedLineMvp2Panel.test.mjs",
-      "path": "tests/speedLineMvp2Panel.test.mjs",
+      "path": "tests/features/speedline/speedLineMvp2Panel.test.mjs",
       "titles": [
         {
           "name": "two distinct selectable rows preserve target identity and render inversion",
@@ -4459,7 +4459,7 @@
     },
     {
       "id": "tests/speedLinePanel.test.mjs",
-      "path": "tests/speedLinePanel.test.mjs",
+      "path": "tests/features/speedline/speedLinePanel.test.mjs",
       "titles": [
         {
           "name": "reference picker uses full roster while results filters hide it; reference stats and computed comparison remain",
@@ -4493,7 +4493,7 @@
     },
     {
       "id": "tests/speedLineRanges.test.mjs",
-      "path": "tests/speedLineRanges.test.mjs",
+      "path": "tests/features/speedline/speedLineRanges.test.mjs",
       "titles": [
         {
           "name": "fresh and legacy coverage URLs normalize to individual detail without losing conditions",
@@ -4515,7 +4515,7 @@
     },
     {
       "id": "tests/speedLineReadFirstUi.test.mjs",
-      "path": "tests/speedLineReadFirstUi.test.mjs",
+      "path": "tests/features/speedline/speedLineReadFirstUi.test.mjs",
       "titles": [
         {
           "name": "ranked reference shows actual 168, effective 252, +2 against Charizard scarf 250 and inverse 30/31",
@@ -4533,7 +4533,7 @@
     },
     {
       "id": "tests/speedLineReferenceStage.test.mjs",
-      "path": "tests/speedLineReferenceStage.test.mjs",
+      "path": "tests/domain/battle/speed/speedLineReferenceStage.test.mjs",
       "titles": [
         {
           "name": "stage helper floors after multiplying actual speed and leaves stage zero unchanged",
@@ -4567,7 +4567,7 @@
     },
     {
       "id": "tests/speedLineRouteRestore.test.mjs",
-      "path": "tests/speedLineRouteRestore.test.mjs",
+      "path": "tests/features/speedline/speedLineRouteRestore.test.mjs",
       "titles": [
         {
           "name": "bad URL warnings survive a second restore of its normalized canonical state",
@@ -4589,7 +4589,7 @@
     },
     {
       "id": "tests/speedLineState.test.mjs",
-      "path": "tests/speedLineState.test.mjs",
+      "path": "tests/features/speedline/speedLineState.test.mjs",
       "titles": [
         {
           "name": "missing speed-line fields use defaults, independent of legacy my and opp slot indices",
@@ -4615,7 +4615,7 @@
     },
     {
       "id": "tests/ssrServerFixture.test.mjs",
-      "path": "tests/ssrServerFixture.test.mjs",
+      "path": "tests/quality/tooling/ssrServerFixture.test.mjs",
       "titles": [
         {
           "name": "SSR server fixture disables HMR and retains middleware lifecycle",
@@ -4629,7 +4629,7 @@
     },
     {
       "id": "tests/stage2aAuthority.test.mjs",
-      "path": "tests/stage2aAuthority.test.mjs",
+      "path": "tests/quality/architecture/stage2aAuthority.test.mjs",
       "titles": [
         {
           "name": "generator imports the sole actualStat implementation and keeps speed row projection",
@@ -4647,7 +4647,7 @@
     },
     {
       "id": "tests/stage2bAuthority.test.mjs",
-      "path": "tests/stage2bAuthority.test.mjs",
+      "path": "tests/quality/architecture/stage2bAuthority.test.mjs",
       "titles": [
         {
           "name": "App consumes real battle rules and owns no duplicate declarations",
@@ -4661,7 +4661,7 @@
     },
     {
       "id": "tests/stage3c2SharedSourcePolicy.test.mjs",
-      "path": "tests/stage3c2SharedSourcePolicy.test.mjs",
+      "path": "tests/quality/architecture/stage3c2SharedSourcePolicy.test.mjs",
       "titles": [
         {
           "name": "single actual definition for nine policies; App and extracted views import their real owners",
@@ -4675,7 +4675,7 @@
     },
     {
       "id": "tests/stage3c2SingleViews.test.mjs",
-      "path": "tests/stage3c2SingleViews.test.mjs",
+      "path": "tests/quality/architecture/stage3c2SingleViews.test.mjs",
       "titles": [
         {
           "name": "App mounts real Single entry Quick and shared Pick owners on both original routes",
@@ -4693,7 +4693,7 @@
     },
     {
       "id": "tests/stageOneCssOwners.test.mjs",
-      "path": "tests/stageOneCssOwners.test.mjs",
+      "path": "tests/quality/styles/stageOneCssOwners.test.mjs",
       "titles": [
         {
           "name": "tokens are the sole root and local fallback font policy and load before application CSS",
@@ -4723,7 +4723,7 @@
     },
     {
       "id": "tests/starmieAquaJet.test.mjs",
-      "path": "tests/starmieAquaJet.test.mjs",
+      "path": "tests/features/damage/starmieAquaJet.test.mjs",
       "titles": [
         {
           "name": "the pinned game source supports Aqua Jet in both exact Starmie forms",
@@ -4745,7 +4745,7 @@
     },
     {
       "id": "tests/statPresentationOrder.test.mjs",
-      "path": "tests/statPresentationOrder.test.mjs",
+      "path": "tests/shared/display/statPresentationOrder.test.mjs",
       "titles": [
         {
           "name": "card and effort dialog share the same row-major stat presentation order",
@@ -4755,7 +4755,7 @@
     },
     {
       "id": "tests/statStageOptions.test.mjs",
-      "path": "tests/statStageOptions.test.mjs",
+      "path": "tests/domain/battle/statStageOptions.test.mjs",
       "titles": [
         {
           "name": "full battle ranks put boosts above neutral and drops below it",
@@ -4769,7 +4769,7 @@
     },
     {
       "id": "tests/typographyContract.test.mjs",
-      "path": "tests/typographyContract.test.mjs",
+      "path": "tests/shared/display/typographyContract.test.mjs",
       "titles": [
         {
           "name": "the official local Pretendard variable subsets load before site styles",
@@ -4787,7 +4787,7 @@
     },
     {
       "id": "tests/uiControlConsistency.test.mjs",
-      "path": "tests/uiControlConsistency.test.mjs",
+      "path": "tests/shared/display/uiControlConsistency.test.mjs",
       "titles": [
         {
           "name": "main navigation and header utilities use 44px targets on mobile and desktop",
@@ -4821,7 +4821,7 @@
     },
     {
       "id": "tests/unifiedComparisonAdapter.test.mjs",
-      "path": "tests/unifiedComparisonAdapter.test.mjs",
+      "path": "tests/domain/party/unifiedComparisonAdapter.test.mjs",
       "titles": [
         {
           "name": "adapter uses selected saved build and registered moves without mutation",
@@ -4835,7 +4835,7 @@
     },
     {
       "id": "tests/unifiedComparisonMounted.test.mjs",
-      "path": "tests/unifiedComparisonMounted.test.mjs",
+      "path": "tests/features/single/unifiedComparisonMounted.test.mjs",
       "titles": [
         {
           "name": "single and quick mount the same comparison panel, with independent persistence",
@@ -4845,7 +4845,7 @@
     },
     {
       "id": "tests/unifiedComparisonSpeed.test.mjs",
-      "path": "tests/unifiedComparisonSpeed.test.mjs",
+      "path": "tests/domain/battle/unifiedComparisonSpeed.test.mjs",
       "titles": [
         {
           "name": "actual effort and nature (not hypothetical 32 fast) drive comparison",
@@ -4859,7 +4859,7 @@
     },
     {
       "id": "tests/usageTopMovesCanonical.test.mjs",
-      "path": "tests/usageTopMovesCanonical.test.mjs",
+      "path": "tests/quality/tooling/usageTopMovesCanonical.test.mjs",
       "titles": [
         {
           "name": "usage builder resolves Japanese names to the pinned canonical move before legacy PokeAPI Korean text",
@@ -4877,7 +4877,7 @@
     },
     {
       "id": "tests/uxComparisonLocale.test.mjs",
-      "path": "tests/uxComparisonLocale.test.mjs",
+      "path": "tests/features/single/uxComparisonLocale.test.mjs",
       "titles": [
         {
           "name": "new comparison disclosures use the actual English and Japanese dictionary",
@@ -4887,7 +4887,7 @@
     },
     {
       "id": "tests/uxShellFlows.test.mjs",
-      "path": "tests/uxShellFlows.test.mjs",
+      "path": "tests/app/routing/uxShellFlows.test.mjs",
       "titles": [
         {
           "name": "dex builder action names builder tab explicitly and slot replacement is confirmed",
@@ -4913,7 +4913,7 @@
     },
     {
       "id": "tests/visualSpeedMoves.test.mjs",
-      "path": "tests/visualSpeedMoves.test.mjs",
+      "path": "tests/domain/battle/visualSpeedMoves.test.mjs",
       "titles": [
         {
           "name": "paired bars share a zero-based maximum and signed delta",
@@ -4933,6 +4933,24 @@
         },
         {
           "name": "four shared registered slots use compact responsive tiles and advance focus after selection",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/quality/architecture/testPlacement.test.mjs",
+      "path": "tests/quality/architecture/testPlacement.test.mjs",
+      "titles": [
+        {
+          "name": "actual repository tests live under recognized responsibility owners",
+          "nesting": 0
+        },
+        {
+          "name": "placement rejects a root test with an actionable owner path",
+          "nesting": 0
+        },
+        {
+          "name": "placement rejects unknown responsibility folders",
           "nesting": 0
         }
       ]

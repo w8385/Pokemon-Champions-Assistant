@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { run } from 'node:test'
-import { discoverTests, validateInventory, validateEvents } from './quality/test-inventory.mjs'
+import { discoverTests, validateTestPlacement, validateInventory, validateEvents } from './quality/test-inventory.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 process.chdir(root)
@@ -10,6 +10,7 @@ if (process.argv.length > 3 || (process.argv.length === 3 && !update)) throw new
 const inventoryPath = resolve(root, 'tests/fixtures/test-inventory.json')
 const entries = JSON.parse(readFileSync(inventoryPath, 'utf8')).files
 const files = discoverTests(root)
+validateTestPlacement(files)
 validateInventory(files, entries, { allowNew: update })
 const events = []
 for await (const event of run({ concurrency: true, files: files.map(path => resolve(root, path)) })) {
