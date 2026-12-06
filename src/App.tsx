@@ -80,12 +80,11 @@ import SpeedLinePanel from './features/speedline/SpeedLinePanel'
 import PokemonSearchField from './shared/search/PokemonSearchField'
 import SearchCombobox from './shared/search/SearchCombobox'
 import { byDisplayName } from './shared/search/displayOrder'
-import { loadFormLearnset, loadMoveLearners, choicesForPool, eligibleMoveRecommendations, moveInPool, resolveEligibleMoveInput, commitRecordedMoveInput, LEARNSET_SOURCE } from './domain/champions/sharedLearnsets'
+import { loadFormLearnset, loadMoveLearners, choicesForPool, eligibleMoveRecommendations, moveInPool, resolveEligibleMoveInput, commitRecordedMoveInput, LEARNSET_SOURCE, getFormLearnsetSnapshot, getFormLearnsetServerSnapshot, subscribeFormLearnsets, requestFormLearnset } from './domain/champions/sharedLearnsets'
 
 import { DexBrowseGrid, type DexBrowseCard } from './features/dex/DexBrowseGrid'
 import { DEX_PAGE_SIZE, dexNextPage, dexPageScope, dexScrollRestoreReady, dexVisibleCount, type DexPage, type DexScrollRestore } from './features/dex/dexPagination'
 import { DexMovePoolSection } from './features/dex/DexMovePoolSection'
-import { DEX_GAME_LEARNSET_SOURCE, type DexLearnsetProvenance } from './domain/champions/dexGameLearnsets'
 import { getDexGameMove } from './domain/champions/dexGameMoveIndex'
 import { getMoveMetadata } from './domain/champions/moveMetadata'
 import { sourceBackedCardAbility } from './domain/samples/creatorCardAbility'
@@ -1916,21 +1915,18 @@ export default function App() {
     if (dexQueryPending || dexCount >= dexBrowseCards.length) return
     setDexPagination(previous => dexNextPage(previous, dexScope, dexBrowseCards.length, dexCount))
   }, [dexQueryPending, dexCount, dexBrowseCards.length, dexScope])
-  const [dexPoolByKey, setDexPoolByKey] = React.useState<Record<string, {status: 'loading' | 'ready' | 'error' | 'missing'; moves: MoveOption[]; provenance: DexLearnsetProvenance}>>({})
-
+  const dexSelectedKey = mainSection === 'dex' ? dexSelectedRow?.key : undefined
+  const getDexFormSnapshot = React.useCallback(() => getFormLearnsetSnapshot(dexSelectedKey ?? ''), [dexSelectedKey])
+  const dexFormSnapshot = React.useSyncExternalStore(subscribeFormLearnsets, getDexFormSnapshot, getFormLearnsetServerSnapshot)
   React.useEffect(() => {
-    const key = mainSection === 'dex' ? dexSelectedRow?.key : undefined
-    if (!key || (dexPoolByKey[key] && dexPoolByKey[key].status !== 'loading')) return
-    let cancelled = false
-    setDexPoolByKey(prev => ({ ...prev, [key]: {status: 'loading', moves: [], provenance: DEX_GAME_LEARNSET_SOURCE} }))
-    void loadFormLearnset(key).then(result => {
-      if (cancelled) return
-      setDexPoolByKey(prev => ({ ...prev, [key]: {status: result.status === 'ready-verified' ? 'ready' : 'missing', moves: result.moves, provenance: result.provenance} }))
-    }).catch(() => { if (!cancelled) setDexPoolByKey(prev => ({ ...prev, [key]: {status: 'error', moves: [], provenance: DEX_GAME_LEARNSET_SOURCE} })) })
-    return () => { cancelled = true }
-    // Route/key alone control requests. Failed module imports need an explicit page reload.
-  }, [mainSection, dexSelectedRow?.key])
-  const dexSelectedPool = dexSelectedRow ? dexPoolByKey[dexSelectedRow.key] : undefined
+    if (!dexSelectedKey) return
+    void requestFormLearnset(dexSelectedKey).catch(() => undefined)
+  }, [dexSelectedKey])
+  const dexSelectedPool = dexSelectedKey ? {
+    status: dexFormSnapshot.status === 'ready-verified' ? 'ready' as const : dexFormSnapshot.status === 'load-error' ? 'error' as const : dexFormSnapshot.status,
+    moves: dexFormSnapshot.moves.map(move => ({ ...move })),
+    provenance: dexFormSnapshot.provenance ? { ...dexFormSnapshot.provenance } : undefined,
+  } : undefined
   const dexTopMoves = React.useMemo(() => dexSelectedRow ? usageTopMovesFromSnapshot(usageSnapshot, dexSelectedRow.key, 10) : [], [usageSnapshot, dexSelectedRow])
   const dexSelectedMoveDescription = React.useMemo(() => dexDescriptionsReady && dexSelectedMove ? moveDescriptionFor(dexSelectedMove.name) : null, [dexDescriptionsReady, dexSelectedMove])
   const dexSelectedAbilityDescription = React.useMemo(() => dexDescriptionsReady && dexSelectedAbility ? abilityDescriptionFor(dexSelectedAbility.key) : null, [dexDescriptionsReady, dexSelectedAbility])

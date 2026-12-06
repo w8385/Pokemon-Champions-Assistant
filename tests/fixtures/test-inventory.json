@@ -2636,6 +2636,50 @@
       ]
     },
     {
+      "id": "tests/formLearnsetAppMounted.test.mjs",
+      "path": "tests/features/dex/formLearnsetAppMounted.test.mjs",
+      "titles": [
+        {
+          "name": "actual App updates selected Dex DOM on only canonical form publication; subscription mutant fails this readiness assertion",
+          "nesting": 0
+        },
+        {
+          "name": "actual App keeps B selected when A settles late and reuses exact-key A on return",
+          "nesting": 0
+        },
+        {
+          "name": "actual App failure shows retry instead of missing/zero and never retries on rerender",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/formLearnsetOwner.test.mjs",
+      "path": "tests/features/dex/formLearnsetOwner.test.mjs",
+      "titles": [
+        {
+          "name": "exact-key owner is idle without I/O, deduplicates requests and isolates legacy mutable projections",
+          "nesting": 0
+        },
+        {
+          "name": "synthetic canonical fixture with an empty recorded move list remains verified rather than missing",
+          "nesting": 0
+        },
+        {
+          "name": "unknown, ambiguous and prototype-like raw keys remain distinct missing results",
+          "nesting": 0
+        },
+        {
+          "name": "failed canonical import publishes error, rejects legacy callers, and does not implicitly retry",
+          "nesting": 0
+        },
+        {
+          "name": "publication skips unsubscribed listeners, isolates reported throws and finishes reentrant requests",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/recordedLearnsetPresentation.test.mjs",
       "path": "tests/features/dex/recordedLearnsetPresentation.test.mjs",
       "titles": [

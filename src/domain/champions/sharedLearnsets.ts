@@ -23,19 +23,78 @@ export type MoveLearners = { status: 'ready-verified' | 'missing' | 'load-error'
 // The 2 MB source remains behind a dynamic-import boundary, never in startup chunks.
 async function snapshot() { return (await import('../../canonical-data/champions/dexGameLearnsets.json')).default }
 
-export async function loadFormLearnset(key: string): Promise<FormLearnset> {
-  const data = await snapshot()
-  const form = Object.prototype.hasOwnProperty.call(data.forms, key) ? data.forms[key as keyof typeof data.forms] : undefined
-  if (form) return {
-    status: 'ready-verified', primaryId: form.primaryId, moveIds: form.moves,
-    moves: form.moves.map(id => ({ name: data.moves[String(id) as keyof typeof data.moves].appName, type: data.moves[String(id) as keyof typeof data.moves].type })),
-    provenance: LEARNSET_SOURCE,
+type SnapshotFields = {
+  readonly primaryId?: string
+  readonly moveIds: readonly number[]
+  readonly moves: readonly Readonly<MoveOption>[]
+  readonly error?: unknown
+}
+export type FormLearnsetSnapshot = SnapshotFields & (
+  { readonly status: 'idle'; readonly provenance?: undefined } |
+  { readonly status: 'loading' | 'load-error' | 'ready-verified' | 'missing'; readonly provenance: Readonly<LearnsetProvenance> }
+)
+
+type FormEntry = { snapshot: FormLearnsetSnapshot; task: Promise<FormLearnsetSnapshot> }
+const idle: FormLearnsetSnapshot = Object.freeze({ status: 'idle', moves: Object.freeze([]), moveIds: Object.freeze([]) })
+const entries = new Map<string, FormEntry>()
+const listeners = new Set<() => void>()
+
+export function getFormLearnsetSnapshot(key: string): FormLearnsetSnapshot { return entries.get(key)?.snapshot ?? idle }
+export function getFormLearnsetServerSnapshot(): FormLearnsetSnapshot { return idle }
+export function subscribeFormLearnsets(listener: () => void): () => void {
+  listeners.add(listener)
+  return () => { listeners.delete(listener) }
+}
+function publish() {
+  for (const listener of [...listeners]) {
+    if (!listeners.has(listener)) continue
+    try { listener() } catch (error) { console.error('Form learnset listener failed', error) }
   }
-  const ambiguous = Object.prototype.hasOwnProperty.call(data.unresolved, key)
-  return { status: 'missing', moves: [], moveIds: [], provenance: {
-    ...LEARNSET_SOURCE, reason: ambiguous ? 'ambiguous-form' : 'not-recorded',
-    message: ambiguous ? '성별·품종이 확정되지 않아 습득 기술을 표시하지 않습니다.' : '고정 스냅샷에 검증된 폼이 아닙니다.',
-  } }
+}
+
+export function requestFormLearnset(key: string): Promise<FormLearnsetSnapshot> {
+  const existing = entries.get(key)
+  if (existing) return existing.task
+  const entry: FormEntry = {
+    snapshot: Object.freeze({ status: 'loading', moves: idle.moves, moveIds: idle.moveIds, provenance: LEARNSET_SOURCE }),
+    task: Promise.resolve().then(async () => {
+      const data = await snapshot()
+      const form = Object.prototype.hasOwnProperty.call(data.forms, key) ? data.forms[key as keyof typeof data.forms] : undefined
+      if (form) return Object.freeze({
+        status: 'ready-verified' as const, primaryId: form.primaryId,
+        moveIds: Object.freeze([...form.moves]),
+        moves: Object.freeze(form.moves.map(id => Object.freeze({ name: data.moves[String(id) as keyof typeof data.moves].appName, type: data.moves[String(id) as keyof typeof data.moves].type }))),
+        provenance: Object.freeze({ ...LEARNSET_SOURCE }),
+      })
+      const ambiguous = Object.prototype.hasOwnProperty.call(data.unresolved, key)
+      return Object.freeze({ status: 'missing' as const, moves: idle.moves, moveIds: idle.moveIds, provenance: Object.freeze({
+        ...LEARNSET_SOURCE, reason: ambiguous ? 'ambiguous-form' as const : 'not-recorded' as const,
+        message: ambiguous ? '성별·품종이 확정되지 않아 습득 기술을 표시하지 않습니다.' : '고정 스냅샷에 검증된 폼이 아닙니다.',
+      }) })
+    }).then(result => {
+      entry.snapshot = result
+      publish()
+      return result
+    }, error => {
+      const failure: unknown = error
+      entry.snapshot = Object.freeze({ status: 'load-error', moves: idle.moves, moveIds: idle.moveIds, error: failure, provenance: Object.freeze({ ...LEARNSET_SOURCE }) })
+      publish()
+      throw error
+    }),
+  }
+  entries.set(key, entry)
+  publish()
+  return entry.task
+}
+
+export async function loadFormLearnset(key: string): Promise<FormLearnset> {
+  const result = await requestFormLearnset(key)
+  if (result.status !== 'ready-verified' && result.status !== 'missing') throw result.error instanceof Error ? result.error : new Error('Form learnset unavailable')
+  return {
+    status: result.status, ...(result.status === 'ready-verified' ? { primaryId: result.primaryId } : {}),
+    moveIds: [...result.moveIds], moves: result.moves.map(move => ({ ...move })),
+    provenance: { ...result.provenance },
+  }
 }
 
 export async function loadMoveLearners(name: string): Promise<MoveLearners> {
