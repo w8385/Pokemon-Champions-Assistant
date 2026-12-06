@@ -11,7 +11,7 @@ const quickHook = readFileSync(new URL('../../../src/features/damage/useQuickDam
 const app = readFileSync(new URL('src/App.tsx', root), 'utf8')
 const opponentOwner = readFileSync(new URL('src/features/single/useOpponentEntries.ts', root), 'utf8')
 const member = readFileSync(new URL('../../../src/features/party/PartyMemberCard.tsx', import.meta.url), 'utf8')
-const generator = readFileSync(new URL('scripts/sync-champions-verified-data.mjs', root), 'utf8')
+const generator = readFileSync(new URL('scripts/generators/sync-champions-verified-data.mjs', root), 'utf8')
 const verified = JSON.parse(readFileSync(new URL('src/canonical-data/champions/verifiedAbilityLabels.json', root)))
 const row = key => roster.rows.find(entry => entry.key === key)
 

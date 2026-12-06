@@ -1,15 +1,17 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { run } from 'node:test'
-import { discoverTests, validateTestPlacement, validateInventory, validateEvents } from './quality/test-inventory.mjs'
+import { discoverTests, validateTestPlacement, validateInventory, validateEvents } from './test-inventory.mjs'
+import { discoverScripts, validateScriptPlacement } from './script-placement.mjs'
 
-const root = resolve(import.meta.dirname, '..')
+const root = resolve(import.meta.dirname, '../..')
 process.chdir(root)
 const update = process.argv.slice(2).join(' ') === '--update-inventory'
-if (process.argv.length > 3 || (process.argv.length === 3 && !update)) throw new Error('Usage: node scripts/run-tests.mjs [--update-inventory]')
+if (process.argv.length > 3 || (process.argv.length === 3 && !update)) throw new Error('Usage: node scripts/quality/run-tests.mjs [--update-inventory]')
 const inventoryPath = resolve(root, 'tests/fixtures/test-inventory.json')
 const entries = JSON.parse(readFileSync(inventoryPath, 'utf8')).files
 const files = discoverTests(root)
+validateScriptPlacement(discoverScripts(root))
 validateTestPlacement(files)
 validateInventory(files, entries, { allowNew: update })
 const events = []

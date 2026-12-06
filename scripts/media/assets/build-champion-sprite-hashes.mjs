@@ -1,9 +1,9 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import sharp from 'sharp'
-import { atomicReplaceFiles, readJsonIfExists } from './lib/atomic-output.mjs'
+import { atomicReplaceFiles, readJsonIfExists } from '../../lib/atomic-output.mjs'
 
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(new URL('../../../', import.meta.url).pathname)
 const sourcePath = path.join(root, 'src', 'canonical-data/champions/pokemon_champions_verified_data.json')
 const optionIndex = process.argv.indexOf('--output')
 if (optionIndex >= 0 && !process.argv[optionIndex + 1]) throw new Error('Missing value for --output')

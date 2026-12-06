@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlparse
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DIST_DIR = PROJECT_ROOT / 'dist'
 REPORTS_DIR = PROJECT_ROOT / 'reports'
 ARTIFACT_DIR = REPORTS_DIR / 'ui-consistency'

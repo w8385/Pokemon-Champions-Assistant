@@ -2,9 +2,9 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import Tesseract from 'tesseract.js'
-import { NATURES } from '../src/domain/champions/natures.ts'
+import { NATURES } from '../../../src/domain/champions/natures.ts'
 
-const PROJECT_ROOT = path.resolve(new URL('..', import.meta.url).pathname)
+const PROJECT_ROOT = path.resolve(new URL('../../../', import.meta.url).pathname)
 const FIXTURE_DIR = path.join(PROJECT_ROOT, 'fixtures', 'party-image-import')
 const REPORT_DIR = path.join(PROJECT_ROOT, 'reports')
 const REPORT_PATH = path.join(REPORT_DIR, 'partyImageImportHarness.json')

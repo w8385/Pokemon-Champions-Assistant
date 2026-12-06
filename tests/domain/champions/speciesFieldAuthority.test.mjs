@@ -37,7 +37,7 @@ test.before(async () => {
 test.after(async () => { await server?.close() })
 
 test('both actual KO label producers consume the same 18-entry input and generator buildRow uses it', async () => {
-  const appText = await source('src/App.tsx'), generatorText = await source('scripts/sync-champions-verified-data.mjs')
+  const appText = await source('src/App.tsx'), generatorText = await source('scripts/generators/sync-champions-verified-data.mjs')
   assert.match(appText, /import typeKoLabels from ['"]\.\/assets\/typeKoLabels\.json['"]/)
   assert.match(await source('src/domain/champions/typeLabels.ts'), /const TYPE_KO_BY_KEY: Record<string, string> = typeKoLabels/)
   assert.match(appText, /import \{ TYPE_KO_BY_KEY \} from ['"]\.\/domain\/champions\/typeLabels\.ts['"]/)
@@ -46,7 +46,7 @@ test('both actual KO label producers consume the same 18-entry input and generat
   assert.deepEqual(sorted(new Set(Object.keys(typeLabels))), sorted(new Set(['normal','fire','water','electric','grass','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy'])))
   assert.equal(new Set(Object.values(typeLabels)).size, 18)
   const ast = ts.createSourceFile('generator.mjs', generatorText, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS)
-  assert.match(generatorText, /import\s*\{\s*actualStat\s*\}\s*from\s*['"]\.\.\/src\/domain\/champions\/statMechanics\.ts['"]/, 'generator uses canonical stat implementation')
+  assert.match(generatorText, /import\s*\{\s*actualStat\s*\}\s*from\s*['"]\.\.\/\.\.\/src\/domain\/champions\/statMechanics\.ts['"]/, 'generator uses canonical stat implementation')
   assert.ok(!ast.statements.some(node => ts.isFunctionDeclaration(node) && node.name?.text === 'actualStat'), 'generator has no copied formula')
   const functions = ['speedTemplate', 'buildRow'].map(name => {
     const node = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === name)
@@ -92,7 +92,7 @@ test('runtime effort exports and generator Speed template read one JSON limit in
   assert.equal(buildRules.CHAMPIONS_EFFORT_PER_STAT_CAP, limits.perStat)
   assert.equal(buildRules.CHAMPIONS_EFFORT_CAP, limits.total)
   const runtimeText = await source('src/domain/champions/buildRules.ts')
-  const generatorText = await source('scripts/sync-champions-verified-data.mjs')
+  const generatorText = await source('scripts/generators/sync-champions-verified-data.mjs')
   assert.match(runtimeText, /import\s+effortLimits\s+from\s+['"]\.\.\/\.\.\/canonical-data\/champions\/effortLimits\.json['"]/)
   assert.match(runtimeText, /CHAMPIONS_EFFORT_PER_STAT_CAP\s*=\s*effortLimits\.perStat/)
   assert.match(runtimeText, /CHAMPIONS_EFFORT_CAP\s*=\s*effortLimits\.total/)

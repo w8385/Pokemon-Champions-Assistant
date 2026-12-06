@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate the Dex-only snapshot from fixed public Champions masterdata.
 
-Run: python3 scripts/generate_dex_game_learnsets.py
+Run: python3 scripts/generators/generate_dex_game_learnsets.py
 Optional offline verified inputs: --source-dir DIRECTORY containing the upstream
 masterdata/personal.json, masterdata/waza_learn.json, masterdata/waza.json,
 rom-txt/kor/wazaname.json, parse/personal_dump.txt hierarchy. No dynamic latest
@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 from urllib.request import urlopen
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SHA = '50e7233b78c3b81df29563f9695386c28e77fc95'
 BASE = f'https://raw.githubusercontent.com/projectpokemon/champout/{SHA}/'
 FILES = {

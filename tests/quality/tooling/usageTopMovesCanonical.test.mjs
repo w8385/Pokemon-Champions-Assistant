@@ -7,7 +7,7 @@ const usage = JSON.parse(readFileSync(new URL('../../../src/canonical-data/champ
 const moveIndex = JSON.parse(readFileSync(new URL('../../../src/canonical-data/champions/dexGameMoveIndex.json', import.meta.url), 'utf8'))
 const moveMetaReport = JSON.parse(readFileSync(new URL('../../../reports/championsMoveMetaReport.json', import.meta.url), 'utf8'))
 const pokeApiMoveDetails = JSON.parse(readFileSync(new URL('../../../reports/pokeapiMoveDetailsCache.json', import.meta.url), 'utf8'))
-const builderSource = readFileSync(new URL('../../../scripts/build-champions-usage-top-moves.mjs', import.meta.url), 'utf8')
+const builderSource = readFileSync(new URL('../../../scripts/generators/build-champions-usage-top-moves.mjs', import.meta.url), 'utf8')
 
 const legacyMoveNames = [
   '앵콜', '속이다', '바톤터치', '락블레스트', '얼다바람', '태만함', '머드숏', '기관총', '메가폰',

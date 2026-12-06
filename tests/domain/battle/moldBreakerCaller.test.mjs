@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import vm from 'node:vm'
 import ts from 'typescript'
-import { loadAppDamageEngine } from '../../../scripts/check-damage-parity.mjs'
+import { loadAppDamageEngine } from '../../../scripts/quality/checks/check-damage-parity.mjs'
 import { resolveMultiHitMeta } from '../../../src/domain/battle/movePower.ts'
 
 const source=fs.readFileSync(new URL('../../../src/App.tsx',import.meta.url),'utf8')

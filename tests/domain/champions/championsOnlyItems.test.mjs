@@ -11,7 +11,7 @@ const root = new URL('../../..', import.meta.url)
 const source = JSON.parse(readFileSync(new URL('../../../data/champions-item-approval.json', import.meta.url)))
 const reportPath = new URL('../../../reports/championsOnlyItemApprovalReport.json', import.meta.url)
 const report = JSON.parse(readFileSync(reportPath))
-const run = (...args) => spawnSync('node', ['scripts/build-champions-item-whitelist.mjs', ...args], { cwd: root.pathname, encoding: 'utf8', env: { ...process.env, HTTP_PROXY: 'http://127.0.0.1:1', HTTPS_PROXY: 'http://127.0.0.1:1' } })
+const run = (...args) => spawnSync('node', ['scripts/generators/build-champions-item-whitelist.mjs', ...args], { cwd: root.pathname, encoding: 'utf8', env: { ...process.env, HTTP_PROXY: 'http://127.0.0.1:1', HTTPS_PROXY: 'http://127.0.0.1:1' } })
 
 test('pinned namespace and explicit approval produce exact 81/81 without promoting source-only berries', () => {
   const rows = source.sourceRows

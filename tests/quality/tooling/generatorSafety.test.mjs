@@ -29,7 +29,7 @@ test('usage generator failure preserves the previous artifact', () => {
     const output = path.join(directory, 'usage.json')
     writeFileSync(output, '{"sentinel":true}\n')
     const before = readFileSync(output)
-    const result = offlineRun('scripts/build-champions-usage-top-moves.mjs', ['--output', output], directory)
+    const result = offlineRun('scripts/generators/build-champions-usage-top-moves.mjs', ['--output', output], directory)
     assert.notEqual(result.status, 0, result.stderr)
     assertPreserved(output, before)
   } finally {
@@ -48,7 +48,7 @@ test('move-whitelist upstream failure preserves all four previous artifacts', ()
     }
     for (const target of Object.values(paths)) writeFileSync(target, '{"sentinel":true}\n')
     const before = Object.fromEntries(Object.entries(paths).map(([key, target]) => [key, readFileSync(target)]))
-    const result = offlineRun('scripts/build-champions-move-whitelist.mjs', [
+    const result = offlineRun('scripts/generators/build-champions-move-whitelist.mjs', [
       '--whitelist-output', paths.whitelist,
       '--sources-output', paths.sources,
       '--report-output', paths.report,
@@ -67,7 +67,7 @@ test('sprite hash download failure cannot replace a nonempty index', () => {
     const output = path.join(directory, 'hashes.json')
     writeFileSync(output, `${JSON.stringify([{ key: 'sentinel', hash: '0'.repeat(60) }])}\n`)
     const before = readFileSync(output)
-    const result = offlineRun('scripts/build-champion-sprite-hashes.mjs', ['--output', output], directory)
+    const result = offlineRun('scripts/media/assets/build-champion-sprite-hashes.mjs', ['--output', output], directory)
     assert.notEqual(result.status, 0, result.stderr)
     assertPreserved(output, before)
   } finally {

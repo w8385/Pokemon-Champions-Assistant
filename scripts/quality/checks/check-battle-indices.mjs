@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 
-const rootDir = path.resolve(new URL('..', import.meta.url).pathname)
+const rootDir = path.resolve(new URL('../../../', import.meta.url).pathname)
 const appSource = await fs.readFile(path.join(rootDir, 'src', 'App.tsx'), 'utf8')
 const battleIndexSource = await fs.readFile(path.join(rootDir, 'src', 'domain', 'battle', 'battleIndices.ts'), 'utf8')
 const styleSource = await fs.readFile(path.join(rootDir, 'src', 'styles.css'), 'utf8')

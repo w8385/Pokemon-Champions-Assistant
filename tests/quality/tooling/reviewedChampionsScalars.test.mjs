@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { createSsrServer } from '../../support/ssrServer.mjs'
 import { calcDamage } from '../../../src/domain/battle/damageCore.ts'
-import { reviewedChampionsScalars, FIXTURE } from '../../../scripts/reviewed-champions-scalars.mjs'
+import { reviewedChampionsScalars, FIXTURE } from '../../../scripts/generators/reviewed-champions-scalars.mjs'
 
 const root = fileURLToPath(new URL('../../../',import.meta.url))
 const read = p => JSON.parse(fs.readFileSync(path.join(root,p),'utf8'))

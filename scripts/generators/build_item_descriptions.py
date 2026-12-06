@@ -7,7 +7,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'data'
 OUTPUT = ROOT / 'src/canonical-data/dex/dexDescriptions.json'
 
@@ -90,7 +90,7 @@ def main():
     generated = build(fixture, historical, json.loads(current))
     if args.check:
         if current != generated:
-            raise ValueError('stale item descriptions; run scripts/build_item_descriptions.py')
+            raise ValueError('stale item descriptions; run scripts/generators/build_item_descriptions.py')
         print('item descriptions: verified offline, unchanged')
     elif current != generated:
         args.output.write_bytes(generated)

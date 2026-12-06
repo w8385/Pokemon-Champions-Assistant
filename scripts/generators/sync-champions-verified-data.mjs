@@ -1,10 +1,10 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { actualStat } from '../src/domain/champions/statMechanics.ts'
+import { actualStat } from '../../src/domain/champions/statMechanics.ts'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const root = path.resolve(__dirname, '..')
+const root = path.resolve(__dirname, '../..')
 const verifiedDataPath = path.join(root, 'src', 'canonical-data/champions/pokemon_champions_verified_data.json')
 // Pinned game-text exceptions absent from PokeAPI's localized ability names.
 const VERIFIED_CHAMPIONS_ABILITY_KO = Object.fromEntries(

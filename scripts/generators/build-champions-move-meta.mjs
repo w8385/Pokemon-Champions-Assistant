@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { reviewedChampionsScalars, FIXTURE } from './reviewed-champions-scalars.mjs'
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const input = relative => path.join(root, relative)
 const SOURCE = 'src/canonical-data/champions/dexGameMoveIndex.json'
 const EVIDENCE = 'src/canonical-data/champions/championsMoveMetaLegacyEvidence.json'

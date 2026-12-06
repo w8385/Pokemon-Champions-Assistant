@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-const route = readFileSync(new URL('../src/app/navigation.ts', import.meta.url), 'utf8')
-const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
-const types = readFileSync(new URL('../src/app/types.ts', import.meta.url), 'utf8')
+const route = readFileSync(new URL('../../../src/app/navigation.ts', import.meta.url), 'utf8')
+const app = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
+const types = readFileSync(new URL('../../../src/app/types.ts', import.meta.url), 'utf8')
 assert.match(route, /path === '\/damage'/, 'standalone deep link must normalize')
 assert.match(types, /'quickDamage'/, 'standalone section must have its own identity')
 assert.match(app, /mainSection === 'quickDamage' \? '\/damage'/, 'state synchronization must preserve route on refresh')

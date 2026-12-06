@@ -37,7 +37,7 @@ export const dataSourcePolicy = {
     legacyOtherFields: 'src/canonical-data/champions/championsMoveMetaLegacyEvidence.json (731 immutable historical rows)',
     provider: 'src/domain/champions/moveMetadata.ts',
     generatedCatalog: 'src/canonical-data/champions/championsLearnedMoveMeta.json (732 rows: 510 source names + 222 preserved historical names)',
-    offlineProducer: 'scripts/build-champions-move-meta.mjs --offline',
+    offlineProducer: 'scripts/generators/build-champions-move-meta.mjs --offline',
     report: 'reports/championsMoveMetaReport.json',
     primary: '고정 스냅샷의 ID·한국어 이름·기본 타입; 분류/위력/명중/PP/우선도와 효과 플래그는 기존 생성 메타 중 확인 가능한 필드만 사용',
     supplements: ['src/canonical-data/champions/championsMoveMetaNameAliases.json (양방향 ID 별칭)', 'src/canonical-data/champions/championsMoveMetaOverrides.json (보존 값 검증)', 'reports/championsMoveMetaLegacyReport.json (과거 매칭 출처)', 'reports/pokeapiMoveDetailsCache.json (과거 생성 기록, 오프라인 생성 입력 아님)'],

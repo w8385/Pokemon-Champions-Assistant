@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { analyzePartyMatchups } from '../src/domain/party/partyAnalysis.ts'
-import { alwaysOnAbilityImmunity } from '../src/domain/battle/abilityImmunities.ts'
-import { normalizedTypeChart as lowerChart } from '../src/domain/battle/typeEffectiveness.ts'
+import { analyzePartyMatchups } from '../../../src/domain/party/partyAnalysis.ts'
+import { alwaysOnAbilityImmunity } from '../../../src/domain/battle/abilityImmunities.ts'
+import { normalizedTypeChart as lowerChart } from '../../../src/domain/battle/typeEffectiveness.ts'
 
-const source = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
-const partyView = readFileSync(new URL('../src/features/party/PartyView.tsx', import.meta.url), 'utf8')
+const source = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
+const partyView = readFileSync(new URL('../../../src/features/party/PartyView.tsx', import.meta.url), 'utf8')
 const row = (key, types, ability = '') => ({ key, name: key, types, ability, sprite: '', moves: [] })
 const move = (name, type, category = 'physical') => ({ name, type, category })
 const run = (members, options = {}) => analyzePartyMatchups(members, lowerChart, options)

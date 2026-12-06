@@ -1,11 +1,11 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { atomicReplaceFiles } from './lib/atomic-output.mjs'
+import { atomicReplaceFiles } from '../lib/atomic-output.mjs'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
-const root = path.resolve(__dirname, '..')
+const root = path.resolve(__dirname, '../..')
 const optionValue = name => {
   const index = process.argv.indexOf(name)
   if (index < 0) return null

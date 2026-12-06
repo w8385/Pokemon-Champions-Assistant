@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
-import { loadAppDamageEngine } from '../../../scripts/check-damage-parity.mjs'
+import { loadAppDamageEngine } from '../../../scripts/quality/checks/check-damage-parity.mjs'
 import { isDamageGrounded } from '../../../src/domain/battle/modifierRules.ts'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')

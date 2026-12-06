@@ -11,7 +11,7 @@ import { createSsrServer } from '../../support/ssrServer.mjs'
 const root = fileURLToPath(new URL('../../../', import.meta.url))
 const read = p => JSON.parse(readFileSync(path.join(root,p),'utf8'))
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
-const script = path.join(root,'scripts/build-champions-move-meta.mjs')
+const script = path.join(root,'scripts/generators/build-champions-move-meta.mjs')
 const source = read('src/canonical-data/champions/dexGameMoveIndex.json')
 const generated = read('src/canonical-data/champions/championsLearnedMoveMeta.json')
 const reviewed = read('tests/fixtures/champions-reviewed-scalars/manifest.json').reviewedRows

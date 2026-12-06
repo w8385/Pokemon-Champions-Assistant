@@ -17,7 +17,7 @@ const fixture = JSON.parse(readFileSync(new URL('../../../data/item-description-
 const historic = JSON.parse(readFileSync(new URL('../../../data/item-description-historical.json', import.meta.url)))
 const output = JSON.parse(readFileSync(new URL('../../../src/canonical-data/dex/dexDescriptions.json', import.meta.url)))
 const keys = new Set([...CHAMPIONS_ITEM_OPTIONS, ...[...championsData.rows, ...additionalFormSpecs].map(row => requiredMegaStone(row.key)).filter(Boolean)])
-const run = (...args) => spawnSync('python3', ['scripts/build_item_descriptions.py', ...args], { cwd: root, encoding: 'utf8' })
+const run = (...args) => spawnSync('python3', ['scripts/generators/build_item_descriptions.py', ...args], { cwd: root, encoding: 'utf8' })
 
 test('pinned producer checks offline and 162 identities preserve 43 historical entries', () => {
   assert.equal(keys.size, 162)

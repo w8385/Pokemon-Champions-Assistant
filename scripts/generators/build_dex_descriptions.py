@@ -6,7 +6,7 @@ import re
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / 'src'
 BASE = 'https://raw.githubusercontent.com/veekun/pokedex/master/pokedex/data/csv'
 POKEAPI = 'https://pokeapi.co/api/v2'

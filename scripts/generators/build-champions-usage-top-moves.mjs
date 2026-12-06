@@ -1,11 +1,11 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { atomicReplaceFiles, readJsonIfExists } from './lib/atomic-output.mjs'
-import championsData from '../src/canonical-data/champions/pokemon_champions_verified_data.json' with { type: 'json' }
-import dexGameMoveIndex from '../src/canonical-data/champions/dexGameMoveIndex.json' with { type: 'json' }
-import moveMetaReport from '../reports/championsMoveMetaReport.json' with { type: 'json' }
-import championsLearnedMoveMeta from '../src/canonical-data/champions/championsLearnedMoveMeta.json' with { type: 'json' }
-import pokeApiMoveDetailsCache from '../reports/pokeapiMoveDetailsCache.json' with { type: 'json' }
+import { atomicReplaceFiles, readJsonIfExists } from '../lib/atomic-output.mjs'
+import championsData from '../../src/canonical-data/champions/pokemon_champions_verified_data.json' with { type: 'json' }
+import dexGameMoveIndex from '../../src/canonical-data/champions/dexGameMoveIndex.json' with { type: 'json' }
+import moveMetaReport from '../../reports/championsMoveMetaReport.json' with { type: 'json' }
+import championsLearnedMoveMeta from '../../src/canonical-data/champions/championsLearnedMoveMeta.json' with { type: 'json' }
+import pokeApiMoveDetailsCache from '../../reports/pokeapiMoveDetailsCache.json' with { type: 'json' }
 
 const optionValue = name => {
   const index = process.argv.indexOf(name)

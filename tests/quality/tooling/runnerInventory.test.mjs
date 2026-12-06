@@ -15,7 +15,7 @@ const event = (type, file, name, nesting = 0) => ({ type, data: { file, name, ne
 const summary = (tests) => ({ type: 'test:summary', data: { success: true, counts: { tests, passed: tests, failed: 0, skipped: 0, todo: 0, cancelled: 0 } } })
 
 test('runner explicitly preserves parallel file execution rather than hiding shared-resource races', () => {
-  const source = readFileSync(new URL('../../../scripts/run-tests.mjs', import.meta.url), 'utf8')
+  const source = readFileSync(new URL('../../../scripts/quality/run-tests.mjs', import.meta.url), 'utf8')
   const parallel = text => {
     const ast = ts.createSourceFile('run-tests.mjs', text, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS)
     let enabled = false

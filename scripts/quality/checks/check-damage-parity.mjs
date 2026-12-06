@@ -4,11 +4,11 @@ import fs from 'node:fs'
 import crypto from 'node:crypto'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { calcDamage, DAMAGE_MOD_SCALE } from '../src/domain/battle/damageCore.ts'
-import { abilityAdjustedTypeEffectiveness, typeEffectiveness, effectiveDefenderAbility } from '../src/domain/battle/typeEffectiveness.ts'
-import { resolveDamageModifiers, battleStageMultiplier, knockOffPowerMultiplier, isDamageGrounded } from '../src/domain/battle/modifierRules.ts'
+import { calcDamage, DAMAGE_MOD_SCALE } from '../../../src/domain/battle/damageCore.ts'
+import { abilityAdjustedTypeEffectiveness, typeEffectiveness, effectiveDefenderAbility } from '../../../src/domain/battle/typeEffectiveness.ts'
+import { resolveDamageModifiers, battleStageMultiplier, knockOffPowerMultiplier, isDamageGrounded } from '../../../src/domain/battle/modifierRules.ts'
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const fixtureDir = path.join(root, 'tests/fixtures/damage-reference')
 const fixture = JSON.parse(fs.readFileSync(path.join(fixtureDir, 'cases.json'), 'utf8'))
 const digest = (s) => crypto.createHash('sha256').update(s).digest('hex')

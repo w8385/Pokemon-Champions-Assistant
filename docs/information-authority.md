@@ -40,7 +40,7 @@
 ```sh
 node --test tests/*.test.mjs
 npm run typecheck
-node scripts/build-champions-move-meta.mjs --offline --check
+node scripts/generators/build-champions-move-meta.mjs --offline --check
 npm run build
 git diff --check
 ```
@@ -49,7 +49,7 @@ git diff --check
 생성 전에 대상 변경과 입력 증거를 확인합니다.
 
 ```sh
-node scripts/build-champions-move-meta.mjs --offline
+node scripts/generators/build-champions-move-meta.mjs --offline
 ```
 
 `--check`는 산출물·리포트가 오래됐으면 실패하며 파일을 쓰지 않습니다.

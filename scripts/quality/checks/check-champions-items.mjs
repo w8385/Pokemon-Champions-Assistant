@@ -2,7 +2,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 
-const rootDir = path.resolve(new URL('..', import.meta.url).pathname)
+const rootDir = path.resolve(new URL('../../../', import.meta.url).pathname)
 const source = await fs.readFile(path.join(rootDir, 'src', 'domain/champions/championsItems.ts'), 'utf8')
 const appSource = await fs.readFile(path.join(rootDir, 'src', 'App.tsx'), 'utf8')
 const itemPresentation = await fs.readFile(path.join(rootDir, 'src', 'shared/display/itemPresentation.ts'), 'utf8')

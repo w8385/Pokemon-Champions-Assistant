@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { loadAppDamageEngine } from '../../../scripts/check-damage-parity.mjs'
+import { loadAppDamageEngine } from '../../../scripts/quality/checks/check-damage-parity.mjs'
 
 const engine = loadAppDamageEngine()
 const stats = { hp:160, attack:150, defense:120, spAttack:150, spDefense:120, speed:100 }

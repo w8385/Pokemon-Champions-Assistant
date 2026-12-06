@@ -6,7 +6,7 @@ const eslint = new ESLint({ overrideConfigFile: 'eslint.config.mjs' })
 
 test('source and untyped tools receive applicable lint rules', async () => {
   const source = await eslint.calculateConfigForFile('src/main.tsx')
-  const tool = await eslint.calculateConfigForFile('scripts/check-damage-parity.mjs')
+  const tool = await eslint.calculateConfigForFile('scripts/quality/checks/check-damage-parity.mjs')
   assert.equal(source.rules['@typescript-eslint/no-unused-vars'][0], 2)
   assert.equal(tool.rules['no-unused-vars'][0], 2)
   assert.equal(source.rules['no-undef'][0], 0)

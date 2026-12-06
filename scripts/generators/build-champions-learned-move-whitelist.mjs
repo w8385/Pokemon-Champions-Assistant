@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
-const root = path.resolve(__dirname, '..')
+const root = path.resolve(__dirname, '../..')
 
 const sampleMovesPath = path.join(root, 'src', 'domain/samples/sampleMoves.ts')
 const dexGameLearnsetsPath = path.join(root, 'src', 'canonical-data/champions/dexGameLearnsets.json')

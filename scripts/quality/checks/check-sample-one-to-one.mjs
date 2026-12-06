@@ -1,12 +1,13 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { sampleSelectionReplacesTarget } from '../sample-one-to-one-policy.mjs'
 
-const rootDir = path.resolve(new URL('..', import.meta.url).pathname)
+const rootDir = path.resolve(new URL('../../../', import.meta.url).pathname)
 const appSource = await fs.readFile(path.join(rootDir, 'src', 'App.tsx'), 'utf8')
 const failures = []
 
 for (const target of ['SampleSpeed', 'SampleDamage']) {
-  if (!appSource.includes(`set${target}Targets([{ ...blank${target}Target(), key`)) {
+  if (!sampleSelectionReplacesTarget(appSource, target)) {
     failures.push(`${target} selection does not replace the current opponent`)
   }
 }

@@ -2,11 +2,11 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { typeChart } from '../src/domain/battle/typeEffectiveness.ts'
+import { typeChart } from '../../../src/domain/battle/typeEffectiveness.ts'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
-const root = path.resolve(__dirname, '..')
+const root = path.resolve(__dirname, '../../..')
 const reportPath = path.join(root, 'reports', 'typeEffectivenessHarness.json')
 
 const TYPES = ['normal','fire','water','electric','grass','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy']
