@@ -1,0 +1,34 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { createSsrServer } from '../../support/ssrServer.mjs'
+
+async function owner(run) {
+  const server = await createSsrServer({ appType: 'custom', logLevel: 'silent' })
+  try {
+    const search = await server.ssrLoadModule('/src/features/dex/searchResults.ts')
+    const data = await server.ssrLoadModule('/src/adapters/catalog/data.ts')
+    await run(search, data)
+  } finally { await server.close() }
+}
+
+test('Dex owner resolves direct four-kind selections independently of query and rejects unknown or wrong-kind', async () => owner(async ({ resolveDexSelectedResult }) => {
+  for (const [kind, key] of [['pokemon', 'pikachu'], ['move', '볼가득넣기'], ['ability', 'trace'], ['item', 'あついいわ']]) {
+    const result = resolveDexSelectedResult(`${kind}:${key}`, kind)
+    assert.equal(result?.kind, kind)
+    assert.equal(result?.key, key)
+    assert.equal(resolveDexSelectedResult(`${kind}:${key}`, kind === 'move' ? 'item' : 'move'), null)
+  }
+  assert.equal(resolveDexSelectedResult('move:실제로없는기술', 'move'), null)
+  assert.equal(resolveDexSelectedResult('item:not-a-dex-item', 'item'), null)
+}))
+
+test('Dex owner reads mutable lazy metadata and Japanese ability aliases on the same query', async () => owner(async (search, data) => {
+  assert.deepEqual(search.buildDexAllResults('', 'ko'), [])
+  const before = search.filterDexAbilityOptions('トレース', { allowLoose: false })
+  assert.ok(!before.some(entry => entry.key === 'trace'))
+  await Promise.all([data.loadDexDescriptions(), data.loadMoveMetaByName()])
+  assert.ok(search.filterDexAbilityOptions('トレース', { allowLoose: false }).some(entry => entry.key === 'trace'))
+  assert.ok(search.filterDexItemOptions('Alakazite', 'en').includes('후딘나이트'))
+  assert.equal(search.filterDexMoveOptions('성장', { allowLoose: false }).find(entry => entry.key === '성장')?.meta.type, 'grass')
+  assert.ok(search.buildDexAllResults('trace', 'en').some(entry => entry.kind === 'ability'))
+}))

@@ -24,7 +24,8 @@ test('all editable move slots delegate the real input and option selection to on
   }
   assert.match(quick, /filterMoveOptions\(draft, pool\)/)
   assert.match(owner_14, /searchMoves\(options, query/)
-  assert.match(app, /searchMoves\(index, query/)
+  const dexSearchOwner = readFileSync(new URL('../src/features/dex/searchResults.ts', import.meta.url), 'utf8')
+  assert.match(dexSearchOwner, /searchMoves\(index, query/)
 })
 
 test('sample damage uses the same real species picker; Dex and list filters do not add popups', () => {

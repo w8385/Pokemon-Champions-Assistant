@@ -11,6 +11,8 @@ import { dexSelectionId } from '../src/features/dex/helpers.ts'
 
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
 const ast = ts.createSourceFile('App.tsx', app, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+const dexOwner = readFileSync(new URL('../src/features/dex/searchResults.ts', import.meta.url), 'utf8')
+const dexAst = ts.createSourceFile('searchResults.ts', dexOwner, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
 function declaration(name) {
   let found
   function visit(node) {
@@ -63,13 +65,14 @@ test('ID 747 resolves synchronously on a fresh direct URL but unknown identity r
   assert.equal(projected.pp,null)
   assert.equal(projected.type,'normal')
   assert.equal(getMoveMetadata('실제로없는기술'),null)
-  assert.match(declaration('dexSelectedAllResult').getText(ast), /getMoveMetadata\(key\)\?\.meta/)
-  const resolver = declaration('dexSelectedAllResult').initializer.getText(ast)
+  assert.match(dexOwner, /getMoveMetadata\(key\)\?\.meta/)
+  const resolver = dexAst.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === 'resolveDexSelectedResult')?.getText(dexAst).replace(/^export /, '')
+   assert.ok(resolver)
   function resolve(selection) {
     const context = {React:{useMemo:fn=>fn()},dexSelectedValue:selection,dexSearchMode:'move',
       parseDexSelectionId:token=>({kind:token.slice(0,token.indexOf(':')),key:token.slice(token.indexOf(':')+1)}),
       dexSelectionId, getMoveMetadata,asyncDataVersion:0}
-    const code = ts.transpileModule(`globalThis.result = ${resolver}`,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText
+    const code = ts.transpileModule(`${resolver}; globalThis.result = resolveDexSelectedResult(dexSelectedValue, dexSearchMode)`,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText
     vm.runInNewContext(code,context)
     return context.result
   }
@@ -114,6 +117,6 @@ test('rendered game pool badges and type filters use source type over legacy met
     assert.match(html, /data-type="steel"/)
     assert.match(html, /타입은 게임 스냅샷/)
   } finally {await server.close()}
-  assert.match(declaration('dexSelectedAllResult').getText(ast), /getMoveMetadata\(key\)\?\.meta/)
+  assert.match(dexOwner, /getMoveMetadata\(key\)\?\.meta/)
   assert.match(app, /tooltipPropsForMove=\{name => bindTooltip\(moveTooltipData\(name, siteLanguage\)\)\}/)
 })

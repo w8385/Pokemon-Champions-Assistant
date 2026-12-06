@@ -9,6 +9,8 @@ import { createSsrServer } from './support/ssrServer.mjs'
 
 const source = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
 const ast = ts.createSourceFile('App.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+const dexOwner = readFileSync(new URL('../src/features/dex/searchResults.ts', import.meta.url), 'utf8')
+const dexAst = ts.createSourceFile('searchResults.ts', dexOwner, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
 function initializer(name) {
   let expression
   function visit(node) {
@@ -45,9 +47,11 @@ test('all four actual Dex option projections keep every canonical source match',
 })
 
 test('unified queried results retain every kind past previous per-kind and global caps', () => {
-  const result = evaluate(initializer('dexAllResults'), {
-    ...filters, deferredDexUnifiedSearch:'common',
-    React:{useMemo:fn=>fn()}, indexByKey:new Map(roster.map(o=>[o.key,{key:o.key}])),
+  const ownerFn = dexAst.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === 'buildDexAllResults')
+  assert.ok(ownerFn)
+  const result = evaluate(`(() => { ${ownerFn.getText(dexAst).replace(/^export /, '')}; return buildDexAllResults('common', 'ko') })()`, {
+    ...filters,
+    indexByKey:new Map(roster.map(o=>[o.key,{key:o.key}])),
     dexSelectionId:(kind,key)=>`${kind}:${key}`,
     localizedDexText:()=>null, itemDescriptionFor:()=>null,
   })

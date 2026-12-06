@@ -6,15 +6,16 @@ import vm from 'node:vm'
 import { parseDexSelectionId } from '../src/features/dex/helpers.ts'
 
 const source = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
-const ast = ts.createSourceFile('App.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+const ownerText = readFileSync(new URL('../src/features/dex/searchResults.ts', import.meta.url), 'utf8')
+const ownerAst = ts.createSourceFile('searchResults.ts', ownerText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
 let callback
 function visit(node) {
-  if (ts.isVariableDeclaration(node) && node.name.getText(ast) === 'dexSelectedAllResult') callback = node.initializer.arguments[0]
+  if (ts.isFunctionDeclaration(node) && node.name?.text === 'resolveDexSelectedResult') callback = node
   ts.forEachChild(node, visit)
 }
-visit(ast)
+visit(ownerAst)
 assert.ok(callback)
-const code = ts.transpileModule(`const resolve = ${callback.getText(ast)}; globalThis.resolve = resolve`, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText
+const code = ts.transpileModule(`${callback.getText(ownerAst).replace(/^export /, '')}; globalThis.resolve = () => resolveDexSelectedResult(dexSelectedValue, dexSearchMode)`, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText
 const row = { key: 'pikachu' }
 const pokemon = { id: 'pokemon:pikachu', kind: 'pokemon', key: 'pikachu', row }
 function resolve(overrides = {}) {
@@ -30,11 +31,11 @@ test('Dex selected detail is scoped to the active category, including fallback I
 })
 
 test('blank-query and unified results share one projected card grid without duplicate rendering', () => {
-  assert.match(source, /if \(hasDexUnifiedSearch\) return dexCategoryResults/)
+  assert.match(ownerText, /if \(hasDexUnifiedSearch\) return dexCategoryResults/)
   for (const [mode, options] of [['pokemon', 'dexSpeciesOptions'], ['move', 'dexMoveOptions'], ['ability', 'dexAbilityOptions']]) {
-    assert.ok(source.includes(`if (dexSearchMode === '${mode}') return ${options}.${mode === 'pokemon' ? 'flatMap' : 'map'}`), `${mode} projects the blank-query list`)
+    assert.ok(ownerText.includes(`if (dexSearchMode === '${mode}') return ${options}.${mode === 'pokemon' ? 'flatMap' : 'map'}`), `${mode} projects the blank-query list`)
   }
-  assert.match(source, /return dexItemOptions\.map\(/)
+  assert.match(ownerText, /return dexItemOptions\.map\(/)
   assert.equal((source.match(/<DexBrowseGrid\b/g) ?? []).length, 1)
 })
 

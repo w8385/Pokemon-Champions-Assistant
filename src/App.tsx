@@ -78,7 +78,6 @@ import { PokemonCardHeading, PokemonStatGrid, ReadonlyPokemonCard, MoveSlotsEdit
 import SpeedLinePanel from './features/speedline/SpeedLinePanel'
 import PokemonSearchField from './shared/search/PokemonSearchField'
 import SearchCombobox from './shared/search/SearchCombobox'
-import { searchMoves } from './shared/search/moveSearch'
 import { byDisplayName, compareDisplayName } from './shared/search/displayOrder'
 import { loadFormLearnset, loadMoveLearners, choicesForPool, eligibleMoveRecommendations, moveInPool, resolveEligibleMoveInput, commitRecordedMoveInput, recordedMoveSnapshotState, LEARNSET_SOURCE, type FormLearnset } from './domain/champions/sharedLearnsets'
 
@@ -86,7 +85,7 @@ import { DexBrowseGrid, type DexBrowseCard } from './features/dex/DexBrowseGrid'
 import { DEX_PAGE_SIZE, dexNextPage, dexPageScope, dexScrollRestoreReady, dexVisibleCount, type DexPage, type DexScrollRestore } from './features/dex/dexPagination'
 import { DexMovePoolSection } from './features/dex/DexMovePoolSection'
 import { loadDexGameLearnset, loadDexGameMoveLearners, DEX_GAME_LEARNSET_SOURCE, type DexLearnsetProvenance } from './domain/champions/dexGameLearnsets'
-import { getDexGameMove, getDexGameMoveNames } from './domain/champions/dexGameMoveIndex'
+import { getDexGameMove } from './domain/champions/dexGameMoveIndex'
 import { getMoveMetadata } from './domain/champions/moveMetadata'
 import { sourceBackedCardAbility } from './domain/samples/creatorCardAbility'
 import { confirmedCreatorEfforts } from './domain/samples/creatorConfirmedEfforts'
@@ -102,13 +101,14 @@ import { initializeWorkspace, uniquePartyId, fourMoves, runGuardedOcrImport } fr
 import { additionalFormSpecs, championsData } from './domain/champions/effectiveRoster'
 import verifiedAbilityLabels from './canonical-data/champions/verifiedAbilityLabels.json'
 import typeKoLabels from './assets/typeKoLabels.json'
-import { abilityAliases, abilityForSpeciesSelection, abilityIndex, isCalculableAbility, localizedAbilityLabel, resolveFormAbility } from './domain/champions/abilityIdentity'
+import { abilityForSpeciesSelection, abilityIndex, isCalculableAbility, localizedAbilityLabel, resolveFormAbility } from './domain/champions/abilityIdentity'
 
 import { calcDamage, engineMovePower, type BattleStatBlock, type DamageCalcModifiers } from './domain/battle/damageCore'
 import { decisionPowerIndex, durabilityIndices, formatBattleIndex } from './domain/battle/battleIndices'
-import type { AutocompleteHighlight, CalcMode, ConditionalPowerValue, CropRect, DamageTerrain, DamageWeather, DexDescriptionBundle, DexResultItem, DexSearchMode, DoubleBoardSlot, EffortStatKey, HoverTooltipCard, ImportExportPayload, ItemFieldTarget, MainSection, MainTab, MemberConfig, MoveCategory, MoveFieldTarget, MoveFilter, MoveMeta, MoveOption, NatureId, OcrImportedPartyMember, OcrStatKey, OpponentBulkPreset, OpponentOffensePreset, OpponentState, PartyMember, PartyTuning, PersistedState, RivalryMode, Row, SampleDamageTarget, SampleSpeedTarget, SampleWorkbenchTab, SavedPartyPreset, SavedSample, SiteLanguage, StatKey, ViewState } from './app/types'
+import type { AutocompleteHighlight, CalcMode, ConditionalPowerValue, CropRect, DamageTerrain, DamageWeather, DexDescriptionBundle, DexSearchMode, DoubleBoardSlot, EffortStatKey, HoverTooltipCard, ImportExportPayload, ItemFieldTarget, MainSection, MainTab, MemberConfig, MoveCategory, MoveFieldTarget, MoveFilter, MoveMeta, MoveOption, NatureId, OcrImportedPartyMember, OcrStatKey, OpponentBulkPreset, OpponentOffensePreset, OpponentState, PartyMember, PartyTuning, PersistedState, RivalryMode, Row, SampleDamageTarget, SampleSpeedTarget, SampleWorkbenchTab, SavedPartyPreset, SavedSample, SiteLanguage, StatKey, ViewState } from './app/types'
 import { dexSelectionId, localizedDexText, parseDexSelectionId } from './features/dex/helpers'
-import { abilityDescriptionFor, getDexDescriptionsSync, itemDescriptionFor, loadDexDescriptions, loadMoveMetaByName, loadSpriteHashIndex, loadUsageTopMovesByKey, MOVE_META_BY_NAME, moveDescriptionFor, resolveItemInfo, usageTopMovesForKey } from './adapters/catalog/data'
+import { ABILITY_INDEX, filterDexItemOptions, filterDexMoveOptions, filterDexAbilityOptions, buildDexAllResults, resolveDexSelectedResult, buildDexBrowseResults } from './features/dex/searchResults'
+import { abilityDescriptionFor, getDexDescriptionsSync, itemDescriptionFor, loadDexDescriptions, loadMoveMetaByName, loadSpriteHashIndex, loadUsageTopMovesByKey, moveDescriptionFor, resolveItemInfo, usageTopMovesForKey } from './adapters/catalog/data'
 type OpponentBulkConfig = {
   hpEv: number
   defenseEv: number
@@ -1353,22 +1353,6 @@ function battleIndexTooltipData(kind: 'power' | 'physical-bulk' | 'special-bulk'
 
 const SPECIES_SEARCH_INDEX = rows.map((row) => ({ row, candidates: speciesSearchCandidates(row) }))
 
-function filterDexItemOptions(query: string, language: SiteLanguage) {
-  const stones = [...new Set(rows.map(row => requiredMegaStone(row.key)).filter((item): item is string => Boolean(item)))]
-  const items = [...CHAMPIONS_ITEM_OPTIONS, ...stones]
-  const normalizeItemSearch = (value: string) => normalizeSearchText(value.normalize('NFKC'))
-  const needle = normalizeItemSearch(query)
-  const matches = !needle ? items : items.filter(item => {
-    const entry = itemDescriptionFor(item)
-    return [item, displayItemLabel(item, language), entry?.nameKo, entry?.nameEn, entry?.nameJa]
-      .some(name => name && normalizeItemSearch(name).includes(needle))
-  })
-  return byDisplayName(matches, item => {
-    const entry = itemDescriptionFor(item)
-    return (language === 'ko' ? entry?.nameKo : language === 'en' ? entry?.nameEn : entry?.nameJa) || displayItemLabel(item, language)
-  }, item => item, language)
-}
-
 
 function filterAbilityOptions(options: string[], query: string) {
   const normalized = query.trim().toLowerCase()
@@ -1455,57 +1439,6 @@ function itemTooltipData(itemName: string, language: SiteLanguage): HoverTooltip
   }
 }
 
-function moveSearchCandidates(name: string) {
-  const candidates = moveNameCandidates(name)
-  return Array.from(new Set(candidates.flatMap((entry) => [entry, normalizeSearchText(entry)])))
-}
-
-function dexMoveIndex() {
-  const grouped = new Map<string, string[]>()
-  for (const raw of new Set([...getDexGameMoveNames(), ...Object.keys(MOVE_META_BY_NAME)])) {
-    const canonical = getMoveMetadata(raw)?.canonicalName ?? raw
-    grouped.set(canonical, [...(grouped.get(canonical) ?? []), raw])
-  }
-  return [...grouped].map(([name, aliases]) => ({
-    key: name, name, meta: getMoveMetadata(name)!.meta,
-    candidates: Array.from(new Set(aliases.flatMap(moveSearchCandidates))),
-  }))
-}
-
-function filterDexMoveOptions(query: string, options?: { allowLoose?: boolean }) {
-  const allowLoose = options?.allowLoose ?? true
-  const index = dexMoveIndex()
-  if (!query.trim()) return byDisplayName(index.map(({ candidates: _candidates, ...entry }) => entry), entry => entry.name, entry => entry.key)
-  const ranked = searchMoves(index, query, { allowLoose, names: entry => ({ ...moveDescriptionFor(entry.name), aliases: entry.candidates }) })
-  return ranked.map(({ candidates: _candidates, ...entry }) => entry)
-}
-
-function abilitySearchCandidates(abilityKey: string, abilityKo: string) {
-  const row = rows.find(entry => entry.abilities.includes(abilityKey))
-  return row ? abilityAliases(row, abilityKey, abilityDescriptionFor).flatMap(alias => [alias, normalizeSearchText(alias)]) : [abilityKey, abilityKo]
-}
-
-function filterDexAbilityOptions(query: string, options?: { allowLoose?: boolean }) {
-  const allowLoose = options?.allowLoose ?? true
-  const normalized = normalizeSearchText(query.trim())
-  const entries = [...abilityIndex(rows, abilityDescriptionFor).byKey.values()].map((entry) => ({ ...entry, pokemonKeys: [...entry.pokemonKeys].sort((a, b) => a.localeCompare(b, 'ko')) }))
-  if (!normalized) return byDisplayName(entries, entry => entry.koLabel, entry => entry.key)
-  return entries
-    .map((entry) => {
-      const score = abilitySearchCandidates(entry.key, entry.koLabel).reduce((best, candidate) => {
-        if (candidate === normalized) return Math.min(best, 0)
-        if (candidate.startsWith(normalized)) return Math.min(best, 1)
-        if (candidate.includes(normalized)) return Math.min(best, 2)
-        if (allowLoose && matchesLooseQuery(candidate, normalized)) return Math.min(best, 3)
-        return best
-      }, Number.POSITIVE_INFINITY)
-      return Number.isFinite(score) ? { ...entry, score } : null
-    })
-    .filter((entry): entry is { key: string; koLabel: string; pokemonKeys: string[]; score: number } => Boolean(entry))
-    .sort((a, b) => a.score - b.score || a.koLabel.localeCompare(b.koLabel, 'ko'))
-}
-
-const ABILITY_INDEX = abilityIndex(rows)
 
 function getOcrAbilityIndexSync() {
   if (ocrAbilityIndexCache) return ocrAbilityIndexCache
@@ -2242,28 +2175,8 @@ export default function App() {
   const dexMoveOptions = React.useMemo(() => filterDexMoveOptions(deferredDexSearch, { allowLoose: false }), [asyncDataVersion, deferredDexSearch])
   const dexAbilityOptions = React.useMemo(() => filterDexAbilityOptions(deferredDexSearch, { allowLoose: false }), [asyncDataVersion, deferredDexSearch])
   const dexItemOptions = React.useMemo(() => filterDexItemOptions(deferredDexSearch, siteLanguage), [asyncDataVersion, deferredDexSearch, siteLanguage])
-  const dexAllResults = React.useMemo<DexResultItem[]>(() => {
-    const unifiedQuery = deferredDexUnifiedSearch.trim()
-    if (!unifiedQuery) return []
-    const speciesOptions = filterSpeciesOptions(unifiedQuery, { includeMega: true, allowLoose: false })
-    const moveOptions = filterDexMoveOptions(unifiedQuery, { allowLoose: false })
-    const abilityOptions = filterDexAbilityOptions(unifiedQuery, { allowLoose: false })
-    const itemOptions = filterDexItemOptions(unifiedQuery, siteLanguage)
-    const pokemonResults: Extract<DexResultItem, { kind: 'pokemon' }>[] = speciesOptions
-      .map((option, idx) => {
-        const row = indexByKey.get(option.key)
-        return row ? { id: dexSelectionId('pokemon', option.key), kind: 'pokemon' as const, key: option.key, row, score: idx + 0 } : null
-      })
-      .filter((entry): entry is Extract<DexResultItem, { kind: 'pokemon' }> => entry !== null)
-    const moveResults: Extract<DexResultItem, { kind: 'move' }>[] = moveOptions.map((option, idx) => ({ id: dexSelectionId('move', option.key), kind: 'move' as const, key: option.key, name: option.name, meta: option.meta, score: idx + 0.15 }))
-    const abilityResults: Extract<DexResultItem, { kind: 'ability' }>[] = abilityOptions.map((option, idx) => ({ id: dexSelectionId('ability', option.key), kind: 'ability' as const, key: option.key, koLabel: option.koLabel, pokemonKeys: option.pokemonKeys, score: idx + 0.3 }))
-    const itemResults: Extract<DexResultItem, { kind: 'item' }>[] = itemOptions.map((item, idx) => {
-      const itemText = localizedDexText(itemDescriptionFor(item), siteLanguage)
-      return { id: dexSelectionId('item', item), kind: 'item' as const, key: item, item, previewText: itemText?.summary || itemText?.detail || '', score: idx + 0.45 }
-    })
-    return ([...pokemonResults, ...moveResults, ...abilityResults, ...itemResults] as DexResultItem[])
-      .sort((a, b) => a.score - b.score || a.kind.localeCompare(b.kind) || a.key.localeCompare(b.key, 'ko'))
-  }, [asyncDataVersion, deferredDexUnifiedSearch, siteLanguage])
+
+  const dexAllResults = React.useMemo(() => buildDexAllResults(deferredDexUnifiedSearch, siteLanguage), [asyncDataVersion, deferredDexUnifiedSearch, siteLanguage])
   const dexCategoryResults = React.useMemo(() => dexAllResults.filter(result => result.kind === dexSearchMode), [dexAllResults, dexSearchMode])
   const dexResultKeys = React.useMemo(() => {
     if (hasDexUnifiedSearch) return dexCategoryResults.map((result) => result.id)
@@ -2273,29 +2186,8 @@ export default function App() {
     return dexItemOptions
   }, [dexAbilityOptions, dexCategoryResults, dexItemOptions, dexMoveOptions, dexSearchMode, dexSpeciesOptions, hasDexUnifiedSearch])
   // An explicit URL selection is canonical; search results are only a browsing projection.
-  const dexSelectedAllResult = React.useMemo<DexResultItem | null>(() => {
-    if (!dexSelectedValue) return null
-    const parsed = parseDexSelectionId(dexSelectedValue)
-    const kind = parsed?.kind ?? dexSearchMode
-    const key = parsed?.key ?? dexSelectedValue
-    if (kind !== dexSearchMode) return null
-    if (kind === 'pokemon') {
-      const row = indexByKey.get(key)
-      return row ? { id: dexSelectionId(kind, key), kind, key, row, score: 0 } : null
-    }
-    if (kind === 'move') {
-      const meta = getMoveMetadata(key)?.meta ?? null
-      return meta ? { id: dexSelectionId(kind, key), kind, key, name: key, meta, score: 0 } : null
-    }
-    if (kind === 'ability') {
-      const ability = ABILITY_INDEX.byKey.get(key)
-      return ability ? { id: dexSelectionId(kind, key), kind, key, koLabel: ability.koLabel, pokemonKeys: ability.pokemonKeys, score: 0 } : null
-    }
-    const canonicalItem = canonicalChampionsItemName(key)
-    return CHAMPIONS_ITEM_OPTIONS.includes(canonicalItem as ChampionsItem) || resolveItemInfo(key)
-      ? { id: dexSelectionId(kind, key), kind, key, item: key, previewText: '', score: 0 }
-      : null
-  }, [dexSearchMode, dexSelectedValue, asyncDataVersion])
+
+  const dexSelectedAllResult = React.useMemo(() => resolveDexSelectedResult(dexSelectedValue, dexSearchMode), [dexSearchMode, dexSelectedValue, asyncDataVersion])
   const dexSelectedRow = dexSelectedAllResult?.kind === 'pokemon' ? dexSelectedAllResult.row : null
   const dexSelectedMove = dexSelectedAllResult?.kind === 'move'
     ? { key: dexSelectedAllResult.key, name: dexSelectedAllResult.name, meta: dexSelectedAllResult.meta } : null
@@ -2323,16 +2215,8 @@ export default function App() {
     params.set('sel', dexSelectionId(kind, key))
     return `#/dex?${params}`
   }
-  const dexBrowseResults = React.useMemo<DexResultItem[]>(() => {
-    if (hasDexUnifiedSearch) return dexCategoryResults
-    if (dexSearchMode === 'pokemon') return dexSpeciesOptions.flatMap((option, score) => {
-      const row = indexByKey.get(option.key)
-      return row ? [{ id: dexSelectionId('pokemon', option.key), kind: 'pokemon' as const, key: option.key, row, score }] : []
-    })
-    if (dexSearchMode === 'move') return dexMoveOptions.map((option, score) => ({ id: dexSelectionId('move', option.key), kind: 'move' as const, key: option.key, name: option.name, meta: option.meta, score }))
-    if (dexSearchMode === 'ability') return dexAbilityOptions.map((option, score) => ({ id: dexSelectionId('ability', option.key), kind: 'ability' as const, key: option.key, koLabel: option.koLabel, pokemonKeys: option.pokemonKeys, score }))
-    return dexItemOptions.map((item, score) => ({ id: dexSelectionId('item', item), kind: 'item' as const, key: item, item, previewText: localizedDexText(itemDescriptionFor(item), siteLanguage)?.summary ?? '', score }))
-  }, [hasDexUnifiedSearch, dexCategoryResults, dexSearchMode, dexSpeciesOptions, dexMoveOptions, dexAbilityOptions, dexItemOptions, siteLanguage])
+
+  const dexBrowseResults = React.useMemo(() => buildDexBrowseResults(hasDexUnifiedSearch, dexCategoryResults, dexSearchMode, dexSpeciesOptions, dexMoveOptions, dexAbilityOptions, dexItemOptions, siteLanguage), [hasDexUnifiedSearch, dexCategoryResults, dexSearchMode, dexSpeciesOptions, dexMoveOptions, dexAbilityOptions, dexItemOptions, siteLanguage])
   const dexBrowseCards = React.useMemo<DexBrowseCard[]>(() => dexBrowseResults.map(result => {
     const href = dexDetailHref(result.kind, result.key)
     if (result.kind === 'pokemon') return { id: result.id, href, kind: result.kind, label: searchDisplayLabel(result.key, siteLanguage), secondaryLabel: result.row.name_en, sprite: result.row.sprite, types: result.row.types }

@@ -8,9 +8,9 @@ import { canonicalHeldItem, classifyHeldItem, requiredMegaStone } from '../src/d
 import { championsData, additionalFormSpecs } from '../src/domain/champions/effectiveRoster.ts'
 import { parseDexSelectionId } from '../src/features/dex/helpers.ts'
 
-const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
 const descriptions = JSON.parse(readFileSync(new URL('../src/canonical-data/dex/dexDescriptions.json', import.meta.url), 'utf8'))
-const appAst = ts.createSourceFile('App.tsx', app, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+const ownerText = readFileSync(new URL('../src/features/dex/searchResults.ts', import.meta.url), 'utf8')
+const ownerAst = ts.createSourceFile('searchResults.ts', ownerText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
 const dataAst = ts.createSourceFile('data.ts', readFileSync(new URL('../src/adapters/catalog/data.ts', import.meta.url), 'utf8'), ts.ScriptTarget.Latest, true)
 function declaration(ast, name) {
   let found
@@ -29,17 +29,17 @@ const program = ts.transpileModule(`
   ${declaration(dataAst, 'offeredItemKeys')};
   ${declaration(dataAst, 'getItemIndexSync')}
   ${declaration(dataAst, 'resolveItemInfo')}
-  const resolve = ${(() => {
+  ${(() => {
     let node
     function visit(n) {
-      if (ts.isVariableDeclaration(n) && n.name.getText(appAst) === 'dexSelectedAllResult') node = n
+      if (ts.isFunctionDeclaration(n) && n.name?.text === 'resolveDexSelectedResult') node = n
       ts.forEachChild(n, visit)
     }
-    visit(appAst)
+    visit(ownerAst)
     assert.ok(node)
-    return node.initializer.arguments[0].getText(appAst)
+    return node.getText(ownerAst).replace(/^export /, '')
   })()};
-  globalThis.resolve = resolve;
+  globalThis.resolve = () => resolveDexSelectedResult(dexSelectedValue, dexSearchMode);
 `, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText
 function selected(raw, overrides = {}) {
   const context = vm.createContext({

@@ -5,15 +5,17 @@ import vm from 'node:vm'
 import ts from 'typescript'
 import { createSsrServer } from './support/ssrServer.mjs'
 
-const source = ts.createSourceFile('App.tsx', readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+const source = ts.createSourceFile('searchResults.ts', readFileSync(new URL('../src/features/dex/searchResults.ts', import.meta.url), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
+const app = ts.createSourceFile('App.tsx', readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
 const roster = JSON.parse(readFileSync(new URL('../src/canonical-data/champions/pokemon_champions_verified_data.json', import.meta.url))).rows
 const found = {}
 function visit(node) {
   if (ts.isFunctionDeclaration(node) && ['abilitySearchCandidates', 'filterDexAbilityOptions'].includes(node.name?.text)) found[node.name.text] = node
-  if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'dexAbilityOptions') found.memo = node.initializer
+  if (ts.isVariableDeclaration(node) && node.name.getText(app) === 'dexAbilityOptions') found.memo = node.initializer
   ts.forEachChild(node, visit)
 }
 visit(source)
+ts.forEachChild(app, visit)
 assert.ok(found.abilitySearchCandidates && found.filterDexAbilityOptions && found.memo)
 
 test('Dex ability search memo refreshes a newly loaded shared Japanese alias on unchanged query', async () => {
@@ -32,7 +34,7 @@ test('Dex ability search memo refreshes a newly loaded shared Japanese alias on 
         cached = { deps, value: fn() }; return cached.value
       } },
     })
-    const code = `${found.abilitySearchCandidates.getText(source)}\n${found.filterDexAbilityOptions.getText(source)}\nconst result = ${found.memo.getText(source)}; globalThis.result = result;`
+    const code = `${found.abilitySearchCandidates.getText(source).replace(/^export /, '')}\n${found.filterDexAbilityOptions.getText(source).replace(/^export /, '')}\nconst result = ${found.memo.getText(app)}; globalThis.result = result;`
     const run = () => vm.runInContext(ts.transpileModule(`(() => { ${code} })()`, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText, context)
     assert.equal(abilityDescriptionFor('trace'), null)
     run()
