@@ -32,6 +32,39 @@ STATS = ('hp', 'atk', 'def', 'spatk', 'spdef', 'agi')
 APP_STATS = ('hp', 'attack', 'defense', 'spAttack', 'spDefense', 'speed')
 
 
+def primary_form_names(rows, dump):
+    ordered = sorted(rows, key=lambda p: (int(p['no']), int(p['fo'])))
+    names = re.findall(r'(?m)^(\d{4}) - ([^\n]+)$', dump)
+    if len(names) != len(ordered) or any(int(no) != int(p['no']) for p, (no, _) in zip(ordered, names, strict=True)):
+        raise ValueError('primary form names do not align with personal ids')
+    return {p['id']: name for p, (_, name) in zip(ordered, names, strict=True)}
+
+
+def extend_effective_roster(roster, source):
+    for block in re.findall(r'\{ id: \d+, key: .*? \},', source):
+        key_match = re.search(r"\bkey: '([^']+)'", block)
+        key = key_match.group(1) if key_match else None
+        if key in roster:
+            raise ValueError(f'duplicate effective roster key: {key}')
+        stats = {}
+        for name in APP_STATS:
+            found = re.search(r'\b' + name + r': (\d+)', block)
+            stats[name] = int(found.group(1)) if found else None
+        roster[key] = stats
+    return roster
+
+
+def validate_source_form(key, pid, personal, evidence, primary_name):
+    source_stats = [int(personal[field]) for field in STATS]
+    if source_stats != evidence['stats']:
+        raise ValueError(f'{key}: source form stat mismatch')
+    if int(pid[:4]) != int(personal['no']) or int(pid[4:]) != int(personal['fo']):
+        raise ValueError(f'{key}: source form id mismatch')
+    if primary_name != evidence['primaryName']:
+        raise ValueError(f'{key}: source form name mismatch')
+    return source_stats
+
+
 def generate(source_dir=None):
     def load(path, digest):
         content = ((source_dir / path).read_bytes() if source_dir else urlopen(BASE + path, timeout=40).read())
@@ -41,11 +74,7 @@ def generate(source_dir=None):
         return (content.decode('utf-8-sig') if path.endswith('.txt') else json.loads(content))
 
     raw = {path: load(path, digest) for path, digest in FILES.items()}
-    ordered_personal = sorted(raw['masterdata/personal.json'], key=lambda p: (int(p['no']), int(p['fo'])))
-    names = re.findall(r'(?m)^(\d{4}) - ([^\n]+)$', raw['parse/personal_dump.txt'])
-    if len(names) != len(ordered_personal) or any(int(no) != int(p['no']) for p, (no, _) in zip(ordered_personal, names)):
-        raise ValueError('primary form names do not align with personal ids')
-    primary_names = {p['id']: name for p, (_, name) in zip(ordered_personal, names)}
+    primary_names = primary_form_names(raw['masterdata/personal.json'], raw['parse/personal_dump.txt'])
     personal = {p['id']: p for p in raw['masterdata/personal.json']}
     learn = {p['id']: [int(mid) for mid in p['waza'].split(',') if mid] for p in raw['masterdata/waza_learn.json']}
     waza = {int(p['id']): p for p in raw['masterdata/waza.json']}
@@ -54,17 +83,7 @@ def generate(source_dir=None):
     mapped = json.loads((ROOT / 'scripts/dex_game_primary_key_map.json').read_text())
     roster = {row['key']: row for row in json.loads((ROOT / 'src/canonical-data/champions/pokemon_champions_verified_data.json').read_text())['rows']}
     extras_source = (ROOT / 'src/domain/champions/effectiveRoster.ts').read_text()
-    for block in re.findall(r'\{ id: \d+, key: .*? \},', extras_source):
-        def field(name):
-            found = re.search(r'\b' + name + r": '([^']+)'", block)
-            return found.group(1) if found else None
-        def number(name):
-            found = re.search(r'\b' + name + r': (\d+)', block)
-            return int(found.group(1)) if found else None
-        key = field('key')
-        if key in roster:
-            raise ValueError(f'duplicate effective roster key: {key}')
-        roster[key] = {name: number(name) for name in APP_STATS}
+    extend_effective_roster(roster, extras_source)
     if len(roster) != 341 or set(roster) != set(mapped) | {'mega-meowstic', 'tauros-paldean'}:
         raise ValueError('mapped and unresolved keys must exhaust the effective roster')
     # The nine extra roster forms live in effectiveRoster.ts. Their six-stat
@@ -82,13 +101,7 @@ def generate(source_dir=None):
         pid = evidence['primaryId']
         p = personal[pid]
         assert pid in learn, pid
-        source_stats = [int(p[field]) for field in STATS]
-        if source_stats != evidence['stats']:
-            raise ValueError(f'{key}: source form stat mismatch')
-        if int(pid[:4]) != int(p['no']) or int(pid[4:]) != int(p['fo']):
-            raise ValueError(f'{key}: source form id mismatch')
-        if primary_names[pid] != evidence['primaryName']:
-            raise ValueError(f'{key}: source form name mismatch')
+        source_stats = validate_source_form(key, pid, p, evidence, primary_names[pid])
         if source_stats != [roster[key][f] for f in APP_STATS]:
             raise ValueError(f'{key}: app roster stat mismatch')
         # Preserve the independently reviewed form-name resolution in fixture;

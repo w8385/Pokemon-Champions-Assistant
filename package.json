@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.tools.json",
     "lint": "npm run lint:js && npm run lint:python",
     "lint:js": "eslint src scripts \"tests/**/*.mjs\" feedback-relay/worker.mjs vite.config.ts eslint.config.mjs --max-warnings 0",
-    "lint:python": ".venv/bin/ruff check scripts tests/shellDexHistory.browser.py",
+    "lint:python": ".venv/bin/ruff check scripts tests",
     "typecheck:python": ".venv/bin/pyright",
     "preview": "vite preview",
     "build:champions-whitelist": "node scripts/generators/build-champions-move-whitelist.mjs",

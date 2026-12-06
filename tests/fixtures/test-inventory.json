@@ -4278,6 +4278,16 @@
       ]
     },
     {
+      "id": "tests/quality/tooling/pythonCleanup.test.mjs",
+      "path": "tests/quality/tooling/pythonCleanup.test.mjs",
+      "titles": [
+        {
+          "name": "Python standard-library cleanup regressions run without skips",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/reviewedChampionsScalars.test.mjs",
       "path": "tests/quality/tooling/reviewedChampionsScalars.test.mjs",
       "titles": [

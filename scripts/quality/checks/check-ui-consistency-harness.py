@@ -170,7 +170,7 @@ def find_chromium() -> str:
         '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
         '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
     ]
-    candidates = [env_binary] if env_binary else []
+    candidates: list[str | None] = [env_binary] if env_binary else []
     candidates.extend(shutil.which(name) for name in command_names)
     candidates.extend(application_paths)
     for candidate in candidates:
