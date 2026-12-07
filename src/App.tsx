@@ -41,6 +41,8 @@ import { catalog, canImportCreatorSample, createLinkDraft, filterCreatorSamples,
 import { SourcePlacementBadge } from './features/samples/SourcePlacementBadge'
 import { CreatorPartySpriteStrip } from './features/party/CreatorPartySpriteStrip'
 import { usePartyWorkspace } from './features/party/usePartyWorkspace'
+import { usePartySelection } from './features/party/usePartySelection'
+import { sanitizeSelectedIndex } from './shared/input/selectedIndex'
 import { usePartyEditor } from './features/party/usePartyEditor'
 import { PartyView } from './features/party/PartyView'
 import { prepareCreatorParty } from './domain/party/creatorPartyImport'
@@ -960,12 +962,6 @@ function sanitizeSavedPartyPresets(input: unknown): SavedPartyPreset[] {
     .filter((entry): entry is SavedPartyPreset => Boolean(entry))
 }
 
-function sanitizeSelectedIndex(value: unknown, listLength: number) {
-  const num = Number(value)
-  if (!Number.isInteger(num) || num < 0 || num >= listLength) return 0
-  return num
-}
-
 function pushDexDetailHistory(mode: DexSearchMode, query: string, selection: string) {
   const url = new URL(window.location.href)
   const route = new URL(url.hash.replace(/^#/, '') || '/dex', url)
@@ -1605,7 +1601,7 @@ export default function App() {
   const [allowRecoveryWrite, setAllowRecoveryWrite] = React.useState(!persistedRead.error)
   const [retryPersistence, setRetryPersistence] = React.useState(0)
   const viewState = React.useMemo(() => parseViewStateFromUrl(), [])
-  const [selectedMy, setSelectedMy] = React.useState(() => sanitizeSelectedIndex(viewState?.selectedMy ?? persisted?.selectedMy, initialWorkspace.party.length))
+  const [selectedMy, setSelectedMy] = usePartySelection(viewState?.selectedMy ?? persisted?.selectedMy, initialWorkspace.party.length, party.length)
   const [siteLanguage, setSiteLanguage] = React.useState<SiteLanguage>('ko')
   const [movePoolByKey, setMovePoolByKey] = React.useState<Record<string, SharedPoolState>>({})
   const initialOpponents = React.useMemo(() => sanitizeOpponents(persisted?.opponents), [persisted])
@@ -2546,11 +2542,6 @@ export default function App() {
   }, [lt])
 
   React.useEffect(() => {
-    const safeSelectedMy = sanitizeSelectedIndex(selectedMy, party.length)
-    if (safeSelectedMy !== selectedMy) setSelectedMy(safeSelectedMy)
-  }, [party, selectedMy])
-
-  React.useEffect(() => {
     setSampleItemDraft(displayItemLabel(visibleChampionsItem(sampleForge.key, sampleForge.item), siteLanguage))
   }, [sampleForge.key, sampleForge.item, siteLanguage])
 
@@ -2708,7 +2699,7 @@ export default function App() {
     window.addEventListener('hashchange', restoreRoute)
     window.addEventListener('popstate', restoreRoute)
     return () => { window.removeEventListener('hashchange', restoreRoute); window.removeEventListener('popstate', restoreRoute) }
-  }, [party.length, opponents.length, setSelectedOpp])
+  }, [party.length, opponents.length, setSelectedOpp, setSelectedMy])
 
   React.useEffect(() => {
     const restoring = restoringDexRoute.current

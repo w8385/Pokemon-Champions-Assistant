@@ -38,7 +38,11 @@ test('App initializes party-facing drafts and selection from the restored active
     assert.ok(initialization, `${field} initializer exists`)
     assert.match(initialization,/initialParty\.map\(/, `${field} must use the restored record, not the starter party`)
   }
-  assert.match(app,/const \[selectedMy, setSelectedMy\][^\n]*initialWorkspace\.party\.length/)
+  assert.match(app,/const \[selectedMy, setSelectedMy\] = usePartySelection\(viewState\?\.selectedMy \?\? persisted\?\.selectedMy, initialWorkspace\.party\.length, party\.length\)/)
+  const owner = readFileSync(new URL('../../../src/features/party/usePartySelection.ts',import.meta.url),'utf8')
+  const normalizer = readFileSync(new URL('../../../src/shared/input/selectedIndex.ts',import.meta.url),'utf8')
+  assert.match(owner,/React\.useState\(\(\) => sanitizeSelectedIndex\(initialValue, initialLength\)\)/)
+  assert.match(normalizer,/const num = Number\(value\)/)
   assert.match(app,/const initialDoubleParty[^\n]*initialWorkspace\.party/)
 })
 test('live rename preserves the space typed before the next word and refuses blank labels', () => {

@@ -131,7 +131,9 @@ test('actual navigation dependency ownership preserves route listener and stable
   visit(ast)
   assert.equal(effects.length, 1)
   const effect = effects[0]
-  assert.deepEqual(effect.arguments[1].elements.map(node => node.getText(ast)), ['party.length', 'opponents.length', 'setSelectedOpp'])
+  assert.deepEqual(effect.arguments[1].elements.map(node => node.getText(ast)), ['party.length', 'opponents.length', 'setSelectedOpp', 'setSelectedMy'])
+  const partySelection = readFileSync(new URL('../../../src/features/party/usePartySelection.ts', import.meta.url), 'utf8')
+  assert.match(partySelection, /\[selectedMy, setSelectedMy\] = React\.useState\(/)
   const body = effect.arguments[0].getText(ast)
   assert.match(body, /setSelectedOpp\(sanitizeSelectedIndex\(route\.selectedOpp, opponents\.length\)\)/)
   for (const type of ['hashchange', 'popstate']) {

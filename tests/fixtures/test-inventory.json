@@ -5558,6 +5558,36 @@
       ]
     },
     {
+      "id": "tests/partySelectionMounted.test.mjs",
+      "path": "tests/features/party/partySelectionMounted.test.mjs",
+      "titles": [
+        {
+          "name": "actual App shrink never commits or persists an out-of-range selected party slot",
+          "nesting": 0
+        },
+        {
+          "name": "actual App cold URL selection wins stored selection, including URL zero",
+          "nesting": 0
+        },
+        {
+          "name": "actual App popstate and hashchange restore selection and retain matching edit route",
+          "nesting": 0
+        },
+        {
+          "name": "actual shared index decoder retains numeric coercion and bounds",
+          "nesting": 0
+        },
+        {
+          "name": "whole App fixture preserves a falsy callback rejection and restores global descriptors",
+          "nesting": 0
+        },
+        {
+          "name": "whole App fixture rejects an unavailable resource even when its caller catches the fetch error",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/partyAnalysisSelection.test.mjs",
       "path": "tests/features/party/partyAnalysisSelection.test.mjs",
       "titles": [
