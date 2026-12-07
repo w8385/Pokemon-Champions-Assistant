@@ -136,12 +136,11 @@ const lt = (text: string) => translateText(language, text)
     setActiveSlot(prev => prev?.side === side ? null : prev)
     setModalSide(prev => prev === side ? null : prev)
   }
-  React.useEffect(() => {
-    const selectedMoves = selected.side === 'attacker' ? attacker.moves : defender.moves
-    if (selectedMoves[selected.index]) return
+  const selectedMoves = selected.side === 'attacker' ? attacker.moves : defender.moves
+  if (!selectedMoves[selected.index]) {
     const next = firstQuickMoveSelection(attacker.moves, defender.moves, selected.side)
     if (next.side !== selected.side || next.index !== selected.index) setSelected(next)
-  }, [attacker.moves, defender.moves, selected.side, selected.index])
+  }
   React.useEffect(() => {
     if (!comparisonMode || !initialSides) return
     const changed = (['attacker', 'defender'] as const).map((side, index) => previousSeeds.current[index] === (index === 0 ? seed0 : seed1) ? null : restoredComparisonSide(initialSides[index], side, comparisonSlots?.[index] ?? 0))

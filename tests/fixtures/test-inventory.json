@@ -2234,6 +2234,40 @@
       ]
     },
     {
+      "id": "tests/quickMoveSelectionCommitMounted.test.mjs",
+      "path": "tests/features/damage/quickMoveSelectionCommitMounted.test.mjs",
+      "titles": [
+        {
+          "name": "removing a selected nonzero attacker move recovers on the first committed layout",
+          "nesting": 0
+        },
+        {
+          "name": "removing a defender move falls back to its same side before the attacker",
+          "nesting": 0
+        },
+        {
+          "name": "empty preferred side switches to the first truthy opposite slot with gaps",
+          "nesting": 0
+        },
+        {
+          "name": "empty attacker switches to the first truthy defender slot",
+          "nesting": 0
+        },
+        {
+          "name": "valid selected slot, including whitespace and unknown truthy moves, is retained",
+          "nesting": 0
+        },
+        {
+          "name": "out-of-range selection recovers through four-slot gaps without a blank commit",
+          "nesting": 0
+        },
+        {
+          "name": "all empty stays at attacker zero and native setter identity stays stable",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/quickSelectionRecovery.test.mjs",
       "path": "tests/features/damage/quickSelectionRecovery.test.mjs",
       "titles": [
