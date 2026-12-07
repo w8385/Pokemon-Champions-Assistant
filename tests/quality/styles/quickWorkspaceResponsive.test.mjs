@@ -43,7 +43,7 @@ test('populated desktop cards share identity, stat, and move rows without affect
 
 test('both modes retain independent state owners and condition controls after layout change', () => {
   assert.match(hook, /if \(comparisonMode \|\| standaloneWriteBlocked\.current\) return[\s\S]*writeQuickStandalone\(\(\) => window\.localStorage/)
-  assert.match(hook, /if \(!comparisonMode \|\| !initialSides \|\| !comparisonSlots\) return/)
+  assert.match(hook, /if \(!comparisonMode \|\| !initialSides \|\| !comparisonSlots\) \{\s*lastDraftWrite\.current = ''\s*return\s*\}/)
   assert.match(panel, /\{entrySelectors\?\.\(speciesSearch\('defender'/)
   assert.match(cardOwner, /\{comparisonMode \? null : searchField/)
   assert.match(conditionsOwner, /\{sideBattleControls\('attacker'\)\}\{sideBattleControls\('defender'\)\}/)

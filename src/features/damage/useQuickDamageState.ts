@@ -128,9 +128,23 @@ const lt = (text: string) => translateText(language, text)
   // A saved seed or slot change belongs to one card; never remount both cards.
   const seedFingerprint = initialSides?.map((seed, index) => `${comparisonSlots?.[index] ?? 0}:${JSON.stringify(seed)}`) as [string, string] | undefined
   const seed0 = seedFingerprint?.[0], seed1 = seedFingerprint?.[1]
-  const previousSeeds = React.useRef<[string | undefined, string | undefined]>([seed0, seed1])
-  const previousTargets = React.useRef<[string, string]>([pairTarget(comparisonSlots?.[0] ?? 0, attacker), pairTarget(comparisonSlots?.[1] ?? 0, defender)])
-  const skipDraftWrite = React.useRef(false)
+  const [receipt, setReceipt] = React.useState(() => ({
+    seeds: [seed0, seed1] as [string | undefined, string | undefined],
+    targets: [pairTarget(comparisonSlots?.[0] ?? 0, attacker), pairTarget(comparisonSlots?.[1] ?? 0, defender)] as [string, string],
+    mode: comparisonMode && Boolean(initialSides),
+    revision: 0,
+  }))
+  const [identityNotice, setIdentityNotice] = React.useState(() => ({
+    sequence: 0,
+    entries: comparisonMode && initialSides ? (['attacker', 'defender'] as const)
+      .filter(side => dirty[side].has('key'))
+      .map(side => [side, side === 'attacker' ? attacker.key : defender.key] as const) : [],
+  }))
+  const notifyDraftIdentity = React.useEffectEvent((side: 'attacker' | 'defender', key: string) => onDraftIdentity?.(side, key))
+  React.useEffect(() => {
+    for (const [side, key] of identityNotice.entries) notifyDraftIdentity(side, key)
+  }, [identityNotice])
+  const lastDraftWrite = React.useRef('')
   const clearSideUI = (side: 'attacker' | 'defender') => {
     setDrafts(prev => Object.fromEntries(Object.entries(prev).filter(([key]) => !key.startsWith(`${side}-`))))
     setActiveSlot(prev => prev?.side === side ? null : prev)
@@ -141,56 +155,55 @@ const lt = (text: string) => translateText(language, text)
     const next = firstQuickMoveSelection(attacker.moves, defender.moves, selected.side)
     if (next.side !== selected.side || next.index !== selected.index) setSelected(next)
   }
-  React.useEffect(() => {
-    if (!comparisonMode || !initialSides) return
-    const changed = (['attacker', 'defender'] as const).map((side, index) => previousSeeds.current[index] === (index === 0 ? seed0 : seed1) ? null : restoredComparisonSide(initialSides[index], side, comparisonSlots?.[index] ?? 0))
-    const targets = (['attacker', 'defender'] as const).map((side, index) => pairTarget(comparisonSlots?.[index] ?? 0, changed[index]?.side ?? (side === 'attacker' ? attacker : defender))) as [string, string]
-    const pairChanged = targets.some((target, index) => target !== previousTargets.current[index])
-    if (pairChanged) {
-      setConditions(quickDefaultConditions())
-      setManualFields({ weather: false, terrain: false })
-      setModalSide(null)
-      setAttacker(prev => resetPairAssumptions(prev, initialSides[0], dirty.attacker))
-      setDefender(prev => resetPairAssumptions(prev, initialSides[1], dirty.defender))
+  const activeComparison = comparisonMode && Boolean(initialSides)
+  if (receipt.mode !== activeComparison || (activeComparison && (receipt.seeds[0] !== seed0 || receipt.seeds[1] !== seed1)) || receipt.revision !== opponentResetRevision) {
+    let nextAttacker = attacker, nextDefender = defender
+    let nextDirty = dirty
+    let targets = receipt.targets
+    const notices: (readonly ['attacker' | 'defender', string])[] = []
+    if (activeComparison && initialSides) {
+      const changed = (['attacker', 'defender'] as const).map((side, index) =>
+        receipt.seeds[index] !== seedFingerprint?.[index]
+          ? restoredComparisonSide(initialSides[index], side, comparisonSlots?.[index] ?? 0) : null)
+      targets = [pairTarget(comparisonSlots?.[0] ?? 0, changed[0]?.side ?? attacker), pairTarget(comparisonSlots?.[1] ?? 0, changed[1]?.side ?? defender)]
+      const pairChanged = targets.some((target, index) => target !== receipt.targets[index])
+      if (pairChanged) {
+        setConditions(quickDefaultConditions())
+        setManualFields({ weather: false, terrain: false })
+        setModalSide(null)
+        nextAttacker = resetPairAssumptions(nextAttacker, initialSides[0], dirty.attacker)
+        nextDefender = resetPairAssumptions(nextDefender, initialSides[1], dirty.defender)
+      }
+      for (const [index, side] of (['attacker', 'defender'] as const).entries()) {
+        const restored = changed[index]
+        if (!restored) continue
+        const next = pairChanged ? resetPairAssumptions(restored.side, initialSides[index], restored.dirty) : restored.side
+        if (side === 'attacker') { nextAttacker = next; setAttackerSearch('') }
+        else { nextDefender = next; setDefenderSearch('') }
+        nextDirty = { ...nextDirty, [side]: restored.dirty }
+        notices.push([side, restored.dirty.has('key') ? next.key : ''])
+        clearSideUI(side)
+        if (selected.side === side) setSelected({ side, index: Math.max(0, initialSides[index].moves.findIndex(Boolean)) })
+      }
+      if (opponentResetRevision && receipt.revision !== opponentResetRevision) {
+        nextAttacker = resetPairAssumptions(nextAttacker, initialSides[0], dirty.attacker)
+        nextDefender = resetPairAssumptions(initialSides[1] as QuickSide, initialSides[1], new Set())
+        nextDirty = { ...nextDirty, defender: new Set() }
+        setDefenderSearch('')
+        setModalSide(null)
+        clearSideUI('defender')
+        setConditions(quickDefaultConditions())
+        setManualFields({ weather: false, terrain: false })
+        targets = [pairTarget(comparisonSlots?.[0] ?? 0, initialSides[0]), pairTarget(comparisonSlots?.[1] ?? 0, initialSides[1])]
+        if (selected.side === 'defender') setSelected({ side: 'attacker', index: 0 })
+      }
     }
-    previousTargets.current = targets
-    for (const [index, side] of (['attacker', 'defender'] as const).entries()) {
-      const fingerprint = index === 0 ? seed0 : seed1
-      if (previousSeeds.current[index] === fingerprint) continue
-      skipDraftWrite.current = true
-      previousSeeds.current[index] = fingerprint
-      const restored = changed[index]!
-      const next = pairChanged ? resetPairAssumptions(restored.side, initialSides[index], restored.dirty) : restored.side
-      if (side === 'attacker') setAttacker(next); else setDefender(next)
-      setDirty(prev => ({ ...prev, [side]: restored.dirty }))
-      onDraftIdentity?.(side, restored.dirty.has('key') ? next.key : '')
-      if (side === 'attacker') setAttackerSearch(''); else setDefenderSearch('')
-      clearSideUI(side)
-      setSelected(prev => prev.side === side ? { side, index: Math.max(0, initialSides[index].moves.findIndex(Boolean)) } : prev)
-    }
-  }, [comparisonMode, seed0, seed1])
-  React.useEffect(() => {
-    if (!comparisonMode || !initialSides) return
-    for (const [index, side] of (['attacker', 'defender'] as const).entries()) {
-      const restored = restoredComparisonSide(initialSides[index], side, comparisonSlots?.[index] ?? 0)
-      if (restored.dirty.has('key')) onDraftIdentity?.(side, restored.side.key)
-    }
-  }, [])
-
-  React.useEffect(() => {
-    if (!comparisonMode || !initialSides || !opponentResetRevision) return
-    skipDraftWrite.current = true
-    setAttacker(prev => resetPairAssumptions(prev, initialSides[0], dirty.attacker))
-    setDefender(resetPairAssumptions(initialSides[1] as QuickSide, initialSides[1], new Set()))
-    setDirty(prev => ({ ...prev, defender: new Set() }))
-    setDefenderSearch('')
-    setModalSide(null)
-    clearSideUI('defender')
-    setConditions(quickDefaultConditions())
-    setManualFields({ weather: false, terrain: false })
-    previousTargets.current = [pairTarget(comparisonSlots?.[0] ?? 0, initialSides[0]), pairTarget(comparisonSlots?.[1] ?? 0, initialSides[1])]
-    setSelected(prev => prev.side === 'defender' ? { side: 'attacker', index: 0 } : prev)
-  }, [opponentResetRevision])
+    if (nextAttacker !== attacker) setAttacker(nextAttacker)
+    if (nextDefender !== defender) setDefender(nextDefender)
+    if (nextDirty !== dirty) setDirty(nextDirty)
+    if (notices.length) setIdentityNotice(prev => ({ sequence: prev.sequence + 1, entries: notices }))
+    setReceipt({ seeds: activeComparison ? [seed0, seed1] : receipt.seeds, targets, mode: activeComparison, revision: opponentResetRevision })
+  }
 
   const opener = React.useRef<HTMLElement | null>(null)
   const [, refreshMeta] = React.useState(0)
@@ -201,13 +214,18 @@ const lt = (text: string) => translateText(language, text)
     setStandaloneStorageFailed(!written)
   }, [attacker, defender, configuredConditions, manualFields, comparisonMode])
   React.useEffect(() => {
-    if (!comparisonMode || !initialSides || !comparisonSlots) return
-    if (skipDraftWrite.current) { skipDraftWrite.current = false; return }
+    if (!comparisonMode || !initialSides || !comparisonSlots) {
+      lastDraftWrite.current = ''
+      return
+    }
+    const signature = JSON.stringify([comparisonSlots, initialSides, attacker, defender, [...dirty.attacker], [...dirty.defender]])
+    if (lastDraftWrite.current === signature) return
     const legacyOwnSpeciesDraft = readDraft(() => window.localStorage, 'attacker', comparisonSlots[0], initialSides[0])?.dirty.has('key')
     const ownKept = legacyOwnSpeciesDraft && !dirty.attacker.size ? true : writeDraft(() => window.localStorage, 'attacker', comparisonSlots[0], initialSides[0], attacker, dirty.attacker)
     const otherKept = writeDraft(() => window.localStorage, 'defender', comparisonSlots[1], initialSides[1], defender, dirty.defender)
+    if (ownKept && otherKept) lastDraftWrite.current = signature
     setDraftStorageFailed(!(ownKept && otherKept))
-  }, [comparisonMode, seed0, seed1, attacker, defender, dirty])
+  }, [comparisonMode, seed0, seed1, attacker, defender, dirty, initialSides, comparisonSlots])
   React.useEffect(() => {
     if (attacker.key) void requestFormLearnset(attacker.key).catch(() => undefined)
     if (defender.key && defender.key !== attacker.key) void requestFormLearnset(defender.key).catch(() => undefined)
@@ -259,7 +277,7 @@ const lt = (text: string) => translateText(language, text)
       setManualFields({ weather: false, terrain: false })
       setAttacker(prev => resetPairAssumptions(prev, initialSides![0], dirty.attacker))
       setDefender(prev => resetPairAssumptions(prev, initialSides![1], dirty.defender))
-      previousTargets.current[side === 'attacker' ? 0 : 1] = pairTarget(comparisonSlots?.[side === 'attacker' ? 0 : 1] ?? 0, { key })
+      setReceipt(prev => ({ ...prev, targets: prev.targets.map((target, index) => index === (side === 'attacker' ? 0 : 1) ? pairTarget(comparisonSlots?.[index] ?? 0, { key }) : target) as [string, string] }))
     }
     if (comparisonMode && key === initialSides?.[side === 'attacker' ? 0 : 1].key) {
       if (side === 'attacker') setAttacker({ ...initialSides[0] }); else setDefender({ ...initialSides[1] })

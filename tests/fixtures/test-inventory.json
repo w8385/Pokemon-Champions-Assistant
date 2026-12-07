@@ -2072,6 +2072,16 @@
       ]
     },
     {
+      "id": "tests/quickDamageOwnerTransitions.test.mjs",
+      "path": "tests/features/damage/quickDamageOwnerTransitions.test.mjs",
+      "titles": [
+        {
+          "name": "native Quick draft owner reconciles each seed before commit and notifies only semantic identities",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/quickDamageScreen.test.mjs",
       "path": "tests/features/damage/quickDamageScreen.test.mjs",
       "titles": [

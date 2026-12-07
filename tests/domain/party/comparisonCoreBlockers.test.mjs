@@ -67,8 +67,8 @@ test('saved seed build updates keep pair target and opposite draft; changed targ
 test('paired editor consumes target reconciliation and failed-write status', () => {
   const quick = readFileSync(new URL('../../../src/features/damage/useQuickDamageState.ts', import.meta.url), 'utf8')
   const quickView = readFileSync(new URL('../../../src/features/damage/QuickDamageView.tsx', import.meta.url), 'utf8')
-  assert.match(quick, /previousTargets\.current\[index\]/)
-  assert.match(quick, /if \(pairChanged\) \{[^]*?setModalSide\(null\)[^]*?resetPairAssumptions\(prev, initialSides\[0\], dirty\.attacker\)[^]*?resetPairAssumptions\(prev, initialSides\[1\], dirty\.defender\)/)
+  assert.match(quick, /target !== receipt\.targets\[index\]/)
+  assert.match(quick, /if \(pairChanged\) \{[^]*?setModalSide\(null\)[^]*?resetPairAssumptions\(nextAttacker, initialSides\[0\], dirty\.attacker\)[^]*?resetPairAssumptions\(nextDefender, initialSides\[1\], dirty\.defender\)/)
   assert.match(quick, /const next = pairChanged \? resetPairAssumptions\(restored\.side/)
   assert.match(quick, /setDraftStorageFailed\(!\(ownKept && otherKept\)\)/)
   assert.match(quickView, /draftStorageFailed \? language === 'en' \? 'Comparison draft · automatic storage failed/)

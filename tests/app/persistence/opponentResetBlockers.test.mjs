@@ -16,8 +16,9 @@ const resetStart = owner.indexOf('  const resetSingleOpponentEntry = ')
 const resetEnd = owner.indexOf('  const clearOpponentSlot = ', resetStart)
 assert.ok(resetStart >= 0 && resetEnd > resetStart && readFileSync(new URL('../../../src/features/single/SingleEntryComparison.tsx', import.meta.url), 'utf8').includes('onResetOpponents={resetSingleOpponentEntry}'))
 const reset = owner.slice(resetStart, resetEnd)
-const revisionStart = quickHook.indexOf('  React.useEffect(() => {\n    if (!comparisonMode || !initialSides || !opponentResetRevision')
+const revisionStart = quickHook.indexOf('  const activeComparison = comparisonMode && Boolean(initialSides)')
 const revision = quickHook.slice(revisionStart, quickHook.indexOf('  const opener = ', revisionStart))
+assert.ok(revisionStart >= 0 && revision.includes('opponentResetRevision && receipt.revision !== opponentResetRevision'))
 
 test('failed storage read is reported before confirming or mutating master', () => {
   const broken = { getItem() { throw new DOMException('secret', 'SecurityError') }, removeItem() { throw Error('must not remove') }, setItem() { throw Error('must not restore') } }
@@ -93,9 +94,9 @@ test('already-empty master revision clears both temporary sides, closes any moda
   assert.equal(cleaned.speedScarfOverride, null)
   assert.equal(cleaned.speedAbilityActive, false)
   assert.equal(pairTarget(1, empty), pairTarget(1, empty)) // no seed or target change to trigger other effect
-  assert.match(revision, /setAttacker\(prev => resetPairAssumptions\(prev, initialSides\[0\], dirty\.attacker\)\)/)
-  assert.match(revision, /setDefender\([^]*resetPairAssumptions\([^]*initialSides\[1\]/)
+  assert.match(revision, /nextAttacker = resetPairAssumptions\(nextAttacker, initialSides\[0\], dirty\.attacker\)/)
+  assert.match(revision, /nextDefender = resetPairAssumptions\(initialSides\[1\] as QuickSide, initialSides\[1\], new Set\(\)\)/)
   assert.match(revision, /setModalSide\(null\)/)
-  assert.match(revision, /previousTargets\.current/)
+  assert.match(revision, /targets = \[pairTarget\(comparisonSlots\?\.\[0\] \?\? 0, initialSides\[0\]\)/)
   assert.match(revision, /setConditions\(quickDefaultConditions\(\)\)/)
 })
