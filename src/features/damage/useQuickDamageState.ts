@@ -37,7 +37,7 @@ import { compareSpeedVisual } from '../../domain/battle/speedVisual'
 import { getSpeedAbility, speedActivationAllowed } from '../../domain/battle/speed/speedAbilities'
 
 
-import { loadFormLearnset, LEARNSET_SOURCE } from '../../domain/champions/sharedLearnsets'
+import { getFormLearnsetSnapshot, getFormLearnsetServerSnapshot, subscribeFormLearnsets, requestFormLearnset } from '../../domain/champions/sharedLearnsets'
 
 import { applySpeedModifiers, applySpeedStage } from '../../domain/battle/speed/speedModifiers'
 import { resolveFormAbility } from '../../domain/champions/abilityIdentity'
@@ -99,7 +99,24 @@ const lt = (text: string) => translateText(language, text)
     terrain: manualFields.terrain ? configuredConditions.terrain : deriveAutoTerrainFromAbilities(ownAbility, opposingAbility) }
   const [attackerSearch, setAttackerSearch] = React.useState('')
   const [defenderSearch, setDefenderSearch] = React.useState('')
-  const [pools, setPools] = React.useState<Record<string, SharedPoolState>>({})
+  const getAttackerSnapshot = React.useCallback(() => getFormLearnsetSnapshot(attacker.key), [attacker.key])
+  const getDefenderSnapshot = React.useCallback(() => getFormLearnsetSnapshot(defender.key), [defender.key])
+  const attackerSnapshot = React.useSyncExternalStore(subscribeFormLearnsets, getAttackerSnapshot, getFormLearnsetServerSnapshot)
+  const defenderSnapshot = React.useSyncExternalStore(subscribeFormLearnsets, getDefenderSnapshot, getFormLearnsetServerSnapshot)
+  const pools = React.useMemo<Record<string, SharedPoolState>>(() => {
+    const result: Record<string, SharedPoolState> = {}
+    for (const [key, snapshot] of [[attacker.key, attackerSnapshot], [defender.key, defenderSnapshot]] as const) {
+      if (!key || snapshot.status === 'idle') continue
+      result[key] = {
+        status: snapshot.status,
+        ...(snapshot.status === 'ready-verified' ? { primaryId: snapshot.primaryId } : {}),
+        moves: snapshot.moves.map(move => ({ ...move })),
+        moveIds: [...snapshot.moveIds],
+        provenance: { ...snapshot.provenance },
+      }
+    }
+    return result
+  }, [attacker.key, defender.key, attackerSnapshot, defenderSnapshot])
   const [activeSlot, setActiveSlot] = React.useState<{ side: 'attacker' | 'defender'; index: number } | null>(null)
   const [drafts, setDrafts] = React.useState<Record<string, string>>({})
   const [selected, setSelected] = React.useState<QuickMoveSelection>(() => firstQuickMoveSelection(attacker.moves, defender.moves))
@@ -192,21 +209,9 @@ const lt = (text: string) => translateText(language, text)
     const otherKept = writeDraft(() => window.localStorage, 'defender', comparisonSlots[1], initialSides[1], defender, dirty.defender)
     setDraftStorageFailed(!(ownKept && otherKept))
   }, [comparisonMode, seed0, seed1, attacker, defender, dirty])
-  const poolMounted = React.useRef(false)
   React.useEffect(() => {
-    poolMounted.current = true
-    return () => { poolMounted.current = false }
-  }, [])
-  React.useEffect(() => {
-    for (const key of new Set([attacker.key, defender.key])) {
-      if (!key || pools[key]) continue
-      setPools(prev => ({ ...prev, [key]: { status: 'loading', moves: [], moveIds: [], provenance: LEARNSET_SOURCE } }))
-      void loadFormLearnset(key).then(result => {
-        if (poolMounted.current) setPools(prev => ({ ...prev, [key]: result }))
-      }).catch(() => {
-        if (poolMounted.current) setPools(prev => ({ ...prev, [key]: { status: 'load-error', moves: [], moveIds: [], provenance: LEARNSET_SOURCE } }))
-      })
-    }
+    if (attacker.key) void requestFormLearnset(attacker.key).catch(() => undefined)
+    if (defender.key && defender.key !== attacker.key) void requestFormLearnset(defender.key).catch(() => undefined)
   }, [attacker.key, defender.key])
   React.useEffect(() => { let active = true; void loadMoveMetaByName().then(() => { if (active) { refreshMeta(n => n + 1); setMoveMetaReady(true) } }); return () => { active = false } }, [])
   const attackingRow = indexByKey.get(attacker.key)

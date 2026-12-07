@@ -2114,6 +2114,24 @@
       ]
     },
     {
+      "id": "tests/quickLearnsetSubscriptionMounted.test.mjs",
+      "path": "tests/features/damage/quickLearnsetSubscriptionMounted.test.mjs",
+      "titles": [
+        {
+          "name": "real Quick panel changes attacker from loading to ready on only canonical publication",
+          "nesting": 0
+        },
+        {
+          "name": "real Quick sides keep independent keyed results through late A, B, and return to A",
+          "nesting": 0
+        },
+        {
+          "name": "real Quick failure is distinct from missing and retains four historical slots without retry",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/quickResultPriority.test.mjs",
       "path": "tests/features/damage/quickResultPriority.test.mjs",
       "titles": [
