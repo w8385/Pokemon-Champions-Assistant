@@ -1724,8 +1724,12 @@ export default function App() {
   const [selectedDamageMove, setSelectedDamageMove] = React.useState<DamageMoveSelection | null>(null)
   const [calcMyMegaKey, setCalcMyMegaKey] = React.useState<string | null>(null)
   const [calcOppMegaKey, setCalcOppMegaKey] = React.useState<string | null>(null)
+  const [previousMyMegaIdentity, setPreviousMyMegaIdentity] = React.useState('')
+  const [previousOppMegaIdentity, setPreviousOppMegaIdentity] = React.useState('')
   const [singleSpeedAssumption, setSingleSpeedAssumption] = React.useState<{ identity: string; nature: SingleSpeedNature; item: SingleSpeedItem; abilityActive: boolean } | null>(null)
   const [singleSpeedOwnScarfChoice, setSingleSpeedOwnScarf] = React.useState<{ identity: string; scarf: boolean } | null>(null)
+  const [previousSingleSpeedRouteIdentity, setPreviousSingleSpeedRouteIdentity] = React.useState('')
+  const [previousSingleSpeedOwnRouteIdentity, setPreviousSingleSpeedOwnRouteIdentity] = React.useState('')
   const [sampleMoveFilter, setSampleMoveFilter] = React.useState<MoveFilter>('core')
   const [activeMoveField, setActiveMoveField] = React.useState<MoveFieldTarget>(null)
   const [moveInputDraft, setMoveInputDraft] = React.useState<string | null>(null)
@@ -2776,6 +2780,16 @@ export default function App() {
   const sampleRow = indexByKey.get(sampleForge.key) ?? rows[0]
 
   const sampleMagicCandidate = sampleRow ? findMagicNumberCandidate(sampleRow, sampleForge) : null
+  if (myMember.key !== previousMyMegaIdentity) {
+    const candidates = megaCandidateKeysForBase(megaBaseKey(myMember.key))
+    setPreviousMyMegaIdentity(myMember.key)
+    setCalcMyMegaKey(myMember.key.startsWith('mega-') ? (candidates.includes(myMember.key) ? myMember.key : candidates[0] ?? null) : null)
+  }
+  if (oppMember.key !== previousOppMegaIdentity) {
+    const candidates = megaCandidateKeysForBase(megaBaseKey(oppMember.key))
+    setPreviousOppMegaIdentity(oppMember.key)
+    setCalcOppMegaKey(oppMember.key.startsWith('mega-') ? (candidates.includes(oppMember.key) ? oppMember.key : candidates[0] ?? null) : null)
+  }
   const calcMyKey = resolveCalcKeyWithMega(myMember.key, calcMyMegaKey)
   const calcOppKey = oppMember.key ? resolveCalcKeyWithMega(oppMember.key, calcOppMegaKey) : ''
   const myRow = indexByKey.get(calcMyKey) ?? rows[0]
@@ -2819,43 +2833,31 @@ export default function App() {
     }
   }, [calcTargetWeightRow, calcTargetWeightKg])
 
-  React.useEffect(() => {
-    const megaCandidates = megaCandidateKeysForBase(megaBaseKey(myMember.key))
-    setCalcMyMegaKey(myMember.key.startsWith('mega-') ? myMember.key : null)
-    if (myMember.key.startsWith('mega-') && !megaCandidates.includes(myMember.key)) setCalcMyMegaKey(megaCandidates[0] ?? null)
-    if (!megaCandidates.length) setCalcMyMegaKey(null)
-  }, [myMember.key])
-
-  React.useEffect(() => {
-    const megaCandidates = megaCandidateKeysForBase(megaBaseKey(oppMember.key))
-    setCalcOppMegaKey(oppMember.key.startsWith('mega-') ? oppMember.key : null)
-    if (oppMember.key.startsWith('mega-') && !megaCandidates.includes(oppMember.key)) setCalcOppMegaKey(megaCandidates[0] ?? null)
-    if (!megaCandidates.length) setCalcOppMegaKey(null)
-  }, [oppMember.key])
-
-  React.useEffect(() => {
+  {
     const moves = (calcSwapSides ? oppMember.revealedMoves : (confirmedMovesByKey[myMember.key] ?? [])).filter(Boolean)
     const activeKey = calcSwapSides ? oppMember.key : myMember.key
     if (!moves.length) {
       if (selectedDamageMove !== null) setSelectedDamageMove(null)
-      return
-    }
-    if (!selectedDamageMove || selectedDamageMove.key !== activeKey || !moves.includes(selectedDamageMove.move)) {
+    } else if (!selectedDamageMove || selectedDamageMove.key !== activeKey || !moves.includes(selectedDamageMove.move)) {
       setSelectedDamageMove({ key: activeKey, move: moves[0] })
     }
-  }, [calcSwapSides, confirmedMovesByKey, myMember.key, oppMember.key, oppMember.revealedMoves, selectedDamageMove])
+  }
 
 
   const mySpeedAbilityLine = myRow ? mySpeedAbilityMarker(myRow, myMember, siteLanguage, calcWeather, calcTerrain) : null
   // Assumptions belong to this screen only; an opponent slot/form switch starts fresh.
   const singleSpeedIdentity = `${selectedOpp}:${oppMember.key}:${oppRow?.key ?? ''}`
   const singleSpeedOwnIdentity = `${selectedMy}:${myMember.key}:${myRow.key}`
-  React.useEffect(() => {
+  const singleSpeedRouteIdentity = JSON.stringify([singleSpeedIdentity, mainSection, activeTab])
+  const singleSpeedOwnRouteIdentity = JSON.stringify([singleSpeedOwnIdentity, mainSection, activeTab])
+  if (singleSpeedRouteIdentity !== previousSingleSpeedRouteIdentity) {
+    setPreviousSingleSpeedRouteIdentity(singleSpeedRouteIdentity)
     setSingleSpeedAssumption(null)
-  }, [singleSpeedIdentity, mainSection, activeTab])
-  React.useEffect(() => {
+  }
+  if (singleSpeedOwnRouteIdentity !== previousSingleSpeedOwnRouteIdentity) {
+    setPreviousSingleSpeedOwnRouteIdentity(singleSpeedOwnRouteIdentity)
     setSingleSpeedOwnScarf(null)
-  }, [singleSpeedOwnIdentity, mainSection, activeTab])
+  }
   const singleSpeedOwnScarf = singleSpeedOwnScarfChoice?.identity === singleSpeedOwnIdentity ? singleSpeedOwnScarfChoice.scarf : isChoiceScarfItem(myMember.item)
   const singleSpeedNature: SingleSpeedNature = singleSpeedAssumption?.identity === singleSpeedIdentity ? singleSpeedAssumption.nature : 'fast'
   const singleSpeedItem: SingleSpeedItem = singleSpeedAssumption?.identity === singleSpeedIdentity ? singleSpeedAssumption.item : 'normal'
@@ -2951,10 +2953,9 @@ export default function App() {
   const activeDamageMovePower = typeof activeDamageMoveMeta?.power === 'number' ? activeDamageMoveMeta.power : null
   const activeDamageMoveAlwaysCrit = Boolean(activeDamageMoveMeta?.alwaysCrit)
 
-  React.useEffect(() => {
-    if (!activeDamageMoveHitOptions?.length) return
-    setCalcHitCount((prev) => (activeDamageMoveHitOptions.includes(prev) ? prev : activeDamageMoveHitOptions[0]))
-  }, [activeDamageMove, activeDamageMoveHitOptions])
+  if (activeDamageMoveHitOptions?.length && !activeDamageMoveHitOptions.includes(calcHitCount)) {
+    setCalcHitCount(activeDamageMoveHitOptions[0])
+  }
   const attackerAbilitySlug = attackerAbilityValue
   const defenderAbilitySlug = defenderAbilityValue
   const autoWeatherFromAbilities = deriveAutoWeatherFromAbilities(attackerAbilitySlug, defenderAbilitySlug)

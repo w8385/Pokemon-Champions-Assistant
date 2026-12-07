@@ -3632,6 +3632,10 @@
         {
           "name": "own screen-only scarf choice drives comparison and graph and resets on slot, form and route",
           "nesting": 0
+        },
+        {
+          "name": "actual App reconciles single raw choices and does not resurrect A→B→A edits",
+          "nesting": 0
         }
       ]
     },

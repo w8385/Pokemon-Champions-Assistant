@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import { getSpeedAbility } from '../../../src/domain/battle/speed/speedAbilities.ts'
+import { withWholeAppMounted } from '../../support/wholeAppMounted.mjs'
 
 test('actual opponent ability label resolver uses canonical labels in all languages', () => {
   const source = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
@@ -38,6 +39,7 @@ test('single speed screen owns independent assumption controls and derives its v
 
 test('screen assumptions reset on every target identity and route exit', () => {
   assert.match(app, /singleSpeedIdentity = `\$\{selectedOpp\}:\$\{oppMember\.key\}:\$\{oppRow\?\.key/)
+  assert.match(app, /singleSpeedRouteIdentity !== previousSingleSpeedRouteIdentity/)
   assert.match(app, /setSingleSpeedAssumption\(null\)/)
   assert.match(app, /mainSection === 'single' && activeTab === 'speed'/)
 })
@@ -84,9 +86,48 @@ test('both existing cards show matching at-a-glance speed rows and card-local as
 
 test('own screen-only scarf choice drives comparison and graph and resets on slot, form and route', () => {
   assert.match(app, /singleSpeedOwnIdentity = `\$\{selectedMy\}:\$\{myMember\.key\}:\$\{myRow\.key/)
+  assert.match(app, /singleSpeedOwnRouteIdentity !== previousSingleSpeedOwnRouteIdentity/)
   assert.match(app, /setSingleSpeedOwnScarf\(null\)/)
+  assert.match(app, /myMember\.key !== previousMyMegaIdentity/)
+  assert.match(app, /oppMember\.key !== previousOppMegaIdentity/)
+  assert.match(app, /selectedDamageMove\.key !== activeKey/)
+  assert.match(app, /setSelectedDamageMove\(\{ key: activeKey, move: moves\[0\] \}\)/)
+  assert.match(app, /setCalcHitCount\(activeDamageMoveHitOptions\[0\]\)/)
   assert.match(app, /scarf: singleSpeedOwnScarf/)
   assert.match(speedScreen, /speedAxisTop\(singleSpeedComparison\.currentSpeed!\)/)
   assert.doesNotMatch(speedScreen, /speedAxisTop\(mySpeed\)/)
   assert.doesNotMatch(speedScreen, /setParty\(|updatePartyMember\(/)
+})
+
+test('actual App reconciles single raw choices and does not resurrect A→B→A edits', async () => {
+  await withWholeAppMounted(async (scope) => {
+    const { act, trace } = scope
+    const first = scope.current.selectedMy
+    const firstKey = scope.current.party[first].key
+    const other = scope.current.party.findIndex((member, index) => index !== first && member.key !== firstKey)
+    assert.ok(other >= 0)
+    const initialWrites = trace.storageWrites.length
+    await act(async () => {
+      scope.current.setCalcMyMegaKey('invalid-form')
+      scope.current.setSelectedDamageMove({ key: 'invalid-member', move: 'invalid-move' })
+    })
+    await act(async () => {
+      scope.current.setSingleSpeedOwnScarf({ identity: scope.current.singleSpeedOwnIdentity, scarf: true })
+      scope.current.setSingleSpeedAssumption({ identity: scope.current.singleSpeedIdentity, nature: 'neutral', item: 'scarf', abilityActive: true })
+    })
+    assert.equal(scope.current.calcMyMegaKey, 'invalid-form')
+    assert.equal(scope.current.singleSpeedOwnScarfChoice.scarf, true)
+    assert.equal(scope.current.singleSpeedAssumption.item, 'scarf')
+    assert.notEqual(scope.current.selectedDamageMove?.key, 'invalid-member', 'raw move reconciled, not visually masked')
+    await act(async () => { scope.current.setter(other) })
+    assert.equal(scope.current.calcMyMegaKey, scope.current.party[other].key.startsWith('mega-') ? scope.current.party[other].key : null)
+    assert.equal(scope.current.singleSpeedOwnScarfChoice, null)
+    await act(async () => { scope.current.setter(first) })
+    assert.equal(scope.current.calcMyMegaKey, firstKey.startsWith('mega-') ? firstKey : null)
+    assert.equal(scope.current.singleSpeedOwnScarfChoice, null)
+    await act(async () => { scope.current.setActiveTab('power') })
+    assert.equal(scope.current.singleSpeedAssumption, null)
+    assert.ok(trace.storageWrites.length > initialWrites)
+    assert.equal(typeof trace.storageWrites.at(-1).payload.calcHitCount, 'number')
+  }, { route: '#/single?tab=speed&my=0' })
 })
