@@ -5482,6 +5482,28 @@
           "nesting": 0
         }
       ]
+    },
+    {
+      "id": "tests/speedLineDraftIdentityMounted.test.mjs",
+      "path": "tests/features/speedline/speedLineDraftIdentityMounted.test.mjs",
+      "titles": [
+        {
+          "name": "external numeric effort is coherent in the parent layout observation before passive effects",
+          "nesting": 0
+        },
+        {
+          "name": "target query resets on identity change in the parent layout observation before passive effects",
+          "nesting": 0
+        },
+        {
+          "name": "invalid raw effort survives unrelated rerenders but a real external effort change replaces it",
+          "nesting": 0
+        },
+        {
+          "name": "target query persists within an interval and resets for nature, key, interval and invalid-to-valid identities",
+          "nesting": 0
+        }
+      ]
     }
   ]
 }

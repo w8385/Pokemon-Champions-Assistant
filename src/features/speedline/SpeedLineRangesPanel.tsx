@@ -26,15 +26,21 @@ const validEffort = (draft: string) => /^(?:0|[1-9]|[12][0-9]|3[012])$/.test(dra
 export default function SpeedLineRangesPanel({ rows, state, onChange, language, translate, displayName, warnings = [] }: Props) {
   const l = copy[language]
   const [searchDraft, setSearchDraft] = React.useState('')
-  const [targetQuery, setTargetQuery] = React.useState('')
-  const [effortDraft, setEffortDraft] = React.useState(String(state.referenceEffort))
-  React.useEffect(() => setEffortDraft(String(state.referenceEffort)), [state.referenceEffort])
+  const [targetRecord, setTargetRecord] = React.useState({ key: state.referenceKey, nature: state.referenceNature, start: undefined as number | undefined, query: '' })
+  const [effortRecord, setEffortRecord] = React.useState({ external: state.referenceEffort, draft: String(state.referenceEffort) })
+  if (!Object.is(effortRecord.external, state.referenceEffort)) {
+    setEffortRecord({ external: state.referenceEffort, draft: String(state.referenceEffort) })
+  }
+  const effortDraft = Object.is(effortRecord.external, state.referenceEffort) ? effortRecord.draft : String(state.referenceEffort)
   const valid = validEffort(effortDraft)
   const roster = React.useMemo(() => rows.map(row => ({ ...row, name_ja: row.name_ja || getJaName(row.key, row.name_ko, row.name_en) })), [rows])
   const projection = React.useMemo(() => buildSpeedCoverage(roster, state.referenceKey, state.referenceNature), [roster, state.referenceKey, state.referenceNature])
   const selected = valid ? speedCoverageAt(projection, state.referenceEffort) : null
   const selectedGroup = selected ? projection.groups.find(group => group.start <= state.referenceEffort && state.referenceEffort <= group.end) : null
-  React.useEffect(() => setTargetQuery(''), [state.referenceKey, state.referenceNature, selectedGroup?.start])
+  const targetChanged = !Object.is(targetRecord.key, state.referenceKey) || !Object.is(targetRecord.nature, state.referenceNature) || !Object.is(targetRecord.start, selectedGroup?.start)
+  if (targetChanged) setTargetRecord({ key: state.referenceKey, nature: state.referenceNature, start: selectedGroup?.start, query: '' })
+  const targetQuery = targetChanged ? '' : targetRecord.query
+  const setTargetQuery = (query: string) => setTargetRecord(previous => ({ ...previous, query }))
   const tableViewport = React.useRef<HTMLDivElement>(null)
   React.useLayoutEffect(() => {
     const viewport = tableViewport.current
@@ -46,7 +52,7 @@ export default function SpeedLineRangesPanel({ rows, state, onChange, language, 
   }, [projection, state.referenceEffort, valid])
   const suggestions = React.useMemo(() => searchDraft.trim() ? searchPokemon(roster, searchDraft, { includeMega: true, limit: 12 }).map(row => ({ key: row.key, label: `${displayName(row)} (${row.name_en})`, sprite: row.sprite })) : [], [roster, searchDraft, displayName])
   const update = (patch: Partial<SpeedLineState>) => onChange({ ...state, ...patch })
-  const setEffort = (value: string) => { setEffortDraft(value); if (validEffort(value)) update({ referenceEffort: Number(value) }) }
+  const setEffort = (value: string) => { setEffortRecord(previous => ({ ...previous, draft: value })); if (validEffort(value)) update({ referenceEffort: Number(value) }) }
   const categoryName = (category: CoverageCategory) => ({ 'normal-neutral': l.normalNeutral, 'normal-boost': l.normalBoost, 'scarf-neutral': l.scarfNeutral, 'scarf-boost': l.scarfBoost })[category]
   const targetName = (target: CoverageTarget<typeof roster[number]>) => `${displayName(target.row)} · ${categoryName(target.category)} · ${target.speed}`
   const visibleTargets = selectedGroup?.newTargets.filter(target => !targetQuery.trim() || Number.isFinite(searchMatchScore(targetQuery, {
