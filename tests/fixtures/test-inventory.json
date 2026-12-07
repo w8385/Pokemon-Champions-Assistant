@@ -4954,6 +4954,20 @@
       ]
     },
     {
+      "id": "tests/shared/display/doubleSpreadLifecycle.test.mjs",
+      "path": "tests/shared/display/doubleSpreadLifecycle.test.mjs",
+      "titles": [
+        {
+          "name": "Double empty focused moves clear legacy name and stale spread through live recovery",
+          "nesting": 0
+        },
+        {
+          "name": "Double warm legacy attacker briefly resolves spread then focused empty slot retains spread",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/shared/display/effortTuningModalFocus.test.mjs",
       "path": "tests/shared/display/effortTuningModalFocus.test.mjs",
       "titles": [
