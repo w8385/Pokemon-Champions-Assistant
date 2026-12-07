@@ -41,11 +41,17 @@ export function usePartyEditor(input: EditorInput) {
     setPartyNameDraft(name)
     if (name.trim()) renamePreset(activePartyPresetId, name)
   }
-  React.useEffect(() => { setPartyNameDraft(activePartyLabel) }, [activePartyPresetId, activePartyLabel])
-  React.useEffect(() => {
+  const [nameIdentity, setNameIdentity] = React.useState<{ id: string; label: string } | null>(null)
+  if (nameIdentity === null || !Object.is(nameIdentity.id, activePartyPresetId) || !Object.is(nameIdentity.label, activePartyLabel)) {
+    setNameIdentity({ id: activePartyPresetId, label: activePartyLabel })
+    setPartyNameDraft(activePartyLabel)
+  }
+  const [slotIdentity, setSlotIdentity] = React.useState<{ party: PartyMember[]; language: SiteLanguage } | null>(null)
+  if (slotIdentity === null || !Object.is(slotIdentity.party, party) || !Object.is(slotIdentity.language, language)) {
+    setSlotIdentity({ party, language })
     setPartySearch(prev => party.map((member, idx) => prev[idx] ?? searchDisplayLabel(member.key, language)))
     setPartyItemDrafts(prev => party.map((member, idx) => prev[idx] ?? displayItemLabel(member.item, language)))
-  }, [party, language])
+  }
   const resetDrafts = (next: PartyMember[]) => {
     setPartySearch(next.map(member => searchDisplayLabel(member.key, language)))
     setPartyItemDrafts(next.map(member => displayItemLabel(member.item, language)))

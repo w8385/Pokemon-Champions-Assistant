@@ -3090,6 +3090,32 @@
       ]
     },
     {
+      "id": "tests/partyEditorDraftIdentityMounted.test.mjs",
+      "path": "tests/features/party/partyEditorDraftIdentityMounted.test.mjs",
+      "titles": [
+        {
+          "name": "actual board name switches before layout when preset identity changes, including equal labels and A to B to A",
+          "nesting": 0
+        },
+        {
+          "name": "actual board preserves blank name across unrelated rerenders then restores persisted label on blur",
+          "nesting": 0
+        },
+        {
+          "name": "layout sees newly grown slots and current-language defaults before passive effects while retaining raw drafts",
+          "nesting": 0
+        },
+        {
+          "name": "mount reconciles initialParty against workspace; shrink discards removed slots and regrowth fills holes without changing native setters",
+          "nesting": 0
+        },
+        {
+          "name": "explicit applyPreset and resetDrafts still replace raw values independent of passive reconciliation",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/partyMoveFocusFlow.test.mjs",
       "path": "tests/features/party/partyMoveFocusFlow.test.mjs",
       "titles": [
