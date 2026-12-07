@@ -1,6 +1,7 @@
 import { buildSpeedScenario, calculateSpeed } from './speedLine.ts'
 import { calculateSpeedInvestment } from './speedLineInvestment.ts'
-import type { SpeedLineSpecies, SpeedNature, SpeedVariant } from './speedLine.ts'
+import type { SpeedNature, SpeedVariant } from './speedLine.ts'
+import type { SpeedLineSpecies } from './speedLineModel.ts'
 
 export type CoverageCategory = 'normal-neutral' | 'normal-boost' | 'scarf-neutral' | 'scarf-boost'
 export const coverageCategories: readonly CoverageCategory[] = ['normal-neutral', 'normal-boost', 'scarf-neutral', 'scarf-boost']

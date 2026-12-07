@@ -11,7 +11,7 @@ import type { SpeedLineState } from './speedLineState'
 import { PokemonCardHeading } from '../../shared/display/PokemonCardOverview'
 import { getJaName } from '../../shared/display/jaLabels'
 import { getSpeedAbility, speedAbilitiesFor } from '../../domain/battle/speed/speedAbilities'
-import type { SpeedAbilitySelection } from './speedLineState'
+import type { SpeedAbilitySelection } from '../../domain/battle/speed/speedAbilities'
 import type { Row } from '../../domain/champions/rosterModel'
 import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 

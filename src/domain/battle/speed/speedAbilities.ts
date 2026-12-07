@@ -11,6 +11,8 @@ const abilityNames = {
 } as const
 
 export type SpeedAbilitySlug = 'swift-swim' | 'chlorophyll' | 'sand-rush' | 'slush-rush' | 'surge-surfer' | 'unburden' | 'quick-feet'
+// URL selections may be untrusted; the eligible ability registry stays strictly typed.
+export type SpeedAbilitySelection = string | null
 export type SpeedActivation = 'rain' | 'sun' | 'sand' | 'snow' | 'electric' | 'item-lost' | 'status'
 export type SpeedAbilityDescriptor = {
   slug: SpeedAbilitySlug

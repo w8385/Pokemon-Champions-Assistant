@@ -4030,6 +4030,10 @@
           "nesting": 0
         },
         {
+          "name": "resolved static type graph has no pure cycle, domain backedge or speedline mixed cycle",
+          "nesting": 0
+        },
+        {
           "name": "large canonical catalogues are lazy, not statically reachable at startup",
           "nesting": 0
         },
@@ -4153,6 +4157,10 @@
         },
         {
           "name": "old and new models are mutually assignable in one checker; unknown opponent fields remain optional",
+          "nesting": 0
+        },
+        {
+          "name": "speedline direct owners and expanded state retain fifteen computation and four UI signatures",
           "nesting": 0
         }
       ]

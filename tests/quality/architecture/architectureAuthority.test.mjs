@@ -20,6 +20,32 @@ const checker = program.getTypeChecker()
 const relative = file => path.relative(root, file).replaceAll(path.sep, '/')
 const edges = []
 const externalEdges = []
+function cyclic(graphEdges) {
+  const graph = new Map()
+  for (const { from, to } of graphEdges) {
+    if (!graph.has(from)) graph.set(from, [])
+    if (!graph.has(to)) graph.set(to, [])
+    graph.get(from).push(to)
+  }
+  const indices = new Map(), low = new Map(), stack = [], onStack = new Set(), components = []
+  function visit(node) {
+    const index = indices.size
+    indices.set(node, index); low.set(node, index)
+    stack.push(node); onStack.add(node)
+    for (const to of graph.get(node)) {
+      if (!indices.has(to)) { visit(to); low.set(node, Math.min(low.get(node), low.get(to))) }
+      else if (onStack.has(to)) low.set(node, Math.min(low.get(node), indices.get(to)))
+    }
+    if (low.get(node) === indices.get(node)) {
+      const component = []
+      let member
+      do { member = stack.pop(); onStack.delete(member); component.push(member) } while (member !== node)
+      if (component.length > 1 || graph.get(node).includes(node)) components.push(component)
+    }
+  }
+  for (const node of graph.keys()) if (!indices.has(node)) visit(node)
+  return components
+}
 for (const file of files) {
   const ast = program.getSourceFile(file)
   if (!ast) continue
@@ -42,6 +68,8 @@ for (const file of files) {
     } else if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
       assert.ok(node.arguments.length === 1 && ts.isStringLiteral(node.arguments[0]), `unresolved dynamic import ${relative(file)}`)
       add(node.arguments[0].text, 'lazy', node)
+    } else if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument) && ts.isStringLiteral(node.argument.literal)) {
+      add(node.argument.literal.text, 'type', node)
     }
     ts.forEachChild(node, walk)
   }
@@ -60,6 +88,18 @@ test('resolved runtime graph keeps domain away from app, adapters, features and 
   assert.deepEqual(externalEdges.filter(edge => edge.kind !== 'type' && edge.from.startsWith('src/domain/') && /^(react|react-dom)(\/|$)/.test(edge.specifier)), [])
   assert.deepEqual(edges.filter(edge => edge.from.startsWith('src/domain/') && edge.to.startsWith('src/app/')), [])
   assert.ok(edges.some(edge => edge.from === 'src/App.tsx' && edge.to === 'src/domain/battle/damageCore.ts' && edge.kind === 'runtime'))
+})
+
+test('resolved static type graph has no pure cycle, domain backedge or speedline mixed cycle', () => {
+  assert.deepEqual(edges.filter(edge => edge.from.startsWith('src/domain/') && (/^src\/(app|features)\//.test(edge.to) || edge.to === 'src/App.tsx')), [])
+  assert.deepEqual(cyclic(edges.filter(edge => edge.kind === 'type')), [])
+  const speedNodes = new Set(['src/domain/battle/speed/speedLine.ts', 'src/features/speedline/speedLineState.ts', 'src/shared/search/pokemonSearch.ts'])
+  assert.ok(!cyclic(edges.filter(edge => edge.kind !== 'lazy')).some(component => component.some(node => speedNodes.has(node))))
+  const arc = (from, to) => ({ from, to, kind: 'type' })
+  const hiddenMember = [arc('A', 'B'), arc('A', 'speed'), arc('B', 'A'), arc('speed', 'B')]
+  assert.deepEqual(cyclic(hiddenMember).map(component => component.sort()), [['A', 'B', 'speed']])
+  assert.deepEqual(cyclic([arc('A', 'B'), arc('B', 'A')]).map(component => component.sort()), [['A', 'B']])
+  assert.deepEqual(cyclic([arc('speed', 'speed')]), [['speed']])
 })
 
 test('large canonical catalogues are lazy, not statically reachable at startup', () => {

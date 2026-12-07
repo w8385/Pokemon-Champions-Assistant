@@ -1,14 +1,30 @@
 import { actualStat } from '../../champions/statMechanics.ts'
 import { applyChoiceScarf, applySpeedModifiers, applySpeedStage } from './speedModifiers.ts'
 import { getSpeedAbility, speedAbilitiesFor } from './speedAbilities.ts'
-import type { SpeedActivation } from './speedAbilities.ts'
+import type { SpeedActivation, SpeedAbilitySelection } from './speedAbilities.ts'
+import type { SpeedLineSpecies } from './speedLineModel.ts'
 import { searchPokemon } from '../../../shared/search/pokemonSearch.ts'
-import type { SpeedAbilitySelection, SpeedLineState } from '../../../features/speedline/speedLineState.ts'
 
 export type SpeedNature = 'boost' | 'neutral' | 'lower'
 export type SpeedVariant = 'normal' | 'scarf'
 export type SpeedLineOptions = { effort: number; nature: SpeedNature; query: string; forms: 'all' | 'nonMega' | 'mega' }
-export type SpeedLineSpecies = { key: string; name_ko: string; name_en: string; name_ja?: string; speed: number; abilities?: readonly string[] }
+export interface SpeedComparisonInput {
+  referenceKey: string | null
+  referenceEffort: number
+  referenceStage: number
+  referenceNature: SpeedNature
+  listEffort: number
+  listNature: SpeedNature
+  query: string
+  forms: 'all' | 'nonMega' | 'mega'
+  comparison: 'all' | 'faster' | 'equal' | 'slower'
+  sort: 'desc' | 'asc'
+  rangeMode: 'all' | 'around'
+  gap: number
+  items: 'both' | 'normal' | 'scarf'
+  abilityMode: 'off' | 'conditions'
+  referenceAbility: SpeedAbilitySelection
+}
 
 export function calculateSpeed(base: number, effort: number, nature: SpeedNature): number {
   return actualStat(base, effort, nature === 'boost' ? 1.1 : nature === 'lower' ? 0.9 : 1)
@@ -83,7 +99,7 @@ export function buildSpeedScenario<T extends SpeedLineSpecies>(row: T, effort: n
   }
 }
 
-export function buildSpeedComparison<T extends SpeedLineSpecies>(rows: readonly T[], state: SpeedLineState): {
+export function buildSpeedComparison<T extends SpeedLineSpecies>(rows: readonly T[], state: SpeedComparisonInput): {
   reference: { row: T; actualSpeed: number; effectiveSpeed: number; speed: number; abilitySlug: SpeedAbilitySelection } | null
   entries: SpeedComparisonEntry<T>[]
   referenceMissing: boolean

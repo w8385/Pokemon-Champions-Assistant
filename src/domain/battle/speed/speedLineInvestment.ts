@@ -1,8 +1,9 @@
 import { calculateSpeed } from './speedLine.ts'
 import { applySpeedModifiers, applySpeedStage } from './speedModifiers.ts'
 import { getSpeedAbility, speedAbilitiesFor } from './speedAbilities.ts'
-import type { SpeedAbilitySelection } from '../../../features/speedline/speedLineState.ts'
-import type { SpeedComparisonEntry, SpeedLineSpecies, SpeedNature } from './speedLine.ts'
+import type { SpeedAbilitySelection } from './speedAbilities.ts'
+import type { SpeedComparisonEntry, SpeedNature } from './speedLine.ts'
+import type { SpeedLineSpecies } from './speedLineModel.ts'
 
 export type SpeedInvestmentResult = {
   targetSpeed: number

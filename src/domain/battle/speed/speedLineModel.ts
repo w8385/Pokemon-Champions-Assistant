@@ -1,0 +1,1 @@
+export type SpeedLineSpecies = { key: string; name_ko: string; name_en: string; name_ja?: string; speed: number; abilities?: readonly string[] }

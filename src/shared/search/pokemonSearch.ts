@@ -1,7 +1,7 @@
 import { normalizeSearchText } from '../../domain/battle/moveKey.ts'
 export { normalizeSearchText } from '../../domain/battle/moveKey.ts'
 import { getJaName } from '../display/jaLabels.ts'
-import type { SpeedLineSpecies } from '../../domain/battle/speed/speedLine.ts'
+import type { SpeedLineSpecies } from '../../domain/battle/speed/speedLineModel.ts'
 import { normalizeMatchText, rankedSearch } from './searchMatching.ts'
 import { byDisplayName } from './displayOrder.ts'
 

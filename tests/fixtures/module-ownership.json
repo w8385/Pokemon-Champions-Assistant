@@ -59,6 +59,7 @@
     "src/domain/battle/speed/speedLine.ts",
     "src/domain/battle/speed/speedLineCoverage.ts",
     "src/domain/battle/speed/speedLineInvestment.ts",
+    "src/domain/battle/speed/speedLineModel.ts",
     "src/domain/battle/speed/speedModifiers.ts",
     "src/domain/battle/speedVisual.ts",
     "src/domain/battle/statProjection.ts",

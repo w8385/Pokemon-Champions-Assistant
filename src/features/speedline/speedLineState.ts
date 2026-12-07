@@ -1,28 +1,11 @@
-import type { SpeedNature } from '../../domain/battle/speed/speedLine.ts'
+import type { SpeedComparisonInput } from '../../domain/battle/speed/speedLine.ts'
+import type { SpeedAbilitySelection } from '../../domain/battle/speed/speedAbilities.ts'
 import { getSpeedAbility } from '../../domain/battle/speed/speedAbilities.ts'
 
-// URL selections may be untrusted; the eligible ability registry stays strictly typed.
-export type SpeedAbilitySelection = string | null
-
-export interface SpeedLineState {
+export interface SpeedLineState extends SpeedComparisonInput {
   view: 'ranges' | 'detail'
-  referenceKey: string | null
-  referenceEffort: number
-  referenceStage: number
-  referenceNature: SpeedNature
-  listEffort: number
-  listNature: SpeedNature
-  query: string
-  forms: 'all' | 'nonMega' | 'mega'
-  comparison: 'all' | 'faster' | 'equal' | 'slower'
-  sort: 'desc' | 'asc'
-  rangeMode: 'all' | 'around'
-  gap: number
-  items: 'both' | 'normal' | 'scarf'
   targetKey: string | null
   targetItem: 'normal' | 'scarf'
-  abilityMode: 'off' | 'conditions'
-  referenceAbility: SpeedAbilitySelection
   targetAbility: SpeedAbilitySelection
 }
 
