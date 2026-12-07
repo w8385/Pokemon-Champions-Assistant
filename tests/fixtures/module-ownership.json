@@ -116,6 +116,7 @@
     "src/features/damage/quickModel.ts",
     "src/features/damage/quickPresentation.ts",
     "src/features/damage/useQuickDamageState.ts",
+    "src/features/double/useDoubleLegacySelection.ts",
     "src/features/dex/DexBrowseGrid.tsx",
     "src/features/dex/DexMovePoolSection.tsx",
     "src/features/dex/dexBrowse.css",

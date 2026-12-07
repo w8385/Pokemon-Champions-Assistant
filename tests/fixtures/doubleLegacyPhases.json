@@ -1,0 +1,113 @@
+{
+  "empty": [
+    {
+      "doubleAttackerSlot": "myLeft",
+      "doubleDefenderSlot": "myLeft",
+      "doubleSpreadMove": true,
+      "doubleMoveName": "legacy-nonspread",
+      "doubleActionMoveMyLeft": "",
+      "doubleActionMoveMyRight": "",
+      "doubleActionMoveOppLeft": "",
+      "doubleActionMoveOppRight": "",
+      "doubleActionTargetMyLeft": "oppLeft",
+      "doubleActionTargetMyRight": "oppRight",
+      "doubleActionTargetOppLeft": "myLeft",
+      "doubleActionTargetOppRight": "myRight",
+      "doubleActionFocusSlot": "myLeft"
+    },
+    {
+      "doubleAttackerSlot": "myLeft",
+      "doubleDefenderSlot": "oppLeft",
+      "doubleSpreadMove": false,
+      "doubleMoveName": "",
+      "doubleActionMoveMyLeft": "",
+      "doubleActionMoveMyRight": "",
+      "doubleActionMoveOppLeft": "",
+      "doubleActionMoveOppRight": "",
+      "doubleActionTargetMyLeft": "oppLeft",
+      "doubleActionTargetMyRight": "oppRight",
+      "doubleActionTargetOppLeft": "myLeft",
+      "doubleActionTargetOppRight": "myRight",
+      "doubleActionFocusSlot": "myLeft"
+    }
+  ],
+  "emptyWarmSeed": [
+    {
+      "doubleAttackerSlot": "oppLeft",
+      "doubleDefenderSlot": "myLeft",
+      "doubleSpreadMove": true,
+      "doubleMoveName": "legacy-nonspread",
+      "doubleActionMoveMyLeft": "",
+      "doubleActionMoveMyRight": "",
+      "doubleActionMoveOppLeft": "",
+      "doubleActionMoveOppRight": "",
+      "doubleActionTargetMyLeft": "oppLeft",
+      "doubleActionTargetMyRight": "oppRight",
+      "doubleActionTargetOppLeft": "myLeft",
+      "doubleActionTargetOppRight": "myRight",
+      "doubleActionFocusSlot": "myLeft"
+    },
+    {
+      "doubleAttackerSlot": "myLeft",
+      "doubleDefenderSlot": "oppLeft",
+      "doubleSpreadMove": false,
+      "doubleMoveName": "",
+      "doubleActionMoveMyLeft": "",
+      "doubleActionMoveMyRight": "",
+      "doubleActionMoveOppLeft": "",
+      "doubleActionMoveOppRight": "",
+      "doubleActionTargetMyLeft": "oppLeft",
+      "doubleActionTargetMyRight": "oppRight",
+      "doubleActionTargetOppLeft": "myLeft",
+      "doubleActionTargetOppRight": "myRight",
+      "doubleActionFocusSlot": "myLeft"
+    }
+  ],
+  "warm": [
+    {
+      "doubleAttackerSlot": "oppLeft",
+      "doubleDefenderSlot": "myLeft",
+      "doubleSpreadMove": true,
+      "doubleMoveName": "legacy-nonspread",
+      "doubleActionMoveMyLeft": "",
+      "doubleActionMoveMyRight": "",
+      "doubleActionMoveOppLeft": "",
+      "doubleActionMoveOppRight": "",
+      "doubleActionTargetMyLeft": "oppLeft",
+      "doubleActionTargetMyRight": "oppRight",
+      "doubleActionTargetOppLeft": "myLeft",
+      "doubleActionTargetOppRight": "myRight",
+      "doubleActionFocusSlot": "myLeft"
+    },
+    {
+      "doubleAttackerSlot": "myLeft",
+      "doubleDefenderSlot": "oppLeft",
+      "doubleSpreadMove": false,
+      "doubleMoveName": "방전",
+      "doubleActionMoveMyLeft": "",
+      "doubleActionMoveMyRight": "",
+      "doubleActionMoveOppLeft": "방전",
+      "doubleActionMoveOppRight": "",
+      "doubleActionTargetMyLeft": "oppLeft",
+      "doubleActionTargetMyRight": "oppRight",
+      "doubleActionTargetOppLeft": "myLeft",
+      "doubleActionTargetOppRight": "myRight",
+      "doubleActionFocusSlot": "myLeft"
+    },
+    {
+      "doubleAttackerSlot": "myLeft",
+      "doubleDefenderSlot": "oppLeft",
+      "doubleSpreadMove": true,
+      "doubleMoveName": "",
+      "doubleActionMoveMyLeft": "",
+      "doubleActionMoveMyRight": "",
+      "doubleActionMoveOppLeft": "방전",
+      "doubleActionMoveOppRight": "",
+      "doubleActionTargetMyLeft": "oppLeft",
+      "doubleActionTargetMyRight": "oppRight",
+      "doubleActionTargetOppLeft": "myLeft",
+      "doubleActionTargetOppRight": "myRight",
+      "doubleActionFocusSlot": "myLeft"
+    }
+  ]
+}

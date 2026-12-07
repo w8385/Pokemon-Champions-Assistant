@@ -43,6 +43,11 @@ export default [
     ...reactHooks.configs.flat.recommended,
     files: ['src/**/*.{tsx,ts}'],
   },
+  {
+    name: 'Legacy Double hydration requires ordered passive commits; frozen by lifecycle tests',
+    files: ['src/features/double/useDoubleLegacySelection.ts'],
+    rules: { 'react-hooks/set-state-in-effect': 'off' },
+  },
   ...tseslint.configs.recommended.map((config) => ({
     ...config,
     files: ['vite.config.ts'],

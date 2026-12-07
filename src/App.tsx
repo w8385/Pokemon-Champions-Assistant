@@ -9,6 +9,7 @@ import { OpponentsPickView } from './features/single/OpponentsPickView'
 import { QuickDamagePanel } from './features/damage/QuickDamagePanel'
 import { FeedbackWidget } from './features/feedback/FeedbackWidget'
 import { useOpponentEntries } from './features/single/useOpponentEntries'
+import { useDoubleLegacySelection } from './features/double/useDoubleLegacySelection'
 import type { MovePoolState, SharedPoolState } from './adapters/catalog/learnsetState.ts'
 import { learnsetStatusText, recordedLearnsetText, conciseSpeedLabels } from './features/damage/quickPresentation.ts'
 
@@ -1620,10 +1621,6 @@ export default function App() {
   const [doubleFriendGuardOpp, setDoubleFriendGuardOpp] = React.useState(() => Boolean(persisted?.doubleFriendGuardOpp))
   const [doubleWideGuardMy] = React.useState(() => Boolean(persisted?.doubleWideGuardMy))
   const [doubleWideGuardOpp] = React.useState(() => Boolean(persisted?.doubleWideGuardOpp))
-  const [doubleAttackerSlot, setDoubleAttackerSlot] = React.useState<DoubleBoardSlot>(() => persisted?.doubleAttackerSlot === 'myLeft' || persisted?.doubleAttackerSlot === 'myRight' || persisted?.doubleAttackerSlot === 'oppLeft' || persisted?.doubleAttackerSlot === 'oppRight' ? persisted.doubleAttackerSlot : 'myLeft')
-  const [doubleDefenderSlot, setDoubleDefenderSlot] = React.useState<DoubleBoardSlot>(() => persisted?.doubleDefenderSlot === 'myLeft' || persisted?.doubleDefenderSlot === 'myRight' || persisted?.doubleDefenderSlot === 'oppLeft' || persisted?.doubleDefenderSlot === 'oppRight' ? persisted.doubleDefenderSlot : 'oppLeft')
-  const [doubleSpreadMove, setDoubleSpreadMove] = React.useState(() => Boolean(persisted?.doubleSpreadMove))
-  const [doubleMoveName, setDoubleMoveName] = React.useState(() => typeof persisted?.doubleMoveName === 'string' ? persisted.doubleMoveName : '')
   const [doubleProtectMyLeft] = React.useState(() => Boolean(persisted?.doubleProtectMyLeft))
   const [doubleProtectMyRight] = React.useState(() => Boolean(persisted?.doubleProtectMyRight))
   const [doubleProtectOppLeft, setDoubleProtectOppLeft] = React.useState(() => Boolean(persisted?.doubleProtectOppLeft))
@@ -2104,7 +2101,6 @@ export default function App() {
     const meta = doubleSlotMeta[slot]
     return meta.option?.row ? displayName(meta.option.row, siteLanguage) : meta.label
   }, [doubleSlotMeta, siteLanguage])
-  const doubleDamageAttackerMeta = doubleSlotMeta[doubleAttackerSlot]
   const doubleOpponentIndexBySlot: Partial<Record<DoubleBoardSlot, number>> = React.useMemo(() => ({ oppLeft: doubleOppLeft, oppRight: doubleOppRight }), [doubleOppLeft, doubleOppRight])
   const updateDoubleOpponentBulk = React.useCallback((slot: DoubleBoardSlot, patch: Partial<Pick<OpponentState, 'hpEv' | 'defenseEv' | 'spDefenseEv' | 'speedEv' | 'natureBoost' | 'scarf' | 'speedStage' | 'defenseNature' | 'spDefenseNature'>>) => {
     const idx = doubleOpponentIndexBySlot[slot]
@@ -2130,13 +2126,6 @@ export default function App() {
   const setDoubleActionMoveBySlot: Record<DoubleBoardSlot, (value: string) => void> = React.useMemo(() => ({ myLeft: setDoubleActionMoveMyLeft, myRight: setDoubleActionMoveMyRight, oppLeft: setDoubleActionMoveOppLeft, oppRight: setDoubleActionMoveOppRight }), [setDoubleActionMoveMyLeft, setDoubleActionMoveMyRight, setDoubleActionMoveOppLeft, setDoubleActionMoveOppRight])
   const doubleActionTargetBySlot: Record<DoubleBoardSlot, DoubleBoardSlot> = React.useMemo(() => ({ myLeft: doubleActionTargetMyLeft, myRight: doubleActionTargetMyRight, oppLeft: doubleActionTargetOppLeft, oppRight: doubleActionTargetOppRight }), [doubleActionTargetMyLeft, doubleActionTargetMyRight, doubleActionTargetOppLeft, doubleActionTargetOppRight])
   const setDoubleActionTargetBySlot: Record<DoubleBoardSlot, (value: DoubleBoardSlot) => void> = React.useMemo(() => ({ myLeft: setDoubleActionTargetMyLeft, myRight: setDoubleActionTargetMyRight, oppLeft: setDoubleActionTargetOppLeft, oppRight: setDoubleActionTargetOppRight }), [setDoubleActionTargetMyLeft, setDoubleActionTargetMyRight, setDoubleActionTargetOppLeft, setDoubleActionTargetOppRight])
-  const doubleAttackerMoves = React.useMemo(() => {
-    if (!doubleDamageAttackerMeta.option) return [] as string[]
-    return (doubleDamageAttackerMeta.side === 'my'
-      ? (confirmedMovesByKey[doubleDamageAttackerMeta.option.member.key] ?? [])
-      : doubleDamageAttackerMeta.option.entry.revealedMoves
-    ).filter(Boolean)
-  }, [confirmedMovesByKey, doubleDamageAttackerMeta])
   const buildDoubleDamageContext = (attackerSlot: DoubleBoardSlot, defenderSlot: DoubleBoardSlot, moveName: string, spreadMove: boolean) => {
     const attackerMeta = doubleSlotMeta[attackerSlot]
     const defenderMeta = doubleSlotMeta[defenderSlot]
@@ -2316,6 +2305,27 @@ export default function App() {
     oppLeft: ['myLeft', 'myRight'] as DoubleBoardSlot[],
     oppRight: ['myLeft', 'myRight'] as DoubleBoardSlot[],
   }), [])
+  const doubleFocusedActionTarget = doubleActionTargetBySlot[doubleActionFocusSlot]
+      const doubleFocusedActionMove = doubleActionMoveBySlot[doubleActionFocusSlot] || ''
+  React.useEffect(() => {
+    ;(['myLeft', 'myRight', 'oppLeft', 'oppRight'] as DoubleBoardSlot[]).forEach((slot) => {
+      const options = doubleActionOptionsBySlot[slot] ?? []
+      const current = doubleActionMoveBySlot[slot]
+      if (!options.length) {
+        if (current) setDoubleActionMoveBySlot[slot]('')
+        return
+      }
+      if (!current || !options.includes(current)) setDoubleActionMoveBySlot[slot](options[0])
+    })
+  }, [doubleActionMoveBySlot, doubleActionOptionsBySlot, setDoubleActionMoveBySlot])
+  React.useEffect(() => {
+    ;(['myLeft', 'myRight', 'oppLeft', 'oppRight'] as DoubleBoardSlot[]).forEach((slot) => {
+      const options = doubleTargetOptionsBySlot[slot] ?? []
+      const current = doubleActionTargetBySlot[slot]
+      if (!options.includes(current)) setDoubleActionTargetBySlot[slot](options[0])
+    })
+  }, [doubleActionTargetBySlot, doubleTargetOptionsBySlot, setDoubleActionTargetBySlot])
+  const { doubleAttackerSlot, doubleDefenderSlot, doubleSpreadMove, doubleMoveName } = useDoubleLegacySelection({ persisted, doubleSlotMeta, confirmedMovesByKey, doubleActionFocusSlot, doubleFocusedActionTarget, doubleFocusedActionMove })
   const doubleActionOrder = React.useMemo(() => {
     const entries = (['myLeft', 'myRight', 'oppLeft', 'oppRight'] as DoubleBoardSlot[]).map((slot, idx) => {
       const meta = doubleSlotMeta[slot]
@@ -2348,8 +2358,6 @@ export default function App() {
     })
     return presentDoubleActionOrder(entries, doubleTrickRoom)
   }, [doubleActionMoveBySlot, doubleActionOptionsBySlot, doubleSlotMeta, doubleSpeedBySlot, doubleTrickRoom, lt, movePoolByKey, siteLanguage])
-  const doubleFocusedActionTarget = doubleActionTargetBySlot[doubleActionFocusSlot]
-      const doubleFocusedActionMove = doubleActionMoveBySlot[doubleActionFocusSlot] || ''
   const doubleActionCards = (() => {
     return (['myLeft', 'myRight', 'oppLeft', 'oppRight'] as DoubleBoardSlot[]).map((slot) => {
       const meta = doubleSlotMeta[slot]
@@ -2445,29 +2453,6 @@ export default function App() {
     })
   })()
   if (!doubleFriendGuardAvailableOpp && doubleFriendGuardOpp) setDoubleFriendGuardOpp(false)
-  React.useEffect(() => {
-    ;(['myLeft', 'myRight', 'oppLeft', 'oppRight'] as DoubleBoardSlot[]).forEach((slot) => {
-      const options = doubleActionOptionsBySlot[slot] ?? []
-      const current = doubleActionMoveBySlot[slot]
-      if (!options.length) {
-        if (current) setDoubleActionMoveBySlot[slot]('')
-        return
-      }
-      if (!current || !options.includes(current)) setDoubleActionMoveBySlot[slot](options[0])
-    })
-  }, [doubleActionMoveBySlot, doubleActionOptionsBySlot, setDoubleActionMoveBySlot])
-  React.useEffect(() => {
-    ;(['myLeft', 'myRight', 'oppLeft', 'oppRight'] as DoubleBoardSlot[]).forEach((slot) => {
-      const options = doubleTargetOptionsBySlot[slot] ?? []
-      const current = doubleActionTargetBySlot[slot]
-      if (!options.includes(current)) setDoubleActionTargetBySlot[slot](options[0])
-    })
-  }, [doubleActionTargetBySlot, doubleTargetOptionsBySlot, setDoubleActionTargetBySlot])
-  React.useEffect(() => {
-    if (doubleAttackerSlot !== doubleActionFocusSlot) setDoubleAttackerSlot(doubleActionFocusSlot)
-    if (doubleDefenderSlot !== doubleFocusedActionTarget) setDoubleDefenderSlot(doubleFocusedActionTarget)
-    if (doubleMoveName !== doubleFocusedActionMove) setDoubleMoveName(doubleFocusedActionMove)
-  }, [doubleActionFocusSlot, doubleAttackerSlot, doubleDefenderSlot, doubleFocusedActionMove, doubleFocusedActionTarget, doubleMoveName])
   const setAutocompleteMenuOpen = React.useCallback((id: string) => {
     setAutocompleteHighlight((prev) => (prev?.id === id ? prev : { id, index: 0 }))
   }, [])
@@ -2478,18 +2463,6 @@ export default function App() {
     setAutocompleteHighlight((prev) => (!id || prev?.id === id ? null : prev))
   }, [])
 
-  React.useEffect(() => {
-    if (!doubleAttackerMoves.length) {
-      if (doubleMoveName) setDoubleMoveName('')
-      return
-    }
-    if (!doubleAttackerMoves.includes(doubleMoveName)) setDoubleMoveName(doubleAttackerMoves[0])
-  }, [doubleAttackerMoves, doubleMoveName])
-
-  React.useEffect(() => {
-    if (!doubleMoveName) return
-    setDoubleSpreadMove(DOUBLE_SPREAD_MOVE_NAMES.has(normalizeSearchText(doubleMoveName)))
-  }, [doubleMoveName])
 
   React.useEffect(() => {
     if (typeof document === 'undefined') return
