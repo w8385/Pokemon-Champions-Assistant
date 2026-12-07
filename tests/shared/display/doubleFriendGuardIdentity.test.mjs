@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import ts from 'typescript'
 import { createSsrServer } from '../../support/ssrServer.mjs'
+import { withWholeAppMounted } from '../../support/wholeAppMounted.mjs'
 
 const source = ts.createSourceFile('App.tsx', readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
 const owner = ts.createSourceFile('useOpponentEntries.ts', readFileSync(new URL('../../../src/features/single/useOpponentEntries.ts', import.meta.url), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
@@ -70,4 +71,32 @@ test('actual opponent selector stores canonical Friend Guard and Double control 
       assert.equal(unavailable.control, null)
     }
   } finally { await server.close() }
+})
+
+test('Double Friend Guard availability reconciles native state during render, not in an effect', () => {
+  const text = source.getFullText()
+  const effects = []
+  function walk(node) {
+    if (ts.isCallExpression(node) && node.expression.getText(source) === 'React.useEffect') effects.push(node)
+    ts.forEachChild(node, walk)
+  }
+  walk(source)
+  assert.ok(!effects.some(effect => effect.arguments[0]?.getText(source).includes('setDoubleFriendGuardOpp(')), 'no Friend Guard setState-in-effect owner')
+  assert.match(text, /if \(!doubleFriendGuardAvailableOpp && doubleFriendGuardOpp\) setDoubleFriendGuardOpp\(false\)/, 'native state is cleared when unavailable')
+})
+
+test('actual mounted App clears unavailable restored opponent Friend Guard in persisted payload', async () => {
+  let seed
+  await withWholeAppMounted(async ({ trace }) => { seed = trace.storageWrites.at(-1).payload })
+  const trace = await withWholeAppMounted(async (scope) => {
+    const { window, act } = scope
+    assert.equal(scope.current.doubleFriendGuardAvailableOpp, false)
+    assert.equal(scope.current.doubleFriendGuardOpp, false)
+    assert.equal(window.document.querySelector('.double-toggle-grid-field-extra input[checked]'), null)
+    await act(async () => { scope.current.setDoubleFriendGuardOpp(true) })
+    assert.equal(scope.current.doubleFriendGuardOpp, false, 'native unavailable state is reconciled after setter')
+    await act(async () => { scope.current.setCalcHitCount(value => value + 1) })
+    assert.equal(JSON.parse(window.localStorage.getItem('pokemon-champions-assistant-demo:v1')).doubleFriendGuardOpp, false, 'actual persisted payload clears stale guard')
+  }, { route: '#/double', persisted: { ...seed, doubleFriendGuardOpp: true } })
+  assert.equal(trace.readiness, 'ready')
 })

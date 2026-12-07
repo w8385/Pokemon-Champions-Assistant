@@ -2445,9 +2445,7 @@ export default function App() {
       }
     })
   }, [buildDoubleDamageContext, doubleActionMoveBySlot, doubleActionTargetBySlot, doubleSlotDisplayName, doubleSlotMeta, lt])
-  React.useEffect(() => {
-    if (!doubleFriendGuardAvailableOpp && doubleFriendGuardOpp) setDoubleFriendGuardOpp(false)
-  }, [doubleFriendGuardAvailableOpp, doubleFriendGuardOpp])
+  if (!doubleFriendGuardAvailableOpp && doubleFriendGuardOpp) setDoubleFriendGuardOpp(false)
   React.useEffect(() => {
     ;(['myLeft', 'myRight', 'oppLeft', 'oppRight'] as DoubleBoardSlot[]).forEach((slot) => {
       const options = doubleActionOptionsBySlot[slot] ?? []

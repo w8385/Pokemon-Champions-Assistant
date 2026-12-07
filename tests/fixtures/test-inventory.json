@@ -4962,6 +4962,14 @@
         {
           "name": "actual opponent selector stores canonical Friend Guard and Double control uses form authority",
           "nesting": 0
+        },
+        {
+          "name": "Double Friend Guard availability reconciles native state during render, not in an effect",
+          "nesting": 0
+        },
+        {
+          "name": "actual mounted App clears unavailable restored opponent Friend Guard in persisted payload",
+          "nesting": 0
         }
       ]
     },
