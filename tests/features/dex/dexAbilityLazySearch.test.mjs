@@ -19,16 +19,16 @@ ts.forEachChild(app, visit)
 assert.ok(found.abilitySearchCandidates && found.filterDexAbilityOptions && found.memo)
 
 test('Dex ability search memo refreshes a newly loaded shared Japanese alias on unchanged query', async () => {
-  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom' })
   try {
     const { abilityIndex, abilityAliases } = await server.ssrLoadModule('/src/domain/champions/abilityIdentity.ts')
-    const { abilityDescriptionFor, loadDexDescriptions } = await server.ssrLoadModule('/src/adapters/catalog/data.ts')
+    const { abilityDescriptionFor, loadDexDescriptions, getDexCatalogSearchInputs } = await server.ssrLoadModule('/src/adapters/catalog/data.ts')
     const { normalizeSearchText } = await server.ssrLoadModule('/src/shared/search/pokemonSearch.ts')
     let cached
     const context = vm.createContext({
       rows: roster, abilityIndex, abilityAliases, abilityDescriptionFor, normalizeSearchText,
       byDisplayName: entries => entries, matchesLooseQuery: () => false,
-      deferredDexSearch: 'トレース', asyncDataVersion: 0,
+      deferredDexSearch: 'トレース', dexCatalogInputs: getDexCatalogSearchInputs(),
       React: { useMemo(fn, deps) {
         if (cached && deps.length === cached.deps.length && deps.every((dep, idx) => Object.is(dep, cached.deps[idx]))) return cached.value
         cached = { deps, value: fn() }; return cached.value
@@ -40,7 +40,7 @@ test('Dex ability search memo refreshes a newly loaded shared Japanese alias on 
     run()
     assert.ok(!context.result.some(entry => entry.key === 'trace'))
     await loadDexDescriptions()
-    context.asyncDataVersion = 1
+    context.dexCatalogInputs = getDexCatalogSearchInputs()
     run()
     assert.ok(context.result.some(entry => entry.key === 'trace'), 'same search must recompute from lazy shared identity aliases')
   } finally { await server.close() }

@@ -2476,6 +2476,16 @@
       ]
     },
     {
+      "id": "tests/features/dex/dexCatalogPartialMounted.test.mjs",
+      "path": "tests/features/dex/dexCatalogPartialMounted.test.mjs",
+      "titles": [
+        {
+          "name": "mounted App catalog memo inputs refresh on actual metadata and descriptions while actual usage import remains pending",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/dexCrossLinks.test.mjs",
       "path": "tests/features/dex/dexCrossLinks.test.mjs",
       "titles": [
@@ -2787,6 +2797,10 @@
         },
         {
           "name": "Dex owner reads mutable lazy metadata and Japanese ability aliases on the same query",
+          "nesting": 0
+        },
+        {
+          "name": "Dex explicit catalog inputs retain pending results after the producers complete, while ready inputs expose all four kinds",
           "nesting": 0
         }
       ]

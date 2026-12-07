@@ -35,7 +35,7 @@ const items = Array.from({length:65},(_,i)=>`i${i}`)
 const filters = {
   filterSpeciesOptions:()=>roster, filterDexMoveOptions:()=>moves,
   filterDexAbilityOptions:()=>abilities, filterItemOptions:()=>items, filterDexItemOptions:()=>items,
-  siteLanguage:'ko', deferredDexSearch:'', asyncDataVersion:0,
+  siteLanguage:'ko', deferredDexSearch:'', dexCatalogInputs:{},
 }
 
 test('all four actual Dex option projections keep every canonical source match', () => {

@@ -118,7 +118,7 @@ import type { MoveCategory, MoveMeta, MoveOption } from './domain/champions/move
 import type { ConditionalPowerValue } from './domain/battle/movePower'
 import { dexSelectionId, localizedDexText, parseDexSelectionId } from './features/dex/helpers'
 import { ABILITY_INDEX, filterDexItemOptions, filterDexMoveOptions, filterDexAbilityOptions, buildDexAllResults, resolveDexSelectedResult, buildDexBrowseResults } from './features/dex/searchResults'
-import { abilityDescriptionFor, getDexDescriptionsReady, getDexDescriptionsSync, getUsageTopMovesSnapshot, itemDescriptionFor, loadDexDescriptions, loadMoveMetaByName, loadUsageTopMovesByKey, moveDescriptionFor, resolveItemInfo, subscribeDexDescriptions, subscribeUsageTopMoves, usageTopMovesForKey, usageTopMovesFromSnapshot } from './adapters/catalog/data'
+import { abilityDescriptionFor, getDexCatalogSearchInputs, getDexDescriptionsReady, getDexDescriptionsSync, getUsageTopMovesSnapshot, itemDescriptionFor, loadDexDescriptions, loadMoveMetaByName, loadUsageTopMovesByKey, moveDescriptionFor, resolveItemInfo, subscribeDexDescriptions, subscribeUsageTopMoves, usageTopMovesForKey, usageTopMovesFromSnapshot } from './adapters/catalog/data'
 type OpponentBulkConfig = {
   hpEv: number
   defenseEv: number
@@ -1799,7 +1799,7 @@ export default function App() {
   const [sampleLabelDraft, setSampleLabelDraft] = React.useState('')
   const [dexMoveLearnerResult, setDexMoveLearnerResult] = React.useState<{ name: string; status: 'loading' | 'ready' | 'missing' | 'error'; keys: string[] } | null>(null)
   const [dexMoveLearnerOwner, setDexMoveLearnerOwner] = React.useState('')
-  const [asyncDataVersion, setAsyncDataVersion] = React.useState(0)
+  const [dexCatalogInputs, setDexCatalogInputs] = React.useState(getDexCatalogSearchInputs)
   const dexDescriptionsReady = React.useSyncExternalStore(subscribeDexDescriptions, getDexDescriptionsReady, () => false)
   const usageSnapshot = React.useSyncExternalStore(subscribeUsageTopMoves, getUsageTopMovesSnapshot, () => null)
   const fileInputRef = React.useRef<HTMLInputElement | null>(null)
@@ -1808,13 +1808,14 @@ export default function App() {
   React.useEffect(() => {
     if (mainSection === 'home') return
     let cancelled = false
+    const refreshCatalogInputs = () => {
+      if (!cancelled) setDexCatalogInputs(getDexCatalogSearchInputs())
+    }
     void Promise.all([
-      loadMoveMetaByName(),
+      loadMoveMetaByName().then(refreshCatalogInputs),
       loadUsageTopMovesByKey(),
-      loadDexDescriptions(),
-    ]).then(() => {
-      if (!cancelled) setAsyncDataVersion((prev) => prev + 1)
-    })
+      loadDexDescriptions().then(refreshCatalogInputs),
+    ]).then(refreshCatalogInputs)
     return () => {
       cancelled = true
     }
@@ -1822,11 +1823,11 @@ export default function App() {
 
   const hasDexUnifiedSearch = deferredDexUnifiedSearch.trim().length > 0
   const dexSpeciesOptions = React.useMemo(() => filterSpeciesOptions(deferredDexSearch, { includeMega: true, allowLoose: false }), [deferredDexSearch])
-  const dexMoveOptions = React.useMemo(() => filterDexMoveOptions(deferredDexSearch, { allowLoose: false }), [asyncDataVersion, deferredDexSearch])
-  const dexAbilityOptions = React.useMemo(() => filterDexAbilityOptions(deferredDexSearch, { allowLoose: false }), [asyncDataVersion, deferredDexSearch])
-  const dexItemOptions = React.useMemo(() => filterDexItemOptions(deferredDexSearch, siteLanguage), [asyncDataVersion, deferredDexSearch, siteLanguage])
+  const dexMoveOptions = React.useMemo(() => filterDexMoveOptions(deferredDexSearch, { allowLoose: false }, dexCatalogInputs), [dexCatalogInputs, deferredDexSearch])
+  const dexAbilityOptions = React.useMemo(() => filterDexAbilityOptions(deferredDexSearch, { allowLoose: false }, dexCatalogInputs), [dexCatalogInputs, deferredDexSearch])
+  const dexItemOptions = React.useMemo(() => filterDexItemOptions(deferredDexSearch, siteLanguage, dexCatalogInputs), [dexCatalogInputs, deferredDexSearch, siteLanguage])
 
-  const dexAllResults = React.useMemo(() => buildDexAllResults(deferredDexUnifiedSearch, siteLanguage), [asyncDataVersion, deferredDexUnifiedSearch, siteLanguage])
+  const dexAllResults = React.useMemo(() => buildDexAllResults(deferredDexUnifiedSearch, siteLanguage, dexCatalogInputs), [dexCatalogInputs, deferredDexUnifiedSearch, siteLanguage])
   const dexCategoryResults = React.useMemo(() => dexAllResults.filter(result => result.kind === dexSearchMode), [dexAllResults, dexSearchMode])
   const dexResultKeys = React.useMemo(() => {
     if (hasDexUnifiedSearch) return dexCategoryResults.map((result) => result.id)
@@ -1871,7 +1872,7 @@ export default function App() {
     return `#/dex?${params}`
   }, [dexListHref, dexSearchMode, siteLanguage])
 
-  const dexBrowseResults = React.useMemo(() => buildDexBrowseResults(hasDexUnifiedSearch, dexCategoryResults, dexSearchMode, dexSpeciesOptions, dexMoveOptions, dexAbilityOptions, dexItemOptions, siteLanguage), [hasDexUnifiedSearch, dexCategoryResults, dexSearchMode, dexSpeciesOptions, dexMoveOptions, dexAbilityOptions, dexItemOptions, siteLanguage])
+  const dexBrowseResults = React.useMemo(() => buildDexBrowseResults(hasDexUnifiedSearch, dexCategoryResults, dexSearchMode, dexSpeciesOptions, dexMoveOptions, dexAbilityOptions, dexItemOptions, siteLanguage, dexCatalogInputs), [hasDexUnifiedSearch, dexCategoryResults, dexSearchMode, dexSpeciesOptions, dexMoveOptions, dexAbilityOptions, dexItemOptions, siteLanguage, dexCatalogInputs])
   const dexBrowseCards = React.useMemo<DexBrowseCard[]>(() => dexBrowseResults.map(result => {
     const href = dexDetailHref(result.kind, result.key)
     if (result.kind === 'pokemon') return { id: result.id, href, kind: result.kind, label: searchDisplayLabel(result.key, siteLanguage), secondaryLabel: result.row.name_en, sprite: result.row.sprite, types: result.row.types }

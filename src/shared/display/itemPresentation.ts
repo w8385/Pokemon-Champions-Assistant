@@ -130,10 +130,10 @@ export function matchesLooseQuery(source: string, query: string) {
   return false
 }
 
-export function displayItemLabel(item: string, language: SiteLanguage) {
+export function displayItemLabel(item: string, language: SiteLanguage, lookup: typeof resolveItemInfo = resolveItemInfo) {
   const localized = localizedChampionsItemLabel(item, language)
   if (localized !== item) return localized
-  const source = resolveItemInfo(canonicalChampionsItemName(item))?.entry ?? resolveItemInfo(item)?.entry
+  const source = lookup(canonicalChampionsItemName(item))?.entry ?? lookup(item)?.entry
   const sourceName = language === 'ko' ? source?.nameKo : language === 'en' ? source?.nameEn : source?.nameJa
   return sourceName || translateText(language, item)
 }

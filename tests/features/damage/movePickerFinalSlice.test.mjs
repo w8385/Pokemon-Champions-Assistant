@@ -61,8 +61,8 @@ test('shared candidate renders type, known and unknown metadata; hover/focus and
 })
 
 test('item label uses loaded localized source name only as registry fallback', () => {
-  assert.match(itemPresentation, /export function displayItemLabel\([^]*?resolveItemInfo\(/)
-  assert.match(source, /asyncDataVersion, deferredDexSearch, siteLanguage/)
+  assert.match(itemPresentation, /export function displayItemLabel\([^]*?lookup: typeof resolveItemInfo = resolveItemInfo/)
+  assert.match(source, /dexCatalogInputs, deferredDexSearch, siteLanguage/)
 })
 
 test('actual lazy source names localize both canonical and raw alias without changing identity', async () => {

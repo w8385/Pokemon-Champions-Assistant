@@ -106,6 +106,19 @@ function normalizeSearchText(value: string) {
 }
 
 let itemIndexCache: { byKey: Map<string, DexDescriptionBundle['items'][string]>; byNormalized: Map<string, { key: string; entry: DexDescriptionBundle['items'][string] }> } | null = null
+export type DexCatalogSearchInputs = {
+  moveMetaByName: Readonly<Record<string, MoveMeta>>
+  descriptions: DexDescriptionBundle | null
+  itemIndex: ReturnType<typeof getItemIndexSync>
+}
+
+export function getDexCatalogSearchInputs(): DexCatalogSearchInputs {
+  return {
+    moveMetaByName: { ...MOVE_META_BY_NAME },
+    descriptions: getDexDescriptionsSync(),
+    itemIndex: getItemIndexSync(),
+  }
+}
 const offeredItemKeys = new Set<string>([
   ...CHAMPIONS_ITEM_OPTIONS,
   ...[...championsData.rows, ...additionalFormSpecs].map(row => requiredMegaStone(row.key)).filter((stone): stone is string => Boolean(stone)),
@@ -135,25 +148,25 @@ export function getItemIndexSync() {
   return itemIndexCache
 }
 
-export function moveDescriptionFor(name: string) {
-  const bundle = getDexDescriptionsSync()
+export function moveDescriptionFor(name: string, inputs?: DexCatalogSearchInputs) {
+  const bundle = inputs ? inputs.descriptions : getDexDescriptionsSync()
   return bundle?.moves[name] ?? null
 }
 
-export function abilityDescriptionFor(abilityKey: string) {
-  const bundle = getDexDescriptionsSync()
+export function abilityDescriptionFor(abilityKey: string, inputs?: DexCatalogSearchInputs) {
+  const bundle = inputs ? inputs.descriptions : getDexDescriptionsSync()
   return bundle?.abilities[abilityKey] ?? null
 }
 
-export function resolveItemInfo(rawItem: string) {
+export function resolveItemInfo(rawItem: string, inputs?: DexCatalogSearchInputs) {
   if (!rawItem) return null
-  const itemIndex = getItemIndexSync()
+  const itemIndex = inputs ? inputs.itemIndex : getItemIndexSync()
   if (!itemIndex) return null
   return itemIndex.byKey.has(rawItem)
     ? { key: rawItem, entry: itemIndex.byKey.get(rawItem)! }
     : itemIndex.byNormalized.get(normalizeSearchText(rawItem)) ?? null
 }
 
-export function itemDescriptionFor(rawItem: string) {
-  return resolveItemInfo(rawItem)?.entry ?? null
+export function itemDescriptionFor(rawItem: string, inputs?: DexCatalogSearchInputs) {
+  return resolveItemInfo(rawItem, inputs)?.entry ?? null
 }
