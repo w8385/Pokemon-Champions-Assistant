@@ -14,7 +14,8 @@ test('research lab exposes exclusive build, speed and damage panels with saved a
   assert.match(lab, /sampleWorkbenchTab === 'speed' \? <section id="sample-speed-section"/)
   assert.match(lab, /sampleWorkbenchTab === 'damage' \? <section id="sample-damage-section"/)
   assert.match(lab, /sampleWorkbenchTab === 'builder' \? <section id="sample-saved-card"/)
-  assert.match(app, /sampleTuningModalOpen && mainSection === 'sample' && sampleWorkbenchTab !== 'library'/)
+  assert.match(app, /<CompactStatEditor identity=\{`sample-builder-\$\{sampleForge\.key\}`\}/)
+  assert.doesNotMatch(app, /sampleTuningModalOpen/)
 })
 test('library has independent draft language and restores four validated URL filters', () => {
   assert.match(app, /createLinkDraft\(linkDraftInput, draftLanguage, draftFormat\)/)

@@ -15,7 +15,7 @@ export async function withWholeAppMounted(run, { route = '#/party?my=4', persist
   const source = await readFile(appFile)
   const original = source.toString('utf8')
   const needle = '  return (\n    <div className="app-shell">'
-  const observer = '  React.useLayoutEffect(() => { globalThis.__WHOLE_APP_MOUNT_OBSERVER__?.({ selectedMy, partyLength: party.length, party, view: mainSection, setter: setSelectedMy, setParty, selectPreset, selectedOpp, setSelectedOpp, opponents, calcMyMegaKey, calcOppMegaKey, setCalcMyMegaKey, setCalcOppMegaKey, selectedDamageMove, setSelectedDamageMove, calcHitCount, setCalcHitCount, singleSpeedAssumption, setSingleSpeedAssumption, singleSpeedOwnScarfChoice, setSingleSpeedOwnScarf, setActiveTab, setMainSection, setCalcSwapSides, calcSwapSides, activeDamageMove, activeDamageMoveHitOptions, singleSpeedIdentity, singleSpeedOwnIdentity }) })\n'
+  const observer = '  React.useLayoutEffect(() => { globalThis.__WHOLE_APP_MOUNT_OBSERVER__?.({ selectedMy, partyLength: party.length, party, view: mainSection, setter: setSelectedMy, setParty, selectPreset, selectedOpp, setSelectedOpp, opponents, calcMyMegaKey, calcOppMegaKey, setCalcMyMegaKey, setCalcOppMegaKey, selectedDamageMove, setSelectedDamageMove, calcHitCount, setCalcHitCount, singleSpeedAssumption, setSingleSpeedAssumption, singleSpeedOwnScarfChoice, setSingleSpeedOwnScarf, setActiveTab, setMainSection, setCalcSwapSides, calcSwapSides, activeDamageMove, activeDamageMoveHitOptions, singleSpeedIdentity, singleSpeedOwnIdentity, sampleForge, setSampleForge, selectSpecies, sampleDamageTargets, setSampleDamageTargets }) })\n'
   if (original.split(needle).length !== 2 || original.includes('__WHOLE_APP_MOUNT_OBSERVER__')) throw Error('Actual App observer anchor invalid')
   const injected = original.replace(needle, observer + needle)
   if (injected.replace(observer, '') !== original) throw Error('App observer altered original bytes')
@@ -84,7 +84,7 @@ export async function withWholeAppMounted(run, { route = '#/party?my=4', persist
     }
     globalProperty('__WHOLE_APP_MOUNT_OBSERVER__', projection => {
       latest = projection
-      trace.commits.push({ selectedMy: projection.selectedMy, partyLength: projection.partyLength, view: projection.view, setter: projection.setter })
+      trace.commits.push({ selectedMy: projection.selectedMy, partyLength: projection.partyLength, view: projection.view, setter: projection.setter, sampleKey: projection.sampleForge.key, sampleDamageTargets: structuredClone(projection.sampleDamageTargets) })
     })
     server = await createSsrServer({ root: repo, plugins: [{ name: 'test-exact-App-layout-observer', enforce: 'pre', transform(code, id) {
       if (path.resolve(id.split('?')[0]) !== appFile) return null

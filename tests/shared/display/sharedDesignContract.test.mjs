@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { createSsrServer } from '../../support/ssrServer.mjs'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { withWholeAppMounted } from '../../support/wholeAppMounted.mjs'
 
 const source = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
 const css = readFileSync(new URL('../../../src/styles.css', import.meta.url), 'utf8')
@@ -15,8 +16,7 @@ const party = member.slice(partyStart, member.indexOf('{row ? <><PokemonBuildFie
 assert.match(source, /<PartyView\b/); assert.match(member, /selectPartySpecies\(idx, key\)/); assert.match(editorOwner, /const selectPartySpecies = /)
 const builderStart = source.indexOf('id="sample-builder-section"')
 const builder = source.slice(builderStart, source.indexOf('<PokemonBuildFields key={`sample-', builderStart))
-const modalStart = source.indexOf("{sampleTuningModalOpen && mainSection === 'sample'")
-const modal = source.slice(modalStart, source.indexOf('<main className="grid page-frame">', modalStart))
+const compact = readFileSync(new URL('../../../src/shared/display/CompactStatEditor.tsx', import.meta.url), 'utf8')
 
 test('Party and Builder mount the input-owning shared species picker and keep their select callbacks', () => {
   assert.match(party, /<PokemonSearchField\s+id=\{`party-species-\$\{idx\}`\}/)
@@ -27,16 +27,38 @@ test('Party and Builder mount the input-owning shared species picker and keep th
   assert.doesNotMatch(builder, /<input\b|<div className="autocomplete-menu/)
 })
 
-test('Research Lab mounts real effort modal in its editing screen on matching species', () => {
-  assert.match(modal, /<EffortTuningModal/)
-  assert.match(modal, /mainSection === 'sample' && sampleWorkbenchTab !== 'library'/)
-  assert.match(modal, /sampleTuningIdentity === sampleForge\.key/)
-  assert.match(modal, /onEffort=\{\(key, value\) => setSampleForge/)
-  assert.match(modal, /applyChampionsEffort/)
-  assert.match(modal, /opener=\{sampleTuningOpener\.current\}/)
-  assert.match(modal, /magicCandidate=\{sampleMagicCandidate\}/)
-  assert.doesNotMatch(modal, /<div className="modal-backdrop"/)
-  assert.match(source, /setSampleTuningModalOpen\(false\)/)
+test('Research Lab mounts real effort modal in its editing screen on matching species', async () => {
+  const inline = source.slice(source.indexOf('<CompactStatEditor identity={`sample-builder-'), source.indexOf('magicScale={effortMagicProjection(sampleRow, sampleForge.evs, sampleForge.config.nature).scale} />', source.indexOf('<CompactStatEditor identity={`sample-builder-')) + 'magicScale={effortMagicProjection(sampleRow, sampleForge.evs, sampleForge.config.nature).scale} />'.length)
+  assert.match(inline, /identity=\{`sample-builder-\$\{sampleForge\.key\}`\}/)
+  assert.match(inline, /onEffort=\{\(key, value\) => setSampleForge/)
+  assert.match(inline, /applyChampionsEffort/)
+  assert.match(inline, /magicScale=\{effortMagicProjection/)
+  assert.match(compact, /identity !== previousInputs\.identity[\s\S]*?setEffortDraft\(null\)/)
+  assert.match(compact, /maxEffortForStat\(previewEvs, stat\.key\)/)
+  assert.match(compact, /magicEffortScale\(stat\.key, previewEvs/)
+  assert.match(compact, /onBlur=\{event => [^\n]*onCommit/)
+  assert.doesNotMatch(inline, /<div className="modal-backdrop"|<EffortTuningModal/)
+  assert.match(source, /<CompactStatEditor identity=\{`sample-builder-\$\{sampleForge\.key\}`\}/)
+  assert.match(source, /<CompactStatEditor identity=\{`sample-\$\{scope\}-\$\{sampleForge\.key\}`\}/)
+  assert.match(source, /onEffort=\{\(key, value\) => setSampleForge/)
+  assert.match(source, /applyChampionsEffort/)
+  assert.doesNotMatch(source, /<EffortTuningModal|sampleTuningOpener/)
+  assert.match(source, /double-opponent-modal-toggle-chip/)
+  await withWholeAppMounted(async ({ window, act }) => {
+    const card = window.document.querySelector('#sample-builder-card')
+    assert.ok(card)
+    assert.equal(card.querySelector('[role="dialog"]'), null)
+    const editor = card.querySelector('.quick-compact-stat-editor')
+    assert.ok(editor, 'reachable inline editor on the actual Builder card')
+    const sliders = editor.querySelectorAll('input[type="range"]')
+    assert.equal(sliders.length, 6)
+    assert.ok([...sliders].every(slider => slider.hasAttribute('data-legal-max')))
+    assert.ok([...sliders].some(slider => window.document.getElementById(slider.getAttribute('aria-describedby'))?.textContent.includes('매직 위치')))
+    await act(async () => sliders[0].focus())
+    assert.equal(window.document.activeElement, sliders[0], 'real inline slider retains keyboard focus')
+    assert.ok(editor.querySelector('.quick-compact-presets button'))
+    assert.ok(editor.querySelector('.nature-up'))
+  }, { route: '#/sample-builder?sampleTab=builder', persisted: { mainSection: 'sample', sampleWorkbenchTab: 'builder', sampleForge: { key: 'garchomp', config: { nature: 'jolly' } } } })
 })
 
 test('selected preset owns a live editable name; copy/overwrite controls are absent', () => {

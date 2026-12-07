@@ -13,7 +13,7 @@ import type { MovePoolState, SharedPoolState } from './adapters/catalog/learnset
 import { learnsetStatusText, recordedLearnsetText, conciseSpeedLabels } from './features/damage/quickPresentation.ts'
 
 import { sanitizeEvs, applyChampionsEffort, clampEv, totalEffortPoints, remainingEffortPoints } from './domain/champions/effortProjection'
-import { natureById, boostedStatForNature, SELECTABLE_NATURES } from './shared/display/naturePresentation'
+import { natureById, SELECTABLE_NATURES } from './shared/display/naturePresentation'
 import { heldAbilityError, resolveSelectedAbility, abilityDisplayName, selectedAbilityDisplayName } from './shared/display/abilityPresentation.ts'
 import { lookupMoveMeta, resolveMoveType, resolveMoveMeta, filterMoveOptions } from './adapters/catalog/movePresentation.ts'
 import { canonicalChampionsItemName, megaStoneForKey, isAllowedChampionsItem, heldItemError, itemSpriteSrc, matchesLooseQuery, displayItemLabel, filterItemOptions, itemAutocompleteSecondaryLabel, itemAutocompletePrimaryLabel } from './shared/display/itemPresentation.ts'
@@ -67,8 +67,7 @@ import { NATURES } from './domain/champions/natures'
 
 import { presentDoubleActionOrder } from './domain/battle/doubleOrderPresentation'
 
-import { EffortTuningModal } from './shared/display/EffortTuningModal'
-import { effortMagicProjection, magicEffortCandidate, magicEffortMarkers } from './domain/champions/effortMagic'
+import { effortMagicProjection, magicEffortMarkers } from './domain/champions/effortMagic'
 
 
 
@@ -1149,15 +1148,6 @@ function opponentStatValue(row: Row, entry: Pick<OpponentState, 'hpEv' | 'defens
   }
 }
 
-function findMagicNumberCandidate(row: Row, member: PartyMember) {
-  const boosted = boostedStatForNature(member.config.nature)
-  return magicEffortCandidate(boosted, member.evs, effort => partyStatValue(row, { ...member, evs: { ...member.evs, [boosted!]: effort } }, boosted!))
-}
-
-function magicEffortPoints(row: Row, member: PartyMember, stat: EffortStatKey) {
-  return magicEffortMarkers(boostedStatForNature(member.config.nature), stat, effort => partyStatValue(row, { ...member, evs: { ...member.evs, [stat]: effort } }, stat))
-}
-
 async function fetchPokemonWeightKg(id: number) {
   const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`)
   if (!res.ok) throw new Error(`Failed to load weight for pokemon id ${id}`)
@@ -1791,27 +1781,22 @@ export default function App() {
   const [creatorLinkDrafts, setCreatorLinkDrafts] = React.useState<LinkDraft[]>(() => sanitizeLinkDrafts(persisted?.creatorLinkDrafts))
   const [sampleSpeedTargets, setSampleSpeedTargets] = React.useState<SampleSpeedTarget[]>(() => sanitizeSampleSpeedTargets(persisted?.sampleSpeedTargets))
   const [sampleDamageTargets, setSampleDamageTargets] = React.useState<SampleDamageTarget[]>(() => sanitizeSampleDamageTargets(persisted?.sampleDamageTargets))
-  React.useEffect(() => {
+  const [sampleTargetOwnerKey, setSampleTargetOwnerKey] = React.useState<string | null>(null)
+  if (sampleTargetOwnerKey !== sampleForge.key) {
+    setSampleTargetOwnerKey(sampleForge.key)
     setSampleDamageTargets(prev => prev.map(member => member.sampleConditions?.ownerKey === sampleForge.key
       ? member : { ...member, sampleConditions: member.sampleConditions
         ? sampleConditions(sampleForge.key)
         : { ...sampleConditions(sampleForge.key),
             own: sampleBattle({ defenseStage: member.reverseDefenseStage, reflect: member.reverseReflect, lightScreen: member.reverseLightScreen, auroraVeil: member.reverseAuroraVeil, fullHp: member.reverseDefenderFullHp }),
             opponent: sampleBattle({ attackStage: member.reverseAttackStage, burned: member.reverseBurned }) } }))
-  }, [sampleForge.key])
+  }
   const [sampleOpponentMoveDraft, setSampleOpponentMoveDraft] = React.useState<{ targetIdx: number; key: string; index: number; text: string } | null>(null)
   const [sampleSpeedSearch, setSampleSpeedSearch] = React.useState('')
 
   const [sampleDamageSearch, setSampleDamageSearch] = React.useState('')
 
-  const [sampleTuningModalOpen, setSampleTuningModalOpen] = React.useState(false)
-  const [sampleTuningIdentity] = React.useState<string | null>(null)
-  const sampleTuningOpener = React.useRef<HTMLElement | null>(null)
-  React.useEffect(() => {
-    setSampleTuningModalOpen(false)
-  }, [mainSection, sampleWorkbenchTab === 'library', sampleForge.key])
   const [sampleLabelDraft, setSampleLabelDraft] = React.useState('')
-  const [, setSampleItemDraft] = React.useState(() => displayItemLabel(visibleChampionsItem((persisted?.sampleForge ? sanitizeParty([persisted.sampleForge])[0] : defaultSampleForge()).key, (persisted?.sampleForge ? sanitizeParty([persisted.sampleForge])[0] : defaultSampleForge()).item), 'ko'))
   const [dexMoveLearnerResult, setDexMoveLearnerResult] = React.useState<{ name: string; status: 'loading' | 'ready' | 'missing' | 'error'; keys: string[] } | null>(null)
   const [asyncDataVersion, setAsyncDataVersion] = React.useState(0)
   const dexDescriptionsReady = React.useSyncExternalStore(subscribeDexDescriptions, getDexDescriptionsReady, () => false)
@@ -2545,9 +2530,6 @@ export default function App() {
     setPropertyMeta('og:image:alt', siteImageAlt)
   }, [lt])
 
-  React.useEffect(() => {
-    setSampleItemDraft(displayItemLabel(visibleChampionsItem(sampleForge.key, sampleForge.item), siteLanguage))
-  }, [sampleForge.key, sampleForge.item, siteLanguage])
 
   React.useEffect(() => {
     const targetKeys = Array.from(new Set([...party.map((member) => member.key), ...opponents.map((member) => member.key), sampleForge.key, ...sampleDamageTargets.map((member) => member.key)].filter(Boolean)))
@@ -2779,7 +2761,6 @@ export default function App() {
   const oppMember = opponents[selectedOpp] ?? opponents[0]
   const sampleRow = indexByKey.get(sampleForge.key) ?? rows[0]
 
-  const sampleMagicCandidate = sampleRow ? findMagicNumberCandidate(sampleRow, sampleForge) : null
   if (myMember.key !== previousMyMegaIdentity) {
     const candidates = megaCandidateKeysForBase(megaBaseKey(myMember.key))
     setPreviousMyMegaIdentity(myMember.key)
@@ -3099,10 +3080,8 @@ export default function App() {
         setSampleSearch(searchDisplayLabel(key, siteLanguage))
         return
       }
-      setSampleTuningModalOpen(false)
       setSampleForge((prev) => ({ ...prev, key, ability: defaultAbilityForKey(key), item: itemForSpeciesSelection(key, prev.item), config: { ...prev.config, nature: defaultNatureForKey(key) } }))
       setSampleLockedMoves(confirmedMovesByKey[key] ?? [])
-      setSampleItemDraft(displayItemLabel(itemForSpeciesSelection(key, sampleForge.item), siteLanguage))
       setSampleSearch(searchDisplayLabel(key, siteLanguage))
     }
   }
@@ -3965,7 +3944,6 @@ export default function App() {
     setMainSection('home')
     setSampleForge(defaultSampleForge())
     setSampleLockedMoves([])
-    setSampleItemDraft(displayItemLabel(visibleChampionsItem(defaultSampleForge().key, defaultSampleForge().item), siteLanguage))
     setSampleSearch(searchDisplayLabel(defaultSampleForge().key, siteLanguage))
     setSavedSamples([])
     setCreatorLinkDrafts([])
@@ -4078,7 +4056,6 @@ export default function App() {
       }, nextOffensePreset)
       const nextPartyItemDrafts = nextParty.map((member) => displayItemLabel(visibleChampionsItem(member.key, member.item), siteLanguage))
       const nextPartySearch = nextParty.map((member) => searchDisplayLabel(member.key, siteLanguage))
-      const nextSampleItemDraft = displayItemLabel(visibleChampionsItem(nextSampleForge.key, nextSampleForge.item), siteLanguage)
       const nextSampleSearch = searchDisplayLabel(nextSampleForge.key, siteLanguage)
       const nextHitCount = Number.isFinite(Number(parsed.calcHitCount)) ? Math.max(1, Math.trunc(Number(parsed.calcHitCount))) : 3
       const nextFaintedAllies = Number.isFinite(Number(parsed.calcFaintedAllies)) ? Math.max(0, Math.min(5, Math.trunc(Number(parsed.calcFaintedAllies)))) : 0
@@ -4138,7 +4115,6 @@ export default function App() {
       setMainSection(parsed.mainSection ?? 'home')
       setSampleForge(nextSampleForge)
       setSampleLockedMoves(nextSampleLockedMoves)
-      setSampleItemDraft(nextSampleItemDraft)
       setSampleSearch(nextSampleSearch)
       setSavedSamples(nextSavedSamples)
         setSampleLabelDraft('')
@@ -4425,16 +4401,6 @@ export default function App() {
         </div>
       })() : null}
 
-      {sampleTuningModalOpen && mainSection === 'sample' && sampleWorkbenchTab !== 'library' && sampleTuningIdentity === sampleForge.key ? <EffortTuningModal
-        evs={sampleForge.evs} nature={sampleForge.config.nature}
-        natureOptions={SELECTABLE_NATURES.map(nature => ({ id: nature.id, label: natureLabel(nature.id, siteLanguage) }))}
-        actualValue={(key, effort) => partyStatValue(sampleRow, effort === undefined ? sampleForge : { ...sampleForge, evs: { ...sampleForge.evs, [key]: effort } }, key)}
-        onEffort={(key, value) => setSampleForge(prev => ({ ...prev, evs: applyChampionsEffort(prev.evs, key, value) }))}
-        onNature={nature => setSampleForge(prev => ({ ...prev, config: { ...prev.config, nature } }))}
-        onClose={() => setSampleTuningModalOpen(false)} translate={lt} statTheme={statThemeClass}
-        title={`${displayName(sampleRow, siteLanguage)} · ${lt('노력치 보정')}`}
-        opener={sampleTuningOpener.current} magicCandidate={sampleMagicCandidate}
-        magicPoints={key => magicEffortPoints(sampleRow, sampleForge, key)} /> : null}
 
       <main className="grid page-frame">
         <PageHeading title={lt(mainSection === 'home' ? '홈' : mainSection === 'party' ? '내 파티' : mainSection === 'single' ? '대면' : mainSection === 'quickDamage' ? '계산기' : mainSection === 'speedLine' ? '스피드라인' : mainSection === 'sample' ? sampleWorkbenchTab === 'library' ? '샘플 라이브러리' : '샘플 연구소' : mainSection === 'dex' ? '도감' : '더블배틀')}
@@ -4638,7 +4604,6 @@ export default function App() {
                         setSampleForge({ ...blankPartyMember(), key: dexSelectedRow.key, config: { nature: defaultNatureForKey(dexSelectedRow.key), scarf: false, speedStage: 0 }, item: normalizeItemForKey(dexSelectedRow.key, ''), ability: defaultAbilityForKey(dexSelectedRow.key) })
                         setSampleLockedMoves([])
                         setSampleSearch(searchDisplayLabel(dexSelectedRow.key, siteLanguage))
-                        setSampleItemDraft(displayItemLabel(visibleChampionsItem(dexSelectedRow.key, ''), siteLanguage))
                         setSampleWorkbenchTab('builder')
                         setMainSection('sample')
                       }}><UiIcon name="lab" size={17} />{lt('샘플 편집기로 보내기')}</button>
@@ -5034,7 +4999,6 @@ export default function App() {
                     setSampleForge({ ...defaultSampleForge(), key: entry.pokemonKey, item: entry.build.item, ability: resolvedAbility, evs: { ...entry.build.evs }, config: { nature: entry.build.nature, scarf: false, speedStage: 0 } })
                     setSampleLockedMoves([...entry.build.moves])
                     setSampleSearch(searchDisplayLabel(entry.pokemonKey, siteLanguage))
-                    setSampleItemDraft(displayItemLabel(entry.build.item, siteLanguage))
                     setLibrarySourceId(null)
                     setSampleWorkbenchTab('builder')
                   }}><UiIcon name="download" size={17} />{lt('샘플 편집기에 가져오기')}</button> : <p className="muted">{indexByKey.has(entry.pokemonKey) ? lt('구성 미완성 · 불러올 수 없음') : lt('지원되지 않는 폼으로 실수치를 계산하지 않습니다.')}</p>}
@@ -5666,7 +5630,6 @@ export default function App() {
                     <button type="button" className="pick-chip" onClick={() => {
                       setSampleForge({ ...entry.member, evs: { ...entry.member.evs }, config: { ...entry.member.config }, tuning: { ...entry.member.tuning } })
                       setSampleLockedMoves(entry.lockedMoves.filter(Boolean).slice(0, 4))
-                      setSampleItemDraft(displayItemLabel(visibleChampionsItem(entry.member.key, entry.member.item), siteLanguage))
                       setSampleSearch(searchDisplayLabel(entry.member.key, siteLanguage))
                     }}><UiIcon name="download" size={17} />{lt('샘플 불러오기')}</button>
                     <button type="button" className="action-button sample-saved-apply-button" onClick={() => confirmPartySlotReplacement(entry.member, selectedMy, entry.lockedMoves)}><UiIcon name="check" size={17} />{putInPartySlotLabel(selectedMy, siteLanguage)}</button>

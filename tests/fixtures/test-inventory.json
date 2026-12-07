@@ -3398,6 +3398,14 @@
           "nesting": 0
         },
         {
+          "name": "actual App has only reachable compact sample editors, no orphan popup or unread item draft",
+          "nesting": 0
+        },
+        {
+          "name": "actual App reconciles raw target conditions before every sample-key commit including A→B→A",
+          "nesting": 0
+        },
+        {
           "name": "library uses one filtered visible list and a separate source detail",
           "nesting": 0
         },

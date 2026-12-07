@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { appTranslate } from '../../appTranslations.mjs'
 import { routeGroups } from '../../../src/app/navigation.ts'
+import { withWholeAppMounted } from '../../support/wholeAppMounted.mjs'
 
 const app = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
 
@@ -14,6 +15,46 @@ test('builder reuses the inline compact six-stat editor instead of a tuning popu
   assert.match(builder, /onNature=\{nature => setSampleForge/)
   assert.match(builder, /magicScale=\{effortMagicProjection\(sampleRow, sampleForge\.evs, sampleForge\.config\.nature\)\.scale\}/)
   assert.doesNotMatch(builder, /<PokemonStatGrid|sampleTuningOpener|<EffortTuningModal/)
+})
+
+test('actual App has only reachable compact sample editors, no orphan popup or unread item draft', () => {
+  assert.doesNotMatch(app, /sampleTuningModalOpen|setSampleTuningModalOpen|sampleTuningIdentity|sampleTuningOpener|<EffortTuningModal|setSampleItemDraft|sampleMagicCandidate/)
+  assert.match(app, /<CompactStatEditor identity=\{`sample-builder-\$\{sampleForge\.key\}`\}/)
+  assert.match(app, /<CompactStatEditor identity=\{`sample-\$\{scope\}-\$\{sampleForge\.key\}`\}/)
+  assert.match(app, /<PokemonBuildFields key=\{`sample-\$\{sampleForge\.key\}`\} identity=\{`sample-\$\{sampleForge\.key\}`\}/)
+})
+
+test('actual App reconciles raw target conditions before every sample-key commit including A→B→A', async () => {
+  const target = { key: 'garchomp', moveName: 'legacy-forward', opponentMoveName: 'legacy-reverse',
+    reverseAttackStage: 2, reverseDefenseStage: -1, reverseBurned: true, reverseReflect: true, reverseLightScreen: false,
+    reverseAuroraVeil: true, reverseDefenderFullHp: false }
+  const trace = await withWholeAppMounted(async ({ trace: observed, current, act, window }) => {
+    let cursor = 0
+    const verify = (key, legacy = false) => {
+      const matching = observed.commits.slice(cursor)
+      assert.ok(matching.length, `${key} committed`)
+      for (const commit of matching) {
+        assert.equal(commit.sampleKey, key)
+        const restored = commit.sampleDamageTargets[0]
+        assert.equal(restored.sampleConditions?.ownerKey, key, `raw owner at ${key} commit`)
+        assert.equal(restored.moveName, 'legacy-forward')
+        assert.equal(restored.opponentMoveName, 'legacy-reverse')
+        assert.equal(restored.reverseAttackStage, 2)
+        assert.equal(restored.sampleConditions.own.defenseStage, legacy ? -1 : 0)
+        assert.equal(restored.sampleConditions.opponent.attackStage, legacy ? 2 : 0)
+      }
+      const saved = JSON.parse(window.localStorage.getItem('pokemon-champions-assistant-demo:v1'))
+      assert.equal(saved.sampleDamageTargets[0].sampleConditions.ownerKey, key)
+      cursor = observed.commits.length
+    }
+    verify('rotom', true)
+    await act(async () => current.setSampleForge(prev => ({ ...prev, key: 'garchomp' })))
+    verify('garchomp')
+    await act(async () => current.setSampleForge(prev => ({ ...prev, key: 'rotom' })))
+    verify('rotom')
+    assert.equal(observed.commits.at(-1).sampleDamageTargets[0].sampleConditions.own.defenseStage, 0)
+  }, { route: '#/sample-builder?sampleTab=damage', persisted: { mainSection: 'sample', sampleWorkbenchTab: 'damage', sampleForge: { key: 'rotom' }, sampleDamageTargets: [target] } })
+  assert.equal(trace.injectionCount, 1)
 })
 
 test('library uses one filtered visible list and a separate source detail', () => {
