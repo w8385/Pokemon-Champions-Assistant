@@ -1,0 +1,11 @@
+[
+  {
+    "id": 778,
+    "url": "https://pokeapi.co/api/v2/pokemon/778",
+    "status": 200,
+    "bytes": 113621,
+    "sha256": "2cd2e30060634f255d4d2cd623c72489224a038fe9e6cee43fe70c470c3da62c",
+    "weightHectograms": 7,
+    "file": "pokemon-778.json"
+  }
+]

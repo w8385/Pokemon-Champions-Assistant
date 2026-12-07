@@ -11,11 +11,11 @@ const requireRepo = createRequire(path.join(repo, 'package.json'))
 const loadRepo = name => import(pathToFileURL(requireRepo.resolve(name)).href)
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 
-export async function withWholeAppMounted(run, { route = '#/party?my=4', persisted = null } = {}) {
+export async function withWholeAppMounted(run, { route = '#/party?my=4', persisted = null, verifiedWeightIds = [] } = {}) {
   const source = await readFile(appFile)
   const original = source.toString('utf8')
   const needle = '  return (\n    <div className="app-shell">'
-  const observer = '  React.useLayoutEffect(() => { globalThis.__WHOLE_APP_MOUNT_OBSERVER__?.({ selectedMy, partyLength: party.length, party, view: mainSection, dexMoveLearnersStatus, dexSelectedMoveName, setter: setSelectedMy, setParty, selectPreset, selectedOpp, setSelectedOpp, opponents, calcMyMegaKey, calcOppMegaKey, setCalcMyMegaKey, setCalcOppMegaKey, selectedDamageMove, setSelectedDamageMove, calcHitCount, setCalcHitCount, singleSpeedAssumption, setSingleSpeedAssumption, singleSpeedOwnScarfChoice, setSingleSpeedOwnScarf, setActiveTab, setMainSection, setCalcSwapSides, calcSwapSides, activeDamageMove, activeDamageMoveHitOptions, singleSpeedIdentity, singleSpeedOwnIdentity, sampleForge, setSampleForge, selectSpecies, sampleDamageTargets, setSampleDamageTargets, doubleFriendGuardOpp, doubleFriendGuardAvailableOpp, setDoubleFriendGuardOpp }) })\n'
+  const observer = '  React.useLayoutEffect(() => { globalThis.__WHOLE_APP_MOUNT_OBSERVER__?.({ selectedMy, partyLength: party.length, party, view: mainSection, dexMoveLearnersStatus, dexSelectedMoveName, setter: setSelectedMy, setParty, selectPreset, selectedOpp, setSelectedOpp, opponents, calcMyMegaKey, calcOppMegaKey, setCalcMyMegaKey, setCalcOppMegaKey, selectedDamageMove, setSelectedDamageMove, calcHitCount, setCalcHitCount, singleSpeedAssumption, setSingleSpeedAssumption, singleSpeedOwnScarfChoice, setSingleSpeedOwnScarf, setActiveTab, setMainSection, setCalcSwapSides, calcSwapSides, activeDamageMove, activeDamageMoveHitOptions, singleSpeedIdentity, singleSpeedOwnIdentity, sampleForge, setSampleForge, selectSpecies, sampleDamageTargets, setSampleDamageTargets, calcWeather, setCalcWeather, calcTerrain, setCalcTerrain, calcDefenderDisguise, setCalcDefenderDisguise, showDefenderDisguiseToggle, sampleShowDefenderDisguiseToggle, doubleFriendGuardOpp, doubleFriendGuardAvailableOpp, setDoubleFriendGuardOpp }) })\n'
   if (original.split(needle).length !== 2 || original.includes('__WHOLE_APP_MOUNT_OBSERVER__')) throw Error('Actual App observer anchor invalid')
   const injected = original.replace(needle, observer + needle)
   if (injected.replace(observer, '') !== original) throw Error('App observer altered original bytes')
@@ -36,10 +36,28 @@ export async function withWholeAppMounted(run, { route = '#/party?my=4', persist
     if (persisted !== null) window.localStorage.setItem('pokemon-champions-assistant-demo:v1', JSON.stringify(persisted))
     for (const name of ['window', 'document', 'navigator', 'HTMLElement', 'Element', 'Node', 'MutationObserver', 'Event', 'MouseEvent', 'getComputedStyle']) globalProperty(name, name === 'getComputedStyle' ? window.getComputedStyle.bind(window) : window[name])
     globalProperty('IS_REACT_ACT_ENVIRONMENT', true)
+    const verifiedWeights = new Map()
+    const weightSource = path.join(repo, 'tests/fixtures/pokeapi')
+    if (verifiedWeightIds.length) {
+      const provenance = JSON.parse(await readFile(path.join(weightSource, 'provenance.json'), 'utf8'))
+      for (const id of verifiedWeightIds) {
+        const entry = provenance.find(record => record.id === id)
+        if (!entry || entry.url !== `https://pokeapi.co/api/v2/pokemon/${id}` || entry.status !== 200 || entry.file !== `pokemon-${id}.json`) throw Error(`Unverified weight provenance: ${id}`)
+        const bytes = await readFile(path.join(weightSource, entry.file))
+        const body = JSON.parse(bytes)
+        if (bytes.length !== entry.bytes || sha(bytes) !== entry.sha256 || body.id !== id || !Number.isInteger(body.weight) || body.weight <= 0 || body.weight !== entry.weightHectograms) throw Error(`Weight source integrity mismatch: ${id}`)
+        verifiedWeights.set(entry.url, bytes)
+      }
+    }
     const fixtureFetch = async input => {
       let url
       try { url = new URL(typeof input === 'string' ? input : input.url, window.location.href) }
       catch (error) { trace.resources.push({ kind: 'invalid-resource-url' }); throw error }
+      const verifiedBytes = verifiedWeights.get(url.href)
+      if (verifiedBytes) {
+        trace.resources.push({ kind: 'verified-weight', url: url.href, bytes: verifiedBytes.length, sha256: sha(verifiedBytes) })
+        return new Response(verifiedBytes, { status: 200, headers: { 'content-type': 'application/json' } })
+      }
       if (url.origin !== window.location.origin || !url.pathname.startsWith('/data/') || !url.pathname.endsWith('.json')) {
         const knownWeight = url.origin === 'https://pokeapi.co' && /^\/api\/v2\/pokemon\/(?:479|445)\/?$/.test(url.pathname)
         trace.resources.push({ kind: knownWeight ? 'denied-known-weight' : 'unexpected-external', url: `${url.origin}${url.pathname}` })
@@ -123,7 +141,7 @@ export async function withWholeAppMounted(run, { route = '#/party?my=4', persist
     try { if (root) { const { act } = await loadRepo('react'); await act(async () => root.unmount()) } } catch (error) { failures.push(error) }
     try { if (server) await server.close() } catch (error) { failures.push(error) }
     try { if (window) await window.happyDOM.close() } catch (error) { failures.push(error) }
-    if (trace.resources.some(({ kind }) => !['denied-known-weight', 'actual-public-json'].includes(kind))) failures.push(Error('Unexpected/missing offline resource requested'))
+    if (trace.resources.some(({ kind }) => !['denied-known-weight', 'actual-public-json', 'verified-weight'].includes(kind))) failures.push(Error(`Unexpected/missing offline resource requested: ${JSON.stringify(trace.resources.filter(({ kind }) => !['denied-known-weight', 'actual-public-json', 'verified-weight'].includes(kind)))}`))
     while (restore.length) { try { restore.pop()() } catch (error) { failures.push(error) } }
     try { if (sha(await readFile(appFile)) !== trace.sourceSha256) failures.push(Error('Actual App source changed during mount')) } catch (error) { failures.push(error) }
   }

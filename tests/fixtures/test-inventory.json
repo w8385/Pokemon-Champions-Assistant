@@ -364,6 +364,14 @@
         {
           "name": "actual auto field effects clear a previous automatic field without overwriting a manual field",
           "nesting": 0
+        },
+        {
+          "name": "mounted automatic weather and terrain preserve manual overrides and clear matching prior automatic values",
+          "nesting": 0
+        },
+        {
+          "name": "mounted disguise triggers independently arm once and retain manual uncheck until a new trigger",
+          "nesting": 0
         }
       ]
     },

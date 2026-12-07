@@ -2923,36 +2923,24 @@ export default function App() {
   const defenderAbilitySlug = defenderAbilityValue
   const autoWeatherFromAbilities = deriveAutoWeatherFromAbilities(attackerAbilitySlug, defenderAbilitySlug)
   const autoTerrainFromAbilities = deriveAutoTerrainFromAbilities(attackerAbilitySlug, defenderAbilitySlug)
-  const autoWeatherRef = React.useRef<DamageWeather>('none')
-  React.useEffect(() => {
-    const previousAutoWeather = autoWeatherRef.current
+  const [previousAutoWeather, setPreviousAutoWeather] = React.useState<DamageWeather>('none')
+  if (previousAutoWeather !== autoWeatherFromAbilities || (autoWeatherFromAbilities !== 'none' && calcWeather === 'none')) {
+    setPreviousAutoWeather(autoWeatherFromAbilities)
     if (autoWeatherFromAbilities === 'none') {
-      if (calcWeather === previousAutoWeather && previousAutoWeather !== 'none') setCalcWeather('none')
-      autoWeatherRef.current = 'none'
-      return
+      if (calcWeather === previousAutoWeather) setCalcWeather('none')
+    } else if ((calcWeather === 'none' || calcWeather === previousAutoWeather) && calcWeather !== autoWeatherFromAbilities) {
+      setCalcWeather(autoWeatherFromAbilities)
     }
-    if (calcWeather === 'none' || calcWeather === previousAutoWeather) {
-      if (calcWeather !== autoWeatherFromAbilities) setCalcWeather(autoWeatherFromAbilities)
-      autoWeatherRef.current = autoWeatherFromAbilities
-      return
-    }
-    autoWeatherRef.current = autoWeatherFromAbilities
-  }, [autoWeatherFromAbilities, calcWeather])
-  const autoTerrainRef = React.useRef<DamageTerrain>('none')
-  React.useEffect(() => {
-    const previousAutoTerrain = autoTerrainRef.current
+  }
+  const [previousAutoTerrain, setPreviousAutoTerrain] = React.useState<DamageTerrain>('none')
+  if (previousAutoTerrain !== autoTerrainFromAbilities || (autoTerrainFromAbilities !== 'none' && calcTerrain === 'none')) {
+    setPreviousAutoTerrain(autoTerrainFromAbilities)
     if (autoTerrainFromAbilities === 'none') {
-      if (calcTerrain === previousAutoTerrain && previousAutoTerrain !== 'none') setCalcTerrain('none')
-      autoTerrainRef.current = 'none'
-      return
+      if (calcTerrain === previousAutoTerrain) setCalcTerrain('none')
+    } else if ((calcTerrain === 'none' || calcTerrain === previousAutoTerrain) && calcTerrain !== autoTerrainFromAbilities) {
+      setCalcTerrain(autoTerrainFromAbilities)
     }
-    if (calcTerrain === 'none' || calcTerrain === previousAutoTerrain) {
-      if (calcTerrain !== autoTerrainFromAbilities) setCalcTerrain(autoTerrainFromAbilities)
-      autoTerrainRef.current = autoTerrainFromAbilities
-      return
-    }
-    autoTerrainRef.current = autoTerrainFromAbilities
-  }, [autoTerrainFromAbilities, calcTerrain])
+  }
   const effectiveAttackerTypes = attackerRow ? resolveAbilityAdjustedTypes(attackerRow.types, attackerAbilitySlug, calcWeather, calcTerrain) : []
   const effectiveDefenderTypes = defenderRow ? resolveAbilityAdjustedTypes(defenderRow.types, defenderAbilitySlug, calcWeather, calcTerrain) : []
   const usesTypeChangeStabAbility = ['libero', 'protean', '변환자재'].includes(attackerAbilitySlug)
@@ -2980,11 +2968,11 @@ export default function App() {
     || showParentalBondToggle
     || showElectromorphosisToggle
   )
-  React.useEffect(() => {
-    if (showDefenderDisguiseToggle) {
-      setCalcDefenderDisguise(true)
-    }
-  }, [showDefenderDisguiseToggle])
+  const [previousShowDefenderDisguiseToggle, setPreviousShowDefenderDisguiseToggle] = React.useState<boolean | null>(null)
+  if (previousShowDefenderDisguiseToggle !== showDefenderDisguiseToggle) {
+    setPreviousShowDefenderDisguiseToggle(showDefenderDisguiseToggle)
+    if (showDefenderDisguiseToggle) setCalcDefenderDisguise(true)
+  }
   const autoStab = resolveStabMultiplier(effectiveAttackerTypes, activeDamageMoveType, attackerAbilitySlug, calcTypeChangeStab)
   const autoEffectiveness = activeDamageMoveType && defenderRow ? abilityAdjustedTypeEffectiveness(activeDamageMoveType, effectiveDefenderTypes, defenderAbilitySlug, attackerAbilitySlug) : 1
   const setActiveDamageMoveConditionValue = (value: ConditionalPowerValue) => {
@@ -3518,11 +3506,11 @@ export default function App() {
     return row ? (resolveSelectedAbility(row, member.ability, siteLanguage)?.slug ?? '') : ''
   })
                     const sampleShowDefenderDisguiseToggle = sampleDamageDefenderAbilitySlugs.some((ability) => ability === 'disguise' || ability === '탈')
-  React.useEffect(() => {
-    if (sampleShowDefenderDisguiseToggle) {
-      setCalcDefenderDisguise(true)
-    }
-  }, [sampleShowDefenderDisguiseToggle])
+  const [previousSampleShowDefenderDisguiseToggle, setPreviousSampleShowDefenderDisguiseToggle] = React.useState<boolean | null>(null)
+  if (previousSampleShowDefenderDisguiseToggle !== sampleShowDefenderDisguiseToggle) {
+    setPreviousSampleShowDefenderDisguiseToggle(sampleShowDefenderDisguiseToggle)
+    if (sampleShowDefenderDisguiseToggle) setCalcDefenderDisguise(true)
+  }
   const sampleDamageCalcs = sampleDamageTargets.map((member, idx) => {
     const condition = sampleConditions(sampleForge.key, member.sampleConditions)
     // Legacy fields are retained verbatim, with their old reverse meaning only at projection.

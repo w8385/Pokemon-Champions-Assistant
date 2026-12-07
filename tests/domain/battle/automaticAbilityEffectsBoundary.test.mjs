@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import ts from 'typescript'
 import { createSsrServer } from '../../support/ssrServer.mjs'
+import { withWholeAppMounted } from '../../support/wholeAppMounted.mjs'
 import { deriveAutoWeatherFromAbilities, deriveAutoTerrainFromAbilities } from '../../../src/domain/battle/moveEffects.ts'
 
 const source = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
@@ -39,17 +40,17 @@ function actualVariable(name, context, after = -1) {
   return evaluate(`return ${declaration(name, 'variable', after).initializer.getText(ast)}`, context)
 }
 function actualAutoEffect(marker, context) {
-  let callback
+  let owner
   function visit(node) {
-    if (ts.isCallExpression(node) && node.expression.getText(ast) === 'React.useEffect' && node.arguments[0]?.getText(ast).includes(marker)) callback = node.arguments[0]
+    if (ts.isIfStatement(node) && node.expression.getText(ast).startsWith(`${marker} !== auto`)) owner = node
     ts.forEachChild(node, visit)
   }
   visit(ast)
-  assert.ok(callback, `actual auto effect ${marker}`)
-  return evaluate(`return ${callback.getText(ast)}`, context)
+  assert.ok(owner, `actual auto owner ${marker}`)
+  return evaluate(`return () => { ${owner.getText(ast)} }`, context)
 }
 
-const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom' })
 try {
   const { resolveFormAbility, localizedAbilityLabel, isCalculableAbility } = await server.ssrLoadModule('/src/domain/champions/abilityIdentity.ts')
   const abilityDescriptionFor = slug => descriptions[slug] ?? null
@@ -141,26 +142,99 @@ try {
     assert.equal(actualVariable('effectivenessValue', input, source.indexOf('  const sampleDamageCalcs =')), '')
   })
   test('actual auto field effects clear a previous automatic field without overwriting a manual field', () => {
-    for (const [marker, previous] of [['const previousAutoWeather', 'rain'], ['const previousAutoTerrain', 'electric']]) {
-      for (const [current, expected] of [[previous, 'none'], ['sun', null]]) {
-        const ref = { current: previous }, changes = []
-        const ctx = { autoWeatherRef: ref, autoTerrainRef: ref, autoWeatherFromAbilities: 'none', autoTerrainFromAbilities: 'none', calcWeather: current, calcTerrain: current, setCalcWeather: value => changes.push(value), setCalcTerrain: value => changes.push(value) }
-        actualAutoEffect(marker, ctx)()
-        assert.deepEqual(changes, expected === null ? [] : [expected], `${marker} ${current}`)
-        assert.equal(ref.current, 'none')
-      }
-      const ref = { current: 'none' }, changes = []
+    for (const [marker, previous] of [['previousAutoWeather', 'rain'], ['previousAutoTerrain', 'electric']]) {
       const field = marker.includes('Weather') ? 'Weather' : 'Terrain'
       const automatic = field === 'Weather' ? 'rain' : 'electric'
-      const ctx = { autoWeatherRef: ref, autoTerrainRef: ref, autoWeatherFromAbilities: automatic, autoTerrainFromAbilities: automatic, calcWeather: 'none', calcTerrain: 'none', setCalcWeather: value => changes.push(value), setCalcTerrain: value => changes.push(value) }
+      for (const [current, expected] of [[previous, 'none'], [field === 'Weather' ? 'sun' : 'misty', null]]) {
+        const changes = [], receipts = []
+        const ctx = { [marker]: previous, [`auto${field}FromAbilities`]: 'none', [`calc${field}`]: current,
+          [`setCalc${field}`]: value => changes.push(value), [`setPreviousAuto${field}`]: value => receipts.push(value) }
+        actualAutoEffect(marker, ctx)()
+        assert.deepEqual(changes, expected === null ? [] : [expected], `${marker} ${current}`)
+        assert.deepEqual(receipts, ['none'])
+      }
+      const changes = [], receipts = []
+      const ctx = { [marker]: 'none', [`auto${field}FromAbilities`]: automatic, [`calc${field}`]: 'none',
+        [`setCalc${field}`]: value => changes.push(value), [`setPreviousAuto${field}`]: value => receipts.push(value) }
       actualAutoEffect(marker, ctx)()
       assert.deepEqual(changes, [automatic], `${marker} applies from none`)
-      assert.equal(ref.current, automatic)
+      assert.deepEqual(receipts, [automatic])
+      ctx[marker] = automatic
       ctx[`calc${field}`] = field === 'Weather' ? 'sun' : 'misty'
       ctx[`auto${field}FromAbilities`] = field === 'Weather' ? 'snow' : 'grassy'
       actualAutoEffect(marker, ctx)()
       assert.deepEqual(changes, [automatic], `${marker} preserves manual override when auto changes`)
-      assert.equal(ref.current, ctx[`auto${field}FromAbilities`])
+      assert.deepEqual(receipts, [automatic, ctx[`auto${field}FromAbilities`]])
     }
   })
 } finally { await server.close() }
+
+test('mounted automatic weather and terrain preserve manual overrides and clear matching prior automatic values', async () => {
+  await withWholeAppMounted(async (scope) => {
+    const { act, window } = scope
+    const saved = () => JSON.parse(window.localStorage.getItem('pokemon-champions-assistant-demo:v1'))
+    const fields = (weather, terrain) => {
+      assert.equal(scope.current.calcWeather, weather)
+      assert.equal(scope.current.calcTerrain, terrain)
+      assert.equal(saved().calcWeather, weather)
+      assert.equal(saved().calcTerrain, terrain)
+    }
+    fields('none', 'none')
+    await act(async () => scope.current.setParty(previous => previous.map((member, idx) => idx === scope.current.selectedMy ? { ...member, key: 'pelipper', ability: 'drizzle' } : member)))
+    assert.equal(scope.current.party[scope.current.selectedMy]?.ability, 'drizzle', JSON.stringify({ selectedMy: scope.current.selectedMy, party: scope.current.party.map(({ key, ability }) => ({ key, ability })) }))
+    fields('rain', 'none')
+    await act(async () => scope.current.setCalcWeather('sun'))
+    fields('sun', 'none')
+    await act(async () => scope.current.setParty(previous => previous.map((member, idx) => idx === scope.current.selectedMy ? { ...member, ability: 'keen-eye' } : member)))
+    fields('sun', 'none')
+    await act(async () => scope.current.setCalcWeather('none'))
+    fields('none', 'none')
+    await act(async () => scope.current.setParty(previous => previous.map((member, idx) => idx === scope.current.selectedMy ? { ...member, ability: 'drizzle' } : member)))
+    fields('rain', 'none')
+    await act(async () => scope.current.setCalcWeather('none'))
+    fields('rain', 'none')
+    await act(async () => scope.current.setParty(previous => previous.map((member, idx) => idx === scope.current.selectedMy ? { ...member, ability: 'keen-eye' } : member)))
+    fields('none', 'none')
+    await act(async () => scope.current.setParty(previous => previous.map((member, idx) => idx === scope.current.selectedMy ? { ...member, key: 'rillaboom', ability: 'grassy-surge' } : member)))
+    fields('none', 'grassy')
+    await act(async () => scope.current.setCalcTerrain('electric'))
+    fields('none', 'electric')
+    await act(async () => scope.current.setParty(previous => previous.map((member, idx) => idx === scope.current.selectedMy ? { ...member, ability: 'overgrow' } : member)))
+    fields('none', 'electric')
+    await act(async () => scope.current.setCalcTerrain('none'))
+    fields('none', 'none')
+    await act(async () => scope.current.setParty(previous => previous.map((member, idx) => idx === scope.current.selectedMy ? { ...member, ability: 'grassy-surge' } : member)))
+    fields('none', 'grassy')
+    await act(async () => scope.current.setCalcTerrain('none'))
+    fields('none', 'grassy')
+    await act(async () => scope.current.setParty(previous => previous.map((member, idx) => idx === scope.current.selectedMy ? { ...member, ability: 'overgrow' } : member)))
+    fields('none', 'none')
+  })
+})
+
+test('mounted disguise triggers independently arm once and retain manual uncheck until a new trigger', async () => {
+  await withWholeAppMounted(async scope => {
+    const { act, window } = scope
+    const verify = (single, sample, disguise) => {
+      assert.equal(scope.current.showDefenderDisguiseToggle, single)
+      assert.equal(scope.current.sampleShowDefenderDisguiseToggle, sample)
+      assert.equal(scope.current.calcDefenderDisguise, disguise)
+      assert.equal(JSON.parse(window.localStorage.getItem('pokemon-champions-assistant-demo:v1')).calcDefenderDisguise, disguise)
+    }
+    verify(false, false, false)
+    await act(async () => scope.current.setSampleDamageTargets(previous => previous.map((target, idx) => idx === 0 ? { ...target, key: 'mimikyu', ability: 'disguise' } : target)))
+    verify(false, true, true)
+    await act(async () => scope.current.setCalcDefenderDisguise(false))
+    verify(false, true, false)
+    await act(async () => scope.current.setSampleForge(previous => ({ ...previous, key: 'garchomp' })))
+    verify(false, true, false)
+    await act(async () => scope.current.selectSpecies('opponent', scope.current.selectedOpp, 'mimikyu'))
+    verify(true, true, true)
+    await act(async () => scope.current.setCalcDefenderDisguise(false))
+    verify(true, true, false)
+    await act(async () => scope.current.setSampleDamageTargets(previous => previous.map((target, idx) => idx === 0 ? { ...target, ability: '' } : target)))
+    verify(true, false, false)
+    await act(async () => scope.current.setSampleDamageTargets(previous => previous.map((target, idx) => idx === 0 ? { ...target, ability: 'disguise' } : target)))
+    verify(true, true, true)
+  }, { verifiedWeightIds: [778] })
+})
