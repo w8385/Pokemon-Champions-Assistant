@@ -404,23 +404,23 @@
           "nesting": 0
         },
         {
-          "name": "트릭플라워 guaranteed critical shares one authority through screens, stages, armor",
+          "name": "\ud2b8\ub9ad\ud50c\ub77c\uc6cc guaranteed critical shares one authority through screens, stages, armor",
           "nesting": 0
         },
         {
-          "name": "얼음숨결 guaranteed critical shares one authority through screens, stages, armor",
+          "name": "\uc5bc\uc74c\uc228\uacb0 guaranteed critical shares one authority through screens, stages, armor",
           "nesting": 0
         },
         {
-          "name": "업어후리기 guaranteed critical shares one authority through screens, stages, armor",
+          "name": "\uc5c5\uc5b4\ud6c4\ub9ac\uae30 guaranteed critical shares one authority through screens, stages, armor",
           "nesting": 0
         },
         {
-          "name": "깨트리다 bypasses all screens this hit, retains other reductions",
+          "name": "\uae68\ud2b8\ub9ac\ub2e4 bypasses all screens this hit, retains other reductions",
           "nesting": 0
         },
         {
-          "name": "사이코팽 bypasses all screens this hit, retains other reductions",
+          "name": "\uc0ac\uc774\ucf54\ud33d bypasses all screens this hit, retains other reductions",
           "nesting": 0
         },
         {
@@ -1144,7 +1144,7 @@
           "nesting": 0
         },
         {
-          "name": "canonical magic scale keeps every 0–32 position and reachability together",
+          "name": "canonical magic scale keeps every 0\u201332 position and reachability together",
           "nesting": 0
         },
         {
@@ -1314,7 +1314,7 @@
       "path": "tests/domain/party/comparisonCoreBlockers.test.mjs",
       "titles": [
         {
-          "name": "target identity distinguishes species/form and slot, not seed build edits; A→B→A resets again",
+          "name": "target identity distinguishes species/form and slot, not seed build edits; A\u2192B\u2192A resets again",
           "nesting": 0
         },
         {
@@ -1360,7 +1360,7 @@
           "nesting": 0
         },
         {
-          "name": "count colors distinguish 0–6 and invert meaning between defensive weakness and offensive coverage",
+          "name": "count colors distinguish 0\u20136 and invert meaning between defensive weakness and offensive coverage",
           "nesting": 0
         },
         {
@@ -1594,11 +1594,11 @@
           "nesting": 0
         },
         {
-          "name": "눈파티 image-backed Pinsir details cite each field without inferring battle format",
+          "name": "\ub208\ud30c\ud2f0 image-backed Pinsir details cite each field without inferring battle format",
           "nesting": 0
         },
         {
-          "name": "모노 six members have source-backed fields, pre-Mega stat forms and distinct supported import keys",
+          "name": "\ubaa8\ub178 six members have source-backed fields, pre-Mega stat forms and distinct supported import keys",
           "nesting": 0
         },
         {
@@ -1634,7 +1634,7 @@
           "nesting": 0
         },
         {
-          "name": "filters by region, format, Pokémon and free text",
+          "name": "filters by region, format, Pok\u00e9mon and free text",
           "nesting": 0
         },
         {
@@ -1788,7 +1788,7 @@
           "nesting": 0
         },
         {
-          "name": "real move picker finds Azumarill Aqua Jet with full name and 아젯, but not for unrelated forms",
+          "name": "real move picker finds Azumarill Aqua Jet with full name and \uc544\uc82f, but not for unrelated forms",
           "nesting": 0
         },
         {
@@ -2104,11 +2104,11 @@
       "path": "tests/features/damage/quickLearnsetRace.test.mjs",
       "titles": [
         {
-          "name": "Quick A→C keeps pending B load and caches A by its original key",
+          "name": "Quick A\u2192C keeps pending B load and caches A by its original key",
           "nesting": 0
         },
         {
-          "name": "Quick A→B→A never strands either pending pool or reissues a pending load",
+          "name": "Quick A\u2192B\u2192A never strands either pending pool or reissues a pending load",
           "nesting": 0
         }
       ]
@@ -2390,7 +2390,7 @@
           "nesting": 0
         },
         {
-          "name": "the actual move search finds full name and 아젯 only inside the selected battle pool",
+          "name": "the actual move search finds full name and \uc544\uc82f only inside the selected battle pool",
           "nesting": 0
         },
         {
@@ -3394,7 +3394,7 @@
           "nesting": 0
         },
         {
-          "name": "detail species picker: reselecting identical Mega form retains こだわりスカーフ raw item and build",
+          "name": "detail species picker: reselecting identical Mega form retains \u3053\u3060\u308f\u308a\u30b9\u30ab\u30fc\u30d5 raw item and build",
           "nesting": 0
         },
         {
@@ -3410,7 +3410,7 @@
           "nesting": 0
         },
         {
-          "name": "quick opponent search: reselecting identical Mega form retains こだわりスカーフ raw item and build",
+          "name": "quick opponent search: reselecting identical Mega form retains \u3053\u3060\u308f\u308a\u30b9\u30ab\u30fc\u30d5 raw item and build",
           "nesting": 0
         },
         {
@@ -3486,7 +3486,7 @@
       "path": "tests/features/single/singleOpponentMounted.test.mjs",
       "titles": [
         {
-          "name": "mounted owner preserves same-key raw record and selected A→B→A; batched effort edits compose",
+          "name": "mounted owner preserves same-key raw record and selected A\u2192B\u2192A; batched effort edits compose",
           "nesting": 0
         },
         {
@@ -4244,7 +4244,7 @@
       "path": "tests/quality/styles/cupertinoPhaseB2Mounted.test.mjs",
       "titles": [
         {
-          "name": "real mounted damage meter uses a common 0–100 HP axis, exact numbers and truthful a11y",
+          "name": "real mounted damage meter uses a common 0\u2013100 HP axis, exact numbers and truthful a11y",
           "nesting": 0
         },
         {
@@ -4879,10 +4879,22 @@
       "id": "tests/shared/display/effortTuningModalFocus.test.mjs",
       "path": "tests/shared/display/effortTuningModalFocus.test.mjs",
       "titles": [
-        { "name": "close callback ref is updated in commit, not during render", "nesting": 0 },
-        { "name": "callback rerender preserves dirty input focus and original opener; Escape uses latest committed callback", "nesting": 0 },
-        { "name": "Tab and Shift+Tab wrap real visible controls, close button and backdrop retain callbacks", "nesting": 0 },
-        { "name": "detached opener restores focus to the existing main fallback", "nesting": 0 }
+        {
+          "name": "close callback ref is updated in commit, not during render",
+          "nesting": 0
+        },
+        {
+          "name": "callback rerender preserves dirty input focus and original opener; Escape uses latest committed callback",
+          "nesting": 0
+        },
+        {
+          "name": "Tab and Shift+Tab wrap real visible controls, close button and backdrop retain callbacks",
+          "nesting": 0
+        },
+        {
+          "name": "detached opener restores focus to the existing main fallback",
+          "nesting": 0
+        }
       ]
     },
     {
@@ -5096,7 +5108,7 @@
           "nesting": 0
         },
         {
-          "name": "quick battle statuses and screens stay attached to their Pokémon without a standalone swap action",
+          "name": "quick battle statuses and screens stay attached to their Pok\u00e9mon without a standalone swap action",
           "nesting": 0
         },
         {
@@ -5246,7 +5258,7 @@
       "path": "tests/shared/search/consistentSorting.test.mjs",
       "titles": [
         {
-          "name": "entire effective roster is shown in 가나다 order without changing authoritative IDs",
+          "name": "entire effective roster is shown in \uac00\ub098\ub2e4 order without changing authoritative IDs",
           "nesting": 0
         },
         {
@@ -5254,7 +5266,7 @@
           "nesting": 0
         },
         {
-          "name": "blank move selections and relevance ties are 가나다; exact and initials outrank tie order",
+          "name": "blank move selections and relevance ties are \uac00\ub098\ub2e4; exact and initials outrank tie order",
           "nesting": 0
         },
         {
@@ -5449,6 +5461,24 @@
         },
         {
           "name": "actual navigation dependency ownership preserves route listener and stable hook setter origin",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/partyAnalysisSelection.test.mjs",
+      "path": "tests/features/party/partyAnalysisSelection.test.mjs",
+      "titles": [
+        {
+          "name": "loaded empty offense clears selection so returning attacks do not resurrect detail",
+          "nesting": 0
+        },
+        {
+          "name": "loading retains selected offense and incomplete-only data does not clear it",
+          "nesting": 0
+        },
+        {
+          "name": "defense selection and real button focus survive offense collapse and new analysis refs",
           "nesting": 0
         }
       ]

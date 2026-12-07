@@ -25,9 +25,7 @@ export function PartyAnalysisPanel({ analysis, language, loading }: { analysis: 
   const typeName = (type: string) => language === 'en' ? type[0].toUpperCase() + type.slice(1) : (names[language] as readonly string[])[types.indexOf(type)] ?? type
   const slots = Array.from({ length: 6 }, (_, slot) => analysis.defense[0]?.members.find((member, index) => (member.slot ?? index) === slot))
   const hasOffenseData = analysis.offense.some(row => row.knownCount > 0 || row.incompleteCount > 0)
-  React.useEffect(() => {
-    if (!loading && !hasOffenseData) setSelected(current => current?.startsWith('offense:') ? null : current)
-  }, [hasOffenseData, loading])
+  if (!loading && !hasOffenseData && selected?.startsWith('offense:')) setSelected(null)
   const rows = (kind: 'offense' | 'defense') => analysis[kind].map(row => {
     const partial = kind === 'offense' && (row as Result['offense'][number]).incompleteCount > 0
     const entries = kind === 'offense' ? (row as Result['offense'][number]).cells : (row as Result['defense'][number]).members
