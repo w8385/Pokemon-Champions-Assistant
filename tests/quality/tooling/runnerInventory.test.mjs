@@ -83,6 +83,18 @@ test('runner rejects ENOSPC diagnostics instead of ignoring resource exhaustion'
   assert.throws(() => validateEvents(events, base), /ENOSPC/)
 })
 
+test('passing summary cannot accept Vite dep-scan cancellation diagnostics including ANSI output', () => {
+  const base = [entry('tests/old.test.mjs')]
+  const passed = [event('test:start', 'tests/old.test.mjs', 'original'), event('test:pass', 'tests/old.test.mjs', 'original')]
+  const prefix = '(!) Failed to run dependency scan. Skipping dependency pre-bundling. Error:   Failed to scan for dependencies from entries:'
+  const colored = '  \x1b[31m✘ \x1b[41;31m[\x1b[41;97mERROR\x1b[41;31m]\x1b[0m \x1b[1mThe server is being restarted or closed. Request is outdated\x1b[0m \x1b[1m\x1b[35m[plugin vite:dep-scan]\x1b[0m'
+  for (const type of ['test:stderr', 'test:diagnostic']) {
+    for (const message of [prefix, colored]) {
+      assert.throws(() => validateEvents([...passed, { type, data: { message } }, summary(1)], base), /dep-scan|dependency scan/i)
+    }
+  }
+})
+
 test('baseline titles retain multiplicity and permit only explicitly recorded new tests', () => {
   const base = [entry('tests/old.test.mjs', ['same', 'same'])]
   const events = [event('test:start', 'tests/old.test.mjs', 'same'), event('test:pass', 'tests/old.test.mjs', 'same'), summary(1)]

@@ -4520,6 +4520,10 @@
         {
           "name": "baseline titles retain multiplicity and permit only explicitly recorded new tests",
           "nesting": 0
+        },
+        {
+          "name": "passing summary cannot accept Vite dep-scan cancellation diagnostics including ANSI output",
+          "nesting": 0
         }
       ]
     },
@@ -4659,6 +4663,36 @@
         },
         {
           "name": "Party and Builder edit drafts are not persisted until validated at commit",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/ssrServerCacheIsolation.test.mjs",
+      "path": "tests/quality/tooling/ssrServerCacheIsolation.test.mjs",
+      "titles": [
+        {
+          "name": "parallel real SSR servers own distinct caches and close only their own cache",
+          "nesting": 0
+        },
+        {
+          "name": "four concurrent SSR module loads leave no owned caches after parallel shutdown",
+          "nesting": 0
+        },
+        {
+          "name": "failed Vite creation releases its allocated cache and propagates the original failure",
+          "nesting": 0
+        },
+        {
+          "name": "failed close preserves falsy original rejection reasons and still removes its cache",
+          "nesting": 0
+        },
+        {
+          "name": "custom cacheDir is rejected rather than silently shared",
+          "nesting": 0
+        },
+        {
+          "name": "SSR fixture never creates a client dependency optimizer despite React plugin includes",
           "nesting": 0
         }
       ]

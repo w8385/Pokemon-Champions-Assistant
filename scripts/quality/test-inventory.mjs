@@ -1,5 +1,6 @@
 import { readdirSync } from 'node:fs'
 import { resolve, relative, sep } from 'node:path'
+import { stripVTControlCharacters } from 'node:util'
 
 const testPath = (path) => /^tests\/(?!fixtures\/|support\/)(?:[^/]+\/)*[^/]+\.test\.mjs$/.test(path) && !path.split('/').includes('..')
 
@@ -77,6 +78,12 @@ export function validateEvents(events, entries, { allowNew = false, root = proce
     if (event.type === 'test:summary' && !event.data?.file) summaries.push(event.data)
     if (['test:stderr', 'test:diagnostic'].includes(event.type) && /ENOSPC/.test(event.data?.message || '')) throw new Error('ENOSPC resource diagnostic')
     if (event.type === 'test:stderr' && /WebSocket server error: Port 24678 is already in use/.test(event.data?.message || '')) throw new Error('SSR HMR port collision: 24678')
+    if (['test:stderr', 'test:diagnostic'].includes(event.type)) {
+      const message = stripVTControlCharacters(event.data?.message || '')
+      if (/Failed to run dependency scan|\[plugin vite:dep-scan\]/i.test(message)) {
+        throw new Error('Vite dependency scan diagnostic: SSR-only fixtures must disable the client dependency optimizer')
+      }
+    }
   }
   if (summaries.length !== 1) throw new Error(`Expected one global summary, got ${summaries.length}`)
   const { success, counts } = summaries[0]
