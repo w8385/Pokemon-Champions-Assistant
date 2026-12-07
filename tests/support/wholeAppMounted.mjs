@@ -79,17 +79,18 @@ export async function withWholeAppMounted(run, { route = '#/party?my=4', persist
     const windowFetch = Object.getOwnPropertyDescriptor(window, 'fetch')
     Object.defineProperty(window, 'fetch', { configurable: true, value: fixtureFetch })
     restore.push(() => windowFetch ? Object.defineProperty(window, 'fetch', windowFetch) : Reflect.deleteProperty(window, 'fetch'))
-    const storageProto = Object.getPrototypeOf(window.localStorage)
-    const originalSet = storageProto.setItem
-    storageProto.setItem = function(key, value) {
-      const result = originalSet.call(this, key, value)
+    const storage = window.localStorage
+    const instanceDescriptor = Object.getOwnPropertyDescriptor(storage, 'setItem')
+    const originalBoundSet = storage.setItem
+    Object.defineProperty(storage, 'setItem', { configurable: true, writable: true, enumerable: instanceDescriptor?.enumerable ?? false, value(key, value) {
+      const result = originalBoundSet(key, value)
       if (key === 'pokemon-champions-assistant-demo:v1') {
         const payload = JSON.parse(value)
         trace.storageWrites.push({ selectedMy: payload.selectedMy, partyLength: payload.party?.length, payload })
       }
       return result
-    }
-    restore.push(() => { storageProto.setItem = originalSet })
+    } })
+    restore.push(() => { Object.defineProperty(storage, 'setItem', { configurable: true, writable: true, enumerable: instanceDescriptor?.enumerable ?? false, value: originalBoundSet }) })
     for (const method of ['replaceState', 'pushState']) {
       const originalMethod = window.history[method]
       window.history[method] = function(state, title, url) {

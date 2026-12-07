@@ -5672,6 +5672,10 @@
         {
           "name": "whole App fixture rejects an unavailable resource even when its caller catches the fetch error",
           "nesting": 0
+        },
+        {
+          "name": "whole App storage observer captures real root writes after seeded and unseeded mounts",
+          "nesting": 0
         }
       ]
     },

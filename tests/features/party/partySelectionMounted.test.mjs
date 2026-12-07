@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { Storage } from 'happy-dom'
 import { withWholeAppMounted } from '../../support/wholeAppMounted.mjs'
 
 test('actual App shrink never commits or persists an out-of-range selected party slot', async () => {
@@ -49,6 +50,32 @@ test('actual App cold URL selection wins stored selection, including URL zero', 
   await withWholeAppMounted(async ({ current }) => {
     assert.equal(current.selectedMy, 2)
   }, { route: '#/party', persisted: { ...seed, selectedMy: 2 } })
+})
+
+test('whole App storage observer captures real root writes after seeded and unseeded mounts', async () => {
+  const key = 'pokemon-champions-assistant-demo:v1'
+  const prototypeSetItem = Storage.prototype.setItem
+  for (const persisted of [{}, null]) {
+    await withWholeAppMounted(async (scope) => {
+      const { trace, window, act } = scope
+      const storage = window.localStorage
+      assert.strictEqual(Object.getPrototypeOf(storage).setItem, prototypeSetItem, 'observation never patches the shared prototype before the callback')
+      assert.ok(scope.current.partyLength > 1, 'real party has another selectable slot')
+      const before = trace.storageWrites.length
+      const selected = scope.current.selectedMy === 1 ? 0 : 1
+      await act(async () => { scope.current.setter(selected) })
+      assert.equal(scope.current.selectedMy, selected)
+      const actualRaw = storage.getItem(key)
+      assert.ok(actualRaw, 'actual storage contains the App payload')
+      const actualSaved = JSON.parse(actualRaw)
+      assert.ok(Object.keys(actualSaved).length >= 80, 'actual App payload has its full persisted shape')
+      assert.equal(actualSaved.selectedMy, selected)
+      assert.ok(trace.storageWrites.length > before, 'observe the root write, not the seed setup write')
+      assert.deepEqual(trace.storageWrites.at(-1).payload, actualSaved)
+      assert.strictEqual(Object.getPrototypeOf(storage).setItem, prototypeSetItem, 'never patch the shared prototype')
+    }, { persisted })
+    assert.strictEqual(Storage.prototype.setItem, prototypeSetItem, 'peer Storage instances keep their original method after cleanup')
+  }
 })
 
 test('actual App popstate and hashchange restore selection and retain matching edit route', async () => {
