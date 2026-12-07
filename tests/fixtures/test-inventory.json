@@ -5742,6 +5742,40 @@
         { "name": "comment policy rejects unresolved and cyclic workflow aliases", "nesting": 0 },
         { "name": "comment policy fails closed on workflow merges and excessive alias expansion", "nesting": 0 }
       ]
+    },
+    {
+      "id": "tests/quality/tooling/nativeUiGate.test.mjs",
+      "path": "tests/quality/tooling/nativeUiGate.test.mjs",
+      "titles": [
+        {
+          "name": "validator rejects route, selector, overflow, runtime exception, and asset faults",
+          "nesting": 0
+        },
+        {
+          "name": "invalid browser fails before writing output or touching old report",
+          "nesting": 0
+        },
+        {
+          "name": "passed report rejects late positive faults and missing observations",
+          "nesting": 0
+        },
+        {
+          "name": "fixture metadata binds URL status MIME digest length and payload",
+          "nesting": 0
+        },
+        {
+          "name": "CDP unit transport rejects pending commands on disconnect and deadline",
+          "nesting": 0
+        },
+        {
+          "name": "CDP opening deadlines close the underlying unit transport",
+          "nesting": 0
+        },
+        {
+          "name": "artifact output paths reject symlinked repository parents",
+          "nesting": 0
+        }
+      ]
     }
   ]
 }

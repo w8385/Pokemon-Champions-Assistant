@@ -1,0 +1,162 @@
+{
+  "scope": "HTTP origin and byte-identity evidence, not image redistribution permission or native-gate approval",
+  "receipts": [
+    {
+      "kind": "fresh PNG HTTP reverification, not recovered original output",
+      "requestedUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png",
+      "responseUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 152831,
+      "sha256": "c9122fe26666487f152bc299ce73257141d5e762d486ac49867c97b19342980f",
+      "receivedAt": "2026-12-07T20:09:17.557316+00:00",
+      "expectedSha256": "c9122fe26666487f152bc299ce73257141d5e762d486ac49867c97b19342980f",
+      "matchesCheckedInBytes": true,
+      "passed": true
+    },
+    {
+      "kind": "fresh PNG HTTP reverification, not recovered original output",
+      "requestedUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/479.png",
+      "responseUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/479.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 83426,
+      "sha256": "aac3908d8eff725ce710df92af856a8eda2689296b93496e6b099594983df4eb",
+      "receivedAt": "2026-12-07T20:09:17.541820+00:00",
+      "expectedSha256": "aac3908d8eff725ce710df92af856a8eda2689296b93496e6b099594983df4eb",
+      "matchesCheckedInBytes": true,
+      "passed": true
+    },
+    {
+      "kind": "fresh PNG HTTP reverification, not recovered original output",
+      "requestedUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/730.png",
+      "responseUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/730.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 118938,
+      "sha256": "5af256ff00cd759238a7ca7c91083f8810347b0a4cd8579ff1a2f5955b8ad3fc",
+      "receivedAt": "2026-12-07T20:09:17.549616+00:00",
+      "expectedSha256": "5af256ff00cd759238a7ca7c91083f8810347b0a4cd8579ff1a2f5955b8ad3fc",
+      "matchesCheckedInBytes": true,
+      "passed": true
+    },
+    {
+      "kind": "fresh PNG HTTP reverification, not recovered original output",
+      "requestedUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/748.png",
+      "responseUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/748.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 128147,
+      "sha256": "2eb1c9e63f74522857b50cd906ef3ec7985ca66b3c914c5b5ef0a36a692ae3f5",
+      "receivedAt": "2026-12-07T20:09:17.554944+00:00",
+      "expectedSha256": "2eb1c9e63f74522857b50cd906ef3ec7985ca66b3c914c5b5ef0a36a692ae3f5",
+      "matchesCheckedInBytes": true,
+      "passed": true
+    },
+    {
+      "kind": "fresh PNG HTTP reverification, not recovered original output",
+      "requestedUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/823.png",
+      "responseUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/823.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 110183,
+      "sha256": "f6bc05f08b586cac13883360232a5369c9e0873dee6f9cb83fba27e62cf76ab9",
+      "receivedAt": "2026-12-07T20:09:17.889292+00:00",
+      "expectedSha256": "f6bc05f08b586cac13883360232a5369c9e0873dee6f9cb83fba27e62cf76ab9",
+      "matchesCheckedInBytes": true,
+      "passed": true
+    },
+    {
+      "kind": "fresh PNG HTTP reverification, not recovered original output",
+      "requestedUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/887.png",
+      "responseUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/887.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 159001,
+      "sha256": "ee19f0d35c248baf2be61e1a91b6cdb9dbe701fb81dbb070347d1832e3df4f00",
+      "receivedAt": "2026-12-07T20:09:17.876812+00:00",
+      "expectedSha256": "ee19f0d35c248baf2be61e1a91b6cdb9dbe701fb81dbb070347d1832e3df4f00",
+      "matchesCheckedInBytes": true,
+      "passed": true
+    },
+    {
+      "kind": "fresh PNG HTTP reverification, not recovered original output",
+      "requestedUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/908.png",
+      "responseUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/908.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 125208,
+      "sha256": "c8f79c0bb80a6f1f5e3bf0ae6cbe4c44421e14494f3432915b2fc9b8d4776b54",
+      "receivedAt": "2026-12-07T20:09:17.942715+00:00",
+      "expectedSha256": "c8f79c0bb80a6f1f5e3bf0ae6cbe4c44421e14494f3432915b2fc9b8d4776b54",
+      "matchesCheckedInBytes": true,
+      "passed": true
+    },
+    {
+      "kind": "fresh PNG HTTP reverification, not recovered original output",
+      "requestedUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/983.png",
+      "responseUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/983.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 124566,
+      "sha256": "6b5ba19f7c1c880ecb95bf692444949bc93af0d5128be80932ef9a9043f10455",
+      "receivedAt": "2026-12-07T20:09:17.878600+00:00",
+      "expectedSha256": "6b5ba19f7c1c880ecb95bf692444949bc93af0d5128be80932ef9a9043f10455",
+      "matchesCheckedInBytes": true,
+      "passed": true
+    },
+    {
+      "kind": "fresh PNG HTTP reverification, not recovered original output",
+      "requestedUrl": "https://www.serebii.net/pokemonhome/pokemon/small/428-m.png",
+      "responseUrl": "https://www.serebii.net/pokemonhome/pokemon/small/428-m.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 14968,
+      "sha256": "d20d0148b2c53aad13a97f20672006a543c61aca81c05595f9435725a1aae87d",
+      "receivedAt": "2026-12-07T20:09:18.434694+00:00",
+      "expectedSha256": "d20d0148b2c53aad13a97f20672006a543c61aca81c05595f9435725a1aae87d",
+      "matchesCheckedInBytes": true,
+      "passed": true
+    },
+    {
+      "kind": "fresh PNG HTTP reverification, not recovered original output",
+      "requestedUrl": "https://www.serebii.net/pokemonhome/pokemon/small/655-m.png",
+      "responseUrl": "https://www.serebii.net/pokemonhome/pokemon/small/655-m.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 15752,
+      "sha256": "cce19c1273cbaf9c24e12e726d6016fd59eff0454ace2ebaf52bb5842211a3d6",
+      "receivedAt": "2026-12-07T20:09:18.637945+00:00",
+      "expectedSha256": "cce19c1273cbaf9c24e12e726d6016fd59eff0454ace2ebaf52bb5842211a3d6",
+      "matchesCheckedInBytes": true,
+      "passed": true
+    },
+    {
+      "kind": "fresh PNG HTTP reverification, not recovered original output",
+      "requestedUrl": "https://www.serebii.net/pokemonhome/pokemon/small/778.png",
+      "responseUrl": "https://www.serebii.net/pokemonhome/pokemon/small/778.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 9263,
+      "sha256": "50cee408af32cd935e0c4302827c4eb11565c6f9c37261cea660488db2eac3ea",
+      "receivedAt": "2026-12-07T20:09:18.456971+00:00",
+      "expectedSha256": "50cee408af32cd935e0c4302827c4eb11565c6f9c37261cea660488db2eac3ea",
+      "matchesCheckedInBytes": true,
+      "passed": true
+    },
+    {
+      "kind": "original JSON HTTP capture documented in completed writer tool output",
+      "requestedUrl": "https://pokeapi.co/api/v2/pokemon/445",
+      "status": 200,
+      "bytes": 269241,
+      "sha256": "d155dd3d5c145e93aec8269b4b0be42cbe684ff859a52c62a282d631e49f33e3"
+    },
+    {
+      "kind": "original JSON HTTP capture documented in completed writer tool output",
+      "requestedUrl": "https://pokeapi.co/api/v2/pokemon/479",
+      "status": 200,
+      "bytes": 201027,
+      "sha256": "5a5fdbf7dc99ec70f34fcfdf09000998418e86d6ada54e6fe07d3525b565202f"
+    }
+  ]
+}

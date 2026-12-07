@@ -1,0 +1,119 @@
+{
+  "https://pokeapi.co/api/v2/pokemon/445": {
+    "file": "d155dd3d5c145e93aec8269b4b0be42cbe684ff859a52c62a282d631e49f33e3.json",
+    "sha256": "d155dd3d5c145e93aec8269b4b0be42cbe684ff859a52c62a282d631e49f33e3",
+    "mime": "application/json",
+    "sourceStatus": 200,
+    "sourceUrl": "https://pokeapi.co/api/v2/pokemon/445",
+    "capturedAt": "2026-12-07T19:32:07.246302+00:00",
+    "bytes": 269241
+  },
+  "https://pokeapi.co/api/v2/pokemon/479": {
+    "file": "5a5fdbf7dc99ec70f34fcfdf09000998418e86d6ada54e6fe07d3525b565202f.json",
+    "sha256": "5a5fdbf7dc99ec70f34fcfdf09000998418e86d6ada54e6fe07d3525b565202f",
+    "mime": "application/json",
+    "sourceStatus": 200,
+    "sourceUrl": "https://pokeapi.co/api/v2/pokemon/479",
+    "capturedAt": "2026-12-07T19:32:07.734631+00:00",
+    "bytes": 201027
+  },
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png": {
+    "file": "c9122fe26666487f152bc299ce73257141d5e762d486ac49867c97b19342980f.png",
+    "sha256": "c9122fe26666487f152bc299ce73257141d5e762d486ac49867c97b19342980f",
+    "mime": "image/png",
+    "sourceStatus": 200,
+    "sourceUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png",
+    "capturedAt": "2026-12-07T19:32:07.790487+00:00",
+    "bytes": 152831
+  },
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/479.png": {
+    "file": "aac3908d8eff725ce710df92af856a8eda2689296b93496e6b099594983df4eb.png",
+    "sha256": "aac3908d8eff725ce710df92af856a8eda2689296b93496e6b099594983df4eb",
+    "mime": "image/png",
+    "sourceStatus": 200,
+    "sourceUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/479.png",
+    "capturedAt": "2026-12-07T19:32:07.833062+00:00",
+    "bytes": 83426
+  },
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/730.png": {
+    "file": "5af256ff00cd759238a7ca7c91083f8810347b0a4cd8579ff1a2f5955b8ad3fc.png",
+    "sha256": "5af256ff00cd759238a7ca7c91083f8810347b0a4cd8579ff1a2f5955b8ad3fc",
+    "mime": "image/png",
+    "sourceStatus": 200,
+    "sourceUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/730.png",
+    "capturedAt": "2026-12-07T19:32:07.883019+00:00",
+    "bytes": 118938
+  },
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/748.png": {
+    "file": "2eb1c9e63f74522857b50cd906ef3ec7985ca66b3c914c5b5ef0a36a692ae3f5.png",
+    "sha256": "2eb1c9e63f74522857b50cd906ef3ec7985ca66b3c914c5b5ef0a36a692ae3f5",
+    "mime": "image/png",
+    "sourceStatus": 200,
+    "sourceUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/748.png",
+    "capturedAt": "2026-12-07T19:32:07.925761+00:00",
+    "bytes": 128147
+  },
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/823.png": {
+    "file": "f6bc05f08b586cac13883360232a5369c9e0873dee6f9cb83fba27e62cf76ab9.png",
+    "sha256": "f6bc05f08b586cac13883360232a5369c9e0873dee6f9cb83fba27e62cf76ab9",
+    "mime": "image/png",
+    "sourceStatus": 200,
+    "sourceUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/823.png",
+    "capturedAt": "2026-12-07T19:32:07.974336+00:00",
+    "bytes": 110183
+  },
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/887.png": {
+    "file": "ee19f0d35c248baf2be61e1a91b6cdb9dbe701fb81dbb070347d1832e3df4f00.png",
+    "sha256": "ee19f0d35c248baf2be61e1a91b6cdb9dbe701fb81dbb070347d1832e3df4f00",
+    "mime": "image/png",
+    "sourceStatus": 200,
+    "sourceUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/887.png",
+    "capturedAt": "2026-12-07T19:32:08.027370+00:00",
+    "bytes": 159001
+  },
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/908.png": {
+    "file": "c8f79c0bb80a6f1f5e3bf0ae6cbe4c44421e14494f3432915b2fc9b8d4776b54.png",
+    "sha256": "c8f79c0bb80a6f1f5e3bf0ae6cbe4c44421e14494f3432915b2fc9b8d4776b54",
+    "mime": "image/png",
+    "sourceStatus": 200,
+    "sourceUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/908.png",
+    "capturedAt": "2026-12-07T19:32:08.069070+00:00",
+    "bytes": 125208
+  },
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/983.png": {
+    "file": "6b5ba19f7c1c880ecb95bf692444949bc93af0d5128be80932ef9a9043f10455.png",
+    "sha256": "6b5ba19f7c1c880ecb95bf692444949bc93af0d5128be80932ef9a9043f10455",
+    "mime": "image/png",
+    "sourceStatus": 200,
+    "sourceUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/983.png",
+    "capturedAt": "2026-12-07T19:32:08.109469+00:00",
+    "bytes": 124566
+  },
+  "https://www.serebii.net/pokemonhome/pokemon/small/428-m.png": {
+    "file": "d20d0148b2c53aad13a97f20672006a543c61aca81c05595f9435725a1aae87d.png",
+    "sha256": "d20d0148b2c53aad13a97f20672006a543c61aca81c05595f9435725a1aae87d",
+    "mime": "image/png",
+    "sourceStatus": 200,
+    "sourceUrl": "https://www.serebii.net/pokemonhome/pokemon/small/428-m.png",
+    "capturedAt": "2026-12-07T19:32:08.741540+00:00",
+    "bytes": 14968
+  },
+  "https://www.serebii.net/pokemonhome/pokemon/small/655-m.png": {
+    "file": "cce19c1273cbaf9c24e12e726d6016fd59eff0454ace2ebaf52bb5842211a3d6.png",
+    "sha256": "cce19c1273cbaf9c24e12e726d6016fd59eff0454ace2ebaf52bb5842211a3d6",
+    "mime": "image/png",
+    "sourceStatus": 200,
+    "sourceUrl": "https://www.serebii.net/pokemonhome/pokemon/small/655-m.png",
+    "capturedAt": "2026-12-07T19:32:09.560532+00:00",
+    "bytes": 15752
+  },
+  "https://www.serebii.net/pokemonhome/pokemon/small/778.png": {
+    "file": "50cee408af32cd935e0c4302827c4eb11565c6f9c37261cea660488db2eac3ea.png",
+    "sha256": "50cee408af32cd935e0c4302827c4eb11565c6f9c37261cea660488db2eac3ea",
+    "mime": "image/png",
+    "sourceStatus": 200,
+    "sourceUrl": "https://www.serebii.net/pokemonhome/pokemon/small/778.png",
+    "capturedAt": "2026-12-07T19:32:10.278193+00:00",
+    "bytes": 9263
+  }
+}
