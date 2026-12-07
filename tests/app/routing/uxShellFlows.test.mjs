@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { routeGroups } from '../../../src/app/navigation.ts'
+import { withWholeAppMounted } from '../../support/wholeAppMounted.mjs'
 const app = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
 const css = readFileSync(new URL('../../../src/styles.css', import.meta.url), 'utf8')
 const header = readFileSync(new URL('../../../src/app/header.css', import.meta.url), 'utf8')
@@ -31,12 +32,46 @@ test('header one row and seven home native destinations', () => {
   assert.match(css, /\.app-shell main a:visited/)
 })
 
-test('dex has one editable search with category-scoped results and IME guard', () => {
+test('dex has one editable search with category-scoped results and IME guard', async () => {
   const dex = app.slice(app.indexOf("{mainSection === 'dex' ? <>"), app.indexOf("{dexSelectedMove ? <div className=\"dex-detail-card\">"))
   assert.equal((dex.match(/className="dex-search-autocomplete/g) ?? []).length, 1)
   assert.match(dex, /dexUnifiedSearchComposing/)
   assert.match(dex, /document\.querySelector<HTMLAnchorElement>\('\.dex-browse-card'\)\?\.click\(\)/)
   assert.match(app, /route\.dexSearch/)
+  assert.doesNotMatch(app, /React\.useEffect\(\(\) => \{ if \(!dexUnifiedSearchComposing\) setDexSearch\(dexUnifiedSearch\) \}/, 'query mirror must reconcile in its native owner before the committed frame')
+  await withWholeAppMounted(async ({ window, act }) => {
+    const input = window.document.querySelector('#dex-unified-search')
+    assert.ok(input)
+    const params = () => new URL(window.location.hash.slice(1), window.location.href).searchParams
+    const settled = async predicate => {
+      const deadline = Date.now() + 3000
+      while (!predicate() && Date.now() < deadline) await act(async () => { await new Promise(resolve => setImmediate(resolve)) })
+      assert.ok(predicate(), 'actual Dex query reaches its expected URL and result state')
+    }
+    const type = async value => {
+      await act(async () => {
+        Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(input, value)
+        input.dispatchEvent(new window.Event('input', { bubbles: true }))
+        input.dispatchEvent(new window.Event('change', { bubbles: true }))
+      })
+    }
+    await settled(() => params().get('q') === 'char' && params().get('uq') === 'char')
+    assert.equal(input.value, 'char')
+    await type('pika')
+    await settled(() => params().get('q') === 'pika' && window.document.querySelectorAll('.dex-browse-card').length > 0)
+    await act(async () => input.dispatchEvent(new window.CompositionEvent('compositionstart', { bubbles: true })))
+    await type('pi')
+    await act(async () => input.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', keyCode: 229, isComposing: true, bubbles: true, cancelable: true })))
+    assert.equal(params().get('q'), 'pika')
+    assert.equal(params().get('sel'), null)
+    await act(async () => input.dispatchEvent(new window.CompositionEvent('compositionend', { bubbles: true })))
+    await settled(() => params().get('q') === 'pi' && params().get('uq') === 'pi')
+    await act(async () => {
+      window.history.pushState(null, '', '#/dex?dexTab=pokemon&q=rotom&uq=rotom')
+      window.dispatchEvent(new window.PopStateEvent('popstate'))
+    })
+    await settled(() => input.value === 'rotom' && params().get('q') === 'rotom')
+  }, { route: '#/dex?dexTab=pokemon&q=pikachu&uq=char' })
 })
 
 test('speed secondary filters are direct controls after reference stats and before rows', () => {

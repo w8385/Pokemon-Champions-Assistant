@@ -8,6 +8,15 @@ import { DEX_PAGE_SIZE, dexPageScope } from '../../../src/features/dex/dexPagina
 import { normalizeSearchText } from '../../../src/shared/search/pokemonSearch.ts'
 
 const source = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
+const querySource = readFileSync(new URL('../../../src/features/dex/useDexSearchQuery.ts', import.meta.url), 'utf8')
+const queryAst = ts.createSourceFile('useDexSearchQuery.ts', querySource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
+const commands = new Map()
+function findCommand(node) {
+  if (ts.isVariableDeclaration(node) && ['openDetailQuery', 'restoreRouteQuery'].includes(node.name.getText(queryAst))) commands.set(node.name.getText(queryAst), node.initializer.arguments[0].getText(queryAst))
+  ts.forEachChild(node, findCommand)
+}
+findCommand(queryAst)
+assert.equal(commands.size, 2)
 const routeSource = readFileSync(new URL('../../../src/app/routeState.ts', import.meta.url), 'utf8')
 const ast = ts.createSourceFile('App.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
 const routeAst = ts.createSourceFile('routeState.ts', routeSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
@@ -18,7 +27,7 @@ function visit(node) {
 }
 visit(ast)
 visit(routeAst)
-const code = ts.transpileModule([...declarations.values()].map(node => node.getText(node.getSourceFile()).replace(/^export /, '')).join('\n') + '\nglobalThis.openPokemon = openDexPokemonDetail; globalThis.openMove = openDexMoveDetail; globalThis.sync = syncViewStateToUrl; globalThis.restore = restoreRoute;', { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText
+const code = ts.transpileModule('globalThis.openDetailQuery = ' + commands.get('openDetailQuery') + '; globalThis.restoreRouteQuery = ' + commands.get('restoreRouteQuery') + ';\n' + [...declarations.values()].map(node => node.getText(node.getSourceFile()).replace(/^export /, '')).join('\n') + '\nglobalThis.openPokemon = openDexPokemonDetail; globalThis.openMove = openDexMoveDetail; globalThis.sync = syncViewStateToUrl; globalThis.restore = restoreRoute;', { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText
 
 function harness() {
   let current = 0

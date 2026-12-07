@@ -84,6 +84,7 @@ import { byDisplayName } from './shared/search/displayOrder'
 import { loadFormLearnset, loadMoveLearners, choicesForPool, eligibleMoveRecommendations, moveInPool, resolveEligibleMoveInput, commitRecordedMoveInput, LEARNSET_SOURCE, getFormLearnsetSnapshot, getFormLearnsetServerSnapshot, subscribeFormLearnsets, requestFormLearnset } from './domain/champions/sharedLearnsets'
 
 import { DexBrowseGrid, type DexBrowseCard } from './features/dex/DexBrowseGrid'
+import { useDexSearchQuery } from './features/dex/useDexSearchQuery'
 import { DEX_PAGE_SIZE, dexNextPage, dexPageScope, dexScrollRestoreReady, dexVisibleCount, type DexPage, type DexScrollRestore } from './features/dex/dexPagination'
 import { DexMovePoolSection } from './features/dex/DexMovePoolSection'
 import { getDexGameMove } from './domain/champions/dexGameMoveIndex'
@@ -1746,10 +1747,9 @@ export default function App() {
   const [sampleLockedMoves, setSampleLockedMoves] = React.useState<string[]>(() => persisted?.sampleLockedMoves ? sanitizeMoveSlotList(persisted.sampleLockedMoves) : sanitizeConfirmedMovesByKey(persisted?.confirmedMovesByKey)[(persisted?.sampleForge ? sanitizeParty([persisted.sampleForge])[0] ?? defaultSampleForge() : defaultSampleForge()).key] ?? [])
   const [sampleSearch, setSampleSearch] = React.useState(() => searchDisplayLabel((persisted?.sampleForge ? sanitizeParty([persisted.sampleForge])[0] : defaultSampleForge()).key, 'ko'))
   const [dexSearchMode, setDexSearchMode] = React.useState<DexSearchMode>(() => viewState?.dexSearchMode ?? 'pokemon')
-  const [dexSearch, setDexSearch] = React.useState(() => viewState?.dexSearch ?? '')
-  const [dexUnifiedSearch, setDexUnifiedSearch] = React.useState(() => viewState?.dexUnifiedSearch ?? viewState?.dexSearch ?? '')
-  const [dexUnifiedSearchDraft, setDexUnifiedSearchDraft] = React.useState(() => viewState?.dexUnifiedSearch ?? viewState?.dexSearch ?? '')
-  const [dexUnifiedSearchComposing, setDexUnifiedSearchComposing] = React.useState(false)
+  const { dexUnifiedSearch, dexUnifiedSearchDraft, dexUnifiedSearchComposing,
+    deferredDexSearch, deferredDexUnifiedSearch, dexQueryPending,
+    editDraft, compositionStart, compositionEnd, restoreRouteQuery, openDetailQuery } = useDexSearchQuery(viewState)
   const [dexPagination, setDexPagination] = React.useState<DexPage>({ scope: '', count: DEX_PAGE_SIZE })
   const [dexSelectedValue, setDexSelectedValue] = React.useState<string | null>(() => viewState?.dexSelectedValue ?? null)
   // Route restoration is asynchronous (including deferred search values). Do not
@@ -1798,6 +1798,7 @@ export default function App() {
 
   const [sampleLabelDraft, setSampleLabelDraft] = React.useState('')
   const [dexMoveLearnerResult, setDexMoveLearnerResult] = React.useState<{ name: string; status: 'loading' | 'ready' | 'missing' | 'error'; keys: string[] } | null>(null)
+  const [dexMoveLearnerOwner, setDexMoveLearnerOwner] = React.useState('')
   const [asyncDataVersion, setAsyncDataVersion] = React.useState(0)
   const dexDescriptionsReady = React.useSyncExternalStore(subscribeDexDescriptions, getDexDescriptionsReady, () => false)
   const usageSnapshot = React.useSyncExternalStore(subscribeUsageTopMoves, getUsageTopMovesSnapshot, () => null)
@@ -1818,20 +1819,7 @@ export default function App() {
       cancelled = true
     }
   }, [mainSection])
-  // The draft owns the editable input. Route restoration and detail actions
-  // update it explicitly; echoing the delayed committed query back into the
-  // draft can erase a newer keystroke while switching categories.
-  React.useEffect(() => {
-    if (dexUnifiedSearchComposing) return
-    const timeout = window.setTimeout(() => {
-      setDexUnifiedSearch((prev) => prev === dexUnifiedSearchDraft ? prev : dexUnifiedSearchDraft)
-    }, 120)
-    return () => window.clearTimeout(timeout)
-  }, [dexUnifiedSearchComposing, dexUnifiedSearchDraft])
-  const deferredDexSearch = React.useDeferredValue(dexSearch)
-  React.useEffect(() => { if (!dexUnifiedSearchComposing) setDexSearch(dexUnifiedSearch) }, [dexUnifiedSearch, dexUnifiedSearchComposing])
-  const deferredDexUnifiedSearch = React.useDeferredValue(dexUnifiedSearch)
-  const dexQueryPending = dexUnifiedSearchComposing || dexUnifiedSearchDraft !== deferredDexUnifiedSearch || dexUnifiedSearchDraft !== deferredDexSearch
+
   const hasDexUnifiedSearch = deferredDexUnifiedSearch.trim().length > 0
   const dexSpeciesOptions = React.useMemo(() => filterSpeciesOptions(deferredDexSearch, { includeMega: true, allowLoose: false }), [deferredDexSearch])
   const dexMoveOptions = React.useMemo(() => filterDexMoveOptions(deferredDexSearch, { allowLoose: false }), [asyncDataVersion, deferredDexSearch])
@@ -1854,8 +1842,13 @@ export default function App() {
   const dexSelectedMove = React.useMemo(() => dexSelectedAllResult?.kind === 'move'
     ? { key: dexSelectedAllResult.key, name: dexSelectedAllResult.name, meta: dexSelectedAllResult.meta } : null, [dexSelectedAllResult])
   const dexSelectedMoveName = dexSelectedMove?.name ?? ''
-  const dexMoveLearnersStatus = !dexSelectedMoveName ? 'idle' : dexMoveLearnerResult?.name === dexSelectedMoveName ? dexMoveLearnerResult.status : 'loading'
-  const dexMoveLearners = dexMoveLearnerResult?.name === dexSelectedMoveName && dexMoveLearnerResult.status === 'ready'
+  const activeDexMoveLearner = mainSection === 'dex' ? dexSelectedMoveName : ''
+  if (dexMoveLearnerOwner !== activeDexMoveLearner) {
+    setDexMoveLearnerOwner(activeDexMoveLearner)
+    setDexMoveLearnerResult(null)
+  }
+  const dexMoveLearnersStatus = !activeDexMoveLearner ? 'idle' : dexMoveLearnerResult?.name === activeDexMoveLearner ? dexMoveLearnerResult.status : 'loading'
+  const dexMoveLearners = dexMoveLearnerResult?.name === activeDexMoveLearner && dexMoveLearnerResult.status === 'ready'
     ? dexMoveLearnerResult.keys.map(key => indexByKey.get(key)).filter((row): row is Row => Boolean(row))
       .sort((a, b) => displayName(a, 'ko').localeCompare(displayName(b, 'ko'), 'ko')) : []
   const dexSelectedAbility = React.useMemo(() => dexSelectedAllResult?.kind === 'ability'
@@ -1925,7 +1918,6 @@ export default function App() {
   React.useEffect(() => {
     let cancelled = false
     if (mainSection !== 'dex' || !dexSelectedMoveName) return
-    setDexMoveLearnerResult({ name: dexSelectedMoveName, status: 'loading', keys: [] })
     loadMoveLearners(dexSelectedMoveName)
       .then((result) => {
         if (cancelled) return
@@ -1995,22 +1987,18 @@ export default function App() {
     restoringDexRoute.current = { mode: 'pokemon', query: nextLabel, selection: dexSelectionId('pokemon', key) }
     pushDexDetailHistory('pokemon', nextLabel, dexSelectionId('pokemon', key))
     setDexSearchMode('pokemon')
-    setDexUnifiedSearchDraft(nextLabel)
-    setDexUnifiedSearch(nextLabel)
-    setDexSearch(nextLabel)
+    openDetailQuery(nextLabel)
     setDexSelectedValue(dexSelectionId('pokemon', key))
-  }, [hideHoverTooltip, siteLanguage])
+  }, [hideHoverTooltip, siteLanguage, openDetailQuery])
 
   const openDexMoveDetail = React.useCallback((name: string) => {
     hideHoverTooltip()
     restoringDexRoute.current = { mode: 'move', query: name, selection: dexSelectionId('move', name) }
     pushDexDetailHistory('move', name, dexSelectionId('move', name))
     setDexSearchMode('move')
-    setDexUnifiedSearchDraft(name)
-    setDexUnifiedSearch(name)
-    setDexSearch(name)
+    openDetailQuery(name)
     setDexSelectedValue(dexSelectionId('move', name))
-  }, [hideHoverTooltip])
+  }, [hideHoverTooltip, openDetailQuery])
 
   const openDexAbilityDetail = React.useCallback((ability: string, row?: Row | null) => {
     const resolved = resolveAbilityInfo(ability, row)
@@ -2019,11 +2007,9 @@ export default function App() {
     restoringDexRoute.current = { mode: 'ability', query: resolved.koLabel, selection: dexSelectionId('ability', resolved.key) }
     pushDexDetailHistory('ability', resolved.koLabel, dexSelectionId('ability', resolved.key))
     setDexSearchMode('ability')
-    setDexUnifiedSearchDraft(resolved.koLabel)
-    setDexUnifiedSearch(resolved.koLabel)
-    setDexSearch(resolved.koLabel)
+    openDetailQuery(resolved.koLabel)
     setDexSelectedValue(dexSelectionId('ability', resolved.key))
-  }, [hideHoverTooltip])
+  }, [hideHoverTooltip, openDetailQuery])
 
   const handleNavigableTooltipClick = (event: React.MouseEvent<HTMLElement>, onNavigate: () => void) => {
     if (longPressTriggeredRef.current) {
@@ -2663,9 +2649,7 @@ export default function App() {
         ? { mode: route.dexSearchMode ?? 'pokemon', query: route.dexUnifiedSearch ?? route.dexSearch ?? '', selection: route.dexSelectedValue ?? null }
         : null
       if (route.dexSearchMode) setDexSearchMode(route.dexSearchMode)
-      setDexSearch(route.dexSearch ?? route.dexUnifiedSearch ?? '')
-      setDexUnifiedSearch(route.dexUnifiedSearch ?? route.dexSearch ?? '')
-      setDexUnifiedSearchDraft(route.dexUnifiedSearch ?? route.dexSearch ?? '')
+      restoreRouteQuery(route)
       setDexSelectedValue(route.dexSelectedValue ?? null)
       pendingDexScrollRestore.current = null
       if (route.mainSection === 'dex' && !route.dexSelectedValue) {
@@ -2685,7 +2669,7 @@ export default function App() {
     window.addEventListener('hashchange', restoreRoute)
     window.addEventListener('popstate', restoreRoute)
     return () => { window.removeEventListener('hashchange', restoreRoute); window.removeEventListener('popstate', restoreRoute) }
-  }, [party.length, opponents.length, setSelectedOpp, setSelectedMy])
+  }, [party.length, opponents.length, setSelectedOpp, setSelectedMy, restoreRouteQuery])
 
   React.useEffect(() => {
     const restoring = restoringDexRoute.current
@@ -4506,16 +4490,14 @@ export default function App() {
                     onChange={(value) => {
                       restoringDexRoute.current = null
                       pendingDexScrollRestore.current = null
-                      setDexUnifiedSearchDraft(value)
+                      editDraft(value)
                     }}
-                    inputProps={{ onCompositionStart: () => setDexUnifiedSearchComposing(true),
+                    inputProps={{ onCompositionStart: compositionStart,
                     onCompositionEnd: (e) => {
                       const nextValue = e.currentTarget.value
                       restoringDexRoute.current = null
                       pendingDexScrollRestore.current = null
-                      setDexUnifiedSearchComposing(false)
-                      setDexUnifiedSearchDraft(nextValue)
-                      setDexUnifiedSearch(nextValue)
+                      compositionEnd(nextValue)
                     },
                     onKeyDown: (e) => {
                       if (e.key !== 'Enter' || e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229 || dexUnifiedSearchComposing || dexQueryPending || !dexResultKeys.length) return

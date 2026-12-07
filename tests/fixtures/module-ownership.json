@@ -122,6 +122,7 @@
     "src/features/dex/dexPagination.ts",
     "src/features/dex/helpers.ts",
     "src/features/dex/searchResults.ts",
+    "src/features/dex/useDexSearchQuery.ts",
     "src/features/feedback/FeedbackWidget.tsx",
     "src/features/feedback/feedbackScreenshot.ts",
     "src/features/feedback/feedbackTransport.ts",
