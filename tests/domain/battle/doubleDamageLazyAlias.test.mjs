@@ -24,7 +24,7 @@ const SLOT = ['myLeft', 'myRight', 'oppLeft', 'oppRight']
 
 test('lazy alias refreshes actual memoized Double damage callback and individual/action/combined consumers without changing raw build', async () => {
   assert.doesNotMatch(text, /const doubleDamageContext =/, 'unused standalone calculation must not run during render')
-  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
+  const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom' })
   try {
     const { classifyAbilityForKey } = await server.ssrLoadModule('/src/App.tsx')
     const { isCalculableAbility } = await server.ssrLoadModule('/src/domain/champions/abilityIdentity.ts')
@@ -115,9 +115,13 @@ test('lazy alias refreshes actual memoized Double damage callback and individual
     assert.equal(render(1).individual.friendGuard, true)
     context.doubleFriendGuardOpp = false
     assert.equal(render(1).individual.friendGuard, false)
-    assert.ok(sequence >= 2)
+    assert.equal(sequence, 0)
+    assert.ok(ts.isArrowFunction(nodes.buildDoubleDamageContext))
     for (const name of ['doubleActionCards', 'doubleCombinedDamageSummary']) {
-      assert.ok(nodes[name].arguments[1].elements.some(item => item.getText(source) === 'buildDoubleDamageContext'), `${name} must depend on refreshed callback`)
+      const initializer = nodes[name]
+      assert.ok(ts.isCallExpression(initializer) && ts.isParenthesizedExpression(initializer.expression), name)
+      assert.ok(ts.isArrowFunction(initializer.expression.expression), name)
+      assert.match(initializer.expression.expression.body.getText(source), /buildDoubleDamageContext\(/, `${name} must invoke the current callback`)
     }
     assert.match(nodes.doubleCombinedDamageSummary.getText(source), /buildDoubleDamageContext\(attackerSlot, defenderSlot, moveName, spreadMove\)/, 'live individual contribution must invoke refreshed callback')
   } finally { await server.close() }

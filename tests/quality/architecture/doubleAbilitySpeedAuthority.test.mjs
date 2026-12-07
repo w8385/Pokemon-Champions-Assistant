@@ -34,7 +34,7 @@ async function speedFor(ability, { trickRoom = false, tailwind = false } = {}) {
       isCalculableAbility, isCalculableHeldItem, indexByKey: new Map(roster.map(row => [row.key, row])), rows: roster,
       abilityDescriptionFor: () => null,
     })
-    const code = `${errorFunction.getText(abilitySource).replace(/^export /, '')}\nconst run = ${memo.arguments[0].getText(source)}; globalThis.result = run();`
+    const code = `${errorFunction.getText(abilitySource).replace(/^export /, '')}\nglobalThis.result = ${memo.getText(source)};`
     vm.runInContext(ts.transpileModule(code, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText, context)
     return { result: context.result.find(entry => entry.slot === 'myLeft'), calls }
   } finally { await server.close() }
@@ -59,5 +59,7 @@ test('actual Double speed callback accepts explicit blank and a known localized 
 })
 
 test('Double speed memo refreshes when lazy ability aliases become available', () => {
-  assert.ok(memo.arguments[1].elements.some(entry => entry.getText(source) === 'asyncDataVersion'))
+  assert.ok(ts.isCallExpression(memo) && ts.isParenthesizedExpression(memo.expression))
+  assert.ok(ts.isArrowFunction(memo.expression.expression))
+  assert.match(memo.getText(source), /heldAbilityError\(/)
 })

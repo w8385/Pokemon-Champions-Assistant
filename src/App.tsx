@@ -2136,7 +2136,7 @@ export default function App() {
       : doubleDamageAttackerMeta.option.entry.revealedMoves
     ).filter(Boolean)
   }, [confirmedMovesByKey, doubleDamageAttackerMeta])
-  const buildDoubleDamageContext = React.useCallback((attackerSlot: DoubleBoardSlot, defenderSlot: DoubleBoardSlot, moveName: string, spreadMove: boolean) => {
+  const buildDoubleDamageContext = (attackerSlot: DoubleBoardSlot, defenderSlot: DoubleBoardSlot, moveName: string, spreadMove: boolean) => {
     const attackerMeta = doubleSlotMeta[attackerSlot]
     const defenderMeta = doubleSlotMeta[defenderSlot]
     if (!attackerMeta.option?.row || !defenderMeta.option?.row || !moveName) return null
@@ -2245,8 +2245,8 @@ export default function App() {
     const damage = blockedByProtection ? null : calcDamage(attackerStats, defenderStats, moveMeta?.power ?? 0, mode, moveType && attackerRow.types.includes(moveType) ? 1.5 : 1, modifiers!.effectiveness, moveMeta, modifiers ?? undefined)
     const reason = blockedByProtection && guardedByWide ? lt('와이드가드로 차단됨') : blockedByProtection && protectedTarget ? lt('방어로 막힘') : moveMeta?.category === 'status' ? lt('변화기는 대미지 계산 대상이 아님') : baseMoveMeta && !moveMeta ? lt('이 기술은 현재 계산 조건에서 지원되지 않습니다.') : null
     return { attackerRow, defenderRow, defenderHp: defenderStats.hp, moveType, moveMeta, damage, reason, guardedByWide, protectedTarget, friendGuard, effectiveness: modifiers?.effectiveness ?? effectiveness }
-  }, [doubleFriendGuardMy, doubleFriendGuardOpp, doubleProtectBySlot, doubleSlotMeta, doubleWideGuardMy, doubleWideGuardOpp, lt, movePoolByKey, asyncDataVersion, siteLanguage])
-  const doubleSpeedOrder = React.useMemo(() => {
+  }
+  const doubleSpeedOrder = (() => {
     const entries = ([
       { slot: 'myLeft' as const, side: 'my' as const, label: lt('내 좌측'), option: doubleBoardSlots.myLeft, tailwind: doubleTailwindMy },
       { slot: 'myRight' as const, side: 'my' as const, label: lt('내 우측'), option: doubleBoardSlots.myRight, tailwind: doubleTailwindMy },
@@ -2267,9 +2267,9 @@ export default function App() {
       if (aSpeed === bSpeed) return a.idx - b.idx
       return doubleTrickRoom ? aSpeed - bSpeed : bSpeed - aSpeed
     })
-  }, [doubleBoardSlots, doubleTailwindMy, doubleTailwindOpp, doubleTrickRoom, lt, siteLanguage, asyncDataVersion])
+  })()
   const doubleSpeedBySlot = React.useMemo(() => Object.fromEntries(doubleSpeedOrder.map((entry) => [entry.slot, entry.effectiveSpeed])) as Partial<Record<DoubleBoardSlot, number | null>>, [doubleSpeedOrder])
-  const doubleBoardStateCards = React.useMemo(() => {
+  const doubleBoardStateCards = (() => {
     const slotOrder: DoubleBoardSlot[] = ['myLeft', 'myRight', 'oppLeft', 'oppRight']
     return slotOrder.map((slot) => {
       const meta = doubleSlotMeta[slot]
@@ -2306,11 +2306,9 @@ export default function App() {
         tailwind: doubleTailwindOpp,
       }
     })
-  }, [confirmedMovesByKey, doubleProtectBySlot, doubleSlotMeta, doubleSpeedBySlot, doubleTailwindMy, doubleTailwindOpp, lt, siteLanguage, asyncDataVersion])
+  })()
   const doubleFriendGuardAvailableOpp = doubleBoardStateCards.some((card) => card.side === 'opp' && card.row && classifyAbilityForKey(card.row.key, card.ability).slug === 'friend-guard')
-  const doubleActionOptionsBySlot = React.useMemo(() => {
-    return Object.fromEntries(doubleBoardStateCards.map((card) => [card.slot, card.moves])) as Record<DoubleBoardSlot, string[]>
-  }, [doubleBoardStateCards])
+  const doubleActionOptionsBySlot = Object.fromEntries(doubleBoardStateCards.map((card) => [card.slot, card.moves])) as Record<DoubleBoardSlot, string[]>
   const doubleTargetOptionsBySlot = React.useMemo(() => ({
     myLeft: ['oppLeft', 'oppRight'] as DoubleBoardSlot[],
     myRight: ['oppLeft', 'oppRight'] as DoubleBoardSlot[],
@@ -2351,7 +2349,7 @@ export default function App() {
   }, [doubleActionMoveBySlot, doubleActionOptionsBySlot, doubleSlotMeta, doubleSpeedBySlot, doubleTrickRoom, lt, movePoolByKey, siteLanguage])
   const doubleFocusedActionTarget = doubleActionTargetBySlot[doubleActionFocusSlot]
       const doubleFocusedActionMove = doubleActionMoveBySlot[doubleActionFocusSlot] || ''
-  const doubleActionCards = React.useMemo(() => {
+  const doubleActionCards = (() => {
     return (['myLeft', 'myRight', 'oppLeft', 'oppRight'] as DoubleBoardSlot[]).map((slot) => {
       const meta = doubleSlotMeta[slot]
       const card = doubleBoardStateCards.find((entry) => entry.slot === slot)
@@ -2396,8 +2394,8 @@ export default function App() {
         spreadMove: selectedRow?.spreadMove ?? selectedSpreadMove,
       }
     })
-  }, [buildDoubleDamageContext, doubleActionMoveBySlot, doubleActionOptionsBySlot, doubleActionTargetBySlot, doubleBoardStateCards, doubleSlotDisplayName, doubleSlotMeta, doubleTargetOptionsBySlot, lt])
-  const doubleCombinedDamageSummary = React.useMemo(() => {
+  })()
+  const doubleCombinedDamageSummary = (() => {
     const attackers: DoubleBoardSlot[] = ['myLeft', 'myRight']
     const defenders: DoubleBoardSlot[] = ['oppLeft', 'oppRight']
     return defenders.map((defenderSlot) => {
@@ -2444,7 +2442,7 @@ export default function App() {
         blocked,
       }
     })
-  }, [buildDoubleDamageContext, doubleActionMoveBySlot, doubleActionTargetBySlot, doubleSlotDisplayName, doubleSlotMeta, lt])
+  })()
   if (!doubleFriendGuardAvailableOpp && doubleFriendGuardOpp) setDoubleFriendGuardOpp(false)
   React.useEffect(() => {
     ;(['myLeft', 'myRight', 'oppLeft', 'oppRight'] as DoubleBoardSlot[]).forEach((slot) => {
