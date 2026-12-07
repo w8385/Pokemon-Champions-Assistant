@@ -5776,6 +5776,46 @@
           "nesting": 0
         }
       ]
+    },
+    {
+      "id": "tests/quality/tooling/verifyProcess.test.mjs",
+      "path": "tests/quality/tooling/verifyProcess.test.mjs",
+      "titles": [
+        {
+          "name": "owned process deadline reaps actual child and grandchild",
+          "nesting": 0
+        },
+        {
+          "name": "artifact directory rejects preset and symlinked repository parents",
+          "nesting": 0
+        },
+        {
+          "name": "completed owned process releases its actual deadline timer",
+          "nesting": 0
+        },
+        {
+          "name": "interrupted owned process escalates without waiting for its stage deadline",
+          "nesting": 0
+        },
+        {
+          "name": "default artifact allocation rejects repository-backed temporary storage before writes",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/quality/tooling/verifyInputs.test.mjs",
+      "path": "tests/quality/tooling/verifyInputs.test.mjs",
+      "titles": [
+        {
+          "name": "actual source snapshot detects untracked executable input changes",
+          "nesting": 0
+        },
+        {
+          "name": "actual source snapshot detects working executable mode changes",
+          "nesting": 0
+        }
+      ]
     }
   ]
 }

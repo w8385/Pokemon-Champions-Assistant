@@ -28,7 +28,8 @@
     "sync:item-sprites": "node scripts/media/assets/sync-item-sprites.mjs",
     "build:champion-sprite-hashes": "node scripts/media/assets/build-champion-sprite-hashes.mjs",
     "check:ui-consistency": "python3 scripts/quality/checks/check-ui-consistency-harness.py",
-    "test:all": "node scripts/quality/run-tests.mjs"
+    "test:all": "node scripts/quality/run-tests.mjs",
+    "verify": "node scripts/quality/verify.mjs"
   },
   "dependencies": {
     "html2canvas-pro": "^2.4.3",

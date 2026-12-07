@@ -5,6 +5,7 @@ import { createReadStream } from 'node:fs'
 import { spawn, execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join, resolve, dirname, extname, isAbsolute } from 'node:path'
+import chromePin from './chrome-pin.json' with { type: 'json' }
 import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 
@@ -64,14 +65,14 @@ export function validateFixture(url, entry, bytes) {
   return true
 }
 
-async function chromeBinary() {
-  const bin = process.env.CHROME_BIN
-  if (!bin || !isAbsolute(bin)) throw Error('CHROME_BIN must be an explicit Chrome for Testing executable')
+export async function chromeBinary() {
+  const bin = process.env.CHROME_BIN || join(process.env.HOME || '', '.cache', 'puppeteer', 'chrome', `linux-${chromePin.version}`, 'chrome-linux64', 'chrome')
+  if (!isAbsolute(bin)) throw Error('CHROME_BIN must be an absolute Chrome for Testing executable')
   const digest = createHash('sha256')
   for await (const chunk of createReadStream(bin)) digest.update(chunk)
-  if (digest.digest('hex') !== '91cf821bb8c989c482e6aea883f249973ef2a5fec204573c9286a85a3518d71d') throw Error('Chrome for Testing pinned executable SHA256 required')
+  if (digest.digest('hex') !== chromePin.elfSha256) throw Error('Chrome for Testing pinned executable SHA256 required')
   const version = execFileSync(bin, ['--version'], { encoding: 'utf8', timeout: 5000 }).trim()
-  if (version !== 'Google Chrome for Testing 145.0.7632.77') throw Error(`Chrome for Testing pinned version required; got ${version}`)
+  if (version !== `Google Chrome for Testing ${chromePin.version}`) throw Error(`Chrome for Testing pinned version required; got ${version}`)
   return { bin, version }
 }
 
@@ -206,7 +207,7 @@ async function run() {
   try {
     const local = await createLocalServer(dist, base)
     server = local.server
-    child = spawn(chrome.bin, ['--headless=new', '--no-sandbox', '--disable-background-networking', '--disable-extensions', '--no-first-run', '--force-device-scale-factor=1', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'pipe', 'pipe'], detached: true })
+    child = spawn(chrome.bin, ['--headless=new', '--no-sandbox', '--disable-background-networking', '--disable-extensions', '--no-first-run', '--force-device-scale-factor=1', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'pipe', 'pipe'], detached: process.env.PCA_VERIFY_OWNED_GROUP !== '1' })
     browserExit = new Promise(resolveExit => child.once('exit', (code, signal) => resolveExit({ code, signal })))
     for (const stream of [child.stdout, child.stderr]) stream.on('data', chunk => { browserOutput = (browserOutput + chunk.toString()).slice(-12000) })
     report.browserPid = child.pid
@@ -323,7 +324,7 @@ async function run() {
     report.status = 'failed'
   } finally {
     if (child) {
-      const stop = signal => { try { process.kill(-child.pid, signal) } catch (error) { if (error.code !== 'ESRCH') report.failures.push(`browser cleanup: ${error.message}`) } }
+      const stop = signal => { try { process.kill(process.env.PCA_VERIFY_OWNED_GROUP === '1' ? child.pid : -child.pid, signal) } catch (error) { if (error.code !== 'ESRCH') report.failures.push(`browser cleanup: ${error.message}`) } }
       if (child.exitCode === null && child.signalCode === null) stop('SIGTERM')
       let exit = await Promise.race([browserExit, delay(3000).then(() => null)])
       if (!exit) { stop('SIGKILL'); exit = await Promise.race([browserExit, delay(3000).then(() => null)]) }
