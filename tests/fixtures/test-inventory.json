@@ -2596,6 +2596,24 @@
       ]
     },
     {
+      "id": "tests/features/dex/dexMovePoolFilterIdentityMounted.test.mjs",
+      "path": "tests/features/dex/dexMovePoolFilterIdentityMounted.test.mjs",
+      "titles": [
+        {
+          "name": "same record rerenders retain all three filters, focus and input identity",
+          "nesting": 0
+        },
+        {
+          "name": "changing record identity clears all filters and never resurrects A after B",
+          "nesting": 0
+        },
+        {
+          "name": "nonready states, genuine empty pool and retry retain their existing distinct controls",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/dexReverseGameLearners.test.mjs",
       "path": "tests/features/dex/dexReverseGameLearners.test.mjs",
       "titles": [

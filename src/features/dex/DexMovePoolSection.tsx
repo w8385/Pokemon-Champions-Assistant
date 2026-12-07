@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import type React from 'react'
 import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import type { MoveMeta, MoveOption } from '../../domain/champions/moveModel'
@@ -43,7 +43,7 @@ export function DexMovePoolSection({ recordKey, language, status, moves, metaFor
   const text = labels[language]
   const [filters, setFilters] = useState<Filters>({ recordKey, query:'', type:'', category:'' })
   const current = filters.recordKey === recordKey ? filters : { recordKey, query:'', type:'', category:'' }
-  useEffect(() => { setFilters(prev => prev.recordKey === recordKey ? prev : { recordKey, query:'', type:'', category:'' }) }, [recordKey])
+  if (filters.recordKey !== recordKey) setFilters({ recordKey, query:'', type:'', category:'' })
   const setFilter = (key: 'query' | 'type' | 'category', value: string) => setFilters(prev => ({ ...(prev.recordKey === recordKey ? prev : { recordKey, query:'', type:'', category:'' }), [key]: value }))
   const types = [...new Set(moves.map(move => getMoveMetadata(move.name)?.meta.type ?? metaForMove(move.name)?.type ?? move.type).filter((type): type is string => Boolean(type)))].sort()
   const searched = searchMoves(moves, current.query, { names: move => ({ aliases:[displayMoveName(move.name)] }) })
