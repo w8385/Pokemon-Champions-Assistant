@@ -3508,6 +3508,24 @@
       ]
     },
     {
+      "id": "tests/opponentDraftIdentityMounted.test.mjs",
+      "path": "tests/features/single/opponentDraftIdentityMounted.test.mjs",
+      "titles": [
+        {
+          "name": "initial invalid numeric selection and raw draft growth settle before the first committed layout",
+          "nesting": 0
+        },
+        {
+          "name": "selected slot and key changes clear both move drafts before layout, including equal-key slots and invalid selection",
+          "nesting": 0
+        },
+        {
+          "name": "same identity and language edits retain independent drafts and native setter identity",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/singleOpponentMounted.test.mjs",
       "path": "tests/features/single/singleOpponentMounted.test.mjs",
       "titles": [

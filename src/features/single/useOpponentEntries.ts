@@ -61,6 +61,20 @@ export function useOpponentEntries({ initialOpponents, initialSelectedOpp, empty
   const opponentQuickInputRef = React.useRef<HTMLInputElement | null>(null)
 
   const oppMember = opponents[selectedOpp] ?? opponents[0]
+  const [draftSyncIdentity, setDraftSyncIdentity] = React.useState<{ opponents: OpponentState[]; selectedOpp: number; siteLanguage: SiteLanguage } | null>(null)
+  const [moveDraftIdentity, setMoveDraftIdentity] = React.useState<{ selectedOpp: number; key: string } | null>(null)
+  if (!draftSyncIdentity || !Object.is(draftSyncIdentity.opponents, opponents) || !Object.is(draftSyncIdentity.selectedOpp, selectedOpp) || !Object.is(draftSyncIdentity.siteLanguage, siteLanguage)) {
+    setDraftSyncIdentity({ opponents, selectedOpp, siteLanguage })
+    setSelectedOpp(prev => sanitizeSelectedIndex(prev, opponents.length))
+    setOpponentSearch(prev => opponents.map((member, idx) => prev[idx] ?? searchDisplayLabel(member.key, siteLanguage)))
+    setOpponentItemDrafts(prev => opponents.map((member, idx) => prev[idx] ?? displayItemLabel(visibleChampionsItem(member.key, member.item), siteLanguage)))
+    setOpponentAbilityDrafts(prev => opponents.map((member, idx) => prev[idx] ?? member.ability ?? ''))
+  }
+  if (!moveDraftIdentity || !Object.is(moveDraftIdentity.selectedOpp, selectedOpp) || !Object.is(moveDraftIdentity.key, oppMember.key)) {
+    setMoveDraftIdentity({ selectedOpp, key: oppMember.key })
+    setOpponentMoveDraft('')
+    setCalcOpponentMoveDraft('')
+  }
   const oppMovePool = movePoolByKey[oppMember?.key ?? '']
   const oppMoveOptions = choicesForPool(oppMovePool)
   const revealedMoveCandidates = (query: string) => oppMovePool?.status === 'ready-verified' && oppMember.revealedMoves.length < 4 && query.trim()
@@ -94,13 +108,6 @@ export function useOpponentEntries({ initialOpponents, initialSelectedOpp, empty
     setSelectedOpp(0)
     setOpponentQuickSearch('')
   }
-  React.useEffect(() => {
-    setSelectedOpp(prev => sanitizeSelectedIndex(prev, opponents.length))
-    setOpponentSearch(prev => opponents.map((member, idx) => prev[idx] ?? searchDisplayLabel(member.key, siteLanguage)))
-    setOpponentItemDrafts(prev => opponents.map((member, idx) => prev[idx] ?? displayItemLabel(visibleChampionsItem(member.key, member.item), siteLanguage)))
-    setOpponentAbilityDrafts(prev => opponents.map((member, idx) => prev[idx] ?? member.ability ?? ''))
-  }, [opponents, selectedOpp, siteLanguage])
-  React.useEffect(() => { setOpponentMoveDraft(''); setCalcOpponentMoveDraft('') }, [selectedOpp, oppMember.key])
   const addOpponentRevealedMove = (move: string) => {
     const accepted = resolveEligibleMoveInput(move, oppMovePool)
     if (!accepted) {
