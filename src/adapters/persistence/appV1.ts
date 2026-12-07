@@ -39,7 +39,7 @@ export function createPersistenceController(storage: () => Pick<Storage, 'setIte
   }
   return {
     getSnapshot: () => status,
-    // keep: SSR and initial hydration must share a window-free status.
+
     getServerSnapshot: (): PersistenceStatus => 'saving',
     subscribe: (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener) } },
     markPendingWrite: () => publish('saving'),

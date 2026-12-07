@@ -1,5 +1,5 @@
-// Pure search ranking: identity > explicit alias > prefix > substring > initials > subsequence.
-// Keep this separate from normalizeSearchText, which also resolves mechanics identities.
+
+
 export function normalizeMatchText(value: string): string {
   return Array.from(value.normalize('NFKC').toLocaleLowerCase()).map(char => {
     const code = char.codePointAt(0) ?? 0
@@ -41,8 +41,8 @@ export function searchMatchScore(query: string, names: MatchNames, options?: { a
   if (aliasInitials.some(name => name.startsWith(needle))) return 9
   if (officialInitials.some(name => name.includes(needle))) return 10
   if (aliasInitials.some(name => name.includes(needle))) return 11
-  // Two or more Korean syllables can express a meaningful ordered abbreviation.
-  // Generic Latin fuzzy matching remains opt-in to preserve existing caller contracts.
+
+
   if ((options?.allowLoose !== false && needle.length >= 2) || (needle.length >= 2 && /[가-힣]/u.test(needle))) {
     if (official.some(name => isSubsequence(name, needle))) return 12
     if (aliases.some(name => isSubsequence(name, needle))) return 13

@@ -104,7 +104,7 @@ async function readBoundedBody(request, limit) {
     for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength }
     return { ok: true, value: bytes }
   } catch {
-    try { await reader.cancel('invalid-body') } catch { /* The stream may already be closed. */ }
+    try { await reader.cancel('invalid-body') } catch { void 0 }
     return { ok: false, code: 'invalid' }
   }
 }
@@ -408,9 +408,7 @@ export function createFeedbackWorker({ fetchImpl = globalThis.fetch, now = () =>
           if (!edgeLimit.success) {
             return json(origin, 429, { ok: false, code: 'rate-limited' }, { 'retry-after': String(Math.ceil(rateLimitWindowMs / 1_000)) })
           }
-        } catch {
-          // Fail open to the isolate-local fallback below if the optional binding is unavailable.
-        }
+        } catch { void 0 }
       }
       if (ip) {
         const existing = rateBuckets.get(ip)
@@ -434,7 +432,7 @@ export function createFeedbackWorker({ fetchImpl = globalThis.fetch, now = () =>
       const payload = validated.value
       const screenshot = parsed.value.screenshot
 
-      // Quiet success keeps the honeypot useful without telling automated senders how it was detected.
+
       if (payload.website) return json(origin, 202, { ok: true })
       const cached = successfulSubmissions.get(payload.submissionId)
       if (cached && cached.expiresAt > currentTime) return json(origin, 202, { ok: true, duplicate: true })

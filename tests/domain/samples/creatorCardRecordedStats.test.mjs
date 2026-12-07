@@ -8,17 +8,18 @@ import { m6TopTenSamples } from '../../../src/domain/samples/m6TopTenSamples.ts'
 import { confirmedCreatorEfforts } from '../../../src/domain/samples/creatorConfirmedEfforts.ts'
 import { championsData } from '../../../src/domain/champions/effectiveRoster.ts'
 
-// Execute the actual caller and stat helper; 999 is a callback sentinel, not a battle stat.
+
 const app = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
 const overview = readFileSync(new URL('../../../src/shared/display/PokemonCardOverview.tsx', import.meta.url), 'utf8')
 const start = app.indexOf('  const creatorCard = (entry: CreatorSample) => {')
-const end = app.indexOf('    // The Mega ability', start)
+const end = app.indexOf('    const preMegaAbilities', start)
 assert.ok(start >= 0 && end > start)
-const helperStart = overview.indexOf('export function createReadonlyCardStats(')
-const helperEnd = overview.indexOf('/** Shared registered slot', helperStart)
+const helperTree = ts.createSourceFile('PokemonCardOverview.tsx', overview, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+const helperCode = helperTree.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === 'createReadonlyCardStats')?.getText(helperTree)
+assert.ok(helperCode)
 const appTree = ts.createSourceFile('App.tsx', app, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
 const formHelpers = appTree.statements.filter(node => ts.isFunctionDeclaration(node) && ['megaRawBaseKey','megaBaseKey'].includes(node.name?.text)).map(node => node.getText(appTree)).join('\n')
-const code = formHelpers + '\n' + overview.slice(helperStart, helperEnd).replace('export function', 'function') +
+const code = formHelpers + '\n' + helperCode.replace('export function', 'function') +
   app.slice(start, end) + '\nreturn { stats, statsLabel, member, sourceStatsShown }; }; globalThis.creatorCard = creatorCard;'
 const keys = ['hp','attack','defense','spAttack','spDefense','speed']
 function render(entry, base = false) {

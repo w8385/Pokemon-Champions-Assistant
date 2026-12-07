@@ -45,7 +45,7 @@ export function moveMatchesTaggedSet(moveName: string, taggedMoves: Set<string>)
   return moveNameCandidates(moveName).some((candidate) => taggedMoves.has(normalizeSearchText(candidate)))
 }
 
-/** Shell Side Arm gains contact only when its resolved category is Physical. */
+
 export function moveMakesContact(moveName: string, mode?: 'physical' | 'special' | null) {
   return moveMatchesTaggedSet(moveName, CONTACT_MOVE_NAMES) || (moveName === '셸암즈' && mode === 'physical')
 }

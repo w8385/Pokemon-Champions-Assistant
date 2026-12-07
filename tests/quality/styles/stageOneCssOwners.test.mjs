@@ -66,7 +66,7 @@ test('one native nav exposes all eight direct hrefs with no group descriptions o
   assert.match(header.toString(), /grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/)
 })
 
-// Evaluate ordered anchor declarations with their specificity and active pseudo state.
+
 const anchorStyle = (sheet, { card = false, visited = false, state = '' } = {}) => {
   const winners = new Map()
   let order = 0
@@ -79,7 +79,7 @@ const anchorStyle = (sheet, { card = false, visited = false, state = '' } = {}) 
       const pseudo = selector.includes(':hover') ? 'hover' : selector.includes(':focus-visible') ? 'focus-visible' : ''
       if (pseudo && pseudo !== state) continue
       if (!selector.includes(':not(.header-primary-tab)') && !isCard) continue
-      // :not itself adds no specificity; its argument (.header-primary-tab) does.
+
       const specificity = (selector.match(/\.[\w-]+/g) ?? []).length + (selector.match(/:(?:visited|hover|focus-visible)\b/g) ?? []).length
       for (const decl of rule.nodes.filter(node => node.type === 'decl')) {
         const previous = winners.get(decl.prop)
@@ -143,8 +143,8 @@ test('mixed icon layout still applies to non-header shared actions and card butt
     return result
   }
   const actual = mounted(root)
-  // happy-dom does not match a descendant combinator inside :is(...); assert
-  // those grouped card-button arms from the parsed CSS above instead.
+
+
   for (const key of ['action', 'pick']) assert.deepEqual(actual[key], ['inline-flex', 'center', 'center', '6px'], key)
   assert.notDeepEqual(actual.plain, actual.action, 'the direct-icon selector must not style an iconless action')
   const missingIconRule = root.clone()

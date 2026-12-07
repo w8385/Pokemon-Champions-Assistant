@@ -1,7 +1,7 @@
 import championsData from '../../canonical-data/champions/pokemon_champions_verified_data.json' with { type: 'json' }
 export { championsData }
 
-// Shared effective roster: App renders these forms and backup validation accepts the same keys.
+
 export const additionalFormSpecs = [
   { id: 10008, key: 'rotom-heat', name_ko: '히트로토무', name_en: 'Rotom Heat', name_ja: 'ヒートロトム', types: ['electric', 'fire'], hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86, spriteId: 10008 },
   { id: 10009, key: 'rotom-wash', name_ko: '워시로토무', name_en: 'Rotom Wash', name_ja: 'ウォッシュロトム', types: ['electric', 'water'], hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86, spriteId: 10009 },

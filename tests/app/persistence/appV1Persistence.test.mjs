@@ -24,7 +24,7 @@ test('single main-v1 owner is imported by the real App and party domain is I/O-f
 })
 
 test('reader accepts absent, empty and arbitrary object without migration, rejects invalid JSON and non-object roots', () => {
-  // Browser global is installed only for the scope of each case, then restored.
+
   const prior = globalThis.window
   try {
     for (const raw of [null, '']) {
@@ -95,7 +95,7 @@ test('controller reports subscriber faults and completes successful write with f
       calls.push('bad')
       controller.subscribe(() => calls.push('added during publication'))
       stopRemoved()
-      assert.equal(controller.getSnapshot(), 'saved') // state assigned before callbacks
+      assert.equal(controller.getSnapshot(), 'saved')
       throw failure
     })
     const stopRemoved = controller.subscribe(() => calls.push('removed during publication'))

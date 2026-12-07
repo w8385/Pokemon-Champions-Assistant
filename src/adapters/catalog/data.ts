@@ -5,8 +5,8 @@ import { championsData, additionalFormSpecs } from '../../domain/champions/effec
 import { requiredMegaStone } from '../../domain/champions/itemIdentity'
 import { connectLegacyMoveMetadata } from '../../domain/champions/moveMetadata'
 
-// Install the lookup on adapter evaluation, before any consumer can observe
-// the async catalog. The same object is populated in place at readiness.
+
+
 connectLegacyMoveMetadata(name => MOVE_META_BY_NAME[name] ?? null)
 
 type UsageTopMovesRecord = Record<string, { moves?: string[], sourceFormat?: string, sourcePokemon?: string, fallback?: boolean }>

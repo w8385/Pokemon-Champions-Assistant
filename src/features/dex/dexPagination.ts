@@ -21,7 +21,7 @@ export function dexVisibleCount(page: DexPage, scope: string, total = Infinity):
   return Math.min(total, page.scope === scope ? page.count : DEX_PAGE_SIZE)
 }
 
-/** Ignore repeated intersection callbacks for one page; a new scope starts at page one. */
+
 export function dexNextPage(page: DexPage, scope: string, total: number, displayed: number): DexPage {
   const current = dexVisibleCount(page, scope, total)
   if (current !== displayed || current >= total) return page

@@ -7,7 +7,7 @@ import SearchCombobox, { type SearchComboboxProps, type SearchOption } from '../
 
 export type CardStat = { key: EffortStatKey; label: string; theme: string; value: number | null; ev: number | null; base?: number; meta?: ReactNode }
 
-/** Source-recorded values take priority; missing nature/roster never erases confirmed efforts. */
+
 export function createReadonlyCardStats(
   labels: Pick<CardStat, 'key' | 'label' | 'theme'>[], build?: PartialLibraryBuild | null,
   calculatedValue?: (key: EffortStatKey) => number | null,
@@ -19,10 +19,10 @@ export function createReadonlyCardStats(
   }))
 }
 
-/** Shared registered slot for party, sample builder and read-only creator builds. */
+
 export type RegisteredMoveSearch = Omit<SearchComboboxProps<SearchOption>, 'value' | 'onChange' | 'inputProps' | 'label'>
 
-/** One candidate presentation for every editable move pool; no eligibility lives here. */
+
 export function MoveCandidateRow({ name, type, meta, labels }: {
   name: string; type?: string | null; meta?: MoveMeta | null
   labels: { category: (category: MoveMeta['category']) => string; power: string; accuracy: string; pp: string; unknown: string }
@@ -41,13 +41,13 @@ export type MoveUsageSuggestion = {
   onSelect: () => void; tooltipProps?: HTMLAttributes<HTMLElement>;
 }
 
-/** Keep a move target only while focus enters the usage rail owned by the same editor. */
+
 export function isFocusEnteringMoveUsageRail(currentTarget: HTMLElement, relatedTarget: EventTarget | null) {
   const rail = currentTarget.closest('.move-slots-editor')?.querySelector('.move-usage-suggestions')
   return Boolean(relatedTarget && rail?.contains(relatedTarget as Node))
 }
 
-/** Shared compact Top-usage rail. Callers own eligibility and slot selection; this component only presents the SSOT result. */
+
 export function MoveUsageSuggestions({ label, moves, onFocusLeave }: { label: string; moves: readonly MoveUsageSuggestion[]; onFocusLeave?: () => void }) {
   if (!moves.length) return null
   return <section className="move-usage-suggestions" aria-label={label} onBlur={event => {
@@ -68,7 +68,7 @@ export function MoveUsageSuggestions({ label, moves, onFocusLeave }: { label: st
 
 export type MoveSlotView = {
   id: string; name: string; type?: string | null; meta?: MoveMeta | null;
-  /** Persisted occupancy can differ from the live search draft while an editor is focused. */
+
   occupied?: boolean;
   inputProps: Omit<InputHTMLAttributes<HTMLInputElement>, 'value'>;
   tooltipProps?: Pick<InputHTMLAttributes<HTMLInputElement>, 'onFocus' | 'onBlur' | 'onMouseEnter' | 'onMouseLeave'>;
@@ -126,7 +126,7 @@ export function RegisteredMoveSlot({ number, name, type, meta, inputProps, toolt
     : <label {...surfaceProps} className={`registered-move-slot ${className}`.trim()}>{content}</label>
 }
 
-/** The party editor and source library share the same card heading, icons and stat tiles. */
+
 export function PokemonCardHeading({ name, sprite, types = [], spriteAlt = '', actions }: { name: ReactNode; sprite?: string; types?: string[]; spriteAlt?: string; actions?: ReactNode }) {
   return <div className="entry-card-top">
     {sprite ? <img src={sprite} alt={spriteAlt} className="entry-sprite" /> : null}

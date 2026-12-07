@@ -1,4 +1,4 @@
-/* Small original geometric marks; never an icon font or SF Symbols asset. */
+
 export type UiIconName = 'home' | 'party' | 'battle' | 'calculator' | 'speed' | 'library' | 'lab' | 'dex' | 'globe' | 'settings' | 'chevron' | 'search' | 'plus' | 'trash' | 'edit' | 'close' | 'swap' | 'info' | 'upload' | 'download' | 'check' | 'warning' | 'message' | 'copy'
 
 export function UiIcon({ name, size = 20, className }: { name: UiIconName; size?: number; className?: string }) {

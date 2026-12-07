@@ -181,7 +181,7 @@ const FIXED_TWO_HITS: MultiHitRule = { options: [2] }
 const rulesFor = (names: readonly string[], rule: MultiHitRule): Record<string, MultiHitRule> =>
   Object.fromEntries(names.map(name => [name, rule]))
 
-// Canonical Champions move names plus historical Korean aliases kept in saved data.
+
 export const MULTI_HIT_RULES: Readonly<Record<string, MultiHitRule>> = {
   ...rulesFor([
     '손바닥치기', '본러쉬', '본러시', '기관총', '씨기관총', '연속펀치',
@@ -205,7 +205,7 @@ export function skillLinkAppliesToMove(moveName: string) {
   return Boolean(MULTI_HIT_RULES[moveName]?.skillLink)
 }
 
-/** One authority for the hit count shown in controls and used by damage math. */
+
 export function resolveMultiHitCount(moveName: string, hitCount: number | null | undefined, attackerAbility = '') {
   const rule = MULTI_HIT_RULES[moveName]
   if (!rule) return null

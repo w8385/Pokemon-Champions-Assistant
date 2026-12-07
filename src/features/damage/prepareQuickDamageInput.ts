@@ -23,8 +23,8 @@ export function formStats(side: QuickSide, row: Row, ability: string, form: Aegi
   if (row.key !== 'aegislash' || ability !== 'stance-change') return toStats(side, row)
   const projected = battleFormRow(row, ability, form)
   const basis = side.actualForm ?? 'shield'
-  // A consumed stat must be known even when the selected form matches its recorded basis.
-  // A directly supplied actual is usable only for that same form.
+
+
   if (neededStat && (basis !== form || side.actual[neededStat] === undefined)) {
     const unknownInvestment = (neededStat === 'attack' || neededStat === 'spAttack') && side.knownOffense?.[neededStat] === false
     const unknownNature = !side.speedNatureKnown && side.statNatureMultipliers[neededStat] === undefined
@@ -32,7 +32,7 @@ export function formStats(side: QuickSide, row: Row, ability: string, form: Aegi
   }
   const stats = Object.fromEntries(statKeys.map(key => {
     if (key === 'hp' || basis === form) return [key, quickStat(side, projected, key)]
-    // Cross-form actual values are not transferable; unused fields do not establish known investment.
+
     return [key, quickStat({ ...side, actual: {} }, projected, key)]
   })) as Record<typeof statKeys[number], number | null>
   return statKeys.every(key => stats[key] !== null) ? stats as BattleStatBlock : null
@@ -40,7 +40,7 @@ export function formStats(side: QuickSide, row: Row, ability: string, form: Aegi
 
 export type QuickDamageRequest = { source: QuickSide; target: QuickSide; name: string; conditions: QuickConditions; pools: Record<string, SharedPoolState>; language: SiteLanguage; hitCount?: number | null; conditionalValue?: ConditionalPowerValue; sourceSpeed?: number | null; targetSpeed?: number | null }
 
-/** Capture mutable catalog/cache inputs once; no damage modifiers or roll calculation here. */
+
 export function prepareQuickDamageInput({ source, target, name, conditions, pools, language, hitCount, conditionalValue, sourceSpeed, targetSpeed }: QuickDamageRequest) {
   const sourceRow = indexByKey.get(source.key), targetRow = indexByKey.get(target.key)
   const sourceAbilityValid = !heldAbilityError(source.key, source.ability, language)
@@ -52,7 +52,7 @@ export function prepareQuickDamageInput({ source, target, name, conditions, pool
   const base = moveInPool(name, pool) ? resolveMoveMeta(name, pool, poolMap) : null
   const sourceForm: AegislashForm = sourceRow?.key === 'aegislash' && sourceAbilityValid && sourceAbility === 'stance-change' && (base?.category === 'physical' || base?.category === 'special') ? 'blade' : 'shield'
   const targetForm: AegislashForm = target.hitForm === 'blade' ? 'blade' : 'shield'
-  // The damage core consumes one offensive stat; other projected fields are not evidence of known investment.
+
   const sourceStat = name === '속임수' ? null : base?.usesDefenseAsAttack ? 'defense' : base?.category === 'special' ? 'spAttack' : 'attack'
   const sourceStats = sourceRow ? formStats(source, sourceRow, sourceAbilityValid ? sourceAbility : '', sourceForm, sourceStat) : null
   const targetStats = targetRow ? formStats(target, targetRow, targetAbilityValid ? targetAbility : '', targetForm, name === '속임수' ? 'attack' : null) : null

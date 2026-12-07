@@ -85,9 +85,9 @@ export function calculateQuickDamage({ source, target, name, conditions, sourceR
       const [attackStage, defenseStage] = quickStagePair(source.battle, target.battle, { ...resolvedMeta, usesTargetAttack: foulPlay })
       const modifierInput = { attackerAbility: sourceAbility, attackerTypes: sourceTypes, attackerItem: source.item, defenderAbility: targetAbility, defenderKey: target.key, defenderItem: target.item, moveName: name, moveMeta: resolvedMeta, baseMoveType: base.type ?? type, moveType: type, movePower: resolvedMeta.power, mode, effectiveness: abilityAdjustedTypeEffectiveness(type, targetTypes, targetAbility, sourceAbility), attackStage, defenseStage, defenderTypes: targetTypes, burned: source.battle.burned || (sourceAbility === 'guts' && quickStatused(source)), attackerLowHp: source.battle.lowHp, targetPoisoned: target.battle.poisoned, defenderFullHp: target.battle.fullHp, movedAfterTarget: source.battle.movedAfterTarget || source.battle.damagedByTarget, faintedAllies: source.battle.faintedAllies, rivalryMode: 'neutral' as const, parentalBond: false, defenderStatused: quickStatused(target), electromorphosisCharged: false, weather: conditions.weather, terrain: conditions.terrain, gravity: conditions.gravity, reflect: target.battle.reflect, lightScreen: target.battle.lightScreen, auroraVeil: target.battle.auroraVeil, friendGuard: false, critical: conditions.critical }
       const modifiers = resolveDamageModifiers(modifierInput)
-      // A conventional decision-power index describes the attacker and move. Keep
-      // the selected hit count and offensive conditions, but exclude target typing,
-      // bulk, defensive ability/item, and screens; those remain in actual damage.
+
+
+
       const targetNeutralModifiers = resolveDamageModifiers({ ...modifierInput,
         defenderAbility: '', defenderKey: '', defenderItem: '', effectiveness: 1,
         defenseStage: 0, defenderTypes: [], defenderFullHp: false, defenderStatused: false,
@@ -95,8 +95,8 @@ export function calculateQuickDamage({ source, target, name, conditions, sourceR
       })
       const decisionModifiers = {
         ...targetNeutralModifiers,
-        // Knock Off changes the move's effective power rather than the target's
-        // bulk, so keep that visible condition in the attacker's power index.
+
+
         powerMultiplier: targetNeutralModifiers.powerMultiplier * knockOffPowerMultiplier(name, target.key, target.item),
       }
       const damage = calcDamage(appliedSourceStats, targetStats, resolvedMeta.power!, mode, stab, modifiers.effectiveness, resolvedMeta, modifiers)

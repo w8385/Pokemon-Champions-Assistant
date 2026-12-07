@@ -19,7 +19,7 @@ function actualFunction(name) {
 const legacy = JSON.parse(readFileSync(new URL('../../../src/canonical-data/champions/championsLearnedMoveMeta.json', import.meta.url), 'utf8'))
 const historicalEvidence = JSON.parse(readFileSync(new URL('../../../src/canonical-data/champions/championsMoveMetaLegacyEvidence.json', import.meta.url), 'utf8'))
 
-// Execute App's actual shared filter against its real source index, metadata and matcher.
+
 async function browse() {
   const server = await createSsrServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
   try {

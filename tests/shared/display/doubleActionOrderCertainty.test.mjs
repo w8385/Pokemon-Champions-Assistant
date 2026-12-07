@@ -54,7 +54,7 @@ async function actualOrder(occupied, speeds, trickRoom = false) {
 
 test('occupied unknown Speed removes every overall rank and does not present a guessed partial order', async () => {
   const result = await actualOrder({ myLeft: true, myRight: true, oppLeft: true }, { myLeft: 150, myRight: null, oppLeft: 90 })
-  assert.deepEqual(Array.from(result.order, entry => entry.slot), slots) // board order, not a fabricated speed order
+  assert.deepEqual(Array.from(result.order, entry => entry.slot), slots)
   assert.deepEqual(Array.from(result.order, entry => entry.rank), [null, null, null, null])
   assert.ok(result.labels.every(label => !/\d+순위/.test(label)), result.labels.join(', '))
   assert.deepEqual(Array.from(result.speeds), ['150', '—', '90', '—'])

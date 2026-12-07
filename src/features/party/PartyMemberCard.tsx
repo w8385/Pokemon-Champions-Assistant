@@ -164,9 +164,9 @@ export function PartyMemberCard({ member, idx, editorIdentity, siteLanguage, mai
                             const existingIndex = accepted ? registeredMoves.indexOf(accepted) : -1
                             const firstEmptyIndex = registeredMoves.findIndex(entry => !entry.trim())
                             const targetIndex = preferredSlot ?? (existingIndex >= 0 ? existingIndex : firstEmptyIndex >= 0 ? firstEmptyIndex : 3)
-                            // The usage rail preserves input focus through mousedown so the
-                            // clicked slot remains the target. Retire its draft before the
-                            // deferred next-slot focus can fire a blur commit.
+
+
+
                             setMoveInputDraft(null)
                             setActiveMoveField(null)
                             applyMoveToSlot(member.key, move, preferredSlot)

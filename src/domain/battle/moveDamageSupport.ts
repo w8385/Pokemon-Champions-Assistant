@@ -18,10 +18,10 @@ type MoveDamageException =
   | { kind: 'dynamic-category'; rule: 'shell-side-arm' }
   | { kind: 'dynamic-type'; rule: 'raging-bull' }
 
-/**
- * One reviewed authority for damaging moves that cannot use the ordinary
- * category, effectiveness, or positive-base-power path.
- */
+
+
+
+
 export const MOVE_DAMAGE_EXCEPTIONS: Readonly<Record<string, MoveDamageException>> = Object.freeze({
   '가위자르기': { kind: 'unsupported', reason: 'one-hit-ko' },
   '뿔드릴': { kind: 'unsupported', reason: 'one-hit-ko' },
@@ -30,8 +30,8 @@ export const MOVE_DAMAGE_EXCEPTIONS: Readonly<Record<string, MoveDamageException
   '카운터': { kind: 'unsupported', reason: 'counter-damage' },
   '미러코트': { kind: 'unsupported', reason: 'counter-damage' },
   '메탈버스트': { kind: 'unsupported', reason: 'counter-damage' },
-  // Comeuppance's generated BP 1 is a sentinel. Its real damage is 1.5x the
-  // damage most recently received this turn, which this battle state lacks.
+
+
   '앙갚음': { kind: 'unsupported', reason: 'counter-damage' },
   '지구던지기': { kind: 'unsupported', reason: 'level-fixed-damage' },
   '나이트헤드': { kind: 'unsupported', reason: 'level-fixed-damage' },
@@ -40,8 +40,8 @@ export const MOVE_DAMAGE_EXCEPTIONS: Readonly<Record<string, MoveDamageException
   '목숨걸기': { kind: 'unsupported', reason: 'user-current-hp' },
   '집단구타': { kind: 'unsupported', reason: 'party-dependent' },
   '내던지기': { kind: 'unsupported', reason: 'held-item-dependent' },
-  // The current battle model has no Full Belly/Hangry fact. Returning an
-  // Electric result would be silently wrong on every Hangry turn.
+
+
   '오라휠': { kind: 'unsupported', reason: 'form-dependent-type' },
   '프리즈드라이': { kind: 'effectiveness', rule: 'freeze-dry' },
   '플라잉프레스': { kind: 'effectiveness', rule: 'flying-press' },
@@ -101,7 +101,7 @@ const GRAVITY_BLOCKED_DAMAGE_MOVES: ReadonlySet<string> = new Set([
   '공중날기', '무릎차기', '뛰어오르기', '플라잉프레스',
 ])
 
-/** A move can be generally supported yet unusable in the selected field state. */
+
 export function quickDamageContextUnavailableReason(
   moveName: string,
   context?: { gravity?: boolean },
@@ -121,11 +121,11 @@ function stagedStat(value: number, stage: number) {
 }
 
 function shellSideArmComparisonDamage(attack: number, defense: number) {
-  // Matches the category-selection calculation: level 50, BP 90, and no +2.
+
   return Math.floor(Math.floor(Math.floor(Math.floor(22 * 90 * attack) / defense)) / 50)
 }
 
-/** Shell Side Arm chooses a category before ordinary damage modifiers apply. */
+
 export function shellSideArmCategory(
   attacker: BattleStatBlock,
   defender: BattleStatBlock,

@@ -1,4 +1,4 @@
-// Card display must not turn a roster's sole Mega ability into source evidence.
+
 export function sourceBackedCardAbility(input: {
   megaKey: string | null; formKey: string; rowAbilities?: readonly string[];
   ability?: string; preMegaAbilities?: readonly string[]; actualStatsForm?: string

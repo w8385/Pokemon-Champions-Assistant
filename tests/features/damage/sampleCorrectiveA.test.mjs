@@ -38,8 +38,8 @@ test('actual hydration + actual selection callback keep positional four slots th
   vm.runInNewContext(ts.transpileModule(`${callback}\nglobalThis.select = selectSampleOpponentMove`, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText, context)
   const roundtrip = () => { const exported = snapshot(backup(current[0])); const imported = validateBackup(exported); current = [hydrate(imported.sampleDamageTargets[0])]; return current[0].opponentMoves }
   assert.deepEqual(snapshot(roundtrip()), ['', '', '', ''])
-  // Mount the real shared slot and send its selected candidate to the extracted
-  // App callback, then read the same export/import path (not a simulated setter).
+
+
   const browser = new Window({ url: 'http://localhost/' })
   Object.assign(globalThis, { window: browser, document: browser.document, HTMLElement: browser.HTMLElement, IS_REACT_ACT_ENVIRONMENT: true })
   const { createRoot } = await import('react-dom/client')

@@ -19,7 +19,7 @@ function options(args) {
   const result = { check: false, output: input('src/canonical-data/champions/championsLearnedMoveMeta.json'), report: input('reports/championsMoveMetaReport.json') }
   for (let index = 0; index < args.length; index++) {
     const arg = args[index]
-    if (arg === '--offline') continue // Offline is always the only supported mode.
+    if (arg === '--offline') continue
     if (arg === '--check') { result.check = true; continue }
     if (arg === '--output' || arg === '--report') {
       if (!args[index + 1]) throw Error(`missing value for ${arg}`)
@@ -85,15 +85,15 @@ async function build() {
   for (const [name,row] of Object.entries(source)) assert(Number.isInteger(row.id) && row.sourceKo && typeof row.type === 'string' && row.type,`invalid source row ${name}`)
   for (const [name,fields] of Object.entries(overrides)) {
     assert(!Object.hasOwn(fields,'id') && !Object.hasOwn(fields,'type'),`override must not own ID/type: ${name}`)
-    // Stuff Cheeks #747 is the sole source-only row. Its reviewed simulator
-    // classification is Status; keep this exception narrower than the row.
+
+
     if (!Object.hasOwn(legacy,name)) {
       assert(name === '볼가득넣기' && source[name]?.id === 747 && JSON.stringify(fields) === JSON.stringify({category:'status'}),`override without evidence: ${name}`)
       continue
     }
     for (const [field,value] of Object.entries(fields)) {
-      // Pinned Showdown moves.ts: Frost Breath #524 and Storm Throw #480 willCrit.
-      // The frozen legacy extraction omitted these mechanics; never broaden this exception.
+
+
       const pinnedCrit = { '얼음숨결': 524, '업어후리기': 480 }
       if (field === 'alwaysCrit' && value === true && source[name]?.id === pinnedCrit[name]) continue
       assert(JSON.stringify(legacy[name][field]) === JSON.stringify(value),`override differs from frozen evidence: ${name}.${field}`)
@@ -101,7 +101,7 @@ async function build() {
   }
   const aliasComponents = validateAliases(source,aliases)
   const generated = {}
-  // Source controls eligibility and basic type; the frozen archive supplies other legacy fields.
+
   for (const name of sourceNames) {
     const evidence = legacy[name]
     const nonType = { ...evidence }
@@ -110,12 +110,12 @@ async function build() {
       ? { type: source[name].type, ...nonType }
       : { type: source[name].type, category: null, power: null, accuracy: null, pp: null, priority: null }
   }
-  // Historical raw names, including source-anchored aliases, retain their own exact rows.
+
   for (const name of historical) generated[name] = legacy[name]
   for (const [name,fields] of Object.entries(overrides)) generated[name] = { ...generated[name], ...fields }
 
-  // The historical equality guard above runs unchanged. Only this independently
-  // pinned, reviewed simulator scalar layer may replace its 18 listed fields.
+
+
   const {manifest,ledger} = await reviewedChampionsScalars(root,source,generated)
   for (const {name,field,value} of ledger) generated[name][field] = value
 
@@ -123,8 +123,8 @@ async function build() {
   assert(Array.isArray(oldMatches) && oldMatches.length === legacyNames.length,'historical match provenance missing')
   assert(new Set(oldMatches.map(row=>row.moveName)).size === legacyNames.length && oldMatches.every(row=>Object.hasOwn(legacy,row.moveName)), 'historical match names differ from frozen evidence')
   const report = {
-    // Frozen report provenance names the pre-move snapshots; SOURCE/EVIDENCE/
-    // OVERRIDES/ALIASES above are the actual current read paths.
+
+
     source: {
       identityAndType: 'src/dexGameMoveIndex.json',
       historicalFieldEvidence: 'src/championsMoveMetaLegacyEvidence.json',
@@ -146,7 +146,7 @@ async function build() {
       reviewedPowerFields: 15,
       reviewedAccuracyFields: 3,
     },
-    // Historical API-name mapping is provenance, not authority for new metadata.
+
     generatedMoves: [...oldMatches, ...sourceNames.filter(name=>!legacy[name]).map(name=>({moveName:name,apiName:null,ko:null,en:null}))],
     reviewedScalars: ledger,
   }

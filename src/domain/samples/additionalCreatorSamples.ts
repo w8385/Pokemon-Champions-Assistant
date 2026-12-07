@@ -1,7 +1,7 @@
 import type { CreatorSample, PartialLibraryBuild, FieldEvidence } from './creatorSampleLibrary'
 
-// These are display-only transcriptions. Source frame locations resolve against the
-// original watch URL, not temporary extraction files. No mode is asserted by a roster.
+
+
 const checkedAt = '2026-10-03'
 const videoEvidence = (sourceUrl: string, location: string): FieldEvidence => ({ sourceUrl, location, checkedAt })
 type SourceMember = {key: string; name: string; featured?: boolean; partialBuild: PartialLibraryBuild; fieldLocations: Record<string,string>; identityLocation: string}

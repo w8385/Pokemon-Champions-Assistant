@@ -74,7 +74,7 @@ test('successful reset removes six drafts only, including invalid JSON, and canc
   const snapshot = snapshotDefenderDrafts(storage, 6)
   assert.equal(snapshot.ok, true)
   assert.equal(snapshot.hasDraft, true)
-  assert.equal(data.size, 7) // cancel: do not call remove
+  assert.equal(data.size, 7)
   assert.ok(reset.indexOf('window.confirm(') < reset.indexOf('removeDefenderDrafts('))
   assert.deepEqual(removeDefenderDrafts(storage, snapshot), { ok: true })
   for (let i = 0; i < 6; i++) assert.equal(data.has(draftStorageKey('defender', i)), false)
@@ -93,7 +93,7 @@ test('already-empty master revision clears both temporary sides, closes any moda
   assert.equal(cleaned.speedStage, 0)
   assert.equal(cleaned.speedScarfOverride, null)
   assert.equal(cleaned.speedAbilityActive, false)
-  assert.equal(pairTarget(1, empty), pairTarget(1, empty)) // no seed or target change to trigger other effect
+  assert.equal(pairTarget(1, empty), pairTarget(1, empty))
   assert.match(revision, /nextAttacker = resetPairAssumptions\(nextAttacker, initialSides\[0\], dirty\.attacker\)/)
   assert.match(revision, /nextDefender = resetPairAssumptions\(initialSides\[1\] as QuickSide, initialSides\[1\], new Set\(\)\)/)
   assert.match(revision, /setModalSide\(null\)/)

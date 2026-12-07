@@ -4,7 +4,7 @@ export function normalizeMoveSlots(moves: string[]) {
   return normalized
 }
 
-/** Find the next empty move slot without ever leaving the current four-slot editor. */
+
 export function nextOpenMoveSlot(moves: readonly string[], fromIndex: number): number | null {
   const slotCount = 4
   if (!Number.isInteger(fromIndex) || fromIndex < 0 || fromIndex >= slotCount) return null

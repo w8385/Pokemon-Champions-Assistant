@@ -129,7 +129,7 @@ def main():
     move_aliases = json.loads((SRC / 'canonical-data/champions/championsMoveMetaNameAliases.json').read_text())
     move_name_overrides = json.loads((SRC / 'canonical-data/champions/championsMoveNameOverrides.json').read_text())
     item_ts = (SRC / 'domain/champions/championsItems.ts').read_text()
-    # Historical API labels are not evidence of Champions introduction.
+
     approval = json.loads((ROOT / 'data/champions-item-approval.json').read_text())
     item_names_jp = set(parse_ts_array(item_ts, 'CHAMPIONS_ITEM_OPTIONS'))
     if item_names_jp != {row['canonical'] for row in approval['approvedOrdinary']}:
@@ -238,7 +238,7 @@ def main():
             'text': localized_text(summary, detail),
         }
 
-    # Shared pinned offline authority: never regenerate items from historical PokeAPI IDs.
+
     from build_item_descriptions import DATA, build, read_verified
     manifest = json.loads((DATA / 'item-description-manifest.json').read_text())
     fixture = read_verified(DATA / 'item-description-primary.json', manifest['fixtureSha256'])

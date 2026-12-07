@@ -163,7 +163,7 @@ export function useOpponentEntries({ initialOpponents, initialSelectedOpp, empty
     const member = opponents[idx]
     if (!member) return false
     const draft = rawValue ?? opponentItemDrafts[idx] ?? ''
-    // An untouched legacy value is display-only; only an explicit new valid choice/clear is committed.
+
     if (draft === displayItemLabel(member.item, siteLanguage)) return true
     const identity = classifyHeldItem(member.key, draft)
     if (!['none', 'allowed', 'required-stone'].includes(identity.status)) {

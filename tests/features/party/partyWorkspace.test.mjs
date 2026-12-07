@@ -148,7 +148,7 @@ test('late OCR recognition after A to B switch aborts without touching either re
   assert.equal(await operation,'stale')
   assert.equal(state.activePartyPresetId,'b')
   assert.deepEqual(state.savedPartyPresets,[a,b]); assert.equal(uiDraft,'B search')
-  // A -> B -> A still invalidates a second pending request.
+
   let completeSecond
   const second = work.runGuardedOcrImport({files:['image'],recognize:()=>new Promise(resolve=>{completeSecond=resolve}),parse:()=>[1],
     confirm:()=>true,isCurrent:()=>state.activePartyPresetId==='b' && epoch===1,apply:()=>{uiDraft='wrong'}})

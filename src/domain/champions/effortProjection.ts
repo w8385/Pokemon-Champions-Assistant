@@ -20,7 +20,7 @@ export function remainingEffortPoints(evs: EffortValues, field?: EffortStatKey) 
   return CHAMPIONS_EFFORT_CAP - (totalEffortPoints(evs) - evs[field])
 }
 
-/** The largest legal value for one stat while every other stat remains unchanged. */
+
 export function maxEffortForStat(evs: EffortValues, field: EffortStatKey) {
   return Math.max(0, Math.min(CHAMPIONS_EFFORT_PER_STAT_CAP, remainingEffortPoints(evs, field)))
 }
@@ -35,7 +35,7 @@ export function applyChampionsEffort(evs: EffortValues, field: keyof EffortValue
 }
 
 
-/** One-tap spreads replace the whole allocation atomically, so stale Speed never consumes HB/HD budget. */
+
 export function championsEffortPreset(preset: ChampionsEffortPreset): EffortValues {
   const evs = zeroEfforts()
   if (preset === 'hb') return { ...evs, hp: CHAMPIONS_EFFORT_PER_STAT_CAP, defense: CHAMPIONS_EFFORT_PER_STAT_CAP }

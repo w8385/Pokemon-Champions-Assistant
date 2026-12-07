@@ -1,6 +1,6 @@
 import { alwaysOnAbilityImmunity } from '../battle/abilityImmunities.ts'
-// Static, single-type offensive targets and actual-form defensive matchups.
-// The caller supplies the application's canonical chart and resolved move/ability data.
+
+
 export const PARTY_TYPES = ['normal', 'fire', 'water', 'electric', 'grass', 'ice', 'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy'] as const
 export type PartyType = typeof PARTY_TYPES[number]
 export type AnalysisMove = { name: string; type: string | null; category?: string | null }
@@ -37,8 +37,8 @@ export function analyzePartyMatchups(members: AnalysisMember[], chart: AnalysisC
     return { member, moves, incomplete }
   })
   const offensiveMultiplier = (move: AnalysisMove, targetType: string, ability: string) => {
-    // Freeze-Dry has a fixed Water exception, not an unresolved activation condition.
-    // Other targets still use the application's existing type/ability resolver.
+
+
     const name = normalizeMove(move.name)
     if (targetType === 'water' && (name === '프리즈드라이' || name === 'freezedry')) return 2
     return options.offensiveEffectiveness?.(move.type!, targetType, ability) ?? effectiveness(move.type!, [targetType], chart)

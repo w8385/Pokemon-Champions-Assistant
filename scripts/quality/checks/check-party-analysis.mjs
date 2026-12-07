@@ -10,7 +10,7 @@ const row = (key, types, ability = '') => ({ key, name: key, types, ability, spr
 const move = (name, type, category = 'physical') => ({ name, type, category })
 const run = (members, options = {}) => analyzePartyMatchups(members, lowerChart, options)
 
-// RED: all six slots contribute without ever reading picked; registered moves only.
+
 const six = [row('rotom', ['electric', 'ghost'], 'levitate'), row('dragon', ['dragon', 'flying']), row('steel', ['steel']), row('water', ['water']), row('grass', ['grass']), row('fire', ['fire'])]
 six[0].moves = [move('10만볼트', 'electric', 'special')]
 let result = run(six)

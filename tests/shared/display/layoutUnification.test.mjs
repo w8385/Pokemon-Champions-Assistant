@@ -10,7 +10,7 @@ import { appTranslate } from '../../appTranslations.mjs'
 const app = readFileSync(new URL('../../../src/App.tsx', import.meta.url), 'utf8')
 const styles = readFileSync(new URL('../../../src/app/header.css', import.meta.url), 'utf8')
 
-// The home and header must consume the same authoritative destinations, not parallel arrays.
+
 test('home and header derive the same four ordered destination groups', () => {
   assert.deepEqual(routeGroups.map(group => group.links.length), [2, 2, 2, 1])
   assert.match(app, /routeGroups\.map\(group => <section key=\{group\.section\} className="home-route-group"/)

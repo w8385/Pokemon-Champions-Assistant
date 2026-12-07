@@ -7,7 +7,7 @@ import { prepareCreatorParty } from '../../../src/domain/party/creatorPartyImpor
 const monoKeys = ['mega-scizor', 'ceruledge', 'garchomp', 'mega-floette', 'rotom-wash', 'mega-starmie']
 const mono = catalog.filter(e => e.provenance.sourceId === '224319761655')
 
-// Synthetic fixtures exercise the schema; they are never shown as real creator/rank entries.
+
 const complete = {
   id: 'fixture', format: 'singles', language: 'ko', title: '가상 샘플', creator: 'fixture',
   provenance: { sourceUrl: 'https://example.org/video', verifiedAt: '2026-01-01', evidence: 'fixture' },
@@ -123,8 +123,8 @@ test('모노 six members have source-backed fields, pre-Mega stat forms and dist
 
 test('source stat arrows establish nature and recorded actual stats without substituting Mega Scizor stats', () => {
   const [rotom, scizor] = ['rotom-wash', 'mega-scizor'].map(key => catalog.find(e => e.pokemonKey === key))
-  assert.equal(rotom.partialBuild.nature, 'timid') // speed ↑, attack ↓
-  assert.equal(scizor.partialBuild.nature, 'adamant') // attack ↑, special attack ↓
+  assert.equal(rotom.partialBuild.nature, 'timid')
+  assert.equal(scizor.partialBuild.nature, 'adamant')
   assert.deepEqual(rotom.partialBuild.actualStats, { hp: 131, attack: 76, defense: 127, spAttack: 157, spDefense: 127, speed: 147 })
   assert.deepEqual(scizor.partialBuild.actualStats, { hp: 177, attack: 191, defense: 130, spAttack: 67, spDefense: 100, speed: 85 })
   assert.equal(scizor.partialBuild.actualStatsForm, 'scizor')

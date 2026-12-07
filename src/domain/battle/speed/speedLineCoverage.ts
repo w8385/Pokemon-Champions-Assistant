@@ -24,7 +24,7 @@ const compareTargets = <T extends SpeedLineSpecies>(a: CoverageTarget<T>, b: Cov
   (a.nature === b.nature ? 0 : a.nature === 'neutral' ? -1 : 1)
 const emptyCounts = (): Record<CoverageCategory, number> => ({ 'normal-neutral': 0, 'normal-boost': 0, 'scarf-neutral': 0, 'scarf-boost': 0 })
 
-/** Project every valid roster/form condition once; effort selection only reads this projection. */
+
 export function buildSpeedCoverage<T extends SpeedLineSpecies>(rows: readonly T[], key: string | null, nature: SpeedNature): SpeedCoverage<T> {
   const reference = rows.find(row => row.key === key) ?? null
   if (!reference) return { reference: null, speeds: [], targets: [], groups: [], totals: emptyCounts() }

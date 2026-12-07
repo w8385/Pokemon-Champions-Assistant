@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import ts from 'typescript'
 
-/** Evaluate the real translation function and its bounded AST dictionary, not incidental `en:` text. */
+
 export function appTranslate() {
   const source = readFileSync(new URL('../src/shared/display/translation.ts', import.meta.url), 'utf8')
   const ast = ts.createSourceFile('translation.ts', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)

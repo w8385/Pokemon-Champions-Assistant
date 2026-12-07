@@ -9,7 +9,7 @@ import { formatSourcePlacement } from '../../../src/domain/samples/creatorSource
 
 const expected = JSON.parse(readFileSync(new URL('../../fixtures/creatorPartyPlacementExpected.json', import.meta.url)))
 const raw = JSON.parse(readFileSync(new URL('../../fixtures/creatorPartySourceRaw.json', import.meta.url)))
-// Checked-in review fixtures keep CI independent of local artifacts.
+
 const contract = Object.fromEntries(expected.map(s => [s.sourceId, s.metadata]))
 
 test('all 13 source-level claims preserve original 78 member identities and provenance', () => {

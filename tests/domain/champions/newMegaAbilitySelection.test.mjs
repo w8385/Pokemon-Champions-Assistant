@@ -15,7 +15,7 @@ const generator = readFileSync(new URL('scripts/generators/sync-champions-verifi
 const verified = JSON.parse(readFileSync(new URL('src/canonical-data/champions/verifiedAbilityLabels.json', root)))
 const row = key => roster.rows.find(entry => entry.key === key)
 
-// Game text IDs TOKUSEI_313 and TOKUSEI_316 at pinned champout 50e7233b78c3b81df29563f9695386c28e77fc95.
+
 test('new Mega ability names use game-text Korean labels and survive roster regeneration', () => {
   assert.deepEqual(row('mega-eelektross').abilities_ko, ['천정부지'])
   assert.deepEqual(row('mega-pyroar').abilities_ko, ['불꽃의갈기'])

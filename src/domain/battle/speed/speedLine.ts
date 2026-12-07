@@ -33,7 +33,7 @@ export function calculateSpeed(base: number, effort: number, nature: SpeedNature
 export type SpeedInterval = { min: number; max: number }
 export type SpeedRangeEntry<T extends SpeedLineSpecies> = { row: T; normal: SpeedInterval; scarf: SpeedInterval | null }
 
-/** Max-investment neutral → boosted nature, no stages or activated abilities. */
+
 export function buildSpeedRanges<T extends SpeedLineSpecies>(rows: readonly T[], referenceKey: string | null): {
   entries: SpeedRangeEntry<T>[]; reference: SpeedRangeEntry<T> | null; referenceMissing: boolean; scaleMax: number
 } {
@@ -54,7 +54,7 @@ function matchingRows<T extends SpeedLineSpecies>(rows: readonly T[], queryText:
   return matches.filter(row => forms === 'all' || (forms === 'mega') === row.key.startsWith('mega-'))
 }
 
-// Legacy normal-only API remains for existing callers.
+
 export function buildSpeedLine<T extends SpeedLineSpecies>(rows: readonly T[], options: SpeedLineOptions) {
   return matchingRows(rows, options.query, options.forms)
     .map(row => ({ row, speed: calculateSpeed(row.speed, options.effort, options.nature) }))
@@ -114,10 +114,10 @@ export function buildSpeedComparison<T extends SpeedLineSpecies>(rows: readonly 
     return { row: referenceRow, actualSpeed, effectiveSpeed, speed: effectiveSpeed, abilitySlug: referenceAbility }
   })() : null
   const referenceMissing = state.referenceKey !== null && !referenceRow
-  // Old JS callers without an items property retain their normal-only results.
+
   const variants: SpeedVariant[] = state.items === 'both' ? ['normal', 'scarf'] : [state.items === 'scarf' ? 'scarf' : 'normal']
   const entries = matchingRows(rows, state.query, state.forms).flatMap(row => variants.flatMap(variant => {
-    // The three Z-Mega forms cannot hold a Choice Scarf, even in legacy item mode.
+
     if (variant === 'scarf' && ['mega-absol-z', 'mega-garchomp-z', 'mega-lucario-z'].includes(row.key)) return []
     const scenarios = [buildSpeedScenario(row, state.listEffort, state.listNature, variant, reference?.speed ?? null)]
     if (state.abilityMode === 'conditions') for (const ability of speedAbilitiesFor(row)) {

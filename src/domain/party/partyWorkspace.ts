@@ -53,7 +53,7 @@ export function initializeWorkspace(input: {
     seen.add(id)
     return {...preset,id}
   })
-  // Missing working party is not the app's starter roster: the record is authoritative.
+
   if (!input.party && records.length) {
     const record = records.find(entry => entry.id === input.activePartyPresetId) ?? records[0]
     return {party:record.party,confirmedMovesByKey:projectPartyMoves(record),savedPartyPresets:records,activePartyPresetId:record.id}
@@ -82,7 +82,7 @@ export function workspaceReducer(state: PartyWorkspace, action: PartyWorkspaceAc
       if (!active) return state
       const party = apply(action.update,state.party)
       if (party === state.party) return state
-      // Preserve original slot move evidence unless the species occupying that slot changed.
+
       const lockedMovesBySlot = party.map((member,index) =>
         member.key === state.party[index]?.key ? active.lockedMovesBySlot[index] ?? [] : member.key ? fourMoves(state.confirmedMovesByKey[member.key]) : [])
       return {...state,party,savedPartyPresets:state.savedPartyPresets.map(record => record.id === active.id ? {...record,party,lockedMovesBySlot} : record)}
@@ -139,7 +139,7 @@ export async function runGuardedOcrImport<File, Entry>(options: {
   if (!imported.length) return 'empty'
   if (!options.isCurrent()) return 'stale'
   if (!options.confirm(imported)) return 'cancelled'
-  // Confirmation can itself synchronously select/delete a different record.
+
   if (!options.isCurrent()) return 'stale'
   options.apply(imported)
   return 'applied'

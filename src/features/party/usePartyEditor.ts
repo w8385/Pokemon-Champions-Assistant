@@ -26,8 +26,8 @@ type EditorInput = {
   onClearSlotControls: (index: number, key: string) => void
 }
 
-// App calls this on every render, regardless of whether either Party surface is mounted.
-// Transient raw input survives menu round trips; only explicit transitions replace it.
+
+
 export function usePartyEditor(input: EditorInput) {
   const { initialParty, emptyParty, workspace, setParty, selectPreset, createPreset, renamePreset, deletePreset, language, defaultNatureForKey, onSelectMy, onPresetSelectControls, onClearSlotControls } = input
   const { party, savedPartyPresets, activePartyPresetId } = workspace

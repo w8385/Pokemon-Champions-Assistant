@@ -28,13 +28,13 @@ export function resolveFormAbility(row: AbilityRow | null | undefined, raw: stri
   if (raw === '') return { status: 'empty', raw, slug: null, display: '' }
   const normalized = normalizeSearchText(raw)
   if (normalized && row) {
-    // An explicit canonical slug is unambiguous even if another slug owns its label.
+
     if (row.abilities.includes(raw)) return { status: 'allowed', raw, slug: raw, display: raw }
     const matches = row.abilities.filter(slug => abilityAliases(row, slug, namesFor).some(alias => normalizeSearchText(alias) === normalized))
     if (matches.length === 1) return { status: 'allowed', raw, slug: matches[0], display: raw }
     if (matches.length > 1) return { status: 'unknown', raw, slug: null, display: raw }
   }
-  // A known ability belonging to another form is not a default for this one.
+
   if (normalized && knownRows?.some(candidate => candidate.abilities.some(slug => abilityAliases(candidate, slug, namesFor).some(alias => normalizeSearchText(alias) === normalized)))) {
     return { status: 'unavailable', raw, slug: null, display: raw }
   }

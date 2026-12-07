@@ -7,14 +7,14 @@ const aliases = new Map<string, string>(CHAMPIONS_ITEM_OPTIONS.flatMap(item => [
   ...(CHAMPIONS_ITEM_ALIASES[item] ?? []),
 ].map(label => label.trim()).filter(Boolean))].map(label => [label.toLowerCase(), item] as const)))
 
-// Form-to-stone identity is projected from the effective roster, not sprite paths or an item whitelist.
+
 const stones = new Map([...championsData.rows, ...additionalFormSpecs].filter(row => row.key.startsWith('mega-')).map(row => {
   const name = row.name_ko.replace(/^메가/, '').trim()
   const suffix = name.match(/\s*([XYZ])$/i)
   return [row.key, suffix ? `${name.replace(/\s*[XYZ]$/i, '').trim()}나이트${suffix[1].toUpperCase()}` : `${name}나이트`] as const
 }))
 const stoneNames = new Set(stones.values())
-// Only source-recorded Japanese spellings in m6TopTenSamples; not a guessed stone-name transliterator.
+
 const stoneAliases = new Map<string, string>([
   ['ルカリオナイトZ', '루카리오나이트Z'], ['メタグロスナイト', '메타그로스나이트'],
   ['カイリュナイト', '망나뇽나이트'], ['ルカリオナイト', '루카리오나이트'],
@@ -40,7 +40,7 @@ export function classifyHeldItem(formKey: string, raw: string): { status: HeldIt
   return { status: ordinaryItems.has(canonical) ? 'allowed' : 'unknown', raw, canonical: ordinaryItems.has(canonical) ? canonical : null, requiredStone }
 }
 
-// Only explicit form selection may replace a held item; restoration never calls this.
+
 export function itemForSpeciesSelection(formKey: string, oldRaw: string): string {
   const stone = requiredMegaStone(formKey)
   if (stone) return stone

@@ -1,4 +1,4 @@
-// Deliberately small, unambiguous spellings; only candidates in the supplied pool can match.
+
 export const MOVE_SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
   '냉동펀치': ['냉펀'],
   '불꽃펀치': ['불펀'],

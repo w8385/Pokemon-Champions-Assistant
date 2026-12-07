@@ -17,7 +17,7 @@ const moves=JSON.parse(fs.readFileSync(new URL('../../../src/canonical-data/cham
 const index=JSON.parse(fs.readFileSync(new URL('../../../src/canonical-data/champions/dexGameMoveIndex.json',import.meta.url)))
 const row=k=>roster.find(r=>r.key===k)
 const engine=loadAppDamageEngine()
-const stats={hp:160,attack:150,defense:120,spAttack:150,spDefense:120,speed:100} // Isolated numerical harness, not actual in-game build stats.
+const stats={hp:160,attack:150,defense:120,spAttack:150,spDefense:120,speed:100}
 const side=(key,ability,item='')=>({key,ability,item,hpEv:0,defenseEv:0,spDefenseEv:0,defenseNature:1,spDefenseNature:1})
 const slots={myLeft:{side:'my',option:null},myRight:{side:'my',option:null},oppLeft:{side:'opp',option:null},oppRight:{side:'opp',option:null}}
 const env={...engine,React:{useCallback:fn=>fn},doubleSlotMeta:slots,doubleFriendGuardMy:false,doubleFriendGuardOpp:false,doubleProtectBySlot:{myLeft:false,myRight:false,oppLeft:false,oppRight:false},doubleWideGuardMy:false,doubleWideGuardOpp:false,lt:x=>x,movePoolByKey:{},asyncDataVersion:0,siteLanguage:'ko',isCalculableHeldItem:(key,item)=>key!=='mega-gyarados'||item==='gyaradosite',heldAbilityError:(key,raw)=>raw===''||row(key)?.abilities.includes(raw)||row(key)?.abilities_ko.includes(raw)?null:'invalid ability',classifyAbilityForKey:(key,raw)=>({slug:row(key)?.abilities.includes(raw)?raw:row(key)?.abilities[row(key).abilities_ko.indexOf(raw)]??null}),attackingFormRow:r=>r,buildPartyBattleStats:()=>stats,buildOpponentBattleStats:()=>stats,choicesForPool:x=>x??[],resolveMoveMeta:(name)=>moves[name]??null,resolveCalculableMoveMeta:(_name,meta)=>meta,resolveMultiHitMeta,resolveMoveType:name=>moves[name]?.type??null,resolveAbilityAdjustedTypes:r=>r,abilityAdjustedTypeEffectiveness:engine.abilityAdjustedTypeEffectiveness,protectionDamageMultiplier:()=>1,resolveDamageModifiers:engine.resolveDamageModifiers,calcDamage:engine.calcDamage,abilityNoteLabel:x=>x}
@@ -32,7 +32,7 @@ test('real Double callback, actual type projection: legal Excadrill Earthquake h
   assert.ok(learned.excadrill.moves.includes(index['지진'].id));assert.equal(moves['지진'].type,'ground')
   setup('excadrill','틀깨기','rotom','부유')
   const hit=env.actualCallback('myLeft','oppLeft','지진',false)
-  assert.deepEqual(Array.from(hit.damage.rolls),[144,146,146,150,150,152,152,156,158,158,162,162,164,164,168,170]) // Callback regression only; not a reference-engine fixture.
+  assert.deepEqual(Array.from(hit.damage.rolls),[144,146,146,150,150,152,152,156,158,158,162,162,164,164,168,170])
   assert.equal(hit.effectiveness,2);assert.ok(hit.damage.min>0)
   assert.equal(slots.myLeft.option.member.ability,'틀깨기');assert.equal(slots.oppLeft.option.entry.ability,'부유')
   slots.myLeft.option.member.ability='모래헤치기'

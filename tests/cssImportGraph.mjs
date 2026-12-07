@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import postcss from 'postcss'
 
-// Parse actual local CSS entrypoints in main.tsx import order, retaining each node's source.
+
 export function appCssRules() {
   const main = readFileSync(new URL('../src/main.tsx', import.meta.url), 'utf8')
   const result = postcss.root()

@@ -1,5 +1,5 @@
-// Small name snapshot from dexDescriptions.json; parity is checked in
-// speedAbilityBundle.test.mjs without eagerly loading the full dex in the app.
+
+
 const abilityNames = {
   'swift-swim': { nameKo: '쓱쓱', nameEn: 'Swift Swim', nameJa: 'すいすい' },
   chlorophyll: { nameKo: '엽록소', nameEn: 'Chlorophyll', nameJa: 'ようりょくそ' },
@@ -11,7 +11,7 @@ const abilityNames = {
 } as const
 
 export type SpeedAbilitySlug = 'swift-swim' | 'chlorophyll' | 'sand-rush' | 'slush-rush' | 'surge-surfer' | 'unburden' | 'quick-feet'
-// URL selections may be untrusted; the eligible ability registry stays strictly typed.
+
 export type SpeedAbilitySelection = string | null
 export type SpeedActivation = 'rain' | 'sun' | 'sand' | 'snow' | 'electric' | 'item-lost' | 'status'
 export type SpeedAbilityDescriptor = {
@@ -26,8 +26,8 @@ export type SpeedAbilityDescriptor = {
   conditionJa: string
 }
 
-// Names come from the existing verified dex; activation labels describe hypothetical prerequisites,
-// not live weather/terrain/status detection or a claim of in-game Champions verification.
+
+
 const definitions: readonly [SpeedAbilitySlug, 1.5 | 2, SpeedActivation, string, string, string][] = [
   ['swift-swim', 2, 'rain', '비가 내릴 때', 'In rain', '雨のとき'],
   ['chlorophyll', 2, 'sun', '햇살이 강할 때', 'In sun', '晴れのとき'],

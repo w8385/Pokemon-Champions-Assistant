@@ -4,7 +4,7 @@ import { formatSourcePlacement } from '../../domain/samples/creatorSourcePlaceme
 
 
 
-/** Presentation-only author claim; never used by ranker/import eligibility. */
+
 export function SourcePlacementBadge({ placement, language }: { placement?: SourcePlacement; language: Language }) {
   if (!placement) return null
   const labels = formatSourcePlacement(placement, language)

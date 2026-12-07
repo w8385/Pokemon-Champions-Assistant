@@ -5718,6 +5718,30 @@
           "nesting": 0
         }
       ]
+    },
+    {
+      "id": "tests/commentPolicy.test.mjs",
+      "path": "tests/quality/tooling/commentPolicy.test.mjs",
+      "titles": [
+        { "name": "comment policy finds inline JavaScript trivia and preserves program data", "nesting": 0 },
+        { "name": "comment policy accepts only explicit single-line external keep and rejects ordinary explanations", "nesting": 0 },
+        { "name": "comment policy handles Python strings and docstrings without erasing hash data", "nesting": 0 },
+        { "name": "comment policy parses CSS comments and preserves quoted content", "nesting": 0 },
+        { "name": "comment policy rejects malformed source and unsupported code extensions", "nesting": 0 },
+        { "name": "comment policy finds embedded CSS comments without treating URL payloads as comments", "nesting": 0 },
+        { "name": "comment policy reports Python locations in UTF-16 coordinates across astral text", "nesting": 0 },
+        { "name": "comment policy accepts one-line keep markers without English keyword heuristics", "nesting": 0 },
+        { "name": "comment policy parses HTML comments but not quoted attributes or script data", "nesting": 0 },
+        { "name": "comment policy parses YAML trivia and executable workflow run scalars", "nesting": 0 },
+        { "name": "owned-file discovery rejects untracked comments, unknown source and fake fixture manifest additions", "nesting": 0 },
+        { "name": "comment policy uses Bash parser for nested commands, heredocs, and UTF-16 positions", "nesting": 0 },
+        { "name": "comment policy leaves non-workflow YAML run values as program data", "nesting": 0 },
+        { "name": "comment policy rejects YAML shebang comments while preserving interpreter directives", "nesting": 0 },
+        { "name": "comment policy resolves workflow default shells before inspecting step scripts", "nesting": 0 },
+        { "name": "comment policy inspects aliased workflow steps and sequences in execution context", "nesting": 0 },
+        { "name": "comment policy rejects unresolved and cyclic workflow aliases", "nesting": 0 },
+        { "name": "comment policy fails closed on workflow merges and excessive alias expansion", "nesting": 0 }
+      ]
     }
   ]
 }

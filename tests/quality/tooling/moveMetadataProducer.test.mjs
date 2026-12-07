@@ -23,7 +23,7 @@ test('reviewed Champions First Impression is 100 in generated metadata', () => {
 })
 
 function guardedRun(args, directory) {
-  // A preload blocks both fetch and socket transports; the test must actually spawn the generator.
+
   const guard = path.join(directory,'no-network.mjs')
   writeFileSync(guard, "import net from 'node:net'; import http from 'node:http'; import https from 'node:https'; globalThis.fetch = () => { throw Error('HTTP forbidden') }; for (const module of [net,http,https]) { for (const method of ['connect','createConnection','request','get']) if (typeof module[method] === 'function') module[method] = () => { throw Error('HTTP forbidden') } }\n")
   return spawnSync(process.execPath,['--import',guard,script,...args],{cwd:root,encoding:'utf8'})
@@ -57,7 +57,7 @@ test('pinned IDs drive generated type while all 731 historical non-type fields a
   const server=await createSsrServer({server:{middlewareMode:true},appType:'custom',logLevel:'silent'})
   try {
     const [{getMoveMetadata},{getDexGameMoveIdentity},{MOVE_META_BY_NAME}]=await Promise.all([server.ssrLoadModule('/src/domain/champions/moveMetadata.ts'),server.ssrLoadModule('/src/domain/champions/dexGameMoveIndex.ts'),server.ssrLoadModule('/src/adapters/catalog/data.ts')])
-    Object.assign(MOVE_META_BY_NAME,generated) // Match the lazy catalog after it becomes ready.
+    Object.assign(MOVE_META_BY_NAME,generated)
     for(const [name,record] of Object.entries(source)) {
       const runtime=getMoveMetadata(name)
       assert.equal(runtime.id,record.id,name)

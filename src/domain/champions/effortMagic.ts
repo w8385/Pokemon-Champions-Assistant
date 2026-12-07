@@ -47,7 +47,7 @@ function magicEffortValues(actualAtEffort: (effort: number) => number) {
   return points
 }
 
-/** Canonical 0–32 scale: calculation, reachability and recommendation live together. */
+
 export function magicEffortScale(boostedStat: EffortStatKey | null, evs: EffortValues, actualAtEffort: (effort: number) => number): MagicEffortScale | null {
   if (!boostedStat) return null
   const currentEffort = evs[boostedStat]
@@ -95,8 +95,8 @@ function candidateFromScale(scale: MagicEffortScale): MagicEffortCandidate {
   }
 }
 
-// A magic point belongs only to the stat raised by a complete named nature.
-// Checkpoints and recorded actual-stat overrides are separate from predictions.
+
+
 export function magicEffortCandidate(boostedStat: EffortStatKey | null, evs: EffortValues, actualAtEffort: (effort: number) => number): MagicEffortCandidate | null {
   const scale = magicEffortScale(boostedStat, evs, actualAtEffort)
   return scale ? candidateFromScale(scale) : null
@@ -115,7 +115,7 @@ export function namedNatureMagicAvailable(stat: EffortStatKey, side: {
   return side.actual[stat] === undefined && side.speedNatureKnown && Object.keys(side.statNatureMultipliers).length === 0
 }
 
-/** Canonical projection shared by the party editor and matchup editor. */
+
 export function effortMagicProjection(row: Row, evs: EffortValues, nature: NatureId, available = true) {
   const boosted = available ? natureAxes(nature).up : null
   const actualAt = (stat: EffortStatKey, effort: number) => actualStat(row[stat], effort, stat === 'hp' ? 1 : natureMultiplier(nature, stat), stat === 'hp')

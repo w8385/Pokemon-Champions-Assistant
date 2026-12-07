@@ -3,7 +3,7 @@ import { draftStorageKey } from './comparisonDraftState.ts'
 type DraftStorage = Pick<Storage, 'getItem' | 'removeItem' | 'setItem'>
 type DefenderSnapshot = { ok: true; hasDraft: boolean; values: (string | null)[] } | { ok: false }
 
-// Read every slot before prompting or changing any record. Invalid JSON is still a draft to remove.
+
 export function snapshotDefenderDrafts(storage: Pick<DraftStorage, 'getItem'>, count: number): DefenderSnapshot {
   try {
     const values = Array.from({ length: count }, (_, slot) => storage.getItem(draftStorageKey('defender', slot)))

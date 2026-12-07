@@ -3,7 +3,7 @@ import type { NatureId, StatKey } from './natures.ts'
 import effortLimits from '../../canonical-data/champions/effortLimits.json' with { type: 'json' }
 export { NATURES } from './natures.ts'
 
-// New build edits share these bounds; historical backup restoration has a separate policy.
+
 export const CHAMPIONS_EFFORT_CAP = effortLimits.total
 export const CHAMPIONS_EFFORT_PER_STAT_CAP = effortLimits.perStat
 export const EFFORT_KEYS = ['hp', 'attack', 'defense', 'spAttack', 'spDefense', 'speed'] as const

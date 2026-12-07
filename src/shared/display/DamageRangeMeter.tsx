@@ -17,7 +17,7 @@ export function damageRangePresentation(damage: DamageNumbers | null, targetHp: 
   return { min, max, minPct, maxPct, low, high, label }
 }
 
-/** Presentation only: percentages and target HP come from the caller's validated calculation. */
+
 export function DamageRangeMeter({ damage, targetHp, language, compact = false }: {
   damage: DamageNumbers | null; targetHp: number; language: SiteLanguage; compact?: boolean
 }) {

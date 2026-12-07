@@ -753,8 +753,8 @@ function sanitizeMemberConfig(input: unknown, key = ''): MemberConfig {
   const legacyNature = legacyNatureFromBoostStat((config as { natureBoostStat?: unknown }).natureBoostStat)
   return {
     nature: rawNature && natureById.has(rawNature) ? rawNature : (legacyNature || defaultNatureForKey(key)),
-    // Legacy builds stored a hidden scarf flag separately from the held item.
-    // Discard it so player/sample speed always follows the visible item value.
+
+
     scarf: false,
     speedStage: clampSpeedStage(config.speedStage),
   }
@@ -764,7 +764,7 @@ export function classifyAbilityForKey(key: string, raw: string) {
   return resolveFormAbility(indexByKey.get(key), raw, abilityDescriptionFor, rows)
 }
 function sanitizeAbilityForKey(_key: string, ability: unknown) {
-  // A read boundary never substitutes a form's ability for original evidence.
+
   return typeof ability === 'string' ? ability : ''
 }
 
@@ -999,8 +999,8 @@ function resolveDamageVerdict(damage: { min: number, max: number, rolls: number[
   if (isNoEffectDamage(damage)) {
     return language === 'en' ? 'No effect' : language === 'ja' ? '無効' : '무효'
   }
-  // The engine repeats a single roll across hits; those rolls are not a true
-  // per-hit distribution. Bounds are safe, a KO probability would be invented.
+
+
   if (multiHit) {
     for (let turns = 1; turns <= 8; turns += 1) {
       if (damage.min * turns >= hp) return language === 'en' ? `Guaranteed ${turns}HKO` : language === 'ja' ? `確定 ${turns}発` : `확정 ${turns}타`
@@ -1307,7 +1307,7 @@ function resolveAbilityInfo(rawAbility: string, row?: Row | null) {
 }
 
 function comparisonAbility(key: string, raw: string): string {
-  return classifyAbilityForKey(key, raw).slug ?? raw // Preserve unknown source evidence.
+  return classifyAbilityForKey(key, raw).slug ?? raw
 }
 
 function moveTooltipData(name: string, language: SiteLanguage): HoverTooltipCard | null {
@@ -1749,8 +1749,8 @@ export default function App() {
     editDraft, compositionStart, compositionEnd, restoreRouteQuery, openDetailQuery } = useDexSearchQuery(viewState)
   const [dexPagination, setDexPagination] = React.useState<DexPage>({ scope: '', count: DEX_PAGE_SIZE })
   const [dexSelectedValue, setDexSelectedValue] = React.useState<string | null>(() => viewState?.dexSelectedValue ?? null)
-  // Route restoration is asynchronous (including deferred search values). Do not
-  // serialize a half-restored render back over the history entry we just read.
+
+
   const restoringDexRoute = React.useRef<{ mode: DexSearchMode; query: string; selection: string | null } | null>(null)
   const pendingDexScrollRestore = React.useRef<DexScrollRestore | null>(null)
   const [selectedDexPartySlot, setSelectedDexPartySlot] = React.useState<number | null>(null)
@@ -1833,7 +1833,7 @@ export default function App() {
     if (dexSearchMode === 'ability') return dexAbilityOptions.map((option) => option.key)
     return dexItemOptions
   }, [dexAbilityOptions, dexCategoryResults, dexItemOptions, dexMoveOptions, dexSearchMode, dexSpeciesOptions, hasDexUnifiedSearch])
-  // An explicit URL selection is canonical; search results are only a browsing projection.
+
 
   const dexSelectedAllResult = resolveDexSelectedResult(dexSelectedValue, dexSearchMode)
   const dexSelectedRow = dexSelectedAllResult?.kind === 'pokemon' ? dexSelectedAllResult.row : null
@@ -2780,7 +2780,7 @@ export default function App() {
 
 
   const mySpeedAbilityLine = myRow ? mySpeedAbilityMarker(myRow, myMember, siteLanguage, calcWeather, calcTerrain) : null
-  // Assumptions belong to this screen only; an opponent slot/form switch starts fresh.
+
   const singleSpeedIdentity = `${selectedOpp}:${oppMember.key}:${oppRow?.key ?? ''}`
   const singleSpeedOwnIdentity = `${selectedMy}:${myMember.key}:${myRow.key}`
   const singleSpeedRouteIdentity = JSON.stringify([singleSpeedIdentity, mainSection, activeTab])
@@ -3429,7 +3429,7 @@ export default function App() {
       attackerTypes,
       attackerItem: sampleCalcMember.item,
       defenderAbility: '',
-      defenderKey: '', // Target-free baseline: never imply an equipped removable item.
+      defenderKey: '',
       defenderItem: '',
       moveName,
       moveMeta,
@@ -3485,7 +3485,7 @@ export default function App() {
   }
   const sampleDamageCalcs = sampleDamageTargets.map((member, idx) => {
     const condition = sampleConditions(sampleForge.key, member.sampleConditions)
-    // Legacy fields are retained verbatim, with their old reverse meaning only at projection.
+
     if (!member.sampleConditions) {
       condition.opponent.attackStage = member.reverseAttackStage
       condition.own.defenseStage = member.reverseDefenseStage
@@ -3500,7 +3500,7 @@ export default function App() {
     const row = member.key ? (indexByKey.get(member.key) ?? null) : null
     const opponentPool = movePoolByKey[member.key]
     const opponentOptions = choicesForPool(opponentPool)
-    // Both recorded four-slot lists are the calculation owners; legacy selected names stay stored only.
+
     const opponentEffortsValid = validCompleteEfforts({ hp: member.hpEv, attack: member.attackEv, defense: member.defenseEv, spAttack: member.spAttackEv, spDefense: member.spDefenseEv, speed: member.speedEv })
     const reverseDefenderStats = buildPartyBattleStats(battleFormRow(sampleRow, sampleAttackerAbilityValue, ownBattle.hitForm), sampleCalcMember)
     const reverseAbility = row ? (resolveSelectedAbility(row, member.ability, siteLanguage)?.slug ?? '') : ''
@@ -3656,7 +3656,7 @@ export default function App() {
     const attackStatLabel = moveCategory === 'physical' ? '공격' : '특수공격'
     const attackStatValue = moveMeta?.usesDefenseAsAttack ? forwardProjection.attacker.defense : moveName === '속임수' ? forwardProjection.defender.attack : moveCategory === 'physical' ? forwardProjection.attacker.attack : forwardProjection.attacker.spAttack
     const damage = calcDamage(forwardProjection.attacker, forwardProjection.defender, movePower, moveCategory, resolveStabMultiplier(effectiveAttackerTypes, moveType, sampleAttackerAbilityValue, calcTypeChangeStab), modifierPack.effectiveness, moveMeta, modifierPack)
-    // Use the exact fixed-point power path from calcDamage, not a second rounding rule.
+
     const effectivePower = engineMovePower(movePower, modifierPack.powerMultiplier ?? 1, modifierPack.fixedBpMods)
     const appliedDecisionPower = damage && moveMeta ? decisionPowerIndex(forwardProjection.attacker, moveMeta, resolveStabMultiplier(effectiveAttackerTypes, moveType, sampleAttackerAbilityValue, calcTypeChangeStab), modifierPack) : null
     return { idx, member, row, reverse, moveName, moveCategory, movePower, effectivePower, appliedDecisionPower, attackStatLabel, attackStatValue, defenderStats, damage, verdict: damage ? resolveDamageVerdict(damage, defenderStats.hp, siteLanguage, Boolean(moveMeta?.hits && moveMeta.hits > 1)) : lt('대미지 계산 불가'), moveRule, moveConditionValue, moveHitOptions, moveHitCount, moveHitSummary: multiHitSummary(moveName, moveMeta, moveHitCount), targetWeightKnown: typeof targetWeightKg === 'number', unavailableReason: damage ? null : lt('대미지 계산 불가') }
@@ -3766,7 +3766,7 @@ export default function App() {
   }
 
   const importCreatorParty = (source: ReturnType<typeof groupCreatorSources>[number], eventClock: () => number) => {
-    // Validate every slot and resolve form-specific abilities before touching state.
+
     const prepared = prepareCreatorParty(source, key => indexByKey.get(key)?.abilities_ko ?? null)
     if (!prepared) { setCreatorPartyImportError(lt('여섯 슬롯의 검증된 구성을 확인할 수 없습니다.')); return }
     const preset: SavedPartyPreset = {
@@ -3895,7 +3895,7 @@ export default function App() {
     setSampleSpeedSearch('')
     setSampleDamageSearch('')
     setSampleLabelDraft('')
-    // Persist the completed reset rather than removing storage before the effect runs.
+
     return true
   }
 
@@ -3970,7 +3970,7 @@ export default function App() {
     try {
       const text = await file.text()
       const parsed = validateBackup(JSON.parse(text))
-      // Prepare the complete import before any setter: a failed conversion must not partially apply it.
+
       const nextParty = sanitizeParty(parsed.party)
       const nextOpponents = sanitizeOpponents(parsed.opponents)
       const nextSavedSamples = sanitizeSavedSamples(parsed.savedSamples)
@@ -4159,7 +4159,7 @@ export default function App() {
     const baseKey = megaKey ? megaBaseKey(megaKey) : null
     const canToggle = Boolean(baseKey && indexByKey.has(baseKey) && indexByKey.has(megaKey!))
     const formKey = canToggle && creatorMegaSelection[entry.id] === false ? baseKey! : entry.pokemonKey
-    const row = indexByKey.get(formKey) // No substitute species for unsupported forms.
+    const row = indexByKey.get(formKey)
     const build = entry.build ? { ...entry.partialBuild, ...entry.build } : entry.partialBuild
     const confirmedEvs = confirmedCreatorEfforts(entry.build, entry.partialBuild)
     const member: PartyMember | null = row && build?.nature && confirmedEvs ? {
@@ -4175,7 +4175,7 @@ export default function App() {
     const showActualStats = sourceStatsShown || Boolean(member)
     const stats: CardStat[] = showActualStats ? actualStats : actualStats.map(stat => ({ ...stat, value: row?.[stat.key] ?? null }))
     const statsLabel = sourceStatsShown ? lt('원본 이미지에 기록된 실수치') : member ? lt('계산 실수치 · 원본 실수치 미기록') : row ? lt('종족값') : lt('실수치 미기록')
-    // The Mega ability is not evidence of a pre-Mega ability. Use only source-backed choices.
+
     const preMegaAbilities = entry.partialBuild?.preMegaAbilities
     const ability = sourceBackedCardAbility({ megaKey, formKey, rowAbilities: row?.abilities_ko,
       ability: build?.ability, preMegaAbilities, actualStatsForm: recordedForm })

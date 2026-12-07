@@ -114,7 +114,7 @@ function pointerType(): FeedbackPointer {
   try {
     if (window.matchMedia('(pointer: coarse)').matches) return 'coarse'
     if (window.matchMedia('(pointer: fine)').matches) return 'fine'
-  } catch { /* Older test browsers may not expose matchMedia. */ }
+  } catch {   }
   return 'unknown'
 }
 

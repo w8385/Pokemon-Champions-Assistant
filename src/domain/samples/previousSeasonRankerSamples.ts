@@ -1,6 +1,6 @@
 import type { CreatorSample } from './creatorSampleLibrary'
 
-// Primary article/screenshot evidence captured 2026-10-18; all source-only unknowns remain absent.
+
 export const previousSeasonRankerSamples: CreatorSample[] = [
   {
     "id": "blog-eFF4DcKeQM1cwSf-20261010-081058-slot1-mega-lucario-z",

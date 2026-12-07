@@ -24,8 +24,8 @@ export type PartyMember = {
 
 export type OpponentState = {
   key: string
-  /** Absent means the whole nature/offensive investment is unknown. */
-  /** Absent means the whole nature/offensive investment is unknown. */
+
+
   nature?: NatureId
   attackEv?: number
   spAttackEv?: number

@@ -19,20 +19,20 @@ export type LibraryBuild = {
   evs: EffortValues
   moves: [string, string, string, string]
 }
-// Display-only evidence: never use this as an importable LibraryBuild.
+
 export type PartialLibraryBuild = Partial<LibraryBuild> & {
-  evsKnown?: Partial<EffortValues> // Sparse, source-confirmed investment; unknown fields stay absent.
+  evsKnown?: Partial<EffortValues>
   preMegaAbilities?: string[]
-  actualStats?: Partial<Record<EffortStatKey, number>> // Only source-printed values for actualStatsForm; x remains absent.
-  actualStatsForm?: string // Distinguishes a pre-Mega party screen from the selected Mega species.
+  actualStats?: Partial<Record<EffortStatKey, number>>
+  actualStatsForm?: string
 }
 export type PartialBuildField = `partialBuild.${keyof PartialLibraryBuild}`
 export type CreatorSample = {
   id: string
   contentKind: ContentKind
-  /** Whether this individual build is the subject of its source presentation. */
+
   featuredSample?: boolean
-  /** Source explicitly presents a party of this size; never infer from an ID. */
+
   partySize?: number
   language: LibraryLanguage
   format: LibraryFormat | null
@@ -61,12 +61,12 @@ export type LinkDraft = {
   rank: null
 }
 
-// Original channel uploads verified in YouTube videoDetails on 2026-10-03.
-// These are source leads only; no full build, rank or battle format was validated.
+
+
 const youtubeLead = (id: string, creator: string, channelId: string, title: string, pokemonKey: string): CreatorSample => {
   const sourceUrl = `https://www.youtube.com/watch?v=${id}`
   const evidence = { sourceUrl, location: 'YouTube videoDetails title / author / channelId', checkedAt: '2026-10-03' }
-  // Descriptions were inspected, but neither exposes an importable four-move/stat build.
+
   const descriptionNote = id === 'Ix8nrNnmTUk'
     ? 'YouTube 설명: 00:00 인트로/샘플＆파티정보; 02:58/07:01/12:26 경기. 링크된 223849222657 글은 레이팅 경력 목록이며 이 영상의 메가갸라도스 도구·성격·노력치·4기술을 싣지 않음.'
     : id === 'HQDEZg-Zgv8'
@@ -78,8 +78,8 @@ const youtubeLead = (id: string, creator: string, channelId: string, title: stri
 }
 const pinsirLead = youtubeLead('ihwnR8FJWtM', '눈파티', 'UCd6CX2LiQE2dEAPXwk2N0jg', '벌레 타입의 왕좌를 노리는 사슴벌레 포켓몬 메가 쁘사이저 사용법을 알아보자! [포켓몬 챔피언스]', 'mega-pinsir')
 
-// The two adjacent party screenshots belong to the same June 18 source. The stat screen
-// shows pre-Mega actual stats/abilities, while the stones and post title identify Mega choices.
+
+
 const monoAbilityImage = 'https://mblogthumb-phinf.pstatic.net/MjAyNjA2MThfMjk2/MDAxNzgxNzU2MDU1NDc0.IoTF0od7Y1UuSXs4t9RQe0R6wAhuqz38lAZEuFRqaZMg.WfcaIiuXWPfAYCyel-HiJqxEE5ITvSkHtD2iB_AAeZwg.JPEG/%ED%8C%8C%ED%8B%B0_1.jpg?type=w800'
 const monoStatImage = 'https://mblogthumb-phinf.pstatic.net/MjAyNjA2MThfMTU2/MDAxNzgxNzU2MDU1NDc1.6eoq1V8VxWiVh4OjCl_z24IFYZsOa3dStFUaPw3DQGgg.CP20xlnDNXYPDKTZMvnLqpik5phS0U04oqSTfizSXqog.JPEG/%ED%8C%8C%ED%8B%B0_2.jpg?type=w800'
 type MonoMember = { pokemonKey: string; label: string; arrows: string; build: LibraryBuild; actualStats: Record<EffortStatKey, number>; actualStatsForm: string; preMegaAbility?: boolean }
@@ -104,8 +104,8 @@ const monoSeasonTwoMembers: MonoMember[] = [
     actualStats: { hp: 137, attack: 139, defense: 105, spAttack: 108, spDefense: 105, speed: 167 }, preMegaAbility: true },
 ]
 
-// Mono focuses on Mega Gyarados; all six recorded slots remain individual samples.
-// Investment figures are Champions screen units (0–32), not conventional 252-point EVs.
+
+
 type VideoMember = { pokemonKey: string; label: string; ability: string; item: string; moves: [string, string, string, string]; preMegaForm?: string }
 type CompleteVideoMember = VideoMember & { nature: NatureId; arrows: string; evs: EffortValues; actualStats: Record<EffortStatKey, number> }
 const monoVideoMembers: CompleteVideoMember[] = [
@@ -176,7 +176,7 @@ export const catalog: CreatorSample[] = [
   {
     ...pinsirLead,
     contentKind: 'pokemon',
-    // The linked blog embeds a sample image. The video itself is still only a source lead.
+
     partialBuild: {
       nature: 'adamant', item: '쁘사이저나이트', ability: '스카이스킨',
       preMegaAbilities: ['자기과신', '괴력집게'],
@@ -261,7 +261,7 @@ export function sanitizeLinkDrafts(value: unknown): LinkDraft[] {
   })
 }
 
-// Document-level identity keeps a party post as one source with distinct member builds.
+
 export type CreatorSource = {
   id: string; platform: SourcePlatform; sourceId: string; canonicalUrl: string
   title: string; creator: string | null; language: LibraryLanguage; format: LibraryFormat | null
@@ -314,7 +314,7 @@ export function groupCreatorSources(entries: CreatorSample[]): CreatorSource[] {
   return [...sources.values()]
 }
 
-/** Member-level index, independent of whether the source introduces a whole party. */
+
 export function individualCreatorSources(entries: CreatorSample[]): CreatorSource[] {
   return entries.filter(entry => entry.partialBuild || entry.build)
     .sort((a, b) => Number(b.featuredSample === true) - Number(a.featuredSample === true))
@@ -327,7 +327,7 @@ export function individualCreatorSources(entries: CreatorSample[]): CreatorSourc
 }
 
 
-/** Optional supporting rental composition, not part of the party-introduction index. */
+
 export const relatedCreatorParties: Record<string, CreatorSource> = {
   Ix8nrNnmTUk: (() => {
     const members = catalog.filter(entry => entry.provenance.sourceId === 'Ix8nrNnmTUk').map(entry => ({ ...entry, contentKind: 'party' as const }))

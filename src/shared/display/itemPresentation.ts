@@ -38,7 +38,7 @@ export const MEGA_STONE_SPRITE_BY_KEY: Partial<Record<string, string>> = {
   'mega-manectric': 'manectite',
   'mega-medicham': 'medichamite',
   'mega-floette': 'item-sprites/floettite.png',
-  // PokéAPI has metadata but no sprite payload for the new Z-A Mega Stones yet.
+
   'mega-greninja': 'https://www.serebii.net/itemdex/sprites/za/greninjite.png',
   'mega-delphox': 'https://www.serebii.net/itemdex/sprites/za/delphoxite.png',
   'mega-meowstic': 'https://www.serebii.net/itemdex/sprites/za/meowsticite.png',

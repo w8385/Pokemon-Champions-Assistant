@@ -12,7 +12,7 @@ test('legacy forward move remains separate from opponent registered moves on res
   assert.match(sanitizer, /moveName: typeof raw\.moveName === 'string' \? raw\.moveName : ''/)
   assert.match(sanitizer, /opponentMoves: fixedSampleOpponentMoves/)
   assert.match(sanitizer, /opponentMoveName: typeof raw\.opponentMoveName === 'string' \? raw\.opponentMoveName : ''/)
-  assert.match(app, /sampleDamageTargets,/) // whole workspace export/persistence retains targets
+  assert.match(app, /sampleDamageTargets,/)
 })
 
 test('opponent uses exact-form confirmed pool and shared registered slots without selecting an attack', () => {

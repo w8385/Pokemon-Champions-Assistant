@@ -2,8 +2,8 @@ import React from 'react'
 import type { PartyMember, SavedPartyPreset } from '../../domain/party/partyDraftModel'
 import { workspaceReducer, type PartyWorkspace, type PartyWorkspaceAction } from '../../domain/party/partyWorkspace'
 
-// One working record and one synchronous snapshot: the latter makes multiple edits in
-// the same event (including functional updates) observe the preceding transition.
+
+
 export function usePartyWorkspace(initialWorkspace: PartyWorkspace, markSaving: () => void) {
   const [workspace, setWorkspace] = React.useState(initialWorkspace)
   const workspaceRef = React.useRef(workspace)

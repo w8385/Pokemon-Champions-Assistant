@@ -6,7 +6,7 @@ import { isChoiceScarfItem } from '../battle/statProjection.ts'
 type Draft = { key: string; item: string; ability: string; nature: NatureId; evs: EffortValues; moves: string[] }
 type Dirty = ReadonlySet<string>
 
-/** Only committed build fields cross this boundary; battle assumptions never do. */
+
 export function commitComparisonEntry<T extends 'own' | 'opponent'>(side: T, record: T extends 'own' ? PartyMember : OpponentState, draft: Draft, dirty: Dirty): T extends 'own' ? PartyMember : OpponentState {
   if (side === 'own') {
     const current = record as PartyMember

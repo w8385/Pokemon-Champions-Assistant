@@ -117,7 +117,7 @@ test('detached launcher restores focus to existing main button', async () => {
 
 test('visible Tab and Shift+Tab wrap, and pending initial-focus frame is canceled on close', async () => {
   const mounted = await mount()
-  // keep: Happy DOM has no layout engine; visible controls need explicit geometry.
+
   const original = browser.HTMLElement.prototype.getClientRects
   browser.HTMLElement.prototype.getClientRects = function () { return this.closest('[role="dialog"]') && !this.disabled && !this.hidden && this.getAttribute('aria-hidden') !== 'true' ? [this.getBoundingClientRect()] : [] }
   try {

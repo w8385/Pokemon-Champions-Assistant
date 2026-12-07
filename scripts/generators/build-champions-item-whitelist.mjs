@@ -2,7 +2,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 
-// Offline, fail-closed membership audit. Historical network/PokeAPI reports remain untouched.
+
 const root = path.resolve(new URL('../../', import.meta.url).pathname)
 const approvalBytes = await fs.readFile(path.join(root, 'data/champions-item-approval.json'))
 if (createHash('sha256').update(approvalBytes).digest('hex') !== '1afd0b574b7b01c25f9feb68a5811832d2e6cc64096b4bbb770e4e561caab79c') {

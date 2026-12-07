@@ -60,7 +60,7 @@ export function abilityAdjustedTypeEffectiveness(attackType: string, defendTypes
   return baseEffectiveness
 }
 
-/** Move-specific effectiveness layered on top of ordinary type and ability rules. */
+
 export function applyMoveEffectivenessRule(moveName: string, attackType: string, defendTypes: string[], ordinaryEffectiveness: number) {
   const rule = moveEffectivenessRule(moveName)
   if (rule === 'freeze-dry') {

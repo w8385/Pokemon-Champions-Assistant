@@ -8,13 +8,13 @@ type OwnSpeed = { row: SpeedRow; effort: number; nature: number; stage: number; 
 type Activation = { slug: string; active: boolean }
 const DOUBLE_SPEED_ABILITIES = ['swift-swim', 'sand-rush', 'chlorophyll', 'slush-rush', 'surge-surfer', 'unburden']
 
-// Screen-only assumptions: no member or opponent entry is changed by this calculation.
+
 export function compareSingleSpeed(own: OwnSpeed, opponent: SpeedRow, nature: SingleSpeedNature, item: SingleSpeedItem, opponentStage: number, activation?: Activation) {
   const ownAt = (effort: number) => {
     const staged = applySpeedStage(actualStat(own.row.speed, effort, own.nature), own.stage)
     return own.scarf ? applyChoiceScarf(staged) : staged
   }
-  // A Mega form requires its stone; never compute a fallback against an illegal Scarf.
+
   const unavailableReason = own.scarf && own.row.key.startsWith('mega-') ? 'own-mega-scarf'
     : item === 'scarf' && opponent.key.startsWith('mega-') ? 'mega-scarf'
     : activation?.active && (!DOUBLE_SPEED_ABILITIES.includes(activation.slug) || !opponent.abilities?.includes(activation.slug)) ? 'ability-unavailable'

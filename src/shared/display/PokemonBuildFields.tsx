@@ -32,7 +32,7 @@ export type PokemonBuildFieldsProps = {
   className?: string
 }
 
-/** The input and its popup are owned here; callers only adapt values and commits. */
+
 export function PokemonBuildFields(props: PokemonBuildFieldsProps) {
   const { identity, ability, abilityLabel, nature, item, abilities, natures, itemOptions, onAbility, onNature, onItem, labels, itemLabel, itemSprite, fixedItem, itemError, abilityTooltip, itemTooltip } = props
   const displayNature = natureSelectionId(nature)
@@ -88,7 +88,7 @@ export function PokemonBuildFields(props: PokemonBuildFieldsProps) {
   }
   const onPopupBlur = (event: React.FocusEvent<HTMLDivElement>) => {
     if (event.currentTarget.contains(event.relatedTarget)) return
-    // A typed draft is not a committed value; only explicit option selection mutates source.
+
     close()
   }
   const button = (field: Field, title: string, content: React.ReactNode, tooltip?: Tooltip) => <button

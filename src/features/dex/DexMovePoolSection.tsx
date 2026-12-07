@@ -38,7 +38,7 @@ const snapshotLabels = {
   ja: { badge:'ゲームデータスナップショット', warning:'現行バージョンとの一致は未検証', metadata:'タイプはゲームスナップショット、他のメタデータは既存図鑑 · 未収録は未確認', ambiguous:'性別・品種が特定できないため、わざ一覧を表示しません。', missing:'このフォルムは固定されたゲームデータとの対応が未確認です。', source:'元データ' },
 } as const
 
-/** Read-only display of the parent-resolved form pool; never guesses eligibility or loads data. */
+
 export function DexMovePoolSection({ recordKey, language, status, moves, metaForMove, displayMoveName, renderTypeBadge, detailHref, onNavigate, tooltipPropsForMove, onRetry, provenance }: DexMovePoolSectionProps) {
   const text = labels[language]
   const [filters, setFilters] = useState<Filters>({ recordKey, query:'', type:'', category:'' })

@@ -20,7 +20,7 @@ type Props = {
   disabled?: boolean
 }
 
-/** Species adapter retains the existing public key callback and stable input id. */
+
 export default function PokemonSearchField(props: Props) {
   return <SearchCombobox {...props} onSelect={option => props.onSelect(option.key)} />
 }

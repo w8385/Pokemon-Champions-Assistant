@@ -3,7 +3,7 @@ import { rankedSearch } from './searchMatching.ts'
 import { byDisplayName } from './displayOrder.ts'
 
 export type MoveSearchLabels = { nameEn?: string; nameJa?: string; aliases?: readonly string[] }
-/** Search only the supplied pool; callers own learnability/eligibility and optional lazy label metadata. */
+
 export function searchMoves<T extends { name: string }>(pool: readonly T[], query: string, options?: {
   limit?: number
   names?: (move: T) => MoveSearchLabels | undefined

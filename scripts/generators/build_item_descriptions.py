@@ -69,7 +69,7 @@ def build(fixture, historical, bundle):
             previous = aliases.setdefault(token, key)
             if previous != key:
                 raise ValueError(f'alias collision: {name}: {previous} / {key}')
-    # Canonical keys and historical fields survive; only missing rows are appended.
+
     bundle['items'] = entries
     return (json.dumps(bundle, ensure_ascii=False, indent=2) + '\n').encode()
 

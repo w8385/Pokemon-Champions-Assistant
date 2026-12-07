@@ -12,8 +12,8 @@ export type SourcePlacement = {
   note?: string
 }
 
-// Document-level claims transcribed from the pinned source review. These are NOT verified leaderboard results.
-// The URL guard prevents a reused sourceId from inheriting another document's claim.
+
+
 export const partyPlacementClaims: Record<string, { url: string; seasonId: string | null; placement: number | null; placementScope: SourcePlacement['placementScope']; claimEvidence: SourcePlacement['claimEvidence']; independentlyVerified: false }> = {
   "HQDEZg-Zgv8": {
     "url": "https://www.youtube.com/watch?v=HQDEZg-Zgv8",

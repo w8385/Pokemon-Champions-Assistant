@@ -1,7 +1,7 @@
 import type { MoveOption } from './moveModel'
 import { loadFormLearnset, loadMoveLearners, LEARNSET_SOURCE, type LearnsetProvenance } from './sharedLearnsets'
 
-/** Compatibility facade: both Dex directions use the same provider as battle pickers. */
+
 export type DexLearnsetProvenance = LearnsetProvenance
 export type DexGameLearnsetResult = { status: 'ready' | 'missing'; moves: MoveOption[]; provenance: DexLearnsetProvenance }
 export type DexGameMoveLearnersResult = { status: 'ready' | 'missing'; keys: string[]; provenance: DexLearnsetProvenance }

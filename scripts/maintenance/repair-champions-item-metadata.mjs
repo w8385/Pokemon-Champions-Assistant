@@ -37,7 +37,7 @@ async function mapWithConcurrency(items, limit, worker) {
 
 const source = await fs.readFile(sourcePath, 'utf8')
 const options = parseOptions(source)
-// This utility may refresh labels/sprites only, never approve membership from PokéAPI.
+
 const approval = JSON.parse(await fs.readFile(path.join(rootDir, 'data/champions-item-approval.json'), 'utf8'))
 const allowed = new Set(approval.approvedOrdinary.map(row => row.canonical))
 if (options.length !== 81 || allowed.size !== 81 || options.some(item => !allowed.has(item))) {

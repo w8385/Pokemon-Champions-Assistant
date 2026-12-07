@@ -90,9 +90,9 @@ export function restoredComparisonSide(seed: ComparisonSeed, side: 'attacker' | 
   if (side === 'attacker' && saved.dirty.has('key')) return { side: seedSide, dirty: new Set<string>() }
   const next = saved.side
   if (next.key && !indexByKey.has(next.key)) return { side: seedSide, dirty: new Set<string>() }
-  // A historical draft's invalid ability remains visible and repairable; calculation is gated below.
+
   if (!knownNature(next.nature)) return { side: seedSide, dirty: new Set<string>() }
-  // A restored item is evidence, not an edit request. Invalid drafts remain repairable.
+
   const speciesChanged = saved.dirty.has('key') && next.key !== seed.key
   return { dirty: saved.dirty, side: { ...next, actual: {}, battle: quickBlankBattle(), speedStage: speciesChanged ? 0 : seed.speedStage,
     speedNatureKnown: saved.dirty.has('nature') || speciesChanged ? true : seed.speedNatureKnown,

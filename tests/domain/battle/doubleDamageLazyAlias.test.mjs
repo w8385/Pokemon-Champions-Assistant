@@ -92,7 +92,7 @@ test('lazy alias refreshes actual memoized Double damage callback and individual
     assert.equal(after.action, '25% ~ 35%')
     assert.equal(after.combined.hasDamage, true)
     assert.equal(after.combined.totalText, '25 ~ 35')
-    // Both allied participants must be valid even when the restored effect toggle is off.
+
     const baseMeta = context.doubleSlotMeta
     for (const slot of ['myRight', 'oppRight']) {
       for (const ability of ['unverified-original', 'friend-guard']) {

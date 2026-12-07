@@ -51,7 +51,7 @@ test('Tab and Shift+Tab wrap real visible controls, close button and backdrop re
   const opener = document.createElement('button'); document.body.append(opener); opener.focus()
   const events = []
   const mounted = await mount({ opener, onClose: () => events.push('close') })
-  // keep: Happy DOM has no layout engine; visibility needs explicit geometry.
+
   const originalRects = browser.HTMLElement.prototype.getClientRects
   browser.HTMLElement.prototype.getClientRects = function () { return [this.getBoundingClientRect()] }
   try {

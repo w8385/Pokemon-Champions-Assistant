@@ -49,7 +49,7 @@ function DexLoadSentinel({ onLoadMore }: { onLoadMore: () => void }) {
   return <div className="dex-browse-sentinel" ref={sentinel} aria-hidden="true" />
 }
 
-/** The sole card preview renderer for both blank-query and searched catalog projections. */
+
 export function DexBrowseGrid({ items, language, busy, totalCount = items.length, scope = '', onLoadMore, onNavigate, renderTypeBadge, tooltipPropsForItem }: DexBrowseGridProps) {
   const text = labels[language]
   const hasMore = !busy && items.length < totalCount && Boolean(onLoadMore)

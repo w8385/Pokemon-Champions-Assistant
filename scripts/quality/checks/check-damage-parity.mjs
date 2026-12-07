@@ -1,5 +1,5 @@
-// Pinned full calculateChampions outputs versus actual battle-rule imports.
-// Synthetic fixture inputs are not a mounted caller or evidence of in-game parity.
+
+
 import fs from 'node:fs'
 import crypto from 'node:crypto'
 import path from 'node:path'

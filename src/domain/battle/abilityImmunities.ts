@@ -1,4 +1,4 @@
-// Match the always-on type immunities implemented by resolveDamageModifiers.
+
 export function alwaysOnAbilityImmunity(type: string, ability: string): boolean {
   if (type === 'ground') return ['levitate', 'eelevate', 'earth-eater', '부유'].includes(ability)
   if (type === 'water') return ['water-absorb', 'storm-drain', 'dry-skin'].includes(ability)

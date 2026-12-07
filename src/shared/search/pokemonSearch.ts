@@ -31,7 +31,7 @@ export function searchPokemon<T extends SpeedLineSpecies>(rows: readonly T[], qu
   }, options)
 }
 
-// Compatibility helper for the builder; searchPokemon already ranks official exact names first.
+
 export function prioritizeExactSpecies<T extends SpeedLineSpecies>(matched: readonly T[], query: string): T[] {
   const normalized = normalizeSearchText(query.trim())
   if (!normalized) return [...matched]

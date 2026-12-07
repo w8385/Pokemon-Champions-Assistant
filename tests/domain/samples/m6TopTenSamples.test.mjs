@@ -59,7 +59,7 @@ test('source distinctions: author claim, true Heat Rotom form, physical Mega Luc
   assert.equal(byRank(5).every(e => e.status === 'partial' && e.build === null && !('nature' in e.partialBuild) && !('ability' in e.partialBuild)), true)
   assert.equal(byRank(5)[0].rank, '작성자 제목 주장 최종5위')
   assert.match(byRank(5)[0].provenance.fields.rank.location, /제목|見出し/)
-  assert.equal(byRank(6)[1].pokemonKey, 'mega-lucario') // party-screen order
+  assert.equal(byRank(6)[1].pokemonKey, 'mega-lucario')
   assert.match(byRank(6)[1].provenance.evidence, /ルカリオX/)
   assert.match(byRank(6)[0].provenance.evidence, /Dr\.Latancy/)
   const floette = byRank(7).find(e => e.pokemonKey === 'mega-floette')

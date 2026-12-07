@@ -32,7 +32,7 @@ test('selected Dex renders original four detail panels with back and full form-a
   assert.match(dex, /href=\{dexListHref\}/)
   assert.match(source, /requestFormLearnset\(dexSelectedKey\)/)
   assert.match(source, /React\.useSyncExternalStore\(subscribeFormLearnsets, getDexFormSnapshot, getFormLearnsetServerSnapshot\)/)
-  // Battle and Dex now share exact-form eligibility from the pinned source.
+
   assert.match(member, /choicesForPool\(memberMovePool\)/)
   assert.match(dex, /provenance=\{dexSelectedPool\?\.provenance\}/)
 })

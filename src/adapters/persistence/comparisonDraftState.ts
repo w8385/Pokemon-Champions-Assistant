@@ -16,7 +16,7 @@ const isStat = (key: string): key is typeof STATS[number] => STATS.includes(key 
 const validValue = (key: string, value: unknown) => isStat(key) ? validEffort(value) : key === 'nature' ? knownNature(value) : key === 'moves' ? Array.isArray(value) && value.length === 4 && value.every(v => typeof v === 'string') : typeof value === 'string'
 export const draftStorageKey = (side: Side, slot: number) => `pokemon-champions-comparison-build:v1:${side}:${slot}`
 
-// One pure boundary for proposed and restored envelopes. No storage mutations on failure.
+
 function validatedEnvelope(payload: unknown, seed: ComparisonSeed | BuildSide): { side: ComparisonSeed | BuildSide; dirty: Set<string> } | null {
   if (!record(payload) || payload.version !== 1 || payload.seed !== JSON.stringify(seed) || !Array.isArray(payload.dirty) || !record(payload.patch)) return null
   const dirty: unknown[] = payload.dirty
@@ -67,7 +67,7 @@ export function writeDraft(storage: StoragePortSource, side: Side, slot: number,
       else if (field === 'moves') patch.moves = draft.moves
     }
     const payload = { version: 1, seed: JSON.stringify(seed), dirty: [...dirty], patch }
-    // Validate the serialized shape too: undefined fields and exotic values cannot claim success.
+
     const serialized = JSON.stringify(payload)
     if (!validatedEnvelope(JSON.parse(serialized), seed)) return false
     resolveStorage(storage).setItem(draftStorageKey(side, slot), serialized)

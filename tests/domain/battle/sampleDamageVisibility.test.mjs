@@ -76,10 +76,10 @@ test('Knock Off power depends on an allowed removable target item, not no item o
 })
 
 test('Knock Off item branches feed the existing damage and decision-power engines', () => {
-  // Execute the moved rule and the shared domain index implementation directly.
+
   assert.equal(engineMovePower(65, 1.5), 97)
-  // champions.ts:640–652 chains fixed BP modifiers before rounding; the same
-  // optional BP chain now reaches the display and actual damage engine.
+
+
   assert.match(app, /const effectivePower = engineMovePower\(movePower, modifierPack\.powerMultiplier \?\? 1, modifierPack\.fixedBpMods\)/)
   assert.match(readFileSync(new URL('../../../src/domain/battle/damageCore.ts', import.meta.url), 'utf8'), /const scaledPower = engineMovePower\(power, modifiers\?\.powerMultiplier \?\? 1, modifiers\?\.fixedBpMods\)/)
   assert.match(app, /\{lt\('상대 적용 결정력'\)\} \{result\.appliedDecisionPower/)

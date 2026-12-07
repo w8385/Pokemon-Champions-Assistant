@@ -2,7 +2,7 @@ import type { LibraryBuild, PartialLibraryBuild } from './creatorSampleLibrary'
 import type { EffortValues } from '../champions/effortModel'
 import { EFFORT_KEYS, validCompleteEfforts } from '../champions/buildRules.ts'
 
-// Calculation requires all six explicit values, not an importable build or ability.
+
 export function confirmedCreatorEfforts(build: LibraryBuild | null, partial?: PartialLibraryBuild): EffortValues | null {
   const values = build?.evs ?? partial?.evsKnown
   if (!validCompleteEfforts(values)) return null

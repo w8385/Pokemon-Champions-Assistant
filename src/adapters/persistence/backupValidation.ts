@@ -6,7 +6,7 @@ const record = (input: unknown): input is Record<string, unknown> =>
   input !== null && typeof input === 'object' && !Array.isArray(input)
 const string = (input: unknown) => typeof input === 'string'
 const nonBlank = (input: unknown) => string(input) && input.trim().length > 0
-// An empty key represents a deliberately unfilled roster slot.
+
 const speciesKey = (input: unknown) => string(input) && (input === '' || supportedSpeciesKeys.has(input))
 const boolean = (input: unknown) => typeof input === 'boolean'
 const number = (input: unknown) => typeof input === 'number' && Number.isFinite(input)
@@ -71,7 +71,7 @@ function sampleConditions(input: unknown): boolean { return record(input) && req
   conditionalValues: powerMap,
 }) }
 
-/** Reject incompatible backups before React setters can mutate the workspace. */
+
 export function validateBackup(value: unknown): ImportExportPayload {
   if (!record(value) || value.version !== 1 || !roster(value.party, member) || !roster(value.opponents, opponent)) {
     throw new Error('Invalid backup version or roster shape')

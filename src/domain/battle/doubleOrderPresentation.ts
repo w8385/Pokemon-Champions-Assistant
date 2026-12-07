@@ -1,6 +1,6 @@
-// Presentation only: calculated Speed and priority come from the existing Double board.
+
 export function presentDoubleActionOrder<T extends { idx: number, occupied: boolean, priority: number | null, speed: number | null }>(entries: T[], trickRoom: boolean): (T & { rank: number | null })[] {
-  // Any occupied unknown can fall anywhere: show board positions rather than a guessed order.
+
   const uncertain = entries.some(entry => entry.occupied && (entry.speed === null || entry.priority === null))
   const ordered = entries.slice().sort((a, b) => {
     if (uncertain) return a.idx - b.idx

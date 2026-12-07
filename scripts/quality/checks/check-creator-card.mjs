@@ -34,7 +34,7 @@ try {
   assert.match(unsupported, /지원되지 않는 종: 실수치 계산 불가/)
   const statLabels = ['hp', 'spAttack', 'attack', 'spDefense', 'defense', 'speed'].map(key => ({ key, label: key, theme: `stat-theme-${key}` }))
   const sourceBuild = { evs: { hp: 6, spAttack: 32, attack: 0, spDefense: 0, defense: 0, speed: 28 }, moves: ['하이드로펌프', '10만볼트', '볼트체인지', '트릭'] }
-  const sourceStats = createReadonlyCardStats(statLabels, sourceBuild) // Neither nature nor a supported roster row.
+  const sourceStats = createReadonlyCardStats(statLabels, sourceBuild)
   const sourceCard = render(React.createElement(ReadonlyPokemonCard, { name: '워시로토무', stats: sourceStats, labels: { ability: '특성', nature: '성격', item: '도구', unknown: '미확인' } }, React.createElement('div', { className: 'creator-library-moves' }, sourceBuild.moves.map(move => React.createElement('span', { key: move }, move)))))
   assert.equal((sourceCard.match(/stat-preview-row/g) || []).length, 6)
   for (const ev of [6, 32, 0, 0, 0, 28]) assert.match(sourceCard, new RegExp(`EV \\+${ev}`))

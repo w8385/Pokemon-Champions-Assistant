@@ -49,7 +49,7 @@ export function parseSpeedLineState(params: URLSearchParams): { state: SpeedLine
   const warnings: string[] = []
   const version = params.get('slv')
   if (version !== null && version !== '1' && version !== '2' && version !== '3') return { state, warnings: ['slv'] }
-  // Retired coverage URLs retain all individual-condition fields, but open detail.
+
   const view = params.get('view')
   if (view !== null && view !== 'ranges' && view !== 'detail') warnings.push('view')
   if (version === '1' && !params.has('items')) state.items = 'normal'

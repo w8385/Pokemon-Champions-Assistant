@@ -1,6 +1,6 @@
 import type { EffortStatKey } from '../../domain/champions/effortModel'
 
-/** Row-major order shared by card tiles and effort dialogs. */
+
 export const STAT_PRESENTATION: { key: EffortStatKey; short: string; label: string; modalLabel?: string }[] = [
   { key: 'hp', short: '체력', label: '체력', modalLabel: 'HP' },
   { key: 'attack', short: '공격', label: '공격', modalLabel: '공격' },

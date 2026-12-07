@@ -1,8 +1,8 @@
 import { canImportCreatorSample, type CreatorSource } from '../samples/creatorSampleLibrary.ts'
 import type { PartyMember } from './partyDraftModel'
 
-/** Prepare every slot before any UI state setter. Source abilities from pre-Mega screens
- * are not abilities of the selected Mega species; use its supported form ability. */
+
+
 export function prepareCreatorParty(source: CreatorSource, abilitiesForKey: (key: string) => readonly string[] | null): {
   party: PartyMember[]; lockedMovesBySlot: string[][]
 } | null {

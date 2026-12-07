@@ -10,7 +10,7 @@ const declarations = selector => {
   return new Map(result)
 }
 
-// This is a cascade contract, not a claim about mounted geometry or touch interaction.
+
 test('main navigation and header utilities use 44px targets on mobile and desktop', () => {
   assert.equal(declarations(':root').get('--hit-target'), '44px')
   assert.equal(declarations('.header-primary-tab').get('min-height'), 'var(--hit-target)')

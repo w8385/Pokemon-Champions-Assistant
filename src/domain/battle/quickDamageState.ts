@@ -51,15 +51,15 @@ export function quickMoveSupported(name: string, meta: { category?: string | nul
 }
 
 export function quickItem(item: unknown, requiredStone: string | null, options: readonly string[]): string {
-  // A read boundary preserves the original spelling and even an invalid pairing.
-  // Classification happens against the form before any battle calculation.
+
+
   void requiredStone; void options
   return typeof item === 'string' ? item : ''
 }
 
 export function restoreQuickMoves<T extends { name: string }>(saved: unknown, legacy: unknown, pool: readonly T[]): string[] {
   const source = Array.isArray(saved) ? saved : [legacy]
-  // Historical records can predate (or fall outside) the pinned learnset. Never erase them on load.
+
   void pool
   return Array.from({ length: 4 }, (_, i) => typeof source[i] === 'string' ? source[i] : '')
 }

@@ -1,4 +1,4 @@
-/** Presentation-only ordering: never sort an authoritative pool or a saved slot list in place. */
+
 export function compareDisplayName<T>(a: T, b: T, label: (row: T) => string, key: (row: T) => string, locale = 'ko'): number {
   return label(a).localeCompare(label(b), locale) || key(a).localeCompare(key(b))
 }

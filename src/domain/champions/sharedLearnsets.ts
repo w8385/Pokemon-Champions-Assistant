@@ -1,7 +1,7 @@
 import type { MoveOption } from './moveModel'
 import { getDexGameMoveIdentity } from './dexGameMoveIndex'
 
-/** One dated, exact-form authority for both battle choices and Dex relationships. */
+
 export const LEARNSET_SOURCE = {
   kind: 'game-snapshot' as const,
   date: '2026-09-09' as const,
@@ -20,7 +20,7 @@ export type FormLearnset = {
 }
 export type MoveLearners = { status: 'ready-verified' | 'missing' | 'load-error'; keys: string[]; provenance: LearnsetProvenance }
 
-// The 2 MB source remains behind a dynamic-import boundary, never in startup chunks.
+
 async function snapshot() { return (await import('../../canonical-data/champions/dexGameLearnsets.json')).default }
 
 type SnapshotFields = {
@@ -104,7 +104,7 @@ export async function loadMoveLearners(name: string): Promise<MoveLearners> {
   return { status: 'ready-verified', keys: Object.entries(data.forms).filter(([, form]) => form.moves.includes(move.id)).map(([key]) => key), provenance: LEARNSET_SOURCE }
 }
 
-/** Eligibility is only a ready pool; saved/raw moves are never mutated by this projection. */
+
 export function choicesForPool(pool: { status: FormLearnset['status'] | 'loading'; moves: MoveOption[] } | undefined): MoveOption[] {
   return pool?.status === 'ready-verified' || pool?.status === 'legacy-unverified' ? pool.moves : []
 }
@@ -117,14 +117,14 @@ export function moveInPool(name: string, moves: MoveOption[]): boolean {
   })
 }
 
-/** Only ready exact-form evidence authorizes a new choice; recommendations are not evidence. */
+
 export function resolveEligibleMoveInput(raw: string, pool: { status: FormLearnset['status'] | 'loading'; moves: MoveOption[] } | undefined): string | null {
   if (pool?.status !== 'ready-verified') return null
   const identity = getDexGameMoveIdentity(raw.trim())
   return identity ? pool.moves.find(move => getDexGameMoveIdentity(move.name)?.id === identity.id)?.name ?? null : null
 }
 
-/** Project recommendation data through the same exact-form gate used when it is selected. */
+
 export function eligibleMoveRecommendations(names: readonly string[], pool: { status: FormLearnset['status'] | 'loading'; moves: MoveOption[] } | undefined): string[] {
   const seen = new Set<string>()
   return names.flatMap(raw => {
@@ -135,14 +135,14 @@ export function eligibleMoveRecommendations(names: readonly string[], pool: { st
   })
 }
 
-/** Preserve unchanged raw history and permit explicit clearing without source evidence. */
+
 export function commitRecordedMoveInput(raw: string, previous: string, pool: { status: FormLearnset['status'] | 'loading'; moves: MoveOption[] } | undefined): string {
   if (raw === previous) return previous
   if (!raw.trim()) return ''
   return resolveEligibleMoveInput(raw, pool) ?? previous
 }
 
-/** A recorded move absent from this pinned snapshot is not declared illegal. */
+
 export function recordedMoveSnapshotState(name: string, pool: { status: FormLearnset['status'] | 'loading'; moves: MoveOption[] } | undefined): 'pending' | 'in-snapshot' | 'outside-snapshot' | 'unverified' {
   if (!pool || pool.status === 'loading') return 'pending'
   if (pool.status !== 'ready-verified') return 'unverified'

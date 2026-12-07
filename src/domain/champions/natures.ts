@@ -1,4 +1,4 @@
-// Nature definitions are the single source for build validation, display, and OCR labels.
+
 export type StatKey = 'attack' | 'defense' | 'spAttack' | 'spDefense' | 'speed'
 type NatureRecord = { id: string; label: string; up?: StatKey; down?: StatKey }
 const defineNatures = <const T extends readonly NatureRecord[]>(values: T): readonly (NatureRecord & { id: T[number]['id'] })[] => values

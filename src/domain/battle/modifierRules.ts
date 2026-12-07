@@ -541,8 +541,8 @@ export function resolveDamageModifiers(params: {
     notes.push(abilityNoteLabel(attackerAbility))
   }
 
-  // Brick Break/Psychic Fangs/Raging Bull remove screens before their own hit;
-  // Infiltrator passes through without removing them. Neither mutates saved state.
+
+
   const ignoresScreens = moveName === '깨트리다' || moveName === '사이코팽' || moveName === '레이징불' || attackerAbility === 'infiltrator'
   const screenApplies = !effectiveCritical && !ignoresScreens && (auroraVeil || (mode === 'physical' ? reflect : lightScreen))
   if (screenApplies) {

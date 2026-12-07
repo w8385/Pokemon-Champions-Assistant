@@ -4,9 +4,9 @@ import { UiIcon } from '../display/UiIcon'
 export type SearchOption = { key: string; label: string; sprite?: string }
 export type SearchComboboxProps<T extends SearchOption> = {
   id: string
-  /** Access to the owned input for caller focus handoff after a selection. */
+
   inputRef?: React.Ref<HTMLInputElement>
-  /** Filter-only input: results are rendered by the caller, never as a duplicate popup. */
+
   mode?: 'combobox' | 'filter'
   value: string
   onChange: (value: string) => void
@@ -23,9 +23,9 @@ export type SearchComboboxProps<T extends SearchOption> = {
   inputProps?: Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'id'>
   noResults?: string
   showEmpty?: boolean
-  /** Show the provided ranked pool even when the draft is empty. Empty Enter still cannot commit by default. */
+
   showAllOnEmpty?: boolean
-  /** Opt in only if empty Enter is an intentional picker action. */
+
   commitOnEmpty?: boolean
   disabled?: boolean
   readOnly?: boolean
@@ -37,7 +37,7 @@ export function nextSearchHighlight(index: number, count: number, direction: -1 
   return (index + direction + count) % count
 }
 
-/** Owns the only input, suggestion list and all selection/IME state for species and moves. */
+
 export default function SearchCombobox<T extends SearchOption>({ id, inputRef, mode = 'combobox', value, onChange, onSelect, options, label, placeholder, className = '', inputClassName, menuClassName = '', optionClassName, renderOption, optionProps, inputProps, noResults, showEmpty = false, showAllOnEmpty = false, commitOnEmpty = false, disabled = false, readOnly = false }: SearchComboboxProps<T>) {
   const [open, setOpen] = React.useState(false)
   const openRef = React.useRef(false)

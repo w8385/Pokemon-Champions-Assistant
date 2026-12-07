@@ -24,7 +24,7 @@ FILES = {
     'masterdata/waza.json': 'f6bfc143b78410ead2d69bebf52dff7ddbed9bb08bfaf7fd0ca2d28f21838ffa',
     'rom-txt/kor/wazaname.json': 'fb072eeef94204cf1f5dd97dbd6fdfc24dfbb29ad40ee739efece856e4e450a5',
 }
-# Verified against pinned waza.json type IDs (e.g. 74=11 grass, 779=8 steel).
+
 SOURCE_TYPES = ('normal', 'fighting', 'flying', 'poison', 'ground', 'rock',
                 'bug', 'ghost', 'steel', 'fire', 'water', 'grass',
                 'electric', 'psychic', 'ice', 'dragon', 'dark', 'fairy')
@@ -86,8 +86,8 @@ def generate(source_dir=None):
     extend_effective_roster(roster, extras_source)
     if len(roster) != 341 or set(roster) != set(mapped) | {'mega-meowstic', 'tauros-paldean'}:
         raise ValueError('mapped and unresolved keys must exhaust the effective roster')
-    # The nine extra roster forms live in effectiveRoster.ts. Their six-stat
-    # evidence is pinned in the mapping fixture and checked against source.
+
+
     meta = json.loads((ROOT / 'src/canonical-data/champions/championsLearnedMoveMeta.json').read_text())
     descriptions = json.loads((ROOT / 'src/canonical-data/dex/dexDescriptions.json').read_text())['moves']
     by_id = {}
@@ -104,8 +104,8 @@ def generate(source_dir=None):
         source_stats = validate_source_form(key, pid, p, evidence, primary_names[pid])
         if source_stats != [roster[key][f] for f in APP_STATS]:
             raise ValueError(f'{key}: app roster stat mismatch')
-        # Preserve the independently reviewed form-name resolution in fixture;
-        # never derive a pool from shared base species or another form.
+
+
         ids = sorted(set(learn[pid]) & available)
         forms[key] = {'primaryId': pid, 'moves': ids}
         move_ids.update(ids)
@@ -116,8 +116,8 @@ def generate(source_dir=None):
         source_ko = labels[waza[mid]['ms_lbl']]
         aliases = by_id.get(mid, [])
         app_name = (source_ko if source_ko in meta else next((name for name in aliases if name in meta), source_ko))
-        # Only a same-ID description is allowed as alias; otherwise retain
-        # source text and unknown metadata, never fuzzy-match transliteration.
+
+
         if app_name != source_ko and app_name not in aliases:
             raise ValueError(f'{mid}: unverified alias')
         try:

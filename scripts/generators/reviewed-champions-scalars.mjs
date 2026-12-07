@@ -38,7 +38,7 @@ function moveTable(bytes, filename) {
   return properties(declarations[0].initializer,filename)
 }
 
-// Reads AST nodes only. Neither TypeScript text nor imported upstream modules are evaluated.
+
 export async function reviewedChampionsScalars(root, source, generated, fixture = FIXTURE, expectedManifestSha = MANIFEST_SHA256) {
   const dir = path.join(root,fixture)
   const manifestBytes = await fs.readFile(path.join(dir,'manifest.json'))
@@ -56,7 +56,7 @@ export async function reviewedChampionsScalars(root, source, generated, fixture 
   const byNum = new Map()
   for (const [identifier,node] of base) {
     const fields = properties(node,`base ${identifier}`,true)
-    if (!fields.has('num') || !ts.isNumericLiteral(fields.get('num'))) continue // unrelated legacy special entries
+    if (!fields.has('num') || !ts.isNumericLiteral(fields.get('num'))) continue
     const id = literalNumber(fields.get('num'),`base ${identifier}.num`)
     if (!byNum.has(id)) byNum.set(id,[])
     byNum.get(id).push(identifier)

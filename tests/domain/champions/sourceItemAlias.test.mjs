@@ -7,7 +7,7 @@ import { championsData, additionalFormSpecs } from '../../../src/domain/champion
 
 const rows = [...championsData.rows, ...additionalFormSpecs]
 test('raw screen spelling survives preparation and resolves through the supported item alias', () => {
-  // Synthetic party based on the separate blog; the incidental video teammate is not cataloged.
+
   const blog = groupCreatorSources(catalog).find(s => s.sourceId === '224319761655')
   const rawItem = '자몽열매'
   const source = { ...blog, members: blog.members.map((entry, index) => index === 1

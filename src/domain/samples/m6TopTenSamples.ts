@@ -1,7 +1,7 @@
 import type { CreatorSample } from './creatorSampleLibrary'
 
-// Static, source-backed M-6 singles party transcriptions. Unknowns stay absent;
-// a raw Japanese label is not treated as a validated import alias.
+
+
 export const m6TopTenSamples: CreatorSample[] = [
   {
     "id": "blog-m6-1-n68915c0c22e4-slot1-mega-charizard-y",

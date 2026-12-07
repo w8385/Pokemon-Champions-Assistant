@@ -87,7 +87,7 @@ const lt = (text: string) => translateText(language, text)
     const defaults = quickDefaultConditions()
     return { ...defaults, weather: ['none','sun','rain','sand','snow'].includes(String(input.weather)) ? input.weather as DamageWeather : 'none', terrain: ['none','electric','grassy','psychic','misty'].includes(String(input.terrain)) ? input.terrain as DamageTerrain : 'none', moveHits: quickMoveHits(input.moveHits), moveValues: quickMoveValues(input.moveValues), critical: input.critical === true, typeChangeStab: input.typeChangeStab !== false, gravity: input.gravity === true }
   })
-  // The two cards own the field projection; persisted/manual conditions remain separate.
+
   const [manualFields, setManualFields] = React.useState(() => {
     const previous = !comparisonMode && saved.manualFields && typeof saved.manualFields === 'object' ? saved.manualFields as Record<string, unknown> : null
     return { weather: previous ? previous.weather === true : configuredConditions.weather !== 'none', terrain: previous ? previous.terrain === true : configuredConditions.terrain !== 'none' }
@@ -125,7 +125,7 @@ const lt = (text: string) => translateText(language, text)
   const [dirty, setDirty] = React.useState<Record<'attacker' | 'defender', ReadonlySet<string>>>(() => ({ attacker: initialSides ? restoredComparisonSide(initialSides[0], 'attacker', comparisonSlots?.[0] ?? 0).dirty : new Set(), defender: initialSides ? restoredComparisonSide(initialSides[1], 'defender', comparisonSlots?.[1] ?? 0).dirty : new Set() }))
   const [draftStorageFailed, setDraftStorageFailed] = React.useState(false)
   const markDirty = (side: 'attacker' | 'defender', field: string) => setDirty(prev => prev[side].has(field) ? prev : ({ ...prev, [side]: new Set([...prev[side], field]) }))
-  // A saved seed or slot change belongs to one card; never remount both cards.
+
   const seedFingerprint = initialSides?.map((seed, index) => `${comparisonSlots?.[index] ?? 0}:${JSON.stringify(seed)}`) as [string, string] | undefined
   const seed0 = seedFingerprint?.[0], seed1 = seedFingerprint?.[1]
   const [receipt, setReceipt] = React.useState(() => ({

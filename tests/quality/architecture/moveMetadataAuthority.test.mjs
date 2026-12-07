@@ -77,7 +77,7 @@ test('510 source identities and all historical-only rows survive without invente
     if(legacy[name]) for(const [field,value] of Object.entries(legacy[name])) if(field!=='type') assert.deepEqual(row.meta[field],reviewedFields.get(`${name}.${field}`) ?? value,`${name}.${field}`)
   }
   const options=api.filterDexMoveOptions('')
-  assert.equal(options.length,730) // 510 pinned + 220 source-less historical cards; two aliases fold into their ID.
+  assert.equal(options.length,730)
   for(const name of historical) {
     const row=getMoveMetadata(name)
     if(row.id === null) assert.deepEqual(row.meta,legacy[name],name)

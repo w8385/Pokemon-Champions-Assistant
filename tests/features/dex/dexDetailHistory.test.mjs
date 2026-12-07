@@ -81,7 +81,7 @@ test('Dex detail chips preserve atomic category/query/selection and Back/Forward
   app.history.forward()
   assert.equal(app.state.mode, 'move')
   assert.equal(new URL(new URL(app.href).hash.slice(1), 'https://example.test').searchParams.get('sel'), 'move:사이코키네시스')
-  // Draft URL sync intentionally replaces the current entry rather than pushing per key.
+
   app.context.setDexUnifiedSearchDraft('other')
   app.sync()
   assert.equal(app.entries.length, 3)

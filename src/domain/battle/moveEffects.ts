@@ -4,7 +4,7 @@ import { normalizeSearchText } from './moveKey.ts'
 import { moveMatchesTaggedSet, SOUND_MOVE_NAMES } from './moveTags.ts'
 import { moveDynamicCategoryRule, moveDynamicTypeRule, quickDamageUnsupportedReason, ragingBullType } from './moveDamageSupport.ts'
 
-/** Metadata transformation only. Calculation support is enforced at calculation boundaries. */
+
 export function resolveAbilityAdjustedMoveMeta(moveName: string, moveMeta: MoveMeta | null, attackerAbility: string, weather: DamageWeather = 'none', resolvedDynamicCategory: 'physical' | 'special' | null = null, attackerKey = '') {
   if (!moveMeta) return moveMeta
   const isDamaging = moveMeta.category === 'physical' || moveMeta.category === 'special'
@@ -32,7 +32,7 @@ export function resolveAbilityAdjustedMoveMeta(moveName: string, moveMeta: MoveM
   return adjusted
 }
 
-/** Reject mechanics that need unresolved battle context before damage is attempted. */
+
 export function resolveCalculableMoveMeta(moveName: string, moveMeta: MoveMeta | null, attackerAbility: string, weather: DamageWeather = 'none', resolvedDynamicCategory: 'physical' | 'special' | null = null, attackerKey = '') {
   if (!moveMeta || quickDamageUnsupportedReason(moveName)) return null
   if (moveDynamicCategoryRule(moveName) && !resolvedDynamicCategory) return null

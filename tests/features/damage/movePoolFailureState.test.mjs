@@ -27,7 +27,7 @@ test('Party/Builder move-pool failure settles instead of refetching on its own s
   const mounted = mount({})
   mounted.run()
   assert.equal(mounted.loads(), 1)
-  mounted.run() // render with loading state
+  mounted.run()
   assert.equal(mounted.loads(), 1)
   await new Promise(setImmediate)
   assert.equal(mounted.context.movePoolByKey.fixture.status, 'load-error')
