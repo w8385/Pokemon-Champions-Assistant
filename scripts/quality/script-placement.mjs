@@ -32,7 +32,8 @@ export function validateScriptPlacement(files) {
       throw new Error(`Unknown check entrypoint: ${file}; put check-*.mjs or check-*.py in scripts/quality/checks/check-...`)
     }
     if (!(/^(?:scripts\/generators|scripts\/maintenance|scripts\/media\/assets|scripts\/quality\/checks)\/[^/]+\.(?:mjs|py|sh)$/.test(file)
-      || /^scripts\/quality\/[^/]+\.mjs$/.test(file))) {
+      || /^scripts\/quality\/[^/]+\.mjs$/.test(file)
+      || file === 'scripts/quality/install_chrome.py')) {
       throw new Error(`Unknown script role: ${file}; move to ${roles}`)
     }
   }

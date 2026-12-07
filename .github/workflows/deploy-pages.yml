@@ -31,7 +31,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Configure Pages
@@ -42,25 +42,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Typecheck
-        run: npm run typecheck
+      - name: Setup Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.11'
 
-      - name: Test authority and regression contracts
-        run: npm run test:all
+      - name: Provision Python quality tools
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements-dev.txt
 
-      - name: Verify offline move metadata
-        run: node scripts/generators/build-champions-move-meta.mjs --offline --check
+      - name: Provision pinned Chrome for Testing
+        run: python scripts/quality/install_chrome.py --github-env "$GITHUB_ENV"
 
-      - name: Verify offline item descriptions
-        run: python3 scripts/generators/build_item_descriptions.py --check
-
-      - name: Build
-        run: npm run build
+      - name: Verify all gates
+        run: npm run verify
         env:
           VITE_FEEDBACK_ENDPOINT: ${{ vars.FEEDBACK_ENDPOINT }}
-
-      - name: Check core workspace UI consistency
-        run: npm run check:ui-consistency
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

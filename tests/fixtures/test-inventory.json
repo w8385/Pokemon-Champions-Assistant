@@ -4534,6 +4534,36 @@
       ]
     },
     {
+      "id": "tests/quality/tooling/deliveryWiring.test.mjs",
+      "path": "tests/quality/tooling/deliveryWiring.test.mjs",
+      "titles": [
+        {
+          "name": "CI and Pages provision pinned runtime before the same full gate and publish only verified dist",
+          "nesting": 0
+        },
+        {
+          "name": "Chrome installer rejects wrong archive hash without publishing a cache candidate",
+          "nesting": 0
+        },
+        {
+          "name": "real executable hook accepts staged source and rejects verify failure",
+          "nesting": 0
+        },
+        {
+          "name": "hook compares large staged blobs without a subprocess output limit",
+          "nesting": 0
+        },
+        {
+          "name": "hook rejects index mutation during a passing verifier",
+          "nesting": 0
+        },
+        {
+          "name": "hook refuses unstaged bytes, executable drift, and untracked inputs",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/generatorSafety.test.mjs",
       "path": "tests/quality/tooling/generatorSafety.test.mjs",
       "titles": [

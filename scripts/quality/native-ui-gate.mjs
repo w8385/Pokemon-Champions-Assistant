@@ -66,7 +66,7 @@ export function validateFixture(url, entry, bytes) {
 }
 
 export async function chromeBinary() {
-  const bin = process.env.CHROME_BIN || join(process.env.HOME || '', '.cache', 'puppeteer', 'chrome', `linux-${chromePin.version}`, 'chrome-linux64', 'chrome')
+  const bin = process.env.CHROME_BIN || join(process.env.HOME || '', '.cache', 'pca-quality', 'chrome', chromePin.version, 'chrome-linux64', 'chrome')
   if (!isAbsolute(bin)) throw Error('CHROME_BIN must be an absolute Chrome for Testing executable')
   const digest = createHash('sha256')
   for await (const chunk of createReadStream(bin)) digest.update(chunk)
