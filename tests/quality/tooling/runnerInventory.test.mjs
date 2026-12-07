@@ -15,15 +15,17 @@ const event = (type, file, name, nesting = 0) => ({ type, data: { file, name, ne
 const summary = (tests) => ({ type: 'test:summary', data: { success: true, counts: { tests, passed: tests, failed: 0, skipped: 0, todo: 0, cancelled: 0 } } })
 
 test('runner explicitly preserves parallel file execution rather than hiding shared-resource races', () => {
-  const source = readFileSync(new URL('../../../scripts/quality/run-tests.mjs', import.meta.url), 'utf8')
-  const parallel = text => {
+  const runner = readFileSync(new URL('../../../scripts/quality/run-tests.mjs', import.meta.url), 'utf8')
+  assert.match(runner, /collectTests\(files\.map\(path => resolve\(root, path\)\)\)/)
+  const source = readFileSync(new URL('../../../scripts/quality/test-runner.mjs', import.meta.url), 'utf8')
+  const runnerOptions = text => {
     const ast = ts.createSourceFile('run-tests.mjs', text, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS)
-    let enabled = false
+    const enabled = new Set()
     function visit(node) {
       if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'run') {
         const options = node.arguments[0]
         if (options && ts.isObjectLiteralExpression(options)) {
-          enabled ||= options.properties.some(property => ts.isPropertyAssignment(property) && property.name.getText(ast) === 'concurrency' && property.initializer.kind === ts.SyntaxKind.TrueKeyword)
+          for (const property of options.properties) if (ts.isPropertyAssignment(property)) enabled.add(`${property.name.getText(ast)}:${property.initializer.getText(ast)}`)
         }
       }
       ts.forEachChild(node, visit)
@@ -31,9 +33,14 @@ test('runner explicitly preserves parallel file execution rather than hiding sha
     visit(ast)
     return enabled
   }
-  assert.equal(parallel(source), true, 'node:test run() defaults to serial execution; preserve CLI parallelism explicitly')
-  assert.equal(parallel(source.replace('concurrency: true', 'concurrency: false')), false)
-  assert.equal(parallel(source.replace('concurrency: true, ', '')), false)
+  assert.ok(runnerOptions(source).has('concurrency:true'), 'node:test run() defaults to serial execution; preserve CLI parallelism explicitly')
+  assert.equal(runnerOptions(source.replace('concurrency: true', 'concurrency: false')).has('concurrency:true'), false)
+  assert.equal(runnerOptions(source.replace('concurrency: true, ', '')).has('concurrency:true'), false)
+  assert.ok(runnerOptions(source).has("isolation:'process'"))
+  assert.equal(runnerOptions(source.replace("isolation: 'process', ", '')).has("isolation:'process'"), false)
+  assert.ok(runnerOptions(source).has('timeout:budget'))
+  assert.equal(runnerOptions(source.replace('timeout: budget, ', '')).has('timeout:budget'), false)
+  assert.ok(runnerOptions(source).has('signal:controller.signal'))
 })
 
 test('recursive discovery excludes support and fixture files and rejects empty trees', () => fixture(root => {

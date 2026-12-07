@@ -1,8 +1,8 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { run } from 'node:test'
 import { discoverTests, validateTestPlacement, validateInventory, validateEvents } from './test-inventory.mjs'
 import { discoverScripts, validateScriptPlacement } from './script-placement.mjs'
+import { collectTests } from './test-runner.mjs'
 
 const root = resolve(import.meta.dirname, '../..')
 process.chdir(root)
@@ -14,12 +14,7 @@ const files = discoverTests(root)
 validateScriptPlacement(discoverScripts(root))
 validateTestPlacement(files)
 validateInventory(files, entries, { allowNew: update })
-const events = []
-for await (const event of run({ concurrency: true, files: files.map(path => resolve(root, path)) })) {
-  events.push(event)
-  if (event.type === 'test:stderr') process.stderr.write(event.data.message)
-  if (event.type === 'test:fail') process.stderr.write(`FAIL ${event.data.file || ''} ${event.data.name}: ${event.data.details?.error?.message || 'unknown error'}\n`)
-}
+const events = await collectTests(files.map(path => resolve(root, path)))
 const result = validateEvents(events, entries, { allowNew: update, root })
 if (update) {
   const byPath = new Map(entries.map(row => [row.path, row]))

@@ -4506,6 +4506,24 @@
       ]
     },
     {
+      "id": "tests/quality/tooling/runnerTimeout.test.mjs",
+      "path": "tests/quality/tooling/runnerTimeout.test.mjs",
+      "titles": [
+        {
+          "name": "canonical collector bounds hung watcher and rejects its named failure",
+          "nesting": 0
+        },
+        {
+          "name": "canonical collector accepts two process-isolated peers under its deadline",
+          "nesting": 0
+        },
+        {
+          "name": "whole-run diagnostic retains a file whose case passes but child watcher remains alive",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/quality/tooling/sampleOneToOnePolicy.test.mjs",
       "path": "tests/quality/tooling/sampleOneToOnePolicy.test.mjs",
       "titles": [
