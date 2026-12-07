@@ -1860,7 +1860,7 @@ export default function App() {
   }, [dexAbilityOptions, dexCategoryResults, dexItemOptions, dexMoveOptions, dexSearchMode, dexSpeciesOptions, hasDexUnifiedSearch])
   // An explicit URL selection is canonical; search results are only a browsing projection.
 
-  const dexSelectedAllResult = React.useMemo(() => resolveDexSelectedResult(dexSelectedValue, dexSearchMode), [dexSearchMode, dexSelectedValue, asyncDataVersion])
+  const dexSelectedAllResult = resolveDexSelectedResult(dexSelectedValue, dexSearchMode)
   const dexSelectedRow = dexSelectedAllResult?.kind === 'pokemon' ? dexSelectedAllResult.row : null
   const dexSelectedMove = React.useMemo(() => dexSelectedAllResult?.kind === 'move'
     ? { key: dexSelectedAllResult.key, name: dexSelectedAllResult.name, meta: dexSelectedAllResult.meta } : null, [dexSelectedAllResult])
@@ -2332,7 +2332,7 @@ export default function App() {
       }
     })
   }, [confirmedMovesByKey, doubleProtectBySlot, doubleSlotMeta, doubleSpeedBySlot, doubleTailwindMy, doubleTailwindOpp, lt, siteLanguage, asyncDataVersion])
-  const doubleFriendGuardAvailableOpp = React.useMemo(() => doubleBoardStateCards.some((card) => card.side === 'opp' && card.row && classifyAbilityForKey(card.row.key, card.ability).slug === 'friend-guard'), [doubleBoardStateCards, asyncDataVersion])
+  const doubleFriendGuardAvailableOpp = doubleBoardStateCards.some((card) => card.side === 'opp' && card.row && classifyAbilityForKey(card.row.key, card.ability).slug === 'friend-guard')
   const doubleActionOptionsBySlot = React.useMemo(() => {
     return Object.fromEntries(doubleBoardStateCards.map((card) => [card.slot, card.moves])) as Record<DoubleBoardSlot, string[]>
   }, [doubleBoardStateCards])
@@ -4990,7 +4990,7 @@ export default function App() {
           entry={{ opponents, selectedOpp, setSelectedOpp, opponentResetRevision, registerSingleOpponentSpecies, resetSingleOpponentEntry, setOpponentDraftIdentity, saveComparisonOpponent }}
           confirmedMovesByKey={confirmedMovesByKey} comparisonAbility={comparisonAbility} onSaveParty={setParty} onSaveMoves={setConfirmedMovesByKey}
           tooltipForMove={name => bindTooltip(name ? moveTooltipData(name, siteLanguage) : null)} /> : null}
-        {(mainSection === 'party' || (mainSection === 'double' && activeTab === 'party')) ? <PartyView workspace={workspace} editor={partyEditor} siteLanguage={siteLanguage} mainSection={mainSection} asyncDataVersion={asyncDataVersion}
+        {(mainSection === 'party' || (mainSection === 'double' && activeTab === 'party')) ? <PartyView workspace={workspace} editor={partyEditor} siteLanguage={siteLanguage} mainSection={mainSection}
           movePoolByKey={movePoolByKey} moveSlotLabels={moveSlotLabels}
           moves={{ activeMoveField, moveInputDraft, moveCommitNotice, setActiveMoveField, setMoveInputDraft, setMoveCommitNotice, selectMoveOption, commitEditorMove, applyMoveToSlot }}
           tooltip={{ bindTooltip, abilityTooltipData, itemTooltipData, moveTooltipData }}

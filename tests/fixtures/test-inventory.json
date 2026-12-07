@@ -3172,6 +3172,16 @@
       ]
     },
     {
+      "id": "tests/partyMetadataReadiness.test.mjs",
+      "path": "tests/features/party/partyMetadataReadiness.test.mjs",
+      "titles": [
+        {
+          "name": "actual PartyView manually rerendered with identical party props rederives coverage after catalog load",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/partyNameDraft.test.mjs",
       "path": "tests/features/party/partyNameDraft.test.mjs",
       "titles": [

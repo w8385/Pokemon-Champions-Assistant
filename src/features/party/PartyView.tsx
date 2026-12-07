@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 import type { SiteLanguage } from '../../shared/localization/siteLanguage'
 import type { MoveFieldTarget, HoverTooltipCard } from '../../app/types'
 import type { Row } from '../../domain/champions/rosterModel'
@@ -20,8 +20,8 @@ import type { SharedPoolState } from '../../adapters/catalog/learnsetState'
 
 type Workspace = ReturnType<typeof usePartyWorkspace>['workspace']
 type Editor = ReturnType<typeof usePartyEditor>
-export function PartyView({ workspace, editor, siteLanguage, mainSection, asyncDataVersion, movePoolByKey, moveSlotLabels, moves, tooltip, persistenceStatus, partyImageImportBusy, partyImageImportStatus, onOpenImageImport, onRetrySave, onApproveOverwrite, setParty }: {
-  workspace: Workspace; editor: Editor; siteLanguage: SiteLanguage; mainSection: 'party' | 'double'; asyncDataVersion: number;
+export function PartyView({ workspace, editor, siteLanguage, mainSection, movePoolByKey, moveSlotLabels, moves, tooltip, persistenceStatus, partyImageImportBusy, partyImageImportStatus, onOpenImageImport, onRetrySave, onApproveOverwrite, setParty }: {
+  workspace: Workspace; editor: Editor; siteLanguage: SiteLanguage; mainSection: 'party' | 'double';
   movePoolByKey: Readonly<Record<string, SharedPoolState>>;
   moveSlotLabels: { slot: string; category: (category: MoveCategory | null) => string; power: string; accuracy: string; pp: string; unknown: string };
   moves: { activeMoveField: MoveFieldTarget; moveInputDraft: string | null; moveCommitNotice: MoveFieldTarget;
@@ -37,24 +37,22 @@ export function PartyView({ workspace, editor, siteLanguage, mainSection, asyncD
 }) {
   const { party, confirmedMovesByKey, savedPartyPresets, activePartyPresetId } = workspace
   const partyAnalysisLoading = Object.keys(MOVE_META_BY_NAME).length === 0
-  const partyAnalysis = React.useMemo(() => {
-    const unknownKeys: string[] = []
-    const members = party.flatMap((member, slot) => {
-      if (!member.key) return []
-      const row = indexByKey.get(member.key)
-      if (!row) { unknownKeys.push(member.key); return [] }
-      const selectedAbility = member.ability ? resolveSelectedAbility(row, member.ability, siteLanguage) : null
-      if (member.ability && !selectedAbility) unknownKeys.push(`${member.key} · 특성 원본: ${member.ability}`)
-      const ability = selectedAbility?.slug ?? ''
-      const moves = (confirmedMovesByKey[member.key] ?? []).filter(Boolean).slice(0, 4).map(name => {
-        const base = lookupMoveMeta(name)
-        const adjusted = resolveAbilityAdjustedMoveMeta(name, base, ability, 'none', null, row.key)
-        return { name, type: adjusted?.type ?? null, category: adjusted?.category ?? null }
-      })
-      return [{ key: member.key, name: displayName(row, siteLanguage), sprite: row.sprite, types: row.types, ability, moves, slot }]
+  const unknownKeys: string[] = []
+  const members = party.flatMap((member, slot) => {
+    if (!member.key) return []
+    const row = indexByKey.get(member.key)
+    if (!row) { unknownKeys.push(member.key); return [] }
+    const selectedAbility = member.ability ? resolveSelectedAbility(row, member.ability, siteLanguage) : null
+    if (member.ability && !selectedAbility) unknownKeys.push(`${member.key} · 특성 원본: ${member.ability}`)
+    const ability = selectedAbility?.slug ?? ''
+    const moves = (confirmedMovesByKey[member.key] ?? []).filter(Boolean).slice(0, 4).map(name => {
+      const base = lookupMoveMeta(name)
+      const adjusted = resolveAbilityAdjustedMoveMeta(name, base, ability, 'none', null, row.key)
+      return { name, type: adjusted?.type ?? null, category: adjusted?.category ?? null }
     })
-    return analyzePartyMatchups(members, normalizedTypeChart, { unknownKeys, offensiveEffectiveness: (type, target, ability) => abilityAdjustedTypeEffectiveness(type, [target], '', ability) })
-  }, [party, confirmedMovesByKey, asyncDataVersion, siteLanguage])
+    return [{ key: member.key, name: displayName(row, siteLanguage), sprite: row.sprite, types: row.types, ability, moves, slot }]
+  })
+  const partyAnalysis = analyzePartyMatchups(members, normalizedTypeChart, { unknownKeys, offensiveEffectiveness: (type, target, ability) => abilityAdjustedTypeEffectiveness(type, [target], '', ability) })
 
   return <section className="panel wide">
     <div className="party-columns party-manage-columns">
