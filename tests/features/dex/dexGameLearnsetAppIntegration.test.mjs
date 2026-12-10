@@ -45,8 +45,8 @@ test('the actual App Dex effect loads the dated game learnset rather than histor
   assert.match(app, /provenance=\{dexSelectedPool\?\.provenance\}/)
   const result = await runEffect('rotom')
   assert.equal(result.status, 'ready')
-  assert.equal(result.moves.length, 42)
-  assert.equal(result.provenance.date, '2026-09-09')
+  assert.equal(result.moves.length, 43)
+  assert.equal(result.provenance.date, '2026-12-03')
 })
 
 test('the actual App Dex effect does not turn an ambiguous form into a historical ready pool', async () => {

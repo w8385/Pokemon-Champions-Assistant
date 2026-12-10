@@ -15,6 +15,7 @@ const moveAst = ts.createSourceFile('movePresentation.ts', readFileSync(new URL(
 const legacy = JSON.parse(readFileSync(new URL('../../../src/canonical-data/champions/championsLearnedMoveMeta.json',import.meta.url),'utf8'))
 const historicalEvidence = JSON.parse(readFileSync(new URL('../../../src/canonical-data/champions/championsMoveMetaLegacyEvidence.json',import.meta.url),'utf8'))
 const pinned = JSON.parse(readFileSync(new URL('../../../src/canonical-data/champions/dexGameMoveIndex.json',import.meta.url),'utf8'))
+const sourceOnlyEvidence = JSON.parse(readFileSync(new URL('../../../src/canonical-data/champions/championsMoveMetaSourceOnlyEvidence.json',import.meta.url),'utf8'))
 const aliases = JSON.parse(readFileSync(new URL('../../../src/canonical-data/champions/championsMoveMetaNameAliases.json',import.meta.url),'utf8'))
 const reviewedFields = new Map(JSON.parse(readFileSync(new URL('../../fixtures/champions-reviewed-scalars/manifest.json',import.meta.url),'utf8')).reviewedRows.map(row=>[`${row.name}.${row.field}`,row.value]))
 function fn(name) { const owner = ['findMatchingMoveOption','lookupMoveMeta','resolveMoveType','resolveMoveMeta'].includes(name) ? moveAst : ['moveSearchCandidates','dexMoveIndex','filterDexMoveOptions'].includes(name) ? dexAst : ast; const found=owner.statements.find(node=>ts.isFunctionDeclaration(node)&&node.name?.text===name); assert.ok(found,name); return found.getText(owner).replace(/^export /, '') }
@@ -64,10 +65,27 @@ test('source-only 747 keeps its reviewed status classification and unknown scala
   assert.equal(api.moveTooltipData(name,'ko').rows.find(row=>row.label==='타입')?.value,'normal')
 })
 
-test('510 source identities and all historical-only rows survive without invented IDs',async()=>{
+test('ten M-D source-only moves expose only the exact pinned game fields',async()=>{
+  const {getMoveMetadata}=await runtime()
+  assert.equal(Object.keys(sourceOnlyEvidence.moves).length,10)
+  for(const [name,raw] of Object.entries(sourceOnlyEvidence.moves)) {
+    const row=getMoveMetadata(name)
+    assert.equal(row.id,Number(raw.id),name)
+    assert.deepEqual(row.meta,{
+      type:pinned[name].type,
+      category:['physical','special','status'][Number(raw.category)],
+      power:Number(raw.power)||null,
+      accuracy:Number(raw.accuracy)>100?null:Number(raw.accuracy),
+      pp:Number(raw.pp)||null,
+      priority:Number(raw.priority),
+    },name)
+  }
+})
+
+test('520 source identities and all historical-only rows survive without invented IDs',async()=>{
   const {getMoveMetadata,api,getDexGameMoveIdentity}=await runtime()
-  assert.equal(Object.keys(pinned).length,510)
-  assert.equal(Object.keys(legacy).length,732)
+  assert.equal(Object.keys(pinned).length,520)
+  assert.equal(Object.keys(legacy).length,742)
   assert.equal(Object.keys(historicalEvidence).length,731)
   const shared=Object.keys(pinned).filter(name=>historicalEvidence[name]),historical=Object.keys(historicalEvidence).filter(name=>!pinned[name])
   assert.equal(shared.length,509); assert.equal(historical.length,222)
@@ -77,7 +95,7 @@ test('510 source identities and all historical-only rows survive without invente
     if(legacy[name]) for(const [field,value] of Object.entries(legacy[name])) if(field!=='type') assert.deepEqual(row.meta[field],reviewedFields.get(`${name}.${field}`) ?? value,`${name}.${field}`)
   }
   const options=api.filterDexMoveOptions('')
-  assert.equal(options.length,730)
+  assert.equal(options.length,740)
   for(const name of historical) {
     const row=getMoveMetadata(name)
     if(row.id === null) assert.deepEqual(row.meta,legacy[name],name)

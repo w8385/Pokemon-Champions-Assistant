@@ -20,12 +20,12 @@ test('ID 747 returns exactly four forms from the dated snapshot', async () => wi
   assert.equal(result.status, 'ready')
   assert.deepEqual([...result.keys].sort(), ['simipour', 'simisage', 'simisear', 'swalot'])
   assert.equal(result.provenance.kind, 'game-snapshot')
-  assert.equal(result.provenance.date, '2026-09-09')
+  assert.equal(result.provenance.date, '2026-12-03')
 }))
 
-test('every one of 510 canonical moves reverses the exact 339 form pools, including forms and sparse moves', async () => withLoader(async ({ loadDexGameMoveLearners }) => {
-  assert.equal(Object.keys(data.forms).length, 339)
-  assert.equal(Object.keys(data.moves).length, 510)
+test('every one of 520 canonical moves reverses the exact 371 form pools, including forms and sparse moves', async () => withLoader(async ({ loadDexGameMoveLearners }) => {
+  assert.equal(Object.keys(data.forms).length, 371)
+  assert.equal(Object.keys(data.moves).length, 520)
   for (const [id, move] of Object.entries(data.moves)) {
     const expected = Object.entries(data.forms).filter(([, form]) => form.moves.includes(Number(id))).map(([key]) => key).sort()
     const result = await loadDexGameMoveLearners(move.appName)

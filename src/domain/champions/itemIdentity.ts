@@ -7,8 +7,14 @@ const aliases = new Map<string, string>(CHAMPIONS_ITEM_OPTIONS.flatMap(item => [
   ...(CHAMPIONS_ITEM_ALIASES[item] ?? []),
 ].map(label => label.trim()).filter(Boolean))].map(label => [label.toLowerCase(), item] as const)))
 
-
+const stoneOverrides = new Map<string, string>([
+  ['mega-tatsugiri-curly', '싸리용나이트'],
+  ['mega-tatsugiri-droopy', '싸리용나이트'],
+  ['mega-tatsugiri-stretchy', '싸리용나이트'],
+])
 const stones = new Map([...championsData.rows, ...additionalFormSpecs].filter(row => row.key.startsWith('mega-')).map(row => {
+  const override = stoneOverrides.get(row.key)
+  if (override) return [row.key, override] as const
   const name = row.name_ko.replace(/^메가/, '').trim()
   const suffix = name.match(/\s*([XYZ])$/i)
   return [row.key, suffix ? `${name.replace(/\s*[XYZ]$/i, '').trim()}나이트${suffix[1].toUpperCase()}` : `${name}나이트`] as const

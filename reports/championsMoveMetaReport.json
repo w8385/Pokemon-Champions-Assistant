@@ -5,8 +5,10 @@
     "historicalMatchProvenance": "reports/championsMoveMetaLegacyReport.json",
     "manualOverrides": "src/championsMoveMetaOverrides.json",
     "aliases": "src/championsMoveMetaNameAliases.json",
+    "sourceOnlyFieldEvidence": "src/canonical-data/champions/championsMoveMetaSourceOnlyEvidence.json",
     "offline": true,
-    "sourceSnapshot": "projectpokemon/champout@50e7233b78c3b81df29563f9695386c28e77fc95 (2026-09-09 pinned)",
+    "sourceSnapshot": "projectpokemon/champout@c58cd0e1c932dc9c8e89ddc14451a0a15051cec8 (2026-12-03 pinned)",
+    "sourceWazaSha256": "60de666c5bfe80d2a8f72171d81594d3e039183b05b586c5062493ba6bef8ce6",
     "reviewedScalarLayer": {
       "fixture": "tests/fixtures/champions-reviewed-scalars",
       "commit": "d12b9c1e905d1f98dd0e2f2fd04987d721a735f5",
@@ -14,11 +16,12 @@
     }
   },
   "totals": {
-    "pinnedIds": 510,
+    "pinnedIds": 520,
     "sharedLegacyRows": 509,
     "legacyOnlyRows": 222,
-    "sourceOnlyRows": 1,
-    "generatedMetaMoves": 732,
+    "sourceOnlyRows": 11,
+    "sourceOnlyFieldEvidenceRows": 10,
+    "generatedMetaMoves": 742,
     "aliasAnchoredComponents": 39,
     "aliasSourceLessComponents": 10,
     "reviewedPowerFields": 15,
@@ -4412,7 +4415,67 @@
       "en": "Recover"
     },
     {
+      "moveName": "드래곤에너지",
+      "apiName": null,
+      "ko": null,
+      "en": null
+    },
+    {
+      "moveName": "러스터퍼지",
+      "apiName": null,
+      "ko": null,
+      "en": null
+    },
+    {
+      "moveName": "마그마스톰",
+      "apiName": null,
+      "ko": null,
+      "en": null
+    },
+    {
+      "moveName": "묵사발",
+      "apiName": null,
+      "ko": null,
+      "en": null
+    },
+    {
+      "moveName": "미스트볼",
+      "apiName": null,
+      "ko": null,
+      "en": null
+    },
+    {
+      "moveName": "베껴그리기",
+      "apiName": null,
+      "ko": null,
+      "en": null
+    },
+    {
       "moveName": "볼가득넣기",
+      "apiName": null,
+      "ko": null,
+      "en": null
+    },
+    {
+      "moveName": "썬더프리즌",
+      "apiName": null,
+      "ko": null,
+      "en": null
+    },
+    {
+      "moveName": "텍스처",
+      "apiName": null,
+      "ko": null,
+      "en": null
+    },
+    {
+      "moveName": "텍스처2",
+      "apiName": null,
+      "ko": null,
+      "en": null
+    },
+    {
+      "moveName": "한판내기",
       "apiName": null,
       "ko": null,
       "en": null

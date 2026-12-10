@@ -1,20 +1,20 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-17T06:51:41.046Z",
+    "generatedAt": "2026-12-10T11:56:31.713Z",
     "purpose": "현재 사이트가 학습/추천하고 있는 종별 가용 기술만 추린 learned whitelist",
     "sourceOfTruth": "src/domain/samples/sampleMoves.ts",
     "comparedAgainst": "src/canonical-data/champions/dexGameLearnsets.json",
     "exactFormSource": {
       "algorithm": "waza_learn[id].waza ∩ {waza[id].available == \"1\"}; exact species/form id",
-      "commit": "50e7233b78c3b81df29563f9695386c28e77fc95",
-      "date": "2026-09-09",
+      "commit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "date": "2026-12-03",
       "repo": "projectpokemon/champout",
       "sha256": {
-        "masterdata/personal.json": "5ab5444e4e08cc692c1c309dc0c113e8ba63e23187f9f6331cc4505db3ab96a7",
-        "masterdata/waza.json": "f6bfc143b78410ead2d69bebf52dff7ddbed9bb08bfaf7fd0ca2d28f21838ffa",
-        "masterdata/waza_learn.json": "fa40af93a85ad57b7308332e498437bed35be42c526a237b02f0af314e766b1a",
-        "parse/personal_dump.txt": "a5ec82c4b92ef96355b3044fad9bedd7dc22521ec1e35f0d0331e6fd07f5ec1c",
-        "rom-txt/kor/wazaname.json": "fb072eeef94204cf1f5dd97dbd6fdfc24dfbb29ad40ee739efece856e4e450a5"
+        "masterdata/personal.json": "c78b3fe3a00a44ff848add0f19a3883c136da8943c0f47d102112ca159098a02",
+        "masterdata/waza.json": "60de666c5bfe80d2a8f72171d81594d3e039183b05b586c5062493ba6bef8ce6",
+        "masterdata/waza_learn.json": "421110459f2f921a8e4d515f978d0aa1501d2bf48220a8945c1fdd057e16ddc8",
+        "parse/personal_dump.txt": "c49f0a343a3110021019c934a4aed2c097e82f52e407929451a4e2273fca538c",
+        "rom-txt/kor/wazaname.json": "da573bc9c60df68770666de4e18ef2b1ad7790b08aafe4cd16a55c8a2bcbfeb7"
       }
     },
     "caveat": "전체 기술풀이 아니라 현재 사이트가 학습한 종/추천기술만 포함하며, 각 이름은 고정 게임 스냅샷의 정확한 폼별 표기와 일치한다."

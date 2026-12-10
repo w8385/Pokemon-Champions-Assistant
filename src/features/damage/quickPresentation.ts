@@ -21,9 +21,9 @@ export function recordedLearnsetText(name: string, pool: SharedPoolState | undef
   const state = recordedMoveSnapshotState(name, pool)
   if (state === 'in-snapshot' || state === 'pending') return null
   const labels = {
-    ko: { outside: '기존 기록 · 2026-09-09 스냅샷 밖 (현행 적격성 미확인)', unverified: '기존 기록 · 폼별 습득 여부 미확인' },
-    en: { outside: 'Saved move · outside 2026-09-09 snapshot (current eligibility unknown)', unverified: 'Saved move · exact-form eligibility unknown' },
-    ja: { outside: '保存済み · 2026-09-09 スナップショット外 (現行の適格性未確認)', unverified: '保存済み · フォルム別の習得未確認' },
+    ko: { outside: '기존 기록 · 2026-12-03 스냅샷 밖 (현행 적격성 미확인)', unverified: '기존 기록 · 폼별 습득 여부 미확인' },
+    en: { outside: 'Saved move · outside 2026-12-03 snapshot (current eligibility unknown)', unverified: 'Saved move · exact-form eligibility unknown' },
+    ja: { outside: '保存済み · 2026-12-03 スナップショット外 (現行の適格性未確認)', unverified: '保存済み · フォルム別の習得未確認' },
   }[language]
   return state === 'outside-snapshot' ? labels.outside : labels.unverified
 }

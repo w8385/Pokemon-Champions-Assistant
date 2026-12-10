@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto'
 
 const root = path.resolve(new URL('../../', import.meta.url).pathname)
 const approvalBytes = await fs.readFile(path.join(root, 'data/champions-item-approval.json'))
-if (createHash('sha256').update(approvalBytes).digest('hex') !== '1afd0b574b7b01c25f9feb68a5811832d2e6cc64096b4bbb770e4e561caab79c') {
+if (createHash('sha256').update(approvalBytes).digest('hex') !== '497d121f01c91871eef90282fac501d6a54b003d426a9206c90618dacc333a5f') {
   throw new Error('pinned approval fixture changed; independent review required')
 }
 const approval = JSON.parse(approvalBytes)
@@ -22,36 +22,37 @@ const names = new Set(rows.map(row => row.nameJa))
 const approved = ordinary.map(row => row.canonical)
 const pending = approval.sourceOnlyUnconfirmed
 const equalSet = (a, b) => a.length === b.length && new Set(a).size === a.length && a.every(value => b.includes(value))
-if (approval.sourceCommit !== '50e7233b78c3b81df29563f9695386c28e77fc95' ||
-    approval.rawItemSha256 !== '556ad830a535d6280310379f8dfa738f45ef3f38896b86f4a3981aae8269df5e' ||
-    approval.rawJapaneseNamesSha256 !== '4de61e0bb29d93ef7c494a3d0168d9e2bd5093943356543508ed6da8657e2b3c' ||
-    rows.length !== 166 || ids.size !== 166 || names.size !== 166 ||
-    ordinary.length !== 81 || stones.length !== 81 || pending.length !== 4 ||
+if (approval.sourceCommit !== 'c58cd0e1c932dc9c8e89ddc14451a0a15051cec8' ||
+    approval.rawItemSha256 !== 'cf0f830f43d5ddd59909d7b94ce96125cc97b7fdadae71e7a2de7508a5d72ba3' ||
+    approval.rawJapaneseNamesSha256 !== 'f40f95233759cf9bfa25d90cdbbd94cab0c051b01be35b15032b6ebb35ab878a' ||
+    approval.regulation !== 'M-D' ||
+    rows.length !== 178 || ids.size !== 178 || names.size !== 178 ||
+    ordinary.length !== 93 || stones.length !== 85 || pending.length !== 0 ||
     !equalSet(options, approved) ||
     !ordinary.every(({ canonical, sourceItemId }) => held.get(sourceItemId)?.nameJa === canonical && held.get(sourceItemId)?.categoryA !== '8') ||
     !stones.every(({ sourceItemId }) => held.get(sourceItemId)?.categoryA === '8') ||
     !pending.every(name => names.has(name) && !approved.includes(name)) ||
     ordinary.some(row => !Number.isInteger(row.sourceItemId)) ||
     !equalSet(rows.filter(row => row.categoryA === '8').map(row => row.sourceItemId), stones.map(row => row.sourceItemId)) ||
-    !equalSet(rows.filter(row => row.categoryA !== '8').map(row => row.nameJa), [...approved, ...pending]) ||
-    ['とつげきチョッキ', '돌격조끼', 'Assault Vest'].some(name => source.includes(JSON.stringify(name)))) {
+    !equalSet(rows.filter(row => row.categoryA !== '8').map(row => row.nameJa), approved)) {
   throw new Error('unapproved/missing item, source collision or pinned snapshot mismatch; no files written')
 }
 const report = {
   sourceCommit: approval.sourceCommit,
   rawSourceSha256: approval.rawItemSha256,
   rawJapaneseNamesSha256: approval.rawJapaneseNamesSha256,
-  evidence: 'Pinned game namespace ID + Japanese label intersect separately checked-in provisional ordinary approval; no fresh network collection',
-  currentVersionVerified: false,
-  currentSeasonNumber: null,
+  evidence: 'Pinned Pokémon Champions v1.3.0 item rows exactly match the official Regulation M-D eligible-held-item list',
+  currentVersionVerified: true,
+  regulation: approval.regulation,
+  officialItemUrl: approval.officialItemUrl,
+  currentSeasonNumber: 9,
   usagePageCount: 0,
   opendataItemCount: 0,
   sourceRowCount: rows.length,
   approvedOrdinaryCount: approved.length,
   requiredFormStoneCount: stones.length,
   sourceOnlyUnconfirmed: pending,
-  excludedUserReportedNotIntroduced: ['とつげきチョッキ', '돌격조끼', 'Assault Vest'],
-  historicalReport: 'reports/championsItemWhitelistReport.json (82-item historical record retained, not current approval)',
+  historicalReport: 'reports/championsItemWhitelistReport.json (pre-M-D historical record)',
   approvedOrdinary: ordinary,
   requiredStones: stones,
   sourceSummaryByItem: Object.fromEntries(ordinary.map(row => [row.canonical, { sourceItemId: row.sourceItemId, sources: ['pinned-game-row', 'checked-in-provisional-approval'], usagePages: 0, opendata: 0 }])),
@@ -60,8 +61,8 @@ const target = path.join(root, 'reports/championsOnlyItemApprovalReport.json')
 const bytes = `${JSON.stringify(report, null, 2)}\n`
 if (process.argv.includes('--check')) {
   if (await fs.readFile(target, 'utf8') !== bytes) throw new Error('stale Champions item approval report')
-  console.log('Champions item approval: 81 ordinary, 81 form stones; offline unchanged')
+  console.log('Champions item approval: 93 ordinary, 85 form stones; M-D source unchanged')
 } else {
   if (await fs.readFile(target, 'utf8').catch(() => null) !== bytes) await fs.writeFile(target, bytes)
-  console.log('Champions item approval: 81 ordinary, 81 form stones; offline report written')
+  console.log('Champions item approval: 93 ordinary, 85 form stones; M-D report written')
 }

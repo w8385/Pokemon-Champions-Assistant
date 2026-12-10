@@ -1,14 +1,14 @@
 {
-  "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+  "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
   "primaryFiles": {
-    "masterdata/item.json": "556ad830a535d6280310379f8dfa738f45ef3f38896b86f4a3981aae8269df5e",
-    "rom-txt/jpn/iteminfo_syn.json": "719f92b01ecddbbc7ee300fcea27d698fa9875d2a0da133c07b924e6e75b670c",
-    "rom-txt/jpn/itemname.json": "4de61e0bb29d93ef7c494a3d0168d9e2bd5093943356543508ed6da8657e2b3c",
-    "rom-txt/kor/iteminfo_syn.json": "29f43b048050fed24a20c1e7079407eddc943cb56703ab9aa8e061de7eba04af",
-    "rom-txt/kor/itemname.json": "37dc319f67326a08ac7879ee63a46b8f4f736ea15c4c6cb09496f08f1ffc2879",
-    "rom-txt/usa/iteminfo_syn.json": "5525dc9d70090c9168595046f5190ea22515241763242644cc3d41592a6545af",
-    "rom-txt/usa/itemname.json": "bb2112743bf62fe2d1cfa2e760749d643b5f705a5c766c432e348eddee543b17"
+    "masterdata/item.json": "cf0f830f43d5ddd59909d7b94ce96125cc97b7fdadae71e7a2de7508a5d72ba3",
+    "rom-txt/jpn/iteminfo_syn.json": "70759d636ecc06b8fc6a0a8922f68cd921257ee83663d544816af3e98771aadb",
+    "rom-txt/jpn/itemname.json": "f40f95233759cf9bfa25d90cdbbd94cab0c051b01be35b15032b6ebb35ab878a",
+    "rom-txt/kor/iteminfo_syn.json": "1b25727a5af4b53d284fa39e3261bc1b06ce1e48045ac6cd32ea1c2a9064ad3d",
+    "rom-txt/kor/itemname.json": "6df10467bbf964d2ac133d0f43bc7305dad2e02d3367450281201777c4996614",
+    "rom-txt/usa/iteminfo_syn.json": "7eb3bafb5206a3a885c566162b5499b29ec78d1b315af3223161095982a74f88",
+    "rom-txt/usa/itemname.json": "641cff77d2743ff74432435e5f71bca06e131d427455e6610306804d3da19e25"
   },
-  "fixtureSha256": "c67dcf5ef5f2dcf06c037e35cb4070e32480cb4bbd46c04db227451a17cc9f4c",
+  "fixtureSha256": "16e8a3268414c8d80730901b56a3642b666c7fd8110e2ceede581eb9b40b756c",
   "historicalSha256": "4df9c5ca982df11bea058d90092f8c84fa7a5cf3ba72245cd4d89bf341ae271a"
 }

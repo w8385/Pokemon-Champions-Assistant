@@ -4,8 +4,8 @@ import { getDexGameMoveIdentity } from './dexGameMoveIndex'
 
 export const LEARNSET_SOURCE = {
   kind: 'game-snapshot' as const,
-  date: '2026-09-09' as const,
-  commit: '50e7233b78c3b81df29563f9695386c28e77fc95' as const,
+  date: '2026-12-03' as const,
+  commit: 'c58cd0e1c932dc9c8e89ddc14451a0a15051cec8' as const,
 }
 export type LearnsetProvenance = typeof LEARNSET_SOURCE & {
   reason?: 'ambiguous-form' | 'not-recorded'

@@ -13,6 +13,7 @@ const read = p => JSON.parse(fs.readFileSync(path.join(root,p),'utf8'))
 const source = read('src/canonical-data/champions/dexGameMoveIndex.json')
 const current = read('src/canonical-data/champions/championsLearnedMoveMeta.json')
 const legacy = read('src/canonical-data/champions/championsMoveMetaLegacyEvidence.json')
+const sourceOnly = read('src/canonical-data/champions/championsMoveMetaSourceOnlyEvidence.json').moves
 const rows = read(`${FIXTURE}/manifest.json`).reviewedRows
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 
@@ -22,7 +23,15 @@ test('exact 18 reviewed fields and no other field or row change, including alias
   assert.deepEqual(ledger.map(({id,field,value})=>({id,field,value})),rows.map(({id,field,value})=>({id,field,value})))
   const approved = new Set(ledger.map(row=>`${row.name}.${row.field}`))
   for(const [name,record] of Object.entries(current)) {
-    const baseline = legacy[name] ?? {type:source[name].type,category:null,power:null,accuracy:null,pp:null,priority:null}
+    const raw = sourceOnly[name]
+    const baseline = legacy[name] ?? (raw ? {
+      type:source[name].type,
+      category:['physical','special','status'][Number(raw.category)],
+      power:Number(raw.power)||null,
+      accuracy:Number(raw.accuracy)>100?null:Number(raw.accuracy),
+      pp:Number(raw.pp)||null,
+      priority:Number(raw.priority),
+    } : {type:source[name].type,category:null,power:null,accuracy:null,pp:null,priority:null})
     for(const [field,value] of Object.entries(record)) if(!approved.has(`${name}.${field}`)) {
       if(field==='type' && source[name]) assert.equal(value,source[name].type)
       else if((name==='얼음숨결'||name==='업어후리기')&&field==='alwaysCrit') assert.equal(value,true)

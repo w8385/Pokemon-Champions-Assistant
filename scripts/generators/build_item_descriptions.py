@@ -25,13 +25,13 @@ def normalized(value):
 
 def build(fixture, historical, bundle):
     records = fixture['records']
-    if len(records) != 119 or len(historical) != 43 or len({r['canonicalId'] for r in records}) != 119:
+    if len(records) != 135 or len(historical) != 43 or len({r['canonicalId'] for r in records}) != 135:
         raise ValueError('unexpected canonical item population')
     if {r['canonicalId'] for r in records} & historical.keys():
         raise ValueError('historical key overlap')
-    if sum(r['kind'] == 'ordinary' for r in records) != 38 or sum(r['kind'] == 'mega-stone' for r in records) != 81:
+    if sum(r['kind'] == 'ordinary' for r in records) != 50 or sum(r['kind'] == 'mega-stone' for r in records) != 85:
         raise ValueError('ordinary/required stone population changed')
-    if len(re.findall(r'^  "[^"]+",$', (ROOT / 'src/domain/champions/championsItems.ts').read_text().split('] as const', 1)[0], re.M)) != 81:
+    if len(re.findall(r'^  "[^"]+",$', (ROOT / 'src/domain/champions/championsItems.ts').read_text().split('] as const', 1)[0], re.M)) != 93:
         raise ValueError('ordinary registry changed; inspect mappings')
     source_ids = set()
     aliases = {}
@@ -59,7 +59,7 @@ def build(fixture, historical, bundle):
             'nameKo': names['ko'], 'nameEn': names['en'], 'nameJa': names['ja'],
             'text': {lang: {'summary': text[lang], 'detail': text[lang]} for lang in ('ko', 'en', 'ja')},
         }
-    if len(source_ids) != 119 or len(entries) != 162:
+    if len(source_ids) != 135 or len(entries) != 178:
         raise ValueError('missing text coverage changed')
     for key, entry in entries.items():
         for name in (key, entry['nameKo'], entry['nameEn'], entry['nameJa']):
@@ -94,7 +94,7 @@ def main():
         print('item descriptions: verified offline, unchanged')
     elif current != generated:
         args.output.write_bytes(generated)
-        print('item descriptions: wrote 119 primary texts; kept 43 historical rows')
+        print('item descriptions: wrote 135 primary texts; kept 43 historical rows')
     else:
         print('item descriptions: unchanged')
 

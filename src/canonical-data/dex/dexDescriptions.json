@@ -16590,7 +16590,7 @@
         "name": "ITEMNAME_284",
         "description": "ITEMINFO_SYN_284"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "뜨거운바위",
       "nameEn": "Heat Rock",
       "nameJa": "あついいわ",
@@ -16615,7 +16615,7 @@
         "name": "ITEMNAME_270",
         "description": "ITEMINFO_SYN_270"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "생명의구슬",
       "nameEn": "Life Orb",
       "nameJa": "いのちのたま",
@@ -16640,7 +16640,7 @@
         "name": "ITEMNAME_193",
         "description": "ITEMINFO_SYN_193"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "야파열매",
       "nameEn": "Payapa Berry",
       "nameJa": "ウタンのみ",
@@ -16665,7 +16665,7 @@
         "name": "ITEMNAME_881",
         "description": "ITEMINFO_SYN_881"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "일렉트릭시드",
       "nameEn": "Electric Seed",
       "nameJa": "エレキシード",
@@ -16690,7 +16690,7 @@
         "name": "ITEMNAME_296",
         "description": "ITEMINFO_SYN_296"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "큰뿌리",
       "nameEn": "Big Root",
       "nameJa": "おおきなねっこ",
@@ -16715,7 +16715,7 @@
         "name": "ITEMNAME_155",
         "description": "ITEMINFO_SYN_155"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "오랭열매",
       "nameEn": "Oran Berry",
       "nameJa": "オレンのみ",
@@ -16740,7 +16740,7 @@
         "name": "ITEMNAME_253",
         "description": "ITEMINFO_SYN_253"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "조개껍질방울",
       "nameEn": "Shell Bell",
       "nameJa": "かいがらのすず",
@@ -16759,13 +16759,38 @@
         }
       }
     },
+    "かえんだま": {
+      "sourceItemId": 273,
+      "sourceLabels": {
+        "name": "ITEMNAME_273",
+        "description": "ITEMINFO_SYN_273"
+      },
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "nameKo": "화염구슬",
+      "nameEn": "Flame Orb",
+      "nameJa": "かえんだま",
+      "text": {
+        "ko": {
+          "summary": "턴 종료 시 화상 상태가 된다.",
+          "detail": "턴 종료 시 화상 상태가 된다."
+        },
+        "en": {
+          "summary": "Burns the holder at the end of the turn.",
+          "detail": "Burns the holder at the end of the turn."
+        },
+        "ja": {
+          "summary": "ターン終わりにやけど状態になる。",
+          "detail": "ターン終わりにやけど状態になる。"
+        }
+      }
+    },
     "かたいいし": {
       "sourceItemId": 238,
       "sourceLabels": {
         "name": "ITEMNAME_238",
         "description": "ITEMINFO_SYN_238"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "딱딱한돌",
       "nameEn": "Hard Stone",
       "nameJa": "かたいいし",
@@ -16790,7 +16815,7 @@
         "name": "ITEMNAME_230",
         "description": "ITEMINFO_SYN_230"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "기합의머리띠",
       "nameEn": "Focus Band",
       "nameJa": "きあいのハチマキ",
@@ -16815,7 +16840,7 @@
         "name": "ITEMNAME_156",
         "description": "ITEMINFO_SYN_156"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "시몬열매",
       "nameEn": "Persim Berry",
       "nameJa": "キーのみ",
@@ -16840,7 +16865,7 @@
         "name": "ITEMNAME_295",
         "description": "ITEMINFO_SYN_295"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "아름다운허물",
       "nameEn": "Shed Shell",
       "nameJa": "きれいなぬけがら",
@@ -16865,7 +16890,7 @@
         "name": "ITEMNAME_222",
         "description": "ITEMINFO_SYN_222"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "은빛가루",
       "nameEn": "Silver Powder",
       "nameJa": "ぎんのこな",
@@ -16890,7 +16915,7 @@
         "name": "ITEMNAME_884",
         "description": "ITEMINFO_SYN_884"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "그래스시드",
       "nameEn": "Grassy Seed",
       "nameJa": "グラスシード",
@@ -16909,13 +16934,38 @@
         }
       }
     },
+    "クラボのみ": {
+      "sourceItemId": 149,
+      "sourceLabels": {
+        "name": "ITEMNAME_149",
+        "description": "ITEMINFO_SYN_149"
+      },
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "nameKo": "버치열매",
+      "nameEn": "Cheri Berry",
+      "nameJa": "クラボのみ",
+      "text": {
+        "ko": {
+          "summary": "마비 상태를 회복한다.\n한 번 사용하면 그 대전 중에는 사라진다.",
+          "detail": "마비 상태를 회복한다.\n한 번 사용하면 그 대전 중에는 사라진다."
+        },
+        "en": {
+          "summary": "Cures being paralyzed. Disappears for the duration of\nthe battle after a single use.",
+          "detail": "Cures being paralyzed. Disappears for the duration of\nthe battle after a single use."
+        },
+        "ja": {
+          "summary": "まひ状態を回復する。\n１度使うと　その対戦中は　無くなる。",
+          "detail": "まひ状態を回復する。\n１度使うと　その対戦中は　無くなる。"
+        }
+      }
+    },
     "グランドコート": {
       "sourceItemId": 879,
       "sourceLabels": {
         "name": "ITEMNAME_879",
         "description": "ITEMINFO_SYN_879"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "그라운드코트",
       "nameEn": "Terrain Extender",
       "nameJa": "グランドコート",
@@ -16940,7 +16990,7 @@
         "name": "ITEMNAME_278",
         "description": "ITEMINFO_SYN_278"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "검은철구",
       "nameEn": "Iron Ball",
       "nameJa": "くろいてっきゅう",
@@ -16965,7 +17015,7 @@
         "name": "ITEMNAME_265",
         "description": "ITEMINFO_SYN_265"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "광각렌즈",
       "nameEn": "Wide Lens",
       "nameJa": "こうかくレンズ",
@@ -16984,13 +17034,63 @@
         }
       }
     },
+    "こだわりハチマキ": {
+      "sourceItemId": 220,
+      "sourceLabels": {
+        "name": "ITEMNAME_220",
+        "description": "ITEMINFO_SYN_220"
+      },
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "nameKo": "구애머리띠",
+      "nameEn": "Choice Band",
+      "nameJa": "こだわりハチマキ",
+      "text": {
+        "ko": {
+          "summary": "공격이 1.5배가 되지만\n한번 기술을 사용하면 교체하기 전까지\n그 기술만 사용할 수 있게 된다.",
+          "detail": "공격이 1.5배가 되지만\n한번 기술을 사용하면 교체하기 전까지\n그 기술만 사용할 수 있게 된다."
+        },
+        "en": {
+          "summary": "Boosts the holder’s Attack stat by 50%. However, once\nthe holder uses a move, it becomes unable to use any\nother move but that one until it switches out of battle.",
+          "detail": "Boosts the holder’s Attack stat by 50%. However, once\nthe holder uses a move, it becomes unable to use any\nother move but that one until it switches out of battle."
+        },
+        "ja": {
+          "summary": "攻撃が１．５倍になるが\n１度技を出すと　交代するまで\nその技しか出せなくなる。",
+          "detail": "攻撃が１．５倍になるが\n１度技を出すと　交代するまで\nその技しか出せなくなる。"
+        }
+      }
+    },
+    "こだわりメガネ": {
+      "sourceItemId": 297,
+      "sourceLabels": {
+        "name": "ITEMNAME_297",
+        "description": "ITEMINFO_SYN_297"
+      },
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "nameKo": "구애안경",
+      "nameEn": "Choice Specs",
+      "nameJa": "こだわりメガネ",
+      "text": {
+        "ko": {
+          "summary": "특수공격이 1.5배가 되지만\n한번 기술을 사용하면 교체하기 전까지\n그 기술만 사용할 수 있게 된다.",
+          "detail": "특수공격이 1.5배가 되지만\n한번 기술을 사용하면 교체하기 전까지\n그 기술만 사용할 수 있게 된다."
+        },
+        "en": {
+          "summary": "Boosts the holder’s Sp. Atk stat by 50%. However, once\nthe holder uses a move, it becomes unable to use any\nother move but that one until it switches out of battle.",
+          "detail": "Boosts the holder’s Sp. Atk stat by 50%. However, once\nthe holder uses a move, it becomes unable to use any\nother move but that one until it switches out of battle."
+        },
+        "ja": {
+          "summary": "特攻が１．５倍になるが\n１度技を出すと　交代するまで\nその技しか出せなくなる。",
+          "detail": "特攻が１．５倍になるが\n１度技を出すと　交代するまで\nその技しか出せなくなる。"
+        }
+      }
+    },
     "ゴツゴツメット": {
       "sourceItemId": 540,
       "sourceLabels": {
         "name": "ITEMNAME_540",
         "description": "ITEMINFO_SYN_540"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "울퉁불퉁멧",
       "nameEn": "Rocky Helmet",
       "nameJa": "ゴツゴツメット",
@@ -17015,7 +17115,7 @@
         "name": "ITEMNAME_882",
         "description": "ITEMINFO_SYN_882"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "사이코시드",
       "nameEn": "Psychic Seed",
       "nameJa": "サイコシード",
@@ -17040,7 +17140,7 @@
         "name": "ITEMNAME_283",
         "description": "ITEMINFO_SYN_283"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "보송보송바위",
       "nameEn": "Smooth Rock",
       "nameJa": "さらさらいわ",
@@ -17065,7 +17165,7 @@
         "name": "ITEMNAME_544",
         "description": "ITEMINFO_SYN_544"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "조임밴드",
       "nameEn": "Binding Band",
       "nameJa": "しめつけバンド",
@@ -17090,7 +17190,7 @@
         "name": "ITEMNAME_285",
         "description": "ITEMINFO_SYN_285"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "축축한바위",
       "nameEn": "Damp Rock",
       "nameJa": "しめったいわ",
@@ -17109,13 +17209,38 @@
         }
       }
     },
+    "じゃくてんほけん": {
+      "sourceItemId": 639,
+      "sourceLabels": {
+        "name": "ITEMNAME_639",
+        "description": "ITEMINFO_SYN_639"
+      },
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "nameKo": "약점보험",
+      "nameEn": "Weakness Policy",
+      "nameJa": "じゃくてんほけん",
+      "text": {
+        "ko": {
+          "summary": "효과가 굉장한 기술을 받으면\n공격, 특수공격이 2단계 올라간다.\n한 번 사용하면 그 대전 중에는 사라진다.",
+          "detail": "효과가 굉장한 기술을 받으면\n공격, 특수공격이 2단계 올라간다.\n한 번 사용하면 그 대전 중에는 사라진다."
+        },
+        "en": {
+          "summary": "Boosts the holder’s Attack and Sp. Atk stats by 2\nstages when the holder is hit with a supereffective\nmove. Disappears for the duration of the battle after\na single use.",
+          "detail": "Boosts the holder’s Attack and Sp. Atk stats by 2\nstages when the holder is hit with a supereffective\nmove. Disappears for the duration of the battle after\na single use."
+        },
+        "ja": {
+          "summary": "効果バツグンの技を受けた時\n攻撃　特攻が２段階上がる。\n１度使うと　その対戦中は　無くなる。",
+          "detail": "効果バツグンの技を受けた時\n攻撃　特攻が２段階上がる。\n１度使うと　その対戦中は　無くなる。"
+        }
+      }
+    },
     "だっしゅつボタン": {
       "sourceItemId": 547,
       "sourceLabels": {
         "name": "ITEMNAME_547",
         "description": "ITEMINFO_SYN_547"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "탈출버튼",
       "nameEn": "Eject Button",
       "nameJa": "だっしゅつボタン",
@@ -17140,7 +17265,7 @@
         "name": "ITEMNAME_268",
         "description": "ITEMINFO_SYN_268"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "달인의띠",
       "nameEn": "Expert Belt",
       "nameJa": "たつじんのおび",
@@ -17165,7 +17290,7 @@
         "name": "ITEMNAME_194",
         "description": "ITEMINFO_SYN_194"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "리체열매",
       "nameEn": "Tanga Berry",
       "nameJa": "タンガのみ",
@@ -17184,13 +17309,38 @@
         }
       }
     },
+    "チーゴのみ": {
+      "sourceItemId": 152,
+      "sourceLabels": {
+        "name": "ITEMNAME_152",
+        "description": "ITEMINFO_SYN_152"
+      },
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "nameKo": "복분열매",
+      "nameEn": "Rawst Berry",
+      "nameJa": "チーゴのみ",
+      "text": {
+        "ko": {
+          "summary": "화상 상태를 회복한다.\n한 번 사용하면 그 대전 중에는 사라진다.",
+          "detail": "화상 상태를 회복한다.\n한 번 사용하면 그 대전 중에는 사라진다."
+        },
+        "en": {
+          "summary": "Cures being burned. Disappears for the duration of the\nbattle after a single use.",
+          "detail": "Cures being burned. Disappears for the duration of the\nbattle after a single use."
+        },
+        "ja": {
+          "summary": "やけど状態を回復する。\n１度使うと　その対戦中は　無くなる。",
+          "detail": "やけど状態を回復する。\n１度使うと　その対戦中は　無くなる。"
+        }
+      }
+    },
     "ちからのハチマキ": {
       "sourceItemId": 266,
       "sourceLabels": {
         "name": "ITEMNAME_266",
         "description": "ITEMINFO_SYN_266"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "힘의머리띠",
       "nameEn": "Muscle Band",
       "nameJa": "ちからのハチマキ",
@@ -17215,7 +17365,7 @@
         "name": "ITEMNAME_282",
         "description": "ITEMINFO_SYN_282"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "차가운바위",
       "nameEn": "Icy Rock",
       "nameJa": "つめたいいわ",
@@ -17234,13 +17384,63 @@
         }
       }
     },
+    "どくどくだま": {
+      "sourceItemId": 272,
+      "sourceLabels": {
+        "name": "ITEMNAME_272",
+        "description": "ITEMINFO_SYN_272"
+      },
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "nameKo": "맹독구슬",
+      "nameEn": "Toxic Orb",
+      "nameJa": "どくどくだま",
+      "text": {
+        "ko": {
+          "summary": "턴 종료 시 맹독 상태가 된다.",
+          "detail": "턴 종료 시 맹독 상태가 된다."
+        },
+        "en": {
+          "summary": "Badly poisons the holder at the end of the turn.",
+          "detail": "Badly poisons the holder at the end of the turn."
+        },
+        "ja": {
+          "summary": "ターン終わりにもうどく状態になる。",
+          "detail": "ターン終わりにもうどく状態になる。"
+        }
+      }
+    },
+    "とつげきチョッキ": {
+      "sourceItemId": 640,
+      "sourceLabels": {
+        "name": "ITEMNAME_640",
+        "description": "ITEMINFO_SYN_640"
+      },
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "nameKo": "돌격조끼",
+      "nameEn": "Assault Vest",
+      "nameJa": "とつげきチョッキ",
+      "text": {
+        "ko": {
+          "summary": "특수방어가 1.5배가 되지만\n변화 기술을 사용할 수 없게 된다.",
+          "detail": "특수방어가 1.5배가 되지만\n변화 기술을 사용할 수 없게 된다."
+        },
+        "en": {
+          "summary": "Boosts the holder’s Sp. Def stat by 50%. However,\nthe holder also becomes unable to use status moves.",
+          "detail": "Boosts the holder’s Sp. Def stat by 50%. However,\nthe holder also becomes unable to use status moves."
+        },
+        "ja": {
+          "summary": "特防が１．５倍になるが\n変化技が出せなくなる。",
+          "detail": "特防が１．５倍になるが\n変化技が出せなくなる。"
+        }
+      }
+    },
     "ながねぎ": {
       "sourceItemId": 259,
       "sourceLabels": {
         "name": "ITEMNAME_259",
         "description": "ITEMINFO_SYN_259"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "대파",
       "nameEn": "Leek",
       "nameJa": "ながねぎ",
@@ -17259,13 +17459,38 @@
         }
       }
     },
+    "ナナシのみ": {
+      "sourceItemId": 153,
+      "sourceLabels": {
+        "name": "ITEMNAME_153",
+        "description": "ITEMINFO_SYN_153"
+      },
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "nameKo": "배리열매",
+      "nameEn": "Aspear Berry",
+      "nameJa": "ナナシのみ",
+      "text": {
+        "ko": {
+          "summary": "얼음 상태를 회복한다.\n한 번 사용하면 그 대전 중에는 사라진다.",
+          "detail": "얼음 상태를 회복한다.\n한 번 사용하면 그 대전 중에는 사라진다."
+        },
+        "en": {
+          "summary": "Cures being frozen. Disappears for the duration of the\nbattle after a single use.",
+          "detail": "Cures being frozen. Disappears for the duration of the\nbattle after a single use."
+        },
+        "ja": {
+          "summary": "こおり状態を回復する。\n１度使うと　その対戦中は　無くなる。",
+          "detail": "こおり状態を回復する。\n１度使うと　その対戦中は　無くなる。"
+        }
+      }
+    },
     "ノーマルジュエル": {
       "sourceItemId": 564,
       "sourceLabels": {
         "name": "ITEMNAME_564",
         "description": "ITEMINFO_SYN_564"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "노말주얼",
       "nameEn": "Normal Gem",
       "nameJa": "ノーマルジュエル",
@@ -17290,7 +17515,7 @@
         "name": "ITEMNAME_269",
         "description": "ITEMINFO_SYN_269"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "빛의점토",
       "nameEn": "Light Clay",
       "nameJa": "ひかりのねんど",
@@ -17309,13 +17534,38 @@
         }
       }
     },
+    "ビビリだま": {
+      "sourceItemId": 846,
+      "sourceLabels": {
+        "name": "ITEMNAME_846",
+        "description": "ITEMINFO_SYN_846"
+      },
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "nameKo": "주눅구슬",
+      "nameEn": "Adrenaline Orb",
+      "nameJa": "ビビリだま",
+      "text": {
+        "ko": {
+          "summary": "위협을 받으면\n스피드가 1단계 올라간다.\n한 번 사용하면 그 대전 중에는 사라진다.",
+          "detail": "위협을 받으면\n스피드가 1단계 올라간다.\n한 번 사용하면 그 대전 중에는 사라진다."
+        },
+        "en": {
+          "summary": "Boosts the holder’s Speed stat by 1 stage when the\nholder is on the receiving end of Intimidate. Disappears\nfor the duration of the battle after a single use.",
+          "detail": "Boosts the holder’s Speed stat by 1 stage when the\nholder is on the receiving end of Intimidate. Disappears\nfor the duration of the battle after a single use."
+        },
+        "ja": {
+          "summary": "いかく　を受けた時\n素早さが１段階上がる。\n１度使うと　その対戦中は　無くなる。",
+          "detail": "いかく　を受けた時\n素早さが１段階上がる。\n１度使うと　その対戦中は　無くなる。"
+        }
+      }
+    },
     "ヒメリのみ": {
       "sourceItemId": 154,
       "sourceLabels": {
         "name": "ITEMNAME_154",
         "description": "ITEMINFO_SYN_154"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "과사열매",
       "nameEn": "Leppa Berry",
       "nameJa": "ヒメリのみ",
@@ -17340,7 +17590,7 @@
         "name": "ITEMNAME_541",
         "description": "ITEMINFO_SYN_541"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "풍선",
       "nameEn": "Air Balloon",
       "nameJa": "ふうせん",
@@ -17365,7 +17615,7 @@
         "name": "ITEMNAME_276",
         "description": "ITEMINFO_SYN_276"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "포커스렌즈",
       "nameEn": "Zoom Lens",
       "nameJa": "フォーカスレンズ",
@@ -17390,7 +17640,7 @@
         "name": "ITEMNAME_200",
         "description": "ITEMINFO_SYN_200"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "카리열매",
       "nameEn": "Chilan Berry",
       "nameJa": "ホズのみ",
@@ -17415,7 +17665,7 @@
         "name": "ITEMNAME_883",
         "description": "ITEMINFO_SYN_883"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "미스트시드",
       "nameEn": "Misty Seed",
       "nameJa": "ミストシード",
@@ -17440,7 +17690,7 @@
         "name": "ITEMNAME_277",
         "description": "ITEMINFO_SYN_277"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "메트로놈",
       "nameEn": "Metronome",
       "nameJa": "メトロノーム",
@@ -17465,7 +17715,7 @@
         "name": "ITEMNAME_267",
         "description": "ITEMINFO_SYN_267"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "박식안경",
       "nameEn": "Wise Glasses",
       "nameJa": "ものしりメガネ",
@@ -17484,13 +17734,63 @@
         }
       }
     },
+    "ものまねハーブ": {
+      "sourceItemId": 1883,
+      "sourceLabels": {
+        "name": "ITEMNAME_1883",
+        "description": "ITEMINFO_SYN_1883"
+      },
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "nameKo": "흉내허브",
+      "nameEn": "Mirror Herb",
+      "nameJa": "ものまねハーブ",
+      "text": {
+        "ko": {
+          "summary": "상대의 능력이 올라가면\n자신도 똑같이 능력이 올라간다.\n한 번 사용하면 그 대전 중에는 사라진다.",
+          "detail": "상대의 능력이 올라가면\n자신도 똑같이 능력이 올라간다.\n한 번 사용하면 그 대전 중에는 사라진다."
+        },
+        "en": {
+          "summary": "When an opponent’s stats are boosted, this item allows\nthe holder to boost its own stats in the exact same way.\nDisappears for the duration of the battle after a single use.",
+          "detail": "When an opponent’s stats are boosted, this item allows\nthe holder to boost its own stats in the exact same way.\nDisappears for the duration of the battle after a single use."
+        },
+        "ja": {
+          "summary": "相手の能力が上がった時\n自分も同じように能力が上がる。\n１度使うと　その対戦中は　無くなる。",
+          "detail": "相手の能力が上がった時\n自分も同じように能力が上がる。\n１度使うと　その対戦中は　無くなる。"
+        }
+      }
+    },
+    "モモンのみ": {
+      "sourceItemId": 151,
+      "sourceLabels": {
+        "name": "ITEMNAME_151",
+        "description": "ITEMINFO_SYN_151"
+      },
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "nameKo": "복슝열매",
+      "nameEn": "Pecha Berry",
+      "nameJa": "モモンのみ",
+      "text": {
+        "ko": {
+          "summary": "독, 맹독 상태를 회복한다.\n한 번 사용하면 그 대전 중에는 사라진다.",
+          "detail": "독, 맹독 상태를 회복한다.\n한 번 사용하면 그 대전 중에는 사라진다."
+        },
+        "en": {
+          "summary": "Cures being poisoned or badly poisoned. Disappears for\nthe duration of the battle after a single use.",
+          "detail": "Cures being poisoned or badly poisoned. Disappears for\nthe duration of the battle after a single use."
+        },
+        "ja": {
+          "summary": "どく　もうどく状態を回復する。\n１度使うと　その対戦中は　無くなる。",
+          "detail": "どく　もうどく状態を回復する。\n１度使うと　その対戦中は　無くなる。"
+        }
+      }
+    },
     "ようせいのハネ": {
       "sourceItemId": 2401,
       "sourceLabels": {
         "name": "ITEMNAME_2401",
         "description": "ITEMINFO_SYN_2401"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "요정의깃털",
       "nameEn": "Fairy Feather",
       "nameJa": "ようせいのハネ",
@@ -17515,7 +17815,7 @@
         "name": "ITEMNAME_542",
         "description": "ITEMINFO_SYN_542"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "레드카드",
       "nameEn": "Red Card",
       "nameJa": "レッドカード",
@@ -17540,7 +17840,7 @@
         "name": "ITEMNAME_657",
         "description": "ITEMINFO_SYN_657"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "가디안나이트",
       "nameEn": "Gardevoirite",
       "nameJa": "サーナイトナイト",
@@ -17565,7 +17865,7 @@
         "name": "ITEMNAME_2645",
         "description": "ITEMINFO_SYN_2645"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "갑주무사나이트",
       "nameEn": "Golisopite",
       "nameJa": "グソクムシャナイト",
@@ -17590,7 +17890,7 @@
         "name": "ITEMNAME_761",
         "description": "ITEMINFO_SYN_761"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "강철톤나이트",
       "nameEn": "Steelixite",
       "nameJa": "ハガネールナイト",
@@ -17615,7 +17915,7 @@
         "name": "ITEMNAME_2577",
         "description": "ITEMINFO_SYN_2577"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "개굴닌자나이트",
       "nameEn": "Greninjite",
       "nameJa": "ゲッコウガナイト",
@@ -17640,7 +17940,7 @@
         "name": "ITEMNAME_676",
         "description": "ITEMINFO_SYN_676"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "갸라도스나이트",
       "nameEn": "Gyaradosite",
       "nameJa": "ギャラドスナイト",
@@ -17665,7 +17965,7 @@
         "name": "ITEMNAME_2581",
         "description": "ITEMINFO_SYN_2581"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "거북손데스나이트",
       "nameEn": "Barbaracite",
       "nameJa": "ガメノデスナイト",
@@ -17690,7 +17990,7 @@
         "name": "ITEMNAME_661",
         "description": "ITEMINFO_SYN_661"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "거북왕나이트",
       "nameEn": "Blastoisinite",
       "nameJa": "カメックスナイト",
@@ -17715,7 +18015,7 @@
         "name": "ITEMNAME_2572",
         "description": "ITEMINFO_SYN_2572"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "곤율거니나이트",
       "nameEn": "Scraftinite",
       "nameJa": "ズルズキナイト",
@@ -17740,7 +18040,7 @@
         "name": "ITEMNAME_2642",
         "description": "ITEMINFO_SYN_2642"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "골루그나이트",
       "nameEn": "Golurkite",
       "nameJa": "ゴルーグナイト",
@@ -17765,7 +18065,7 @@
         "name": "ITEMNAME_754",
         "description": "ITEMINFO_SYN_754"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "깜까미나이트",
       "nameEn": "Sablenite",
       "nameJa": "ヤミラミナイト",
@@ -17790,7 +18090,7 @@
         "name": "ITEMNAME_753",
         "description": "ITEMINFO_SYN_753"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "나무킹나이트",
       "nameEn": "Sceptilite",
       "nameJa": "ジュカインナイト",
@@ -17815,7 +18115,7 @@
         "name": "ITEMNAME_2643",
         "description": "ITEMINFO_SYN_2643"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "냐오닉스나이트",
       "nameEn": "Meowsticite",
       "nameJa": "ニャオニクスナイト",
@@ -17840,7 +18140,7 @@
         "name": "ITEMNAME_674",
         "description": "ITEMINFO_SYN_674"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "눈설왕나이트",
       "nameEn": "Abomasite",
       "nameJa": "ユキノオナイト",
@@ -17865,7 +18165,7 @@
         "name": "ITEMNAME_2566",
         "description": "ITEMINFO_SYN_2566"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "눈여아나이트",
       "nameEn": "Froslassite",
       "nameJa": "ユキメノコナイト",
@@ -17890,7 +18190,7 @@
         "name": "ITEMNAME_757",
         "description": "ITEMINFO_SYN_757"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "다부니나이트",
       "nameEn": "Audinite",
       "nameJa": "タブンネナイト",
@@ -17915,7 +18215,7 @@
         "name": "ITEMNAME_668",
         "description": "ITEMINFO_SYN_668"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "다크펫나이트",
       "nameEn": "Banettite",
       "nameJa": "ジュペッタナイト",
@@ -17940,7 +18240,7 @@
         "name": "ITEMNAME_2587",
         "description": "ITEMINFO_SYN_2587"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "대여르나이트",
       "nameEn": "Falinksite",
       "nameJa": "タイレーツナイト",
@@ -17965,7 +18265,7 @@
         "name": "ITEMNAME_752",
         "description": "ITEMINFO_SYN_752"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "대짱이나이트",
       "nameEn": "Swampertite",
       "nameJa": "ラグラージナイト",
@@ -17990,7 +18290,7 @@
         "name": "ITEMNAME_770",
         "description": "ITEMINFO_SYN_770"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "독침붕나이트",
       "nameEn": "Beedrillite",
       "nameJa": "スピアナイト",
@@ -18015,7 +18315,7 @@
         "name": "ITEMNAME_2648",
         "description": "ITEMINFO_SYN_2648"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "드닐레이브나이트",
       "nameEn": "Baxcalibrite",
       "nameJa": "セグレイブナイト",
@@ -18040,7 +18340,7 @@
         "name": "ITEMNAME_2582",
         "description": "ITEMINFO_SYN_2582"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "드래캄나이트",
       "nameEn": "Dragalgite",
       "nameJa": "ドラミドナイト",
@@ -18065,7 +18365,7 @@
         "name": "ITEMNAME_2635",
         "description": "ITEMINFO_SYN_2635"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "라이츄나이트X",
       "nameEn": "Raichunite X",
       "nameJa": "ライチュウナイトＸ",
@@ -18090,7 +18390,7 @@
         "name": "ITEMNAME_2636",
         "description": "ITEMINFO_SYN_2636"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "라이츄나이트Y",
       "nameEn": "Raichunite Y",
       "nameJa": "ライチュウナイトＹ",
@@ -18109,13 +18409,63 @@
         }
       }
     },
+    "라티아스나이트": {
+      "sourceItemId": 684,
+      "sourceLabels": {
+        "name": "ITEMNAME_684",
+        "description": "ITEMINFO_SYN_684"
+      },
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "nameKo": "라티아스나이트",
+      "nameEn": "Latiasite",
+      "nameJa": "ラティアスナイト",
+      "text": {
+        "ko": {
+          "summary": "라티아스가 메가진화할 수 있게 되는 도구.",
+          "detail": "라티아스가 메가진화할 수 있게 되는 도구."
+        },
+        "en": {
+          "summary": "A held item that allows Latias to Mega Evolve.",
+          "detail": "A held item that allows Latias to Mega Evolve."
+        },
+        "ja": {
+          "summary": "ラティアスが\nメガシンカすることができる持ち物。",
+          "detail": "ラティアスが\nメガシンカすることができる持ち物。"
+        }
+      }
+    },
+    "라티오스나이트": {
+      "sourceItemId": 685,
+      "sourceLabels": {
+        "name": "ITEMNAME_685",
+        "description": "ITEMINFO_SYN_685"
+      },
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "nameKo": "라티오스나이트",
+      "nameEn": "Latiosite",
+      "nameJa": "ラティオスナイト",
+      "text": {
+        "ko": {
+          "summary": "라티오스가 메가진화할 수 있게 되는 도구.",
+          "detail": "라티오스가 메가진화할 수 있게 되는 도구."
+        },
+        "en": {
+          "summary": "A held item that allows Latios to Mega Evolve.",
+          "detail": "A held item that allows Latios to Mega Evolve."
+        },
+        "ja": {
+          "summary": "ラティオスが\nメガシンカすることができる持ち物。",
+          "detail": "ラティオスが\nメガシンカすることができる持ち物。"
+        }
+      }
+    },
     "루차불나이트": {
       "sourceItemId": 2583,
       "sourceLabels": {
         "name": "ITEMNAME_2583",
         "description": "ITEMINFO_SYN_2583"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "루차불나이트",
       "nameEn": "Hawluchanite",
       "nameJa": "ルチャブルナイト",
@@ -18140,7 +18490,7 @@
         "name": "ITEMNAME_673",
         "description": "ITEMINFO_SYN_673"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "루카리오나이트",
       "nameEn": "Lucarionite",
       "nameJa": "ルカリオナイト",
@@ -18165,7 +18515,7 @@
         "name": "ITEMNAME_2641",
         "description": "ITEMINFO_SYN_2641"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "루카리오나이트Z",
       "nameEn": "Lucarionite Z",
       "nameJa": "ルカリオナイトＺ",
@@ -18190,7 +18540,7 @@
         "name": "ITEMNAME_660",
         "description": "ITEMINFO_SYN_660"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "리자몽나이트X",
       "nameEn": "Charizardite X",
       "nameJa": "リザードナイトＸ",
@@ -18215,7 +18565,7 @@
         "name": "ITEMNAME_678",
         "description": "ITEMINFO_SYN_678"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "리자몽나이트Y",
       "nameEn": "Charizardite Y",
       "nameJa": "リザードナイトＹ",
@@ -18240,7 +18590,7 @@
         "name": "ITEMNAME_669",
         "description": "ITEMINFO_SYN_669"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "마기라스나이트",
       "nameEn": "Tyranitarite",
       "nameJa": "バンギラスナイト",
@@ -18265,7 +18615,7 @@
         "name": "ITEMNAME_2576",
         "description": "ITEMINFO_SYN_2576"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "마폭시나이트",
       "nameEn": "Delphoxite",
       "nameJa": "マフォクシナイト",
@@ -18290,7 +18640,7 @@
         "name": "ITEMNAME_2562",
         "description": "ITEMINFO_SYN_2562"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "망나뇽나이트",
       "nameEn": "Dragoninite",
       "nameJa": "カイリュナイト",
@@ -18315,7 +18665,7 @@
         "name": "ITEMNAME_2563",
         "description": "ITEMINFO_SYN_2563"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "메가니움나이트",
       "nameEn": "Meganiumite",
       "nameJa": "メガニウムナイト",
@@ -18340,7 +18690,7 @@
         "name": "ITEMNAME_758",
         "description": "ITEMINFO_SYN_758"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "메타그로스나이트",
       "nameEn": "Metagrossite",
       "nameJa": "メタグロスナイト",
@@ -18365,7 +18715,7 @@
         "name": "ITEMNAME_2644",
         "description": "ITEMINFO_SYN_2644"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "모단단게나이트",
       "nameEn": "Crabominite",
       "nameJa": "ケケンカニナイト",
@@ -18390,7 +18740,7 @@
         "name": "ITEMNAME_2570",
         "description": "ITEMINFO_SYN_2570"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "몰드류나이트",
       "nameEn": "Excadrite",
       "nameJa": "ドリュウズナイト",
@@ -18415,7 +18765,7 @@
         "name": "ITEMNAME_2565",
         "description": "ITEMINFO_SYN_2565"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "무장조나이트",
       "nameEn": "Skarmorite",
       "nameJa": "エアームドナイト",
@@ -18440,7 +18790,7 @@
         "name": "ITEMNAME_664",
         "description": "ITEMINFO_SYN_664"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "번치코나이트",
       "nameEn": "Blazikenite",
       "nameJa": "バシャーモナイト",
@@ -18465,7 +18815,7 @@
         "name": "ITEMNAME_769",
         "description": "ITEMINFO_SYN_769"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "보만다나이트",
       "nameEn": "Salamencite",
       "nameJa": "ボーマンダナイト",
@@ -18490,7 +18840,7 @@
         "name": "ITEMNAME_667",
         "description": "ITEMINFO_SYN_667"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "보스로라나이트",
       "nameEn": "Aggronite",
       "nameJa": "ボスゴドラナイト",
@@ -18515,7 +18865,7 @@
         "name": "ITEMNAME_2575",
         "description": "ITEMINFO_SYN_2575"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "브리가론나이트",
       "nameEn": "Chesnaughtite",
       "nameJa": "ブリガロナイト",
@@ -18540,7 +18890,7 @@
         "name": "ITEMNAME_671",
         "description": "ITEMINFO_SYN_671"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "쁘사이저나이트",
       "nameEn": "Pinsirite",
       "nameJa": "カイロスナイト",
@@ -18565,7 +18915,7 @@
         "name": "ITEMNAME_759",
         "description": "ITEMINFO_SYN_759"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "샤크니아나이트",
       "nameEn": "Sharpedonite",
       "nameJa": "サメハダナイト",
@@ -18590,7 +18940,7 @@
         "name": "ITEMNAME_2574",
         "description": "ITEMINFO_SYN_2574"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "샹델라나이트",
       "nameEn": "Chandelurite",
       "nameJa": "シャンデラナイト",
@@ -18615,7 +18965,7 @@
         "name": "ITEMNAME_2647",
         "description": "ITEMINFO_SYN_2647"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "스코빌런나이트",
       "nameEn": "Scovillainite",
       "nameJa": "スコヴィラナイト",
@@ -18634,13 +18984,38 @@
         }
       }
     },
+    "싸리용나이트": {
+      "sourceItemId": 2649,
+      "sourceLabels": {
+        "name": "ITEMNAME_2649",
+        "description": "ITEMINFO_SYN_2649"
+      },
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "nameKo": "싸리용나이트",
+      "nameEn": "Tatsugirinite",
+      "nameJa": "シャリタツナイト",
+      "text": {
+        "ko": {
+          "summary": "싸리용이 메가진화할 수 있게 되는 도구.",
+          "detail": "싸리용이 메가진화할 수 있게 되는 도구."
+        },
+        "en": {
+          "summary": "A held item that allows Tatsugiri to Mega Evolve.",
+          "detail": "A held item that allows Tatsugiri to Mega Evolve."
+        },
+        "ja": {
+          "summary": "シャリタツが\nメガシンカすることができる持ち物。",
+          "detail": "シャリタツが\nメガシンカすることができる持ち物。"
+        }
+      }
+    },
     "썬더볼트나이트": {
       "sourceItemId": 682,
       "sourceLabels": {
         "name": "ITEMNAME_682",
         "description": "ITEMINFO_SYN_682"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "썬더볼트나이트",
       "nameEn": "Manectite",
       "nameJa": "ライボルトナイト",
@@ -18665,7 +19040,7 @@
         "name": "ITEMNAME_2561",
         "description": "ITEMINFO_SYN_2561"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "아쿠스타나이트",
       "nameEn": "Starminite",
       "nameJa": "スターミナイト",
@@ -18690,7 +19065,7 @@
         "name": "ITEMNAME_677",
         "description": "ITEMINFO_SYN_677"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "앱솔나이트",
       "nameEn": "Absolite",
       "nameJa": "アブソルナイト",
@@ -18715,7 +19090,7 @@
         "name": "ITEMNAME_2638",
         "description": "ITEMINFO_SYN_2638"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "앱솔나이트Z",
       "nameEn": "Absolite Z",
       "nameJa": "アブソルナイトＺ",
@@ -18740,7 +19115,7 @@
         "name": "ITEMNAME_760",
         "description": "ITEMINFO_SYN_760"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "야도란나이트",
       "nameEn": "Slowbronite",
       "nameJa": "ヤドランナイト",
@@ -18765,7 +19140,7 @@
         "name": "ITEMNAME_763",
         "description": "ITEMINFO_SYN_763"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "얼음귀신나이트",
       "nameEn": "Glalitite",
       "nameJa": "オニゴーリナイト",
@@ -18790,7 +19165,7 @@
         "name": "ITEMNAME_756",
         "description": "ITEMINFO_SYN_756"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "엘레이드나이트",
       "nameEn": "Galladite",
       "nameJa": "エルレイドナイト",
@@ -18815,7 +19190,7 @@
         "name": "ITEMNAME_2569",
         "description": "ITEMINFO_SYN_2569"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "염무왕나이트",
       "nameEn": "Emboarite",
       "nameJa": "エンブオナイト",
@@ -18840,7 +19215,7 @@
         "name": "ITEMNAME_665",
         "description": "ITEMINFO_SYN_665"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "요가램나이트",
       "nameEn": "Medichamite",
       "nameJa": "チャーレムナイト",
@@ -18865,7 +19240,7 @@
         "name": "ITEMNAME_2560",
         "description": "ITEMINFO_SYN_2560"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "우츠보트나이트",
       "nameEn": "Victreebelite",
       "nameJa": "ウツボットナイト",
@@ -18890,7 +19265,7 @@
         "name": "ITEMNAME_659",
         "description": "ITEMINFO_SYN_659"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "이상해꽃나이트",
       "nameEn": "Venusaurite",
       "nameJa": "フシギバナイト",
@@ -18915,7 +19290,7 @@
         "name": "ITEMNAME_768",
         "description": "ITEMINFO_SYN_768"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "이어롭나이트",
       "nameEn": "Lopunnite",
       "nameJa": "ミミロップナイト",
@@ -18940,7 +19315,7 @@
         "name": "ITEMNAME_681",
         "description": "ITEMINFO_SYN_681"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "입치트나이트",
       "nameEn": "Mawilite",
       "nameJa": "クチートナイト",
@@ -18965,7 +19340,7 @@
         "name": "ITEMNAME_2564",
         "description": "ITEMINFO_SYN_2564"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "장크로다일나이트",
       "nameEn": "Feraligite",
       "nameJa": "オーダイルナイト",
@@ -18990,7 +19365,7 @@
         "name": "ITEMNAME_2573",
         "description": "ITEMINFO_SYN_2573"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "저리더프나이트",
       "nameEn": "Eelektrossite",
       "nameJa": "シビルドナイト",
@@ -19015,7 +19390,7 @@
         "name": "ITEMNAME_658",
         "description": "ITEMINFO_SYN_658"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "전룡나이트",
       "nameEn": "Ampharosite",
       "nameJa": "デンリュウナイト",
@@ -19040,7 +19415,7 @@
         "name": "ITEMNAME_2639",
         "description": "ITEMINFO_SYN_2639"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "찌르호크나이트",
       "nameEn": "Staraptite",
       "nameJa": "ムクホークナイト",
@@ -19065,7 +19440,7 @@
         "name": "ITEMNAME_2637",
         "description": "ITEMINFO_SYN_2637"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "치렁나이트",
       "nameEn": "Chimechite",
       "nameJa": "チリーンナイト",
@@ -19090,7 +19465,7 @@
         "name": "ITEMNAME_2580",
         "description": "ITEMINFO_SYN_2580"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "칼라마네로나이트",
       "nameEn": "Malamarite",
       "nameJa": "カラマネナイト",
@@ -19115,7 +19490,7 @@
         "name": "ITEMNAME_675",
         "description": "ITEMINFO_SYN_675"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "캥카나이트",
       "nameEn": "Kangaskhanite",
       "nameJa": "ガルーラナイト",
@@ -19140,7 +19515,7 @@
         "name": "ITEMNAME_2650",
         "description": "ITEMINFO_SYN_2650"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "킬라플로르나이트",
       "nameEn": "Glimmoranite",
       "nameJa": "キラフロルナイト",
@@ -19165,7 +19540,7 @@
         "name": "ITEMNAME_755",
         "description": "ITEMINFO_SYN_755"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "파비코리나이트",
       "nameEn": "Altarianite",
       "nameJa": "チルタリスナイト",
@@ -19190,7 +19565,7 @@
         "name": "ITEMNAME_656",
         "description": "ITEMINFO_SYN_656"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "팬텀나이트",
       "nameEn": "Gengarite",
       "nameJa": "ゲンガナイト",
@@ -19215,7 +19590,7 @@
         "name": "ITEMNAME_2571",
         "description": "ITEMINFO_SYN_2571"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "펜드라나이트",
       "nameEn": "Scolipite",
       "nameJa": "ペンドラナイト",
@@ -19240,7 +19615,7 @@
         "name": "ITEMNAME_767",
         "description": "ITEMINFO_SYN_767"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "폭타나이트",
       "nameEn": "Cameruptite",
       "nameJa": "バクーダナイト",
@@ -19265,7 +19640,7 @@
         "name": "ITEMNAME_672",
         "description": "ITEMINFO_SYN_672"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "프테라나이트",
       "nameEn": "Aerodactylite",
       "nameJa": "プテラナイト",
@@ -19290,7 +19665,7 @@
         "name": "ITEMNAME_2579",
         "description": "ITEMINFO_SYN_2579"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "플라엣테나이트",
       "nameEn": "Floettite",
       "nameJa": "フラエッテナイト",
@@ -19315,7 +19690,7 @@
         "name": "ITEMNAME_762",
         "description": "ITEMINFO_SYN_762"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "피죤투나이트",
       "nameEn": "Pidgeotite",
       "nameJa": "ピジョットナイト",
@@ -19340,7 +19715,7 @@
         "name": "ITEMNAME_2559",
         "description": "ITEMINFO_SYN_2559"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "픽시나이트",
       "nameEn": "Clefablite",
       "nameJa": "ピクシナイト",
@@ -19365,7 +19740,7 @@
         "name": "ITEMNAME_683",
         "description": "ITEMINFO_SYN_683"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "한카리아스나이트",
       "nameEn": "Garchompite",
       "nameJa": "ガブリアスナイト",
@@ -19390,7 +19765,7 @@
         "name": "ITEMNAME_2640",
         "description": "ITEMINFO_SYN_2640"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "한카리아스나이트Z",
       "nameEn": "Garchompite Z",
       "nameJa": "ガブリアスナイトＺ",
@@ -19415,7 +19790,7 @@
         "name": "ITEMNAME_2585",
         "description": "ITEMINFO_SYN_2585"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "할비롱나이트",
       "nameEn": "Drampanite",
       "nameJa": "ジジーロナイト",
@@ -19440,7 +19815,7 @@
         "name": "ITEMNAME_670",
         "description": "ITEMINFO_SYN_670"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "핫삼나이트",
       "nameEn": "Scizorite",
       "nameJa": "ハッサムナイト",
@@ -19465,7 +19840,7 @@
         "name": "ITEMNAME_680",
         "description": "ITEMINFO_SYN_680"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "헤라크로스나이트",
       "nameEn": "Heracronite",
       "nameJa": "ヘラクロスナイト",
@@ -19490,7 +19865,7 @@
         "name": "ITEMNAME_666",
         "description": "ITEMINFO_SYN_666"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "헬가나이트",
       "nameEn": "Houndoominite",
       "nameJa": "ヘルガナイト",
@@ -19515,7 +19890,7 @@
         "name": "ITEMNAME_2578",
         "description": "ITEMINFO_SYN_2578"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "화염레오나이트",
       "nameEn": "Pyroarite",
       "nameJa": "カエンジシナイト",
@@ -19540,7 +19915,7 @@
         "name": "ITEMNAME_679",
         "description": "ITEMINFO_SYN_679"
       },
-      "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
       "nameKo": "후디나이트",
       "nameEn": "Alakazite",
       "nameJa": "フーディナイト",
@@ -19556,6 +19931,31 @@
         "ja": {
           "summary": "フーディンが\nメガシンカすることができる持ち物。",
           "detail": "フーディンが\nメガシンカすることができる持ち物。"
+        }
+      }
+    },
+    "히드런나이트": {
+      "sourceItemId": 2567,
+      "sourceLabels": {
+        "name": "ITEMNAME_2567",
+        "description": "ITEMINFO_SYN_2567"
+      },
+      "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+      "nameKo": "히드런나이트",
+      "nameEn": "Heatranite",
+      "nameJa": "ヒードラナイト",
+      "text": {
+        "ko": {
+          "summary": "히드런이 메가진화할 수 있게 되는 도구.",
+          "detail": "히드런이 메가진화할 수 있게 되는 도구."
+        },
+        "en": {
+          "summary": "A held item that allows Heatran to Mega Evolve.",
+          "detail": "A held item that allows Heatran to Mega Evolve."
+        },
+        "ja": {
+          "summary": "ヒードランが\nメガシンカすることができる持ち物。",
+          "detail": "ヒードランが\nメガシンカすることができる持ち物。"
         }
       }
     }

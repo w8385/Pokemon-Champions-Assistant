@@ -21,26 +21,36 @@ test('original held item is classified before Mega stone normalization', () => {
 })
 
 test('all ordinary options stay valid independently of missing description metadata', () => {
-  assert.equal(CHAMPIONS_ITEM_OPTIONS.length, 81)
+  assert.equal(CHAMPIONS_ITEM_OPTIONS.length, 93)
   for (const raw of ['とつげきチョッキ', '돌격조끼', 'Assault Vest']) {
-    assert.deepEqual(classifyHeldItem('garchomp', raw), { status: 'unknown', raw, canonical: null, requiredStone: null })
+    assert.deepEqual(classifyHeldItem('garchomp', raw), { status: 'allowed', raw, canonical: 'とつげきチョッキ', requiredStone: null })
     assert.equal(classifyHeldItem('mega-gyarados', raw).status, 'incompatible')
-    assert.equal(isCalculableHeldItem('garchomp', raw), false)
+    assert.equal(isCalculableHeldItem('garchomp', raw), true)
     assert.equal(quickItem(raw, null, CHAMPIONS_ITEM_OPTIONS), raw)
   }
+  assert.deepEqual(classifyHeldItem('garchomp', 'not-an-item'), { status: 'unknown', raw: 'not-an-item', canonical: null, requiredStone: null })
   assert.equal(classifyHeldItem('garchomp', '').status, 'none')
   assert.equal(classifyHeldItem('garchomp', '구애스카프').status, 'allowed')
   for (const item of CHAMPIONS_ITEM_OPTIONS) assert.equal(classifyHeldItem('garchomp', item).status, 'allowed', item)
 })
 
-test('Mega X/Y/Z and Starmie exact forms resolve their own stones', () => {
+test('Mega X/Y/Z, Starmie, and shared Tatsugiri forms resolve their own stones', () => {
+  const overrides = new Map([
+    ['mega-tatsugiri-curly', '싸리용나이트'],
+    ['mega-tatsugiri-droopy', '싸리용나이트'],
+    ['mega-tatsugiri-stretchy', '싸리용나이트'],
+  ])
   for (const row of championsData.rows.filter(row => /^mega-/.test(row.key))) {
     const base = row.name_ko.replace(/^메가/, '').trim()
     const suffix = base.match(/\s*([XYZ])$/i)
-    const expected = suffix ? `${base.replace(/\s*[XYZ]$/i, '').trim()}나이트${suffix[1].toUpperCase()}` : `${base}나이트`
+    const expected = overrides.get(row.key) ?? (suffix ? `${base.replace(/\s*[XYZ]$/i, '').trim()}나이트${suffix[1].toUpperCase()}` : `${base}나이트`)
     assert.equal(requiredMegaStone(row.key), expected, row.key)
   }
   assert.equal(requiredMegaStone('mega-starmie'), '아쿠스타나이트')
+  assert.equal(requiredMegaStone('mega-latias'), '라티아스나이트')
+  assert.equal(requiredMegaStone('mega-latios'), '라티오스나이트')
+  assert.equal(requiredMegaStone('mega-heatran'), '히드런나이트')
+  for (const key of overrides.keys()) assert.equal(requiredMegaStone(key), '싸리용나이트', key)
   assert.equal(requiredMegaStone('starmie'), null)
 })
 

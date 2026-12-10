@@ -82,6 +82,18 @@ export const CHAMPIONS_ITEM_OPTIONS = [
   "リンドのみ",
   "レッドカード",
   "ロゼルのみ",
+  "クラボのみ",
+  "モモンのみ",
+  "チーゴのみ",
+  "ナナシのみ",
+  "こだわりハチマキ",
+  "どくどくだま",
+  "かえんだま",
+  "こだわりメガネ",
+  "じゃくてんほけん",
+  "とつげきチョッキ",
+  "ビビリだま",
+  "ものまねハーブ",
 ] as const
 
 export type ChampionsItem = typeof CHAMPIONS_ITEM_OPTIONS[number]
@@ -169,6 +181,18 @@ export const CHAMPIONS_ITEM_LABEL_KO: Partial<Record<ChampionsItem, string>> = {
   "リンドのみ": "린드열매",
   "レッドカード": "레드카드",
   "ロゼルのみ": "로셀열매",
+  "クラボのみ": "버치열매",
+  "モモンのみ": "복슝열매",
+  "チーゴのみ": "복분열매",
+  "ナナシのみ": "배리열매",
+  "こだわりハチマキ": "구애머리띠",
+  "どくどくだま": "맹독구슬",
+  "かえんだま": "화염구슬",
+  "こだわりメガネ": "구애안경",
+  "じゃくてんほけん": "약점보험",
+  "とつげきチョッキ": "돌격조끼",
+  "ビビリだま": "주눅구슬",
+  "ものまねハーブ": "흉내허브",
 }
 
 export const CHAMPIONS_ITEM_LABEL_EN: Partial<Record<ChampionsItem, string>> = {
@@ -254,6 +278,18 @@ export const CHAMPIONS_ITEM_LABEL_EN: Partial<Record<ChampionsItem, string>> = {
   "リンドのみ": "Rindo Berry",
   "レッドカード": "Red Card",
   "ロゼルのみ": "Roseli Berry",
+  "クラボのみ": "Cheri Berry",
+  "モモンのみ": "Pecha Berry",
+  "チーゴのみ": "Rawst Berry",
+  "ナナシのみ": "Aspear Berry",
+  "こだわりハチマキ": "Choice Band",
+  "どくどくだま": "Toxic Orb",
+  "かえんだま": "Flame Orb",
+  "こだわりメガネ": "Choice Specs",
+  "じゃくてんほけん": "Weakness Policy",
+  "とつげきチョッキ": "Assault Vest",
+  "ビビリだま": "Adrenaline Orb",
+  "ものまねハーブ": "Mirror Herb",
 }
 
 export const CHAMPIONS_ITEM_ALIASES: Partial<Record<ChampionsItem, string[]>> = {
@@ -341,6 +377,18 @@ export const CHAMPIONS_ITEM_ALIASES: Partial<Record<ChampionsItem, string[]>> = 
   "リンドのみ": ["린드열매", "Rindo Berry"],
   "レッドカード": ["레드카드", "Red Card"],
   "ロゼルのみ": ["로셀열매", "Roseli Berry"],
+  "クラボのみ": ["버치열매", "Cheri Berry"],
+  "モモンのみ": ["복슝열매", "Pecha Berry"],
+  "チーゴのみ": ["복분열매", "Rawst Berry"],
+  "ナナシのみ": ["배리열매", "Aspear Berry"],
+  "こだわりハチマキ": ["구애머리띠", "Choice Band", "머리띠"],
+  "どくどくだま": ["맹독구슬", "Toxic Orb"],
+  "かえんだま": ["화염구슬", "Flame Orb"],
+  "こだわりメガネ": ["구애안경", "Choice Specs", "안경"],
+  "じゃくてんほけん": ["약점보험", "Weakness Policy"],
+  "とつげきチョッキ": ["돌격조끼", "Assault Vest", "조끼"],
+  "ビビリだま": ["주눅구슬", "Adrenaline Orb"],
+  "ものまねハーブ": ["흉내허브", "Mirror Herb"],
 }
 
 export const CHAMPIONS_ITEM_SPRITE_MAP: Partial<Record<ChampionsItem, string>> = {
@@ -426,6 +474,18 @@ export const CHAMPIONS_ITEM_SPRITE_MAP: Partial<Record<ChampionsItem, string>> =
   "リンドのみ": "rindo-berry",
   "レッドカード": "red-card",
   "ロゼルのみ": "roseli-berry",
+  "クラボのみ": "cheri-berry",
+  "モモンのみ": "pecha-berry",
+  "チーゴのみ": "rawst-berry",
+  "ナナシのみ": "aspear-berry",
+  "こだわりハチマキ": "choice-band",
+  "どくどくだま": "toxic-orb",
+  "かえんだま": "flame-orb",
+  "こだわりメガネ": "choice-specs",
+  "じゃくてんほけん": "weakness-policy",
+  "とつげきチョッキ": "assault-vest",
+  "ビビリだま": "adrenaline-orb",
+  "ものまねハーブ": "mirror-herb",
 }
 
 export function localizedChampionsItemLabel(item: string, language: SiteLanguage = 'ko') {

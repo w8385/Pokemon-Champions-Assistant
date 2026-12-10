@@ -1,7 +1,8 @@
 {
-  "source": "projectpokemon/champout@50e7233b78c3b81df29563f9695386c28e77fc95 rom-txt/{kor,usa,jpn}/tokusei.json TOKUSEI_313, TOKUSEI_316",
+  "source": "projectpokemon/champout@c58cd0e1c932dc9c8e89ddc14451a0a15051cec8 rom-txt/{kor,usa,jpn}/tokusei.json TOKUSEI_313, TOKUSEI_316, TOKUSEI_320",
   "abilities": {
     "eelevate": { "ko": "천정부지", "en": "Eelevate", "ja": "うなぎのぼり" },
-    "fire-mane": { "ko": "불꽃의갈기", "en": "Fire Mane", "ja": "ほのおのたてがみ" }
+    "fire-mane": { "ko": "불꽃의갈기", "en": "Fire Mane", "ja": "ほのおのたてがみ" },
+    "special-order": { "ko": "특상", "en": "Special Order", "ja": "とくじょう" }
   }
 }

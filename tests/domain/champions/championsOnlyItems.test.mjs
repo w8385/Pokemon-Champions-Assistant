@@ -13,25 +13,32 @@ const reportPath = new URL('../../../reports/championsOnlyItemApprovalReport.jso
 const report = JSON.parse(readFileSync(reportPath))
 const run = (...args) => spawnSync('node', ['scripts/generators/build-champions-item-whitelist.mjs', ...args], { cwd: root.pathname, encoding: 'utf8', env: { ...process.env, HTTP_PROXY: 'http://127.0.0.1:1', HTTPS_PROXY: 'http://127.0.0.1:1' } })
 
-test('pinned namespace and explicit approval produce exact 81/81 without promoting source-only berries', () => {
+test('pinned Regulation M-D namespace produces the exact 93 ordinary items and 85 form stones', () => {
   const rows = source.sourceRows
-  assert.equal(rows.length, 166)
-  assert.equal(new Set(rows.map(row => row.sourceItemId)).size, 166)
-  assert.equal(source.rawItemSha256, '556ad830a535d6280310379f8dfa738f45ef3f38896b86f4a3981aae8269df5e')
-  assert.equal(source.rawJapaneseNamesSha256, '4de61e0bb29d93ef7c494a3d0168d9e2bd5093943356543508ed6da8657e2b3c')
-  assert.equal(createHash('sha256').update(readFileSync(new URL('../../../data/champions-item-approval.json', import.meta.url))).digest('hex'), '1afd0b574b7b01c25f9feb68a5811832d2e6cc64096b4bbb770e4e561caab79c')
+  assert.equal(rows.length, 178)
+  assert.equal(new Set(rows.map(row => row.sourceItemId)).size, 178)
+  assert.equal(source.rawItemSha256, 'cf0f830f43d5ddd59909d7b94ce96125cc97b7fdadae71e7a2de7508a5d72ba3')
+  assert.equal(source.rawJapaneseNamesSha256, 'f40f95233759cf9bfa25d90cdbbd94cab0c051b01be35b15032b6ebb35ab878a')
+  assert.equal(createHash('sha256').update(readFileSync(new URL('../../../data/champions-item-approval.json', import.meta.url))).digest('hex'), '497d121f01c91871eef90282fac501d6a54b003d426a9206c90618dacc333a5f')
   assert.deepEqual(new Set(CHAMPIONS_ITEM_OPTIONS), new Set(source.approvedOrdinary.map(row => row.canonical)))
   assert.deepEqual(new Set([...championsData.rows, ...additionalFormSpecs].map(row => requiredMegaStone(row.key)).filter(Boolean)), new Set(source.requiredStones.map(row => row.canonical)))
   assert.equal(report.usagePageCount, 0)
   assert.equal(report.opendataItemCount, 0)
-  assert.equal(report.currentVersionVerified, false)
-  assert.deepEqual(source.sourceOnlyUnconfirmed, ['クラボのみ', 'モモンのみ', 'チーゴのみ', 'ナナシのみ'])
-  for (const name of source.sourceOnlyUnconfirmed) assert.equal(classifyHeldItem('garchomp', name).status, 'unknown')
-  assert.equal(rows.filter(row => row.categoryA === '8').length, 81)
-  assert.equal(rows.filter(row => row.categoryA !== '8').length, 85)
+  assert.equal(report.currentVersionVerified, true)
+  assert.equal(report.regulation, 'M-D')
+  assert.equal(report.currentSeasonNumber, 9)
+  assert.equal(report.sourceRowCount, 178)
+  assert.equal(report.approvedOrdinaryCount, 93)
+  assert.equal(report.requiredFormStoneCount, 85)
+  assert.deepEqual(source.sourceOnlyUnconfirmed, [])
+  for (const name of ['クラボのみ', 'モモンのみ', 'チーゴのみ', 'ナナシのみ', 'こだわりハチマキ', 'どくどくだま', 'かえんだま', 'こだわりメガネ', 'じゃくてんほけん', 'とつげきチョッキ', 'ビビリだま', 'ものまねハーブ']) {
+    assert.equal(classifyHeldItem('garchomp', name).status, 'allowed', name)
+  }
+  assert.equal(rows.filter(row => row.categoryA === '8').length, 85)
+  assert.equal(rows.filter(row => row.categoryA !== '8').length, 93)
 })
 
-test('offline approval check is byte/mtime invariant; historical 82-item report is retained', () => {
+test('offline approval check is byte/mtime invariant; the pre-M-D historical report is retained', () => {
   const before = readFileSync(reportPath)
   const mtime = statSync(reportPath).mtimeMs
   const result = run('--check')
@@ -40,7 +47,6 @@ test('offline approval check is byte/mtime invariant; historical 82-item report 
   assert.equal(statSync(reportPath).mtimeMs, mtime)
   const historical = JSON.parse(readFileSync(new URL('../../../reports/championsItemWhitelistReport.json', import.meta.url)))
   assert.equal(historical.whitelistItemCount, 82)
-  assert.deepEqual(historical.sourceSummaryByItem['とつげきチョッキ'].sources, [])
 })
 
 test('opponent item input rejects newly typed unknown without mutating restored raw', () => {

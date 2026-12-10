@@ -84,18 +84,21 @@ test('ID 747 resolves synchronously on a fresh direct URL but unknown identity r
   } finally { await server.close() }
 })
 
-test('all 510 pinned source move types agree in lazy pool and small fresh-route index', () => {
+test('all 520 pinned source move types agree in lazy pool and small fresh-route index', () => {
   const data = JSON.parse(readFileSync(new URL('../../../src/canonical-data/champions/dexGameLearnsets.json',import.meta.url),'utf8'))
   const index = JSON.parse(readFileSync(new URL('../../../src/canonical-data/champions/dexGameMoveIndex.json',import.meta.url),'utf8'))
   const original = JSON.parse(readFileSync(new URL('../../fixtures/champoutMoveTypes.json',import.meta.url),'utf8'))
   const names = ['normal','fighting','flying','poison','ground','rock','bug','ghost','steel','fire','water','grass','electric','psychic','ice','dragon','dark','fairy']
+  const regulationMdTypes = {160:'normal',176:'normal',295:'psychic',296:'psychic',462:'normal',463:'fire',819:'electric',820:'dragon',856:'dragon',867:'normal'}
   assert.equal(Object.keys(original).length,510)
-  assert.equal(Object.keys(data.moves).length,510)
-  assert.equal(Object.keys(index).length,510)
+  assert.equal(Object.keys(data.moves).length,520)
+  assert.equal(Object.keys(index).length,520)
   for (const [id, move] of Object.entries(data.moves)) {
-    assert.equal(move.type,names[original[id]], `pinned move ${id} ${move.appName}`)
+    if (Object.hasOwn(original,id)) assert.equal(move.type,names[original[id]], `historical pinned move ${id} ${move.appName}`)
+    else assert.equal(move.type,regulationMdTypes[id], `M-D pinned move ${id} ${move.appName}`)
     assert.deepEqual(index[move.appName],{id:Number(id),sourceKo:move.sourceKo,type:move.type})
   }
+  assert.deepEqual(Object.keys(regulationMdTypes).sort((a,b)=>Number(a)-Number(b)), Object.keys(data.moves).filter(id=>!Object.hasOwn(original,id)).sort((a,b)=>Number(a)-Number(b)))
   assert.equal(data.moves[74].type,'grass')
   assert.equal(data.moves[779].type,'steel')
   assert.equal(data.moves[747].type,'normal')
@@ -107,7 +110,7 @@ test('rendered game pool badges and type filters use source type over legacy met
     const {DexMovePoolSection} = await server.ssrLoadModule('/src/features/dex/DexMovePoolSection.tsx')
     const html = renderToStaticMarkup(React.createElement(DexMovePoolSection,{
       recordKey:'stunfisk-galarian', language:'ko', status:'ready',moves:[{name:'집게덫',type:'steel'}],
-      provenance:{kind:'game-snapshot',date:'2026-09-09',commit:'50e7233b78c3b81df29563f9695386c28e77fc95'},
+      provenance:{kind:'game-snapshot',date:'2026-12-03',commit:'c58cd0e1c932dc9c8e89ddc14451a0a15051cec8'},
       metaForMove:()=>({type:'grass',category:'physical',power:35,accuracy:100,pp:15}),
       displayMoveName:name=>name,renderTypeBadge:type=>React.createElement('span',{'data-type':type},type),
       detailHref:name=>`#/dex?dexTab=move&sel=move:${name}`,onNavigate(){},

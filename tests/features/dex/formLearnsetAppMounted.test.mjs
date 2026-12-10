@@ -101,8 +101,8 @@ test('actual App updates selected Dex DOM on only canonical form publication; su
     fixture.hold()
     await fixture.entered('rotom')
     await act(async () => { fixture.release('rotom'); await fixture.producer.requestFormLearnset('rotom') })
-    assert.match(pool(fixture)?.textContent ?? '', /전체 42 · 표시 42/)
-    assert.equal(pool(fixture).querySelectorAll('tbody tr').length, 42)
+    assert.match(pool(fixture)?.textContent ?? '', /전체 43 · 표시 43/)
+    assert.equal(pool(fixture).querySelectorAll('tbody tr').length, 43)
     assert.equal(fixture.calls.get('rotom'), 1)
   } finally { await fixture.cleanup() }
 })
@@ -119,7 +119,7 @@ test('actual App keeps B selected when A settles late and reuses exact-key A on 
     await act(async () => { fixture.release('rotom'); await fixture.producer.requestFormLearnset('rotom') })
     assert.match(pool(fixture)?.textContent ?? '', /성별·품종/)
     await fixture.navigate('rotom')
-    assert.match(pool(fixture)?.textContent ?? '', /전체 42/)
+    assert.match(pool(fixture)?.textContent ?? '', /전체 43/)
     assert.equal(fixture.calls.get('rotom'), 1)
   } finally { await fixture.cleanup() }
 })

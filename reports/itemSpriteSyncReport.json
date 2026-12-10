@@ -1,14 +1,135 @@
 {
-  "generatedAt": "2026-09-02T14:24:21.026Z",
+  "generatedAt": "2026-12-10T11:51:06.979Z",
   "outputDir": "public/item-sprites",
-  "total": 146,
+  "total": 180,
   "downloaded": [
+    {
+      "kind": "item",
+      "key": "クラボのみ",
+      "ref": "cheri-berry",
+      "assetName": "cheri-berry.png",
+      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/cheri-berry.png",
+      "outputPath": "public/item-sprites/cheri-berry.png"
+    },
+    {
+      "kind": "item",
+      "key": "モモンのみ",
+      "ref": "pecha-berry",
+      "assetName": "pecha-berry.png",
+      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/pecha-berry.png",
+      "outputPath": "public/item-sprites/pecha-berry.png"
+    },
+    {
+      "kind": "item",
+      "key": "チーゴのみ",
+      "ref": "rawst-berry",
+      "assetName": "rawst-berry.png",
+      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rawst-berry.png",
+      "outputPath": "public/item-sprites/rawst-berry.png"
+    },
+    {
+      "kind": "item",
+      "key": "ナナシのみ",
+      "ref": "aspear-berry",
+      "assetName": "aspear-berry.png",
+      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/aspear-berry.png",
+      "outputPath": "public/item-sprites/aspear-berry.png"
+    },
+    {
+      "kind": "item",
+      "key": "こだわりハチマキ",
+      "ref": "choice-band",
+      "assetName": "choice-band.png",
+      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/choice-band.png",
+      "outputPath": "public/item-sprites/choice-band.png"
+    },
+    {
+      "kind": "item",
+      "key": "どくどくだま",
+      "ref": "toxic-orb",
+      "assetName": "toxic-orb.png",
+      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/toxic-orb.png",
+      "outputPath": "public/item-sprites/toxic-orb.png"
+    },
+    {
+      "kind": "item",
+      "key": "かえんだま",
+      "ref": "flame-orb",
+      "assetName": "flame-orb.png",
+      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/flame-orb.png",
+      "outputPath": "public/item-sprites/flame-orb.png"
+    },
+    {
+      "kind": "item",
+      "key": "こだわりメガネ",
+      "ref": "choice-specs",
+      "assetName": "choice-specs.png",
+      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/choice-specs.png",
+      "outputPath": "public/item-sprites/choice-specs.png"
+    },
+    {
+      "kind": "item",
+      "key": "じゃくてんほけん",
+      "ref": "weakness-policy",
+      "assetName": "weakness-policy.png",
+      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/weakness-policy.png",
+      "outputPath": "public/item-sprites/weakness-policy.png"
+    },
+    {
+      "kind": "item",
+      "key": "ビビリだま",
+      "ref": "adrenaline-orb",
+      "assetName": "adrenaline-orb.png",
+      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/adrenaline-orb.png",
+      "outputPath": "public/item-sprites/adrenaline-orb.png"
+    },
+    {
+      "kind": "item",
+      "key": "ものまねハーブ",
+      "ref": "mirror-herb",
+      "assetName": "mirror-herb.png",
+      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/mirror-herb.png",
+      "outputPath": "public/item-sprites/mirror-herb.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-latias",
+      "ref": "latiasite",
+      "assetName": "latiasite.png",
+      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/latiasite.png",
+      "outputPath": "public/item-sprites/latiasite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-latios",
+      "ref": "latiosite",
+      "assetName": "latiosite.png",
+      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/latiosite.png",
+      "outputPath": "public/item-sprites/latiosite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-heatran",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/heatranite.png",
+      "assetName": "heatranite.png",
+      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/heatranite.png",
+      "outputPath": "public/item-sprites/heatranite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-tatsugiri-curly",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/tatsugirinite.png",
+      "assetName": "tatsugirinite.png",
+      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/tatsugirinite.png",
+      "outputPath": "public/item-sprites/tatsugirinite.png"
+    }
+  ],
+  "reusedLocal": [
     {
       "kind": "item",
       "key": "あついいわ",
       "ref": "heat-rock",
       "assetName": "heat-rock.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/heat-rock.png",
       "outputPath": "public/item-sprites/heat-rock.png"
     },
     {
@@ -16,7 +137,6 @@
       "key": "イトケのみ",
       "ref": "passho-berry",
       "assetName": "passho-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/passho-berry.png",
       "outputPath": "public/item-sprites/passho-berry.png"
     },
     {
@@ -24,7 +144,6 @@
       "key": "いのちのたま",
       "ref": "life-orb",
       "assetName": "life-orb.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/life-orb.png",
       "outputPath": "public/item-sprites/life-orb.png"
     },
     {
@@ -32,15 +151,20 @@
       "key": "ウタンのみ",
       "ref": "payapa-berry",
       "assetName": "payapa-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/payapa-berry.png",
       "outputPath": "public/item-sprites/payapa-berry.png"
+    },
+    {
+      "kind": "item",
+      "key": "エレキシード",
+      "ref": "electric-seed",
+      "assetName": "electric-seed.png",
+      "outputPath": "public/item-sprites/electric-seed.png"
     },
     {
       "kind": "item",
       "key": "おうじゃのしるし",
       "ref": "kings-rock",
       "assetName": "kings-rock.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/kings-rock.png",
       "outputPath": "public/item-sprites/kings-rock.png"
     },
     {
@@ -48,7 +172,6 @@
       "key": "おおきなねっこ",
       "ref": "big-root",
       "assetName": "big-root.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/big-root.png",
       "outputPath": "public/item-sprites/big-root.png"
     },
     {
@@ -56,7 +179,6 @@
       "key": "オッカのみ",
       "ref": "occa-berry",
       "assetName": "occa-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/occa-berry.png",
       "outputPath": "public/item-sprites/occa-berry.png"
     },
     {
@@ -64,7 +186,6 @@
       "key": "オボンのみ",
       "ref": "sitrus-berry",
       "assetName": "sitrus-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/sitrus-berry.png",
       "outputPath": "public/item-sprites/sitrus-berry.png"
     },
     {
@@ -72,7 +193,6 @@
       "key": "オレンのみ",
       "ref": "oran-berry",
       "assetName": "oran-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/oran-berry.png",
       "outputPath": "public/item-sprites/oran-berry.png"
     },
     {
@@ -80,7 +200,6 @@
       "key": "かいがらのすず",
       "ref": "shell-bell",
       "assetName": "shell-bell.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/shell-bell.png",
       "outputPath": "public/item-sprites/shell-bell.png"
     },
     {
@@ -88,7 +207,6 @@
       "key": "カゴのみ",
       "ref": "chesto-berry",
       "assetName": "chesto-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/chesto-berry.png",
       "outputPath": "public/item-sprites/chesto-berry.png"
     },
     {
@@ -96,7 +214,6 @@
       "key": "カシブのみ",
       "ref": "kasib-berry",
       "assetName": "kasib-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/kasib-berry.png",
       "outputPath": "public/item-sprites/kasib-berry.png"
     },
     {
@@ -104,7 +221,6 @@
       "key": "かたいいし",
       "ref": "hard-stone",
       "assetName": "hard-stone.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/hard-stone.png",
       "outputPath": "public/item-sprites/hard-stone.png"
     },
     {
@@ -112,7 +228,6 @@
       "key": "きあいのタスキ",
       "ref": "focus-sash",
       "assetName": "focus-sash.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/focus-sash.png",
       "outputPath": "public/item-sprites/focus-sash.png"
     },
     {
@@ -120,7 +235,6 @@
       "key": "きあいのハチマキ",
       "ref": "focus-band",
       "assetName": "focus-band.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/focus-band.png",
       "outputPath": "public/item-sprites/focus-band.png"
     },
     {
@@ -128,7 +242,6 @@
       "key": "キーのみ",
       "ref": "persim-berry",
       "assetName": "persim-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/persim-berry.png",
       "outputPath": "public/item-sprites/persim-berry.png"
     },
     {
@@ -136,7 +249,6 @@
       "key": "きせきのタネ",
       "ref": "miracle-seed",
       "assetName": "miracle-seed.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/miracle-seed.png",
       "outputPath": "public/item-sprites/miracle-seed.png"
     },
     {
@@ -144,7 +256,6 @@
       "key": "きれいなぬけがら",
       "ref": "shed-shell",
       "assetName": "shed-shell.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/shed-shell.png",
       "outputPath": "public/item-sprites/shed-shell.png"
     },
     {
@@ -152,15 +263,27 @@
       "key": "ぎんのこな",
       "ref": "silver-powder",
       "assetName": "silver-powder.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/silver-powder.png",
       "outputPath": "public/item-sprites/silver-powder.png"
+    },
+    {
+      "kind": "item",
+      "key": "グラスシード",
+      "ref": "grassy-seed",
+      "assetName": "grassy-seed.png",
+      "outputPath": "public/item-sprites/grassy-seed.png"
+    },
+    {
+      "kind": "item",
+      "key": "グランドコート",
+      "ref": "terrain-extender",
+      "assetName": "terrain-extender.png",
+      "outputPath": "public/item-sprites/terrain-extender.png"
     },
     {
       "kind": "item",
       "key": "くろいてっきゅう",
       "ref": "iron-ball",
       "assetName": "iron-ball.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/iron-ball.png",
       "outputPath": "public/item-sprites/iron-ball.png"
     },
     {
@@ -168,7 +291,6 @@
       "key": "くろいメガネ",
       "ref": "black-glasses",
       "assetName": "black-glasses.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/black-glasses.png",
       "outputPath": "public/item-sprites/black-glasses.png"
     },
     {
@@ -176,7 +298,6 @@
       "key": "くろおび",
       "ref": "black-belt",
       "assetName": "black-belt.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/black-belt.png",
       "outputPath": "public/item-sprites/black-belt.png"
     },
     {
@@ -184,7 +305,6 @@
       "key": "こうかくレンズ",
       "ref": "wide-lens",
       "assetName": "wide-lens.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/wide-lens.png",
       "outputPath": "public/item-sprites/wide-lens.png"
     },
     {
@@ -192,15 +312,27 @@
       "key": "こだわりスカーフ",
       "ref": "choice-scarf",
       "assetName": "choice-scarf.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/choice-scarf.png",
       "outputPath": "public/item-sprites/choice-scarf.png"
+    },
+    {
+      "kind": "item",
+      "key": "ゴツゴツメット",
+      "ref": "rocky-helmet",
+      "assetName": "rocky-helmet.png",
+      "outputPath": "public/item-sprites/rocky-helmet.png"
+    },
+    {
+      "kind": "item",
+      "key": "サイコシード",
+      "ref": "psychic-seed",
+      "assetName": "psychic-seed.png",
+      "outputPath": "public/item-sprites/psychic-seed.png"
     },
     {
       "kind": "item",
       "key": "さらさらいわ",
       "ref": "smooth-rock",
       "assetName": "smooth-rock.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/smooth-rock.png",
       "outputPath": "public/item-sprites/smooth-rock.png"
     },
     {
@@ -208,15 +340,20 @@
       "key": "じしゃく",
       "ref": "magnet",
       "assetName": "magnet.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/magnet.png",
       "outputPath": "public/item-sprites/magnet.png"
+    },
+    {
+      "kind": "item",
+      "key": "しめつけバンド",
+      "ref": "binding-band",
+      "assetName": "binding-band.png",
+      "outputPath": "public/item-sprites/binding-band.png"
     },
     {
       "kind": "item",
       "key": "しめったいわ",
       "ref": "damp-rock",
       "assetName": "damp-rock.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/damp-rock.png",
       "outputPath": "public/item-sprites/damp-rock.png"
     },
     {
@@ -224,7 +361,6 @@
       "key": "シュカのみ",
       "ref": "shuca-berry",
       "assetName": "shuca-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/shuca-berry.png",
       "outputPath": "public/item-sprites/shuca-berry.png"
     },
     {
@@ -232,7 +368,6 @@
       "key": "シルクのスカーフ",
       "ref": "silk-scarf",
       "assetName": "silk-scarf.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/silk-scarf.png",
       "outputPath": "public/item-sprites/silk-scarf.png"
     },
     {
@@ -240,7 +375,6 @@
       "key": "しろいハーブ",
       "ref": "white-herb",
       "assetName": "white-herb.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/white-herb.png",
       "outputPath": "public/item-sprites/white-herb.png"
     },
     {
@@ -248,7 +382,6 @@
       "key": "しんぴのしずく",
       "ref": "mystic-water",
       "assetName": "mystic-water.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/mystic-water.png",
       "outputPath": "public/item-sprites/mystic-water.png"
     },
     {
@@ -256,7 +389,6 @@
       "key": "するどいくちばし",
       "ref": "sharp-beak",
       "assetName": "sharp-beak.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/sharp-beak.png",
       "outputPath": "public/item-sprites/sharp-beak.png"
     },
     {
@@ -264,7 +396,6 @@
       "key": "せんせいのツメ",
       "ref": "quick-claw",
       "assetName": "quick-claw.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/quick-claw.png",
       "outputPath": "public/item-sprites/quick-claw.png"
     },
     {
@@ -272,15 +403,20 @@
       "key": "ソクノのみ",
       "ref": "wacan-berry",
       "assetName": "wacan-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/wacan-berry.png",
       "outputPath": "public/item-sprites/wacan-berry.png"
+    },
+    {
+      "kind": "item",
+      "key": "だっしゅつボタン",
+      "ref": "eject-button",
+      "assetName": "eject-button.png",
+      "outputPath": "public/item-sprites/eject-button.png"
     },
     {
       "kind": "item",
       "key": "たつじんのおび",
       "ref": "expert-belt",
       "assetName": "expert-belt.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/expert-belt.png",
       "outputPath": "public/item-sprites/expert-belt.png"
     },
     {
@@ -288,7 +424,6 @@
       "key": "たべのこし",
       "ref": "leftovers",
       "assetName": "leftovers.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/leftovers.png",
       "outputPath": "public/item-sprites/leftovers.png"
     },
     {
@@ -296,7 +431,6 @@
       "key": "タンガのみ",
       "ref": "tanga-berry",
       "assetName": "tanga-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/tanga-berry.png",
       "outputPath": "public/item-sprites/tanga-berry.png"
     },
     {
@@ -304,7 +438,6 @@
       "key": "ちからのハチマキ",
       "ref": "muscle-band",
       "assetName": "muscle-band.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/muscle-band.png",
       "outputPath": "public/item-sprites/muscle-band.png"
     },
     {
@@ -312,7 +445,6 @@
       "key": "つめたいいわ",
       "ref": "icy-rock",
       "assetName": "icy-rock.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/icy-rock.png",
       "outputPath": "public/item-sprites/icy-rock.png"
     },
     {
@@ -320,7 +452,6 @@
       "key": "でんきだま",
       "ref": "light-ball",
       "assetName": "light-ball.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/light-ball.png",
       "outputPath": "public/item-sprites/light-ball.png"
     },
     {
@@ -328,7 +459,6 @@
       "key": "どくバリ",
       "ref": "poison-barb",
       "assetName": "poison-barb.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poison-barb.png",
       "outputPath": "public/item-sprites/poison-barb.png"
     },
     {
@@ -336,31 +466,34 @@
       "key": "とけないこおり",
       "ref": "never-melt-ice",
       "assetName": "never-melt-ice.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/never-melt-ice.png",
       "outputPath": "public/item-sprites/never-melt-ice.png"
     },
     {
       "kind": "item",
-      "key": "とつげきチョッキ",
-      "ref": "assault-vest",
-      "assetName": "assault-vest.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/assault-vest.png",
-      "outputPath": "public/item-sprites/assault-vest.png"
+      "key": "ながねぎ",
+      "ref": "stick",
+      "assetName": "stick.png",
+      "outputPath": "public/item-sprites/stick.png"
     },
     {
       "kind": "item",
       "key": "ナモのみ",
       "ref": "colbur-berry",
       "assetName": "colbur-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/colbur-berry.png",
       "outputPath": "public/item-sprites/colbur-berry.png"
+    },
+    {
+      "kind": "item",
+      "key": "ノーマルジュエル",
+      "ref": "normal-gem",
+      "assetName": "normal-gem.png",
+      "outputPath": "public/item-sprites/normal-gem.png"
     },
     {
       "kind": "item",
       "key": "のろいのおふだ",
       "ref": "spell-tag",
       "assetName": "spell-tag.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/spell-tag.png",
       "outputPath": "public/item-sprites/spell-tag.png"
     },
     {
@@ -368,7 +501,6 @@
       "key": "バコウのみ",
       "ref": "coba-berry",
       "assetName": "coba-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/coba-berry.png",
       "outputPath": "public/item-sprites/coba-berry.png"
     },
     {
@@ -376,7 +508,6 @@
       "key": "ハバンのみ",
       "ref": "haban-berry",
       "assetName": "haban-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/haban-berry.png",
       "outputPath": "public/item-sprites/haban-berry.png"
     },
     {
@@ -384,7 +515,6 @@
       "key": "ビアーのみ",
       "ref": "kebia-berry",
       "assetName": "kebia-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/kebia-berry.png",
       "outputPath": "public/item-sprites/kebia-berry.png"
     },
     {
@@ -392,7 +522,6 @@
       "key": "ひかりのこな",
       "ref": "bright-powder",
       "assetName": "bright-powder.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/bright-powder.png",
       "outputPath": "public/item-sprites/bright-powder.png"
     },
     {
@@ -400,7 +529,6 @@
       "key": "ひかりのねんど",
       "ref": "light-clay",
       "assetName": "light-clay.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/light-clay.png",
       "outputPath": "public/item-sprites/light-clay.png"
     },
     {
@@ -408,7 +536,6 @@
       "key": "ヒメリのみ",
       "ref": "leppa-berry",
       "assetName": "leppa-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/leppa-berry.png",
       "outputPath": "public/item-sprites/leppa-berry.png"
     },
     {
@@ -416,15 +543,20 @@
       "key": "ピントレンズ",
       "ref": "scope-lens",
       "assetName": "scope-lens.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/scope-lens.png",
       "outputPath": "public/item-sprites/scope-lens.png"
+    },
+    {
+      "kind": "item",
+      "key": "ふうせん",
+      "ref": "air-balloon",
+      "assetName": "air-balloon.png",
+      "outputPath": "public/item-sprites/air-balloon.png"
     },
     {
       "kind": "item",
       "key": "フォーカスレンズ",
       "ref": "zoom-lens",
       "assetName": "zoom-lens.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/zoom-lens.png",
       "outputPath": "public/item-sprites/zoom-lens.png"
     },
     {
@@ -432,7 +564,6 @@
       "key": "ホズのみ",
       "ref": "chilan-berry",
       "assetName": "chilan-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/chilan-berry.png",
       "outputPath": "public/item-sprites/chilan-berry.png"
     },
     {
@@ -440,15 +571,20 @@
       "key": "まがったスプーン",
       "ref": "twisted-spoon",
       "assetName": "twisted-spoon.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/twisted-spoon.png",
       "outputPath": "public/item-sprites/twisted-spoon.png"
+    },
+    {
+      "kind": "item",
+      "key": "ミストシード",
+      "ref": "misty-seed",
+      "assetName": "misty-seed.png",
+      "outputPath": "public/item-sprites/misty-seed.png"
     },
     {
       "kind": "item",
       "key": "メタルコート",
       "ref": "metal-coat",
       "assetName": "metal-coat.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/metal-coat.png",
       "outputPath": "public/item-sprites/metal-coat.png"
     },
     {
@@ -456,7 +592,6 @@
       "key": "メトロノーム",
       "ref": "metronome",
       "assetName": "metronome.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/metronome.png",
       "outputPath": "public/item-sprites/metronome.png"
     },
     {
@@ -464,7 +599,6 @@
       "key": "メンタルハーブ",
       "ref": "mental-herb",
       "assetName": "mental-herb.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/mental-herb.png",
       "outputPath": "public/item-sprites/mental-herb.png"
     },
     {
@@ -472,7 +606,6 @@
       "key": "もくたん",
       "ref": "charcoal",
       "assetName": "charcoal.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/charcoal.png",
       "outputPath": "public/item-sprites/charcoal.png"
     },
     {
@@ -480,7 +613,6 @@
       "key": "ものしりメガネ",
       "ref": "wise-glasses",
       "assetName": "wise-glasses.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/wise-glasses.png",
       "outputPath": "public/item-sprites/wise-glasses.png"
     },
     {
@@ -488,7 +620,6 @@
       "key": "ヤチェのみ",
       "ref": "yache-berry",
       "assetName": "yache-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/yache-berry.png",
       "outputPath": "public/item-sprites/yache-berry.png"
     },
     {
@@ -496,15 +627,20 @@
       "key": "やわらかいすな",
       "ref": "soft-sand",
       "assetName": "soft-sand.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/soft-sand.png",
       "outputPath": "public/item-sprites/soft-sand.png"
+    },
+    {
+      "kind": "item",
+      "key": "ようせいのハネ",
+      "ref": "fairy-feather",
+      "assetName": "fairy-feather.png",
+      "outputPath": "public/item-sprites/fairy-feather.png"
     },
     {
       "kind": "item",
       "key": "ヨプのみ",
       "ref": "chople-berry",
       "assetName": "chople-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/chople-berry.png",
       "outputPath": "public/item-sprites/chople-berry.png"
     },
     {
@@ -512,7 +648,6 @@
       "key": "ヨロギのみ",
       "ref": "charti-berry",
       "assetName": "charti-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/charti-berry.png",
       "outputPath": "public/item-sprites/charti-berry.png"
     },
     {
@@ -520,7 +655,6 @@
       "key": "ラムのみ",
       "ref": "lum-berry",
       "assetName": "lum-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/lum-berry.png",
       "outputPath": "public/item-sprites/lum-berry.png"
     },
     {
@@ -528,7 +662,6 @@
       "key": "りゅうのキバ",
       "ref": "dragon-fang",
       "assetName": "dragon-fang.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dragon-fang.png",
       "outputPath": "public/item-sprites/dragon-fang.png"
     },
     {
@@ -536,7 +669,6 @@
       "key": "リリバのみ",
       "ref": "babiri-berry",
       "assetName": "babiri-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/babiri-berry.png",
       "outputPath": "public/item-sprites/babiri-berry.png"
     },
     {
@@ -544,23 +676,34 @@
       "key": "リンドのみ",
       "ref": "rindo-berry",
       "assetName": "rindo-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rindo-berry.png",
       "outputPath": "public/item-sprites/rindo-berry.png"
+    },
+    {
+      "kind": "item",
+      "key": "レッドカード",
+      "ref": "red-card",
+      "assetName": "red-card.png",
+      "outputPath": "public/item-sprites/red-card.png"
     },
     {
       "kind": "item",
       "key": "ロゼルのみ",
       "ref": "roseli-berry",
       "assetName": "roseli-berry.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/roseli-berry.png",
       "outputPath": "public/item-sprites/roseli-berry.png"
+    },
+    {
+      "kind": "item",
+      "key": "とつげきチョッキ",
+      "ref": "assault-vest",
+      "assetName": "assault-vest.png",
+      "outputPath": "public/item-sprites/assault-vest.png"
     },
     {
       "kind": "mega",
       "key": "mega-abomasnow",
       "ref": "abomasite",
       "assetName": "abomasite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/abomasite.png",
       "outputPath": "public/item-sprites/abomasite.png"
     },
     {
@@ -568,15 +711,20 @@
       "key": "mega-absol",
       "ref": "absolite",
       "assetName": "absolite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/absolite.png",
       "outputPath": "public/item-sprites/absolite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-absol-z",
+      "ref": "absolitez",
+      "assetName": "absolitez.png",
+      "outputPath": "public/item-sprites/absolitez.png"
     },
     {
       "kind": "mega",
       "key": "mega-aerodactyl",
       "ref": "aerodactylite",
       "assetName": "aerodactylite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/aerodactylite.png",
       "outputPath": "public/item-sprites/aerodactylite.png"
     },
     {
@@ -584,7 +732,6 @@
       "key": "mega-aggron",
       "ref": "aggronite",
       "assetName": "aggronite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/aggronite.png",
       "outputPath": "public/item-sprites/aggronite.png"
     },
     {
@@ -592,7 +739,6 @@
       "key": "mega-alakazam",
       "ref": "alakazite",
       "assetName": "alakazite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/alakazite.png",
       "outputPath": "public/item-sprites/alakazite.png"
     },
     {
@@ -600,7 +746,6 @@
       "key": "mega-altaria",
       "ref": "altarianite",
       "assetName": "altarianite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/altarianite.png",
       "outputPath": "public/item-sprites/altarianite.png"
     },
     {
@@ -608,7 +753,6 @@
       "key": "mega-ampharos",
       "ref": "ampharosite",
       "assetName": "ampharosite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ampharosite.png",
       "outputPath": "public/item-sprites/ampharosite.png"
     },
     {
@@ -616,7 +760,6 @@
       "key": "mega-audino",
       "ref": "audinite",
       "assetName": "audinite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/audinite.png",
       "outputPath": "public/item-sprites/audinite.png"
     },
     {
@@ -624,7 +767,6 @@
       "key": "mega-banette",
       "ref": "banettite",
       "assetName": "banettite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/banettite.png",
       "outputPath": "public/item-sprites/banettite.png"
     },
     {
@@ -632,7 +774,6 @@
       "key": "mega-beedrill",
       "ref": "beedrillite",
       "assetName": "beedrillite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/beedrillite.png",
       "outputPath": "public/item-sprites/beedrillite.png"
     },
     {
@@ -640,7 +781,6 @@
       "key": "mega-blastoise",
       "ref": "blastoisinite",
       "assetName": "blastoisinite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/blastoisinite.png",
       "outputPath": "public/item-sprites/blastoisinite.png"
     },
     {
@@ -648,7 +788,6 @@
       "key": "mega-camerupt",
       "ref": "cameruptite",
       "assetName": "cameruptite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/cameruptite.png",
       "outputPath": "public/item-sprites/cameruptite.png"
     },
     {
@@ -656,7 +795,6 @@
       "key": "mega-charizard-x",
       "ref": "charizardite-x",
       "assetName": "charizardite-x.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/charizardite-x.png",
       "outputPath": "public/item-sprites/charizardite-x.png"
     },
     {
@@ -664,7 +802,6 @@
       "key": "mega-charizard-y",
       "ref": "charizardite-y",
       "assetName": "charizardite-y.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/charizardite-y.png",
       "outputPath": "public/item-sprites/charizardite-y.png"
     },
     {
@@ -672,7 +809,6 @@
       "key": "mega-gallade",
       "ref": "galladite",
       "assetName": "galladite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/galladite.png",
       "outputPath": "public/item-sprites/galladite.png"
     },
     {
@@ -680,15 +816,20 @@
       "key": "mega-garchomp",
       "ref": "garchompite",
       "assetName": "garchompite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/garchompite.png",
       "outputPath": "public/item-sprites/garchompite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-garchomp-z",
+      "ref": "garchompitez",
+      "assetName": "garchompitez.png",
+      "outputPath": "public/item-sprites/garchompitez.png"
     },
     {
       "kind": "mega",
       "key": "mega-gardevoir",
       "ref": "gardevoirite",
       "assetName": "gardevoirite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/gardevoirite.png",
       "outputPath": "public/item-sprites/gardevoirite.png"
     },
     {
@@ -696,7 +837,6 @@
       "key": "mega-gengar",
       "ref": "gengarite",
       "assetName": "gengarite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/gengarite.png",
       "outputPath": "public/item-sprites/gengarite.png"
     },
     {
@@ -704,7 +844,6 @@
       "key": "mega-glalie",
       "ref": "glalitite",
       "assetName": "glalitite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/glalitite.png",
       "outputPath": "public/item-sprites/glalitite.png"
     },
     {
@@ -712,7 +851,6 @@
       "key": "mega-gyarados",
       "ref": "gyaradosite",
       "assetName": "gyaradosite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/gyaradosite.png",
       "outputPath": "public/item-sprites/gyaradosite.png"
     },
     {
@@ -720,7 +858,6 @@
       "key": "mega-heracross",
       "ref": "heracronite",
       "assetName": "heracronite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/heracronite.png",
       "outputPath": "public/item-sprites/heracronite.png"
     },
     {
@@ -728,7 +865,6 @@
       "key": "mega-houndoom",
       "ref": "houndoominite",
       "assetName": "houndoominite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/houndoominite.png",
       "outputPath": "public/item-sprites/houndoominite.png"
     },
     {
@@ -736,7 +872,6 @@
       "key": "mega-kangaskhan",
       "ref": "kangaskhanite",
       "assetName": "kangaskhanite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/kangaskhanite.png",
       "outputPath": "public/item-sprites/kangaskhanite.png"
     },
     {
@@ -744,23 +879,55 @@
       "key": "mega-lopunny",
       "ref": "lopunnite",
       "assetName": "lopunnite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/lopunnite.png",
       "outputPath": "public/item-sprites/lopunnite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-tatsugiri-droopy",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/tatsugirinite.png",
+      "assetName": "tatsugirinite.png",
+      "outputPath": "public/item-sprites/tatsugirinite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-tatsugiri-stretchy",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/tatsugirinite.png",
+      "assetName": "tatsugirinite.png",
+      "outputPath": "public/item-sprites/tatsugirinite.png"
     },
     {
       "kind": "mega",
       "key": "mega-lucario",
       "ref": "lucarionite",
       "assetName": "lucarionite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/lucarionite.png",
       "outputPath": "public/item-sprites/lucarionite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-lucario-z",
+      "ref": "lucarionitez",
+      "assetName": "lucarionitez.png",
+      "outputPath": "public/item-sprites/lucarionitez.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-golisopod",
+      "ref": "golisopite",
+      "assetName": "golisopite.png",
+      "outputPath": "public/item-sprites/golisopite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-baxcalibur",
+      "ref": "baxcalibrite",
+      "assetName": "baxcalibrite.png",
+      "outputPath": "public/item-sprites/baxcalibrite.png"
     },
     {
       "kind": "mega",
       "key": "mega-manectric",
       "ref": "manectite",
       "assetName": "manectite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/manectite.png",
       "outputPath": "public/item-sprites/manectite.png"
     },
     {
@@ -768,403 +935,7 @@
       "key": "mega-medicham",
       "ref": "medichamite",
       "assetName": "medichamite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/medichamite.png",
       "outputPath": "public/item-sprites/medichamite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-greninja",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/greninjite.png",
-      "assetName": "greninjite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/greninjite.png",
-      "outputPath": "public/item-sprites/greninjite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-delphox",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/delphoxite.png",
-      "assetName": "delphoxite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/delphoxite.png",
-      "outputPath": "public/item-sprites/delphoxite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-meowstic",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/meowsticite.png",
-      "assetName": "meowsticite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/meowsticite.png",
-      "outputPath": "public/item-sprites/meowsticite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-starmie",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/starminite.png",
-      "assetName": "starminite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/starminite.png",
-      "outputPath": "public/item-sprites/starminite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-froslass",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/froslassite.png",
-      "assetName": "froslassite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/froslassite.png",
-      "outputPath": "public/item-sprites/froslassite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-hawlucha",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/hawluchanite.png",
-      "assetName": "hawluchanite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/hawluchanite.png",
-      "outputPath": "public/item-sprites/hawluchanite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-skarmory",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/skarmorite.png",
-      "assetName": "skarmorite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/skarmorite.png",
-      "outputPath": "public/item-sprites/skarmorite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-excadrill",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/excadrite.png",
-      "assetName": "excadrite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/excadrite.png",
-      "outputPath": "public/item-sprites/excadrite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-glimmora",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/glimmoranite.png",
-      "assetName": "glimmoranite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/glimmoranite.png",
-      "outputPath": "public/item-sprites/glimmoranite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-dragonite",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/dragoninite.png",
-      "assetName": "dragoninite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/dragoninite.png",
-      "outputPath": "public/item-sprites/dragoninite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-chandelure",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/chandelurite.png",
-      "assetName": "chandelurite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/chandelurite.png",
-      "outputPath": "public/item-sprites/chandelurite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-meganium",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/meganiumite.png",
-      "assetName": "meganiumite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/meganiumite.png",
-      "outputPath": "public/item-sprites/meganiumite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-feraligatr",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/feraligite.png",
-      "assetName": "feraligite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/feraligite.png",
-      "outputPath": "public/item-sprites/feraligite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-emboar",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/emboarite.png",
-      "assetName": "emboarite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/emboarite.png",
-      "outputPath": "public/item-sprites/emboarite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-scovillain",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/scovillainite.png",
-      "assetName": "scovillainite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/scovillainite.png",
-      "outputPath": "public/item-sprites/scovillainite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-clefable",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/clefablite.png",
-      "assetName": "clefablite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/clefablite.png",
-      "outputPath": "public/item-sprites/clefablite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-victreebel",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/victreebelite.png",
-      "assetName": "victreebelite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/victreebelite.png",
-      "outputPath": "public/item-sprites/victreebelite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-chimecho",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/chimechite.png",
-      "assetName": "chimechite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/chimechite.png",
-      "outputPath": "public/item-sprites/chimechite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-golurk",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/golurkite.png",
-      "assetName": "golurkite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/golurkite.png",
-      "outputPath": "public/item-sprites/golurkite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-chesnaught",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/chesnaughtite.png",
-      "assetName": "chesnaughtite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/chesnaughtite.png",
-      "outputPath": "public/item-sprites/chesnaughtite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-drampa",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/drampanite.png",
-      "assetName": "drampanite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/drampanite.png",
-      "outputPath": "public/item-sprites/drampanite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-crabominable",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/crabominite.png",
-      "assetName": "crabominite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/crabominite.png",
-      "outputPath": "public/item-sprites/crabominite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-staraptor",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/staraptite.png",
-      "assetName": "staraptite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/staraptite.png",
-      "outputPath": "public/item-sprites/staraptite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-metagross",
-      "ref": "metagrossite",
-      "assetName": "metagrossite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/metagrossite.png",
-      "outputPath": "public/item-sprites/metagrossite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-scolipede",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/scolipite.png",
-      "assetName": "scolipite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/scolipite.png",
-      "outputPath": "public/item-sprites/scolipite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-scrafty",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/scraftinite.png",
-      "assetName": "scraftinite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/scraftinite.png",
-      "outputPath": "public/item-sprites/scraftinite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-eelektross",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/eelektrossite.png",
-      "assetName": "eelektrossite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/eelektrossite.png",
-      "outputPath": "public/item-sprites/eelektrossite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-pyroar",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/pyroarite.png",
-      "assetName": "pyroarite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/pyroarite.png",
-      "outputPath": "public/item-sprites/pyroarite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-malamar",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/malamarite.png",
-      "assetName": "malamarite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/malamarite.png",
-      "outputPath": "public/item-sprites/malamarite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-barbaracle",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/barbaracite.png",
-      "assetName": "barbaracite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/barbaracite.png",
-      "outputPath": "public/item-sprites/barbaracite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-dragalge",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/dragalgite.png",
-      "assetName": "dragalgite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/dragalgite.png",
-      "outputPath": "public/item-sprites/dragalgite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-falinks",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/falinksite.png",
-      "assetName": "falinksite.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/falinksite.png",
-      "outputPath": "public/item-sprites/falinksite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-raichu-x",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/raichunitex.png",
-      "assetName": "raichunitex.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/raichunitex.png",
-      "outputPath": "public/item-sprites/raichunitex.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-raichu-y",
-      "ref": "https://www.serebii.net/itemdex/sprites/za/raichunitey.png",
-      "assetName": "raichunitey.png",
-      "remoteUrl": "https://www.serebii.net/itemdex/sprites/za/raichunitey.png",
-      "outputPath": "public/item-sprites/raichunitey.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-sceptile",
-      "ref": "sceptilite",
-      "assetName": "sceptilite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/sceptilite.png",
-      "outputPath": "public/item-sprites/sceptilite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-blaziken",
-      "ref": "blazikenite",
-      "assetName": "blazikenite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/blazikenite.png",
-      "outputPath": "public/item-sprites/blazikenite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-swampert",
-      "ref": "swampertite",
-      "assetName": "swampertite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/swampertite.png",
-      "outputPath": "public/item-sprites/swampertite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-mawile",
-      "ref": "mawilite",
-      "assetName": "mawilite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/mawilite.png",
-      "outputPath": "public/item-sprites/mawilite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-salamence",
-      "ref": "salamencite",
-      "assetName": "salamencite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/salamencite.png",
-      "outputPath": "public/item-sprites/salamencite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-pidgeot",
-      "ref": "pidgeotite",
-      "assetName": "pidgeotite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/pidgeotite.png",
-      "outputPath": "public/item-sprites/pidgeotite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-pinsir",
-      "ref": "pinsirite",
-      "assetName": "pinsirite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/pinsirite.png",
-      "outputPath": "public/item-sprites/pinsirite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-sableye",
-      "ref": "sablenite",
-      "assetName": "sablenite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/sablenite.png",
-      "outputPath": "public/item-sprites/sablenite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-scizor",
-      "ref": "scizorite",
-      "assetName": "scizorite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/scizorite.png",
-      "outputPath": "public/item-sprites/scizorite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-sharpedo",
-      "ref": "sharpedonite",
-      "assetName": "sharpedonite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/sharpedonite.png",
-      "outputPath": "public/item-sprites/sharpedonite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-slowbro",
-      "ref": "slowbronite",
-      "assetName": "slowbronite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/slowbronite.png",
-      "outputPath": "public/item-sprites/slowbronite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-steelix",
-      "ref": "steelixite",
-      "assetName": "steelixite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/steelixite.png",
-      "outputPath": "public/item-sprites/steelixite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-tyranitar",
-      "ref": "tyranitarite",
-      "assetName": "tyranitarite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/tyranitarite.png",
-      "outputPath": "public/item-sprites/tyranitarite.png"
-    },
-    {
-      "kind": "mega",
-      "key": "mega-venusaur",
-      "ref": "venusaurite",
-      "assetName": "venusaurite.png",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/venusaurite.png",
-      "outputPath": "public/item-sprites/venusaurite.png"
-    }
-  ],
-  "reusedLocal": [
-    {
-      "kind": "item",
-      "key": "ようせいのハネ",
-      "ref": "fairy-feather",
-      "assetName": "fairy-feather.png",
-      "outputPath": "public/item-sprites/fairy-feather.png",
-      "fallback": "existing local asset after fetch failure",
-      "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/fairy-feather.png"
     },
     {
       "kind": "mega",
@@ -1172,6 +943,342 @@
       "ref": "item-sprites/floettite.png",
       "assetName": "floettite.png",
       "outputPath": "public/item-sprites/floettite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-greninja",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/greninjite.png",
+      "assetName": "greninjite.png",
+      "outputPath": "public/item-sprites/greninjite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-delphox",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/delphoxite.png",
+      "assetName": "delphoxite.png",
+      "outputPath": "public/item-sprites/delphoxite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-meowstic",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/meowsticite.png",
+      "assetName": "meowsticite.png",
+      "outputPath": "public/item-sprites/meowsticite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-starmie",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/starminite.png",
+      "assetName": "starminite.png",
+      "outputPath": "public/item-sprites/starminite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-froslass",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/froslassite.png",
+      "assetName": "froslassite.png",
+      "outputPath": "public/item-sprites/froslassite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-hawlucha",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/hawluchanite.png",
+      "assetName": "hawluchanite.png",
+      "outputPath": "public/item-sprites/hawluchanite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-skarmory",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/skarmorite.png",
+      "assetName": "skarmorite.png",
+      "outputPath": "public/item-sprites/skarmorite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-excadrill",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/excadrite.png",
+      "assetName": "excadrite.png",
+      "outputPath": "public/item-sprites/excadrite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-glimmora",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/glimmoranite.png",
+      "assetName": "glimmoranite.png",
+      "outputPath": "public/item-sprites/glimmoranite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-dragonite",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/dragoninite.png",
+      "assetName": "dragoninite.png",
+      "outputPath": "public/item-sprites/dragoninite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-chandelure",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/chandelurite.png",
+      "assetName": "chandelurite.png",
+      "outputPath": "public/item-sprites/chandelurite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-meganium",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/meganiumite.png",
+      "assetName": "meganiumite.png",
+      "outputPath": "public/item-sprites/meganiumite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-feraligatr",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/feraligite.png",
+      "assetName": "feraligite.png",
+      "outputPath": "public/item-sprites/feraligite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-emboar",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/emboarite.png",
+      "assetName": "emboarite.png",
+      "outputPath": "public/item-sprites/emboarite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-scovillain",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/scovillainite.png",
+      "assetName": "scovillainite.png",
+      "outputPath": "public/item-sprites/scovillainite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-clefable",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/clefablite.png",
+      "assetName": "clefablite.png",
+      "outputPath": "public/item-sprites/clefablite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-victreebel",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/victreebelite.png",
+      "assetName": "victreebelite.png",
+      "outputPath": "public/item-sprites/victreebelite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-chimecho",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/chimechite.png",
+      "assetName": "chimechite.png",
+      "outputPath": "public/item-sprites/chimechite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-golurk",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/golurkite.png",
+      "assetName": "golurkite.png",
+      "outputPath": "public/item-sprites/golurkite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-chesnaught",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/chesnaughtite.png",
+      "assetName": "chesnaughtite.png",
+      "outputPath": "public/item-sprites/chesnaughtite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-drampa",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/drampanite.png",
+      "assetName": "drampanite.png",
+      "outputPath": "public/item-sprites/drampanite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-crabominable",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/crabominite.png",
+      "assetName": "crabominite.png",
+      "outputPath": "public/item-sprites/crabominite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-staraptor",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/staraptite.png",
+      "assetName": "staraptite.png",
+      "outputPath": "public/item-sprites/staraptite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-metagross",
+      "ref": "metagrossite",
+      "assetName": "metagrossite.png",
+      "outputPath": "public/item-sprites/metagrossite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-scolipede",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/scolipite.png",
+      "assetName": "scolipite.png",
+      "outputPath": "public/item-sprites/scolipite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-scrafty",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/scraftinite.png",
+      "assetName": "scraftinite.png",
+      "outputPath": "public/item-sprites/scraftinite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-eelektross",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/eelektrossite.png",
+      "assetName": "eelektrossite.png",
+      "outputPath": "public/item-sprites/eelektrossite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-pyroar",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/pyroarite.png",
+      "assetName": "pyroarite.png",
+      "outputPath": "public/item-sprites/pyroarite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-malamar",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/malamarite.png",
+      "assetName": "malamarite.png",
+      "outputPath": "public/item-sprites/malamarite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-barbaracle",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/barbaracite.png",
+      "assetName": "barbaracite.png",
+      "outputPath": "public/item-sprites/barbaracite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-dragalge",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/dragalgite.png",
+      "assetName": "dragalgite.png",
+      "outputPath": "public/item-sprites/dragalgite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-falinks",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/falinksite.png",
+      "assetName": "falinksite.png",
+      "outputPath": "public/item-sprites/falinksite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-raichu-x",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/raichunitex.png",
+      "assetName": "raichunitex.png",
+      "outputPath": "public/item-sprites/raichunitex.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-raichu-y",
+      "ref": "https://www.serebii.net/itemdex/sprites/za/raichunitey.png",
+      "assetName": "raichunitey.png",
+      "outputPath": "public/item-sprites/raichunitey.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-sceptile",
+      "ref": "sceptilite",
+      "assetName": "sceptilite.png",
+      "outputPath": "public/item-sprites/sceptilite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-blaziken",
+      "ref": "blazikenite",
+      "assetName": "blazikenite.png",
+      "outputPath": "public/item-sprites/blazikenite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-swampert",
+      "ref": "swampertite",
+      "assetName": "swampertite.png",
+      "outputPath": "public/item-sprites/swampertite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-mawile",
+      "ref": "mawilite",
+      "assetName": "mawilite.png",
+      "outputPath": "public/item-sprites/mawilite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-salamence",
+      "ref": "salamencite",
+      "assetName": "salamencite.png",
+      "outputPath": "public/item-sprites/salamencite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-pidgeot",
+      "ref": "pidgeotite",
+      "assetName": "pidgeotite.png",
+      "outputPath": "public/item-sprites/pidgeotite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-pinsir",
+      "ref": "pinsirite",
+      "assetName": "pinsirite.png",
+      "outputPath": "public/item-sprites/pinsirite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-sableye",
+      "ref": "sablenite",
+      "assetName": "sablenite.png",
+      "outputPath": "public/item-sprites/sablenite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-scizor",
+      "ref": "scizorite",
+      "assetName": "scizorite.png",
+      "outputPath": "public/item-sprites/scizorite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-sharpedo",
+      "ref": "sharpedonite",
+      "assetName": "sharpedonite.png",
+      "outputPath": "public/item-sprites/sharpedonite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-slowbro",
+      "ref": "slowbronite",
+      "assetName": "slowbronite.png",
+      "outputPath": "public/item-sprites/slowbronite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-steelix",
+      "ref": "steelixite",
+      "assetName": "steelixite.png",
+      "outputPath": "public/item-sprites/steelixite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-tyranitar",
+      "ref": "tyranitarite",
+      "assetName": "tyranitarite.png",
+      "outputPath": "public/item-sprites/tyranitarite.png"
+    },
+    {
+      "kind": "mega",
+      "key": "mega-venusaur",
+      "ref": "venusaurite",
+      "assetName": "venusaurite.png",
+      "outputPath": "public/item-sprites/venusaurite.png"
     }
   ],
   "failures": []

@@ -311,6 +311,14 @@ export function resolveDamageModifiers(params: {
     finalMultiplier *= 1.3
     notes.push('생명의구슬')
   }
+  if (mode === 'physical' && canonicalAttackerItem === 'こだわりハチマキ') {
+    attackMultiplier *= 1.5
+    notes.push('구애머리띠')
+  }
+  if (mode === 'special' && canonicalAttackerItem === 'こだわりメガネ') {
+    attackMultiplier *= 1.5
+    notes.push('구애안경')
+  }
   if (canonicalAttackerItem === 'たつじんのおび' && adjustedEffectiveness > 1) {
     fixedFinalMods.push(4915)
     notes.push('달인의띠')
@@ -484,6 +492,11 @@ export function resolveDamageModifiers(params: {
   if (mode === 'special' && ((terrain === 'psychic' && canonicalDefenderItem === 'サイコシード') || (terrain === 'misty' && canonicalDefenderItem === 'ミストシード'))) {
     defenseMultiplier *= 1.5
     notes.push(canonicalDefenderItem === 'サイコシード' ? '사이코시드' : '미스트시드')
+  }
+
+  if (mode === 'special' && canonicalDefenderItem === 'とつげきチョッキ') {
+    defenseMultiplier *= 1.5
+    notes.push('돌격조끼')
   }
 
   if (mode === 'physical' && defenderAbility === 'fur-coat') {

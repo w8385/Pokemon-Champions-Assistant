@@ -36,8 +36,8 @@ const expectedUnsupported = {
   '오라휠': 'form-dependent-type',
 }
 
-test('all 510 active Champions moves have a category after the source-only status correction', () => {
-  assert.equal(activeNames.length, 510)
+test('all 520 active Champions moves have an evidenced category', () => {
+  assert.equal(activeNames.length, 520)
   assert.deepEqual(activeNames.filter(name => !metadata[name]), [])
   assert.deepEqual(activeNames.filter(name => !['physical', 'special', 'status'].includes(metadata[name].category)), [])
   assert.equal(metadata['볼가득넣기'].category, 'status')
@@ -46,7 +46,7 @@ test('all 510 active Champions moves have a category after the source-only statu
 test('every active damaging move passes the calculation gate or has one exact reviewed unsupported reason', () => {
   const damaging = activeNames.filter(name => ['physical', 'special'].includes(metadata[name].category))
   const unsupported = damaging.filter(name => !quickMoveSupported(name, metadata[name])).sort()
-  assert.equal(damaging.length, 333)
+  assert.equal(damaging.length, 340)
   assert.deepEqual(unsupported, Object.keys(expectedUnsupported).sort())
   assert.deepEqual(QUICK_DAMAGE_UNSUPPORTED_REASONS, expectedUnsupported)
   for (const name of unsupported) assert.equal(quickDamageUnsupportedReason(name), expectedUnsupported[name], name)

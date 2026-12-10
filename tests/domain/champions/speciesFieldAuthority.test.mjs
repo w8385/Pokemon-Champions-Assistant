@@ -104,16 +104,16 @@ test('runtime effort exports and generator Speed template read one JSON limit in
   assert.equal(buildRules.validCompleteEfforts({ hp: 32, attack: 32, defense: 3, spAttack: 0, spDefense: 0, speed: 0 }), false)
 })
 
-test('real App index, rendered 332+9 forms, accepted backup keys and form fields have the same identities', () => {
+test('real App index, rendered 364+9 forms, accepted backup keys and form fields have the same identities', () => {
   const { authorityRows: rows, authorityIndex: index } = app
-  assert.equal(championsData.rows.length, 332)
+  assert.equal(championsData.rows.length, 364)
   assert.equal(additionalFormSpecs.length, 9)
-  assert.equal(rows.length, 341)
-  assert.equal(index.size, 341)
+  assert.equal(rows.length, 373)
+  assert.equal(index.size, 373)
   const baseKeys = keys(championsData.rows), extraKeys = keys(additionalFormSpecs), actualKeys = keys(rows)
-  assert.equal(baseKeys.size, 332)
+  assert.equal(baseKeys.size, 364)
   assert.equal(extraKeys.size, 9)
-  assert.equal(actualKeys.size, 341)
+  assert.equal(actualKeys.size, 373)
   assert.deepEqual(sorted(actualKeys), sorted(supportedSpeciesKeys))
   assert.deepEqual(sorted(index.keys()), sorted(actualKeys))
   assert.equal([...baseKeys].filter(key => extraKeys.has(key)).length, 0)
@@ -141,9 +141,9 @@ test('real App index, rendered 332+9 forms, accepted backup keys and form fields
   assert.deepEqual(stats.map(stat => index.get('floette-eternal-flower')[stat]), [74,65,67,125,128,92])
 })
 
-test('every rendered type label and 1705 cached Speed values follow the shared label input and existing mechanics', () => {
+test('every rendered type label and 1865 cached Speed values follow the shared label input and existing mechanics', () => {
   const rows = app.authorityRows
-  assert.equal(rows.length * derived.length, 1705)
+  assert.equal(rows.length * derived.length, 1865)
   for (const row of rows) {
     assertTypeLabels(row)
     const neutral = actualStat(row.speed, 32)
@@ -155,10 +155,10 @@ test('every rendered type label and 1705 cached Speed values follow the shared l
   assert.throws(() => assertTypeLabels(changed), /rotom-wash type labels/, 'copied row mutation must be detected without changing catalog')
 })
 
-test('exact-form learnsets remain a 339 mapped + 2 unresolved partition, not a new roster supplier', async () => {
+test('exact-form learnsets remain a 371 mapped + 2 unresolved partition, not a new roster supplier', async () => {
   const { forms, unresolved } = JSON.parse(await source('src/canonical-data/champions/dexGameLearnsets.json'))
   const mapped = new Set(Object.keys(forms)), unknown = new Set(Object.keys(unresolved))
-  assert.equal(mapped.size, 339)
+  assert.equal(mapped.size, 371)
   assert.deepEqual(sorted(unknown), ['mega-meowstic', 'tauros-paldean'])
   assert.equal([...mapped].filter(key => unknown.has(key)).length, 0)
   assert.deepEqual(sorted(new Set([...mapped, ...unknown])), sorted(keys(app.authorityRows)))
