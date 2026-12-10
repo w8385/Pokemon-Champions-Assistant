@@ -22,6 +22,9 @@ test('Korean initials, curated short names and exact base outrank form aliases',
   assert.equal(searchPokemon(roster, '워시')[0].key, 'rotom-wash')
   assert.deepEqual(keys(searchPokemon(roster, '랜드')), ['landorus-therian', 'landorus-incarnate'])
   assert.deepEqual(keys(searchPokemon(roster, 'ㅁㄱㅎㅋ', { includeMega: false })), [])
+  const battleBond = [{ key: 'greninja-battle-bond', name_ko: '개굴닌자 (유대변화)', name_en: 'Greninja (Battle Bond)', speed: 122 }]
+  assert.deepEqual(keys(searchPokemon(battleBond, '개굴닌자 유대변화', { allowLoose: false })), ['greninja-battle-bond'])
+  assert.deepEqual(keys(searchPokemon(battleBond, '유대변화 개굴닌자', { allowLoose: false })), ['greninja-battle-bond'])
 })
 
 test('query normalization keeps initials, handles punctuation and does not match punctuation-only', () => {

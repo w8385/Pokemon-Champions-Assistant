@@ -15,6 +15,8 @@ export function speciesSearchCandidates(row: SpeedLineSpecies): string[] {
   if (row.key.startsWith('mega-')) extra.push(row.key.slice(5))
   if (row.key.startsWith('rotom-')) extra.push(`로토무${row.name_ko.replace(/로토무$/, '')}`)
   if (row.key.startsWith('gourgeist-')) extra.push(row.name_ko.replace(/^보통\s*/, ''), row.name_en.replace(/^Gourgeist\s*/, 'Gourgeist '))
+  const koreanFormName = row.name_ko.match(/^(.+?)\s*\(([^()]+)\)$/)
+  if (koreanFormName) extra.push(`${koreanFormName[2]} ${koreanFormName[1]}`)
   if (row.key === 'basculegion') extra.push('대쓰여너', '대쓰여너수컷', 'Basculegion', 'Basculegion Male')
   if (row.key === 'basculegion-female') extra.push('대쓰여너', '대쓰여너암컷', 'Basculegion', 'Basculegion Female')
   if (row.key === 'floette-eternal-flower') extra.push('영원의 꽃 플라엣테', '영원의꽃 플라엣테', '영원의꽃플라엣테', 'Eternal Flower Floette')
