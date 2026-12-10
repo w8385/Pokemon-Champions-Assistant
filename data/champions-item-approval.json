@@ -1,7 +1,9 @@
 {
-  "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
-  "rawItemSha256": "556ad830a535d6280310379f8dfa738f45ef3f38896b86f4a3981aae8269df5e",
-  "rawJapaneseNamesSha256": "4de61e0bb29d93ef7c494a3d0168d9e2bd5093943356543508ed6da8657e2b3c",
+  "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+  "rawItemSha256": "cf0f830f43d5ddd59909d7b94ce96125cc97b7fdadae71e7a2de7508a5d72ba3",
+  "rawJapaneseNamesSha256": "f40f95233759cf9bfa25d90cdbbd94cab0c051b01be35b15032b6ebb35ab878a",
+  "regulation": "M-D",
+  "officialItemUrl": "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs179440087330payxlf/ja/item.html",
   "sourceRows": [
     {
       "sourceItemId": 214,
@@ -9,8 +11,38 @@
       "categoryA": "1"
     },
     {
+      "sourceItemId": 1883,
+      "nameJa": "ものまねハーブ",
+      "categoryA": "1"
+    },
+    {
+      "sourceItemId": 220,
+      "nameJa": "こだわりハチマキ",
+      "categoryA": "1"
+    },
+    {
+      "sourceItemId": 297,
+      "nameJa": "こだわりメガネ",
+      "categoryA": "1"
+    },
+    {
       "sourceItemId": 287,
       "nameJa": "こだわりスカーフ",
+      "categoryA": "1"
+    },
+    {
+      "sourceItemId": 846,
+      "nameJa": "ビビリだま",
+      "categoryA": "1"
+    },
+    {
+      "sourceItemId": 639,
+      "nameJa": "じゃくてんほけん",
+      "categoryA": "1"
+    },
+    {
+      "sourceItemId": 640,
+      "nameJa": "とつげきチョッキ",
       "categoryA": "1"
     },
     {
@@ -389,6 +421,16 @@
       "categoryA": "10"
     },
     {
+      "sourceItemId": 272,
+      "nameJa": "どくどくだま",
+      "categoryA": "10"
+    },
+    {
+      "sourceItemId": 273,
+      "nameJa": "かえんだま",
+      "categoryA": "10"
+    },
+    {
       "sourceItemId": 278,
       "nameJa": "くろいてっきゅう",
       "categoryA": "10"
@@ -664,6 +706,16 @@
       "categoryA": "8"
     },
     {
+      "sourceItemId": 684,
+      "nameJa": "ラティアスナイト",
+      "categoryA": "8"
+    },
+    {
+      "sourceItemId": 685,
+      "nameJa": "ラティオスナイト",
+      "categoryA": "8"
+    },
+    {
       "sourceItemId": 2639,
       "nameJa": "ムクホークナイト",
       "categoryA": "8"
@@ -706,6 +758,11 @@
     {
       "sourceItemId": 2566,
       "nameJa": "ユキメノコナイト",
+      "categoryA": "8"
+    },
+    {
+      "sourceItemId": 2567,
+      "nameJa": "ヒードラナイト",
       "categoryA": "8"
     },
     {
@@ -824,13 +881,18 @@
       "categoryA": "8"
     },
     {
-      "sourceItemId": 2648,
-      "nameJa": "セグレイブナイト",
+      "sourceItemId": 2650,
+      "nameJa": "キラフロルナイト",
       "categoryA": "8"
     },
     {
-      "sourceItemId": 2650,
-      "nameJa": "キラフロルナイト",
+      "sourceItemId": 2649,
+      "nameJa": "シャリタツナイト",
+      "categoryA": "8"
+    },
+    {
+      "sourceItemId": 2648,
+      "nameJa": "セグレイブナイト",
       "categoryA": "8"
     }
   ],
@@ -880,6 +942,10 @@
       "sourceItemId": 253
     },
     {
+      "canonical": "かえんだま",
+      "sourceItemId": 273
+    },
+    {
       "canonical": "カゴのみ",
       "sourceItemId": 150
     },
@@ -920,6 +986,10 @@
       "sourceItemId": 884
     },
     {
+      "canonical": "クラボのみ",
+      "sourceItemId": 149
+    },
+    {
       "canonical": "グランドコート",
       "sourceItemId": 879
     },
@@ -944,6 +1014,14 @@
       "sourceItemId": 287
     },
     {
+      "canonical": "こだわりハチマキ",
+      "sourceItemId": 220
+    },
+    {
+      "canonical": "こだわりメガネ",
+      "sourceItemId": 297
+    },
+    {
       "canonical": "ゴツゴツメット",
       "sourceItemId": 540
     },
@@ -966,6 +1044,10 @@
     {
       "canonical": "しめったいわ",
       "sourceItemId": 285
+    },
+    {
+      "canonical": "じゃくてんほけん",
+      "sourceItemId": 639
     },
     {
       "canonical": "シュカのみ",
@@ -1012,6 +1094,10 @@
       "sourceItemId": 194
     },
     {
+      "canonical": "チーゴのみ",
+      "sourceItemId": 152
+    },
+    {
       "canonical": "ちからのハチマキ",
       "sourceItemId": 266
     },
@@ -1024,6 +1110,10 @@
       "sourceItemId": 236
     },
     {
+      "canonical": "どくどくだま",
+      "sourceItemId": 272
+    },
+    {
       "canonical": "どくバリ",
       "sourceItemId": 245
     },
@@ -1032,8 +1122,16 @@
       "sourceItemId": 246
     },
     {
+      "canonical": "とつげきチョッキ",
+      "sourceItemId": 640
+    },
+    {
       "canonical": "ながねぎ",
       "sourceItemId": 259
+    },
+    {
+      "canonical": "ナナシのみ",
+      "sourceItemId": 153
     },
     {
       "canonical": "ナモのみ",
@@ -1066,6 +1164,10 @@
     {
       "canonical": "ひかりのねんど",
       "sourceItemId": 269
+    },
+    {
+      "canonical": "ビビリだま",
+      "sourceItemId": 846
     },
     {
       "canonical": "ヒメリのみ",
@@ -1114,6 +1216,14 @@
     {
       "canonical": "ものしりメガネ",
       "sourceItemId": 267
+    },
+    {
+      "canonical": "ものまねハーブ",
+      "sourceItemId": 1883
+    },
+    {
+      "canonical": "モモンのみ",
+      "sourceItemId": 151
     },
     {
       "canonical": "ヤチェのみ",
@@ -1254,6 +1364,14 @@
       "sourceItemId": 2636
     },
     {
+      "canonical": "라티아스나이트",
+      "sourceItemId": 684
+    },
+    {
+      "canonical": "라티오스나이트",
+      "sourceItemId": 685
+    },
+    {
       "canonical": "루차불나이트",
       "sourceItemId": 2583
     },
@@ -1336,6 +1454,10 @@
     {
       "canonical": "스코빌런나이트",
       "sourceItemId": 2647
+    },
+    {
+      "canonical": "싸리용나이트",
+      "sourceItemId": 2649
     },
     {
       "canonical": "썬더볼트나이트",
@@ -1484,13 +1606,12 @@
     {
       "canonical": "후딘나이트",
       "sourceItemId": 679
+    },
+    {
+      "canonical": "히드런나이트",
+      "sourceItemId": 2567
     }
   ],
-  "sourceOnlyUnconfirmed": [
-    "クラボのみ",
-    "モモンのみ",
-    "チーゴのみ",
-    "ナナシのみ"
-  ],
-  "note": "Pinned source row presence plus separately checked-in provisional ordinary allowset; not current regulation or equip legality. Raw hashes identify upstream bytes, not this reduced extraction."
+  "sourceOnlyUnconfirmed": [],
+  "note": "Pinned Pokémon Champions v1.3.0 item rows; all 178 entries match the official Regulation M-D eligible-held-item list (93 ordinary items and 85 Mega Stones)."
 }

@@ -640,7 +640,7 @@
       "path": "tests/domain/battle/quickMoveCorpusGuard.test.mjs",
       "titles": [
         {
-          "name": "all 510 active Champions moves have a category after the source-only status correction",
+          "name": "all 520 active Champions moves have an evidenced category",
           "nesting": 0
         },
         {
@@ -679,6 +679,24 @@
         },
         {
           "name": "Speed comparison has no second nature state and legacy overrides are ignored",
+          "nesting": 0
+        }
+      ]
+    },
+    {
+      "id": "tests/domain/battle/regulationMdItems.test.mjs",
+      "path": "tests/domain/battle/regulationMdItems.test.mjs",
+      "titles": [
+        {
+          "name": "Choice Band raises only physical Attack by 1.5x for every supported label",
+          "nesting": 0
+        },
+        {
+          "name": "Choice Specs raises only special Attack by 1.5x for every supported label",
+          "nesting": 0
+        },
+        {
+          "name": "Assault Vest raises only special Defense by 1.5x for every supported label",
           "nesting": 0
         }
       ]
@@ -1126,11 +1144,11 @@
       "path": "tests/domain/champions/championsOnlyItems.test.mjs",
       "titles": [
         {
-          "name": "pinned namespace and explicit approval produce exact 81/81 without promoting source-only berries",
+          "name": "pinned Regulation M-D namespace produces the exact 93 ordinary items and 85 form stones",
           "nesting": 0
         },
         {
-          "name": "offline approval check is byte/mtime invariant; historical 82-item report is retained",
+          "name": "offline approval check is byte/mtime invariant; the pre-M-D historical report is retained",
           "nesting": 0
         },
         {
@@ -1256,6 +1274,28 @@
       ]
     },
     {
+      "id": "tests/domain/champions/regulationMdRoster.test.mjs",
+      "path": "tests/domain/champions/regulationMdRoster.test.mjs",
+      "titles": [
+        {
+          "name": "canonical roster is the dated official Regulation M-D snapshot",
+          "nesting": 0
+        },
+        {
+          "name": "new exact forms keep their source identities, stats, and abilities",
+          "nesting": 0
+        },
+        {
+          "name": "every M-D roster row has a checked sprite hash without refreshing old assets",
+          "nesting": 0
+        },
+        {
+          "name": "usage suggestions remain explicitly labeled as the older M-B snapshot",
+          "nesting": 0
+        }
+      ]
+    },
+    {
       "id": "tests/selectableNatures.test.mjs",
       "path": "tests/domain/champions/selectableNatures.test.mjs",
       "titles": [
@@ -1304,15 +1344,15 @@
           "nesting": 0
         },
         {
-          "name": "real App index, rendered 332+9 forms, accepted backup keys and form fields have the same identities",
+          "name": "real App index, rendered 364+9 forms, accepted backup keys and form fields have the same identities",
           "nesting": 0
         },
         {
-          "name": "every rendered type label and 1705 cached Speed values follow the shared label input and existing mechanics",
+          "name": "every rendered type label and 1865 cached Speed values follow the shared label input and existing mechanics",
           "nesting": 0
         },
         {
-          "name": "exact-form learnsets remain a 339 mapped + 2 unresolved partition, not a new roster supplier",
+          "name": "exact-form learnsets remain a 371 mapped + 2 unresolved partition, not a new roster supplier",
           "nesting": 0
         }
       ]
@@ -2526,7 +2566,7 @@
           "nesting": 0
         },
         {
-          "name": "all 510 pinned source move types agree in lazy pool and small fresh-route index",
+          "name": "all 520 pinned source move types agree in lazy pool and small fresh-route index",
           "nesting": 0
         },
         {
@@ -2630,7 +2670,7 @@
           "nesting": 0
         },
         {
-          "name": "unknown token and mismatched category show recovery instead of selecting another item",
+          "name": "unknown token and mismatched category show recovery while M-D aliases stay selectable",
           "nesting": 0
         }
       ]
@@ -2684,7 +2724,7 @@
           "nesting": 0
         },
         {
-          "name": "every one of 510 canonical moves reverses the exact 339 form pools, including forms and sparse moves",
+          "name": "every one of 520 canonical moves reverses the exact 371 form pools, including forms and sparse moves",
           "nesting": 0
         },
         {
@@ -4164,7 +4204,7 @@
           "nesting": 0
         },
         {
-          "name": "Mega X/Y/Z and Starmie exact forms resolve their own stones",
+          "name": "Mega X/Y/Z, Starmie, and shared Tatsugiri forms resolve their own stones",
           "nesting": 0
         },
         {
@@ -4202,7 +4242,11 @@
           "nesting": 0
         },
         {
-          "name": "510 source identities and all historical-only rows survive without invented IDs",
+          "name": "ten M-D source-only moves expose only the exact pinned game fields",
+          "nesting": 0
+        },
+        {
+          "name": "520 source identities and all historical-only rows survive without invented IDs",
           "nesting": 0
         },
         {
@@ -4586,7 +4630,7 @@
       "path": "tests/quality/tooling/itemDescriptionProducer.test.mjs",
       "titles": [
         {
-          "name": "pinned producer checks offline and 162 identities preserve 43 historical entries",
+          "name": "pinned producer checks offline and 178 identities preserve 43 historical entries",
           "nesting": 0
         },
         {

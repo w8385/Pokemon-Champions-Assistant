@@ -77,6 +77,10 @@ test('actual opponent item handler uses first visible candidate without an arrow
   assert.equal(first.state.opponents[0].item, first.options('구애')[0])
   const exact = itemFixture('unrecognized-old-raw'); exact.context.focus(); exact.type('こだわりスカーフ'); exact.key('Enter')
   assert.equal(exact.state.opponents[0].item, 'こだわりスカーフ', 'open exact query selects approved candidate')
+  for (const raw of ['とつげきチョッキ', '돌격조끼', 'Assault Vest']) {
+    const approved = itemFixture('unrecognized-old-raw'); approved.context.focus(); approved.type(raw); approved.key('Enter')
+    assert.equal(approved.state.opponents[0].item, 'とつげきチョッキ', `approved M-D alias: ${raw}`)
+  }
   for (const guard of ['closed', 'Escape', 'Tab', 'ime', '229']) {
     const app = itemFixture('unrecognized-old-raw'); app.context.focus(); app.type('구애')
     if (guard === 'closed') app.context.closeAutocompleteMenu('opponent-item-0')
@@ -95,7 +99,7 @@ test('actual opponent item handler uses first visible candidate without an arrow
       assert.equal(app.state.opponents[0].item, 'unrecognized-old-raw', `${guard}: ${raw || 'explicit blank'}`)
     }
   }
-  for (const raw of ['not-an-item', '돌격조끼', 'とつげきチョッキ', 'Assault Vest', '']) {
+  for (const raw of ['not-an-item', '']) {
     const app = itemFixture('unrecognized-old-raw'); app.context.focus(); app.type(raw); app.key('Enter')
     assert.equal(app.state.opponents[0].item, raw === '' ? '' : 'unrecognized-old-raw', raw)
   }

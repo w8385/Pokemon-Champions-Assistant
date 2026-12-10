@@ -13,7 +13,7 @@ const optionsMatch = source.match(/export const CHAMPIONS_ITEM_OPTIONS = \[([\s\
 if (!optionsMatch) throw new Error('Could not find CHAMPIONS_ITEM_OPTIONS')
 const options = [...optionsMatch[1].matchAll(/["']([^"']+)["']/g)].map((entry) => entry[1])
 const approvalBytes = await fs.readFile(path.join(rootDir, 'data', 'champions-item-approval.json'))
-if (createHash('sha256').update(approvalBytes).digest('hex') !== '1afd0b574b7b01c25f9feb68a5811832d2e6cc64096b4bbb770e4e561caab79c') throw new Error('pinned approval fixture changed')
+if (createHash('sha256').update(approvalBytes).digest('hex') !== '497d121f01c91871eef90282fac501d6a54b003d426a9206c90618dacc333a5f') throw new Error('pinned approval fixture changed')
 const approval = JSON.parse(approvalBytes)
 
 function parseRecord(name) {
@@ -84,13 +84,11 @@ if (!appSource.includes("'いのちのたま': { ko: '공격 기술의 대미지
   failures.push('Life Orb tooltip summary is missing')
 }
 const expected = approval.approvedOrdinary.map(row => row.canonical)
-if (options.length !== 81 || new Set(options).size !== 81 || options.some(item => !expected.includes(item))) failures.push(`approved ordinary item set mismatch: expected exact 81, got ${options.length}`)
-if (approval.requiredStones.length !== 81 || new Set(approval.requiredStones.map(row => row.canonical)).size !== 81) failures.push('required stone set mismatch')
-for (const excluded of ['とつげきチョッキ', '돌격조끼', 'Assault Vest', ...approval.sourceOnlyUnconfirmed]) {
-  if (options.includes(excluded) || source.includes(JSON.stringify(excluded))) failures.push(`unapproved item in registry: ${excluded}`)
-}
+if (options.length !== 93 || new Set(options).size !== 93 || options.some(item => !expected.includes(item))) failures.push(`approved ordinary item set mismatch: expected exact 93, got ${options.length}`)
+if (approval.requiredStones.length !== 85 || new Set(approval.requiredStones.map(row => row.canonical)).size !== 85) failures.push('required stone set mismatch')
+if (approval.sourceOnlyUnconfirmed.length) failures.push('M-D official item source must leave no pending items')
 const pinned = new Map(approval.sourceRows.map(row => [row.sourceItemId, row.nameJa]))
-if (approval.sourceRows.length !== 166 || pinned.size !== 166 || approval.approvedOrdinary.some(row => pinned.get(row.sourceItemId) !== row.canonical)) failures.push('pinned source namespace/label mismatch')
+if (approval.sourceRows.length !== 178 || pinned.size !== 178 || approval.approvedOrdinary.some(row => pinned.get(row.sourceItemId) !== row.canonical)) failures.push('pinned source namespace/label mismatch')
 if (!damageRules.includes("canonicalAttackerItem === 'ノーマルジュエル' && moveType === 'normal'")) {
   failures.push('Damage calculator does not apply Normal Gem')
 }
@@ -100,6 +98,9 @@ if (!damageRules.includes("moveType === 'ground' && canonicalDefenderItem === '�
 for (const seed of ['エレキシード', 'サイコシード', 'ミストシード', 'グラスシード']) {
   if (!damageRules.includes(`canonicalDefenderItem === '${seed}'`)) failures.push(`Damage calculator does not apply ${seed}`)
 }
+if (!damageRules.includes("mode === 'physical' && canonicalAttackerItem === 'こだわりハチマキ'")) failures.push('Choice Band damage multiplier missing')
+if (!damageRules.includes("mode === 'special' && canonicalAttackerItem === 'こだわりメガネ'")) failures.push('Choice Specs damage multiplier missing')
+if (!damageRules.includes("mode === 'special' && canonicalDefenderItem === 'とつげきチョッキ'")) failures.push('Assault Vest defense multiplier missing')
 
 const megaKeys = pokemonData.rows.map((row) => row.key).filter((key) => key.startsWith('mega-'))
 for (const key of megaKeys) {

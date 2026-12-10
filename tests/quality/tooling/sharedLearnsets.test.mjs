@@ -14,7 +14,7 @@ async function provider(fn) {
 }
 
 test('all mapped forms return exact canonical IDs and reverse the same source, including sparse metadata', async () => provider(async ({ loadFormLearnset, loadMoveLearners }) => {
-  assert.equal(Object.keys(snapshot.forms).length, 339)
+  assert.equal(Object.keys(snapshot.forms).length, 371)
   for (const [key, form] of Object.entries(snapshot.forms)) {
     const result = await loadFormLearnset(key)
     assert.equal(result.status, 'ready-verified', key)

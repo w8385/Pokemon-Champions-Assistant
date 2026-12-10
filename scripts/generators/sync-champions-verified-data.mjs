@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -6,181 +7,52 @@ import { actualStat } from '../../src/domain/champions/statMechanics.ts'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(__dirname, '../..')
 const verifiedDataPath = path.join(root, 'src', 'canonical-data/champions/pokemon_champions_verified_data.json')
-
-const VERIFIED_CHAMPIONS_ABILITY_KO = Object.fromEntries(
-  Object.entries(JSON.parse(await fs.readFile(path.join(root, 'src', 'canonical-data/champions/verifiedAbilityLabels.json'), 'utf8')).abilities)
-    .map(([slug, labels]) => [slug, labels.ko]),
-)
-const allPokemonPath = path.resolve(root, '..', 'pokemon-data', 'pkmnchamps_allPokemon.json')
 const reportPath = path.join(root, 'reports', 'championsVerifiedDataSyncReport.json')
-const OFFICIAL_REGULATION_ROSTER_URL = 'https://web-view.app.pokemonchampions.jp/battle/pages/events/rs178713870219xeaaio/ja/pokemon.html'
+const CHAMPOUT_COMMIT = 'c58cd0e1c932dc9c8e89ddc14451a0a15051cec8'
+const CHAMPOUT_BASE = `https://raw.githubusercontent.com/projectpokemon/champout/${CHAMPOUT_COMMIT}/`
+const sourceDirIndex = process.argv.indexOf('--source-dir')
+if (sourceDirIndex >= 0 && !process.argv[sourceDirIndex + 1]) throw new Error('Missing --source-dir value')
+const sourceDir = sourceDirIndex >= 0 ? path.resolve(process.argv[sourceDirIndex + 1]) : null
+const PINNED_SOURCE_FILES = {
+  'masterdata/personal.json': 'c78b3fe3a00a44ff848add0f19a3883c136da8943c0f47d102112ca159098a02',
+  'rom-txt/kor/tokusei.json': '738b4e6ef25e67b591b4c3df014be1c7fc43c1164e8bcf8502d57b4b318b75d1',
+  'rom-txt/usa/tokusei.json': 'f6232a5457d3725fe8c075a32a46f66ade2e49ff4a049646b3c44ef318539e12',
+}
+
+const REGULATION_MC_ROSTER_URL = 'https://web-view.app.pokemonchampions.jp/battle/pages/events/rs178713870219xeaaio/ja/pokemon.html'
+const REGULATION_MD_ROSTER_ROOT = 'https://web-view.app.pokemonchampions.jp/battle/pages/events/rs179440087330payxlf'
+const OFFICIAL_REGULATION_ROSTER_URL = `${REGULATION_MD_ROSTER_ROOT}/ja/pokemon.html`
+const OFFICIAL_REGULATION_ITEM_URL = `${REGULATION_MD_ROSTER_ROOT}/ja/item.html`
 const CURRENT_REGULATION = {
-  id: 'M-C',
-  startsAt: '2026-09-09T02:00:00.000Z',
-  endsAt: '2026-12-02T01:59:00.000Z',
+  id: 'M-D',
+  startsAt: '2026-12-02T02:00:00.000Z',
+  endsAt: '2027-03-03T01:59:00.000Z',
   rosterUrl: OFFICIAL_REGULATION_ROSTER_URL,
+  itemUrl: OFFICIAL_REGULATION_ITEM_URL,
+  noticeUrl: 'https://champions-news.pokemon-home.com/ko/page/878.html',
 }
 const CHAMPIONS_EFFORT_PER_STAT_CAP = JSON.parse(await fs.readFile(path.join(root, 'src', 'canonical-data/champions/effortLimits.json'), 'utf8')).perStat
 const TYPE_KO_BY_KEY = JSON.parse(await fs.readFile(path.join(root, 'src', 'assets/typeKoLabels.json'), 'utf8'))
-const MANUAL_FORMS = [
-  {
-    key: 'persian-alolan', apiName: 'persian-alola', canonicalFormSlug: 'persian-alolan', source: 'regulation-m-c-form',
-    name_ko: '페르시온 (알로라)', name_en: 'Alolan Persian', name_ja: 'ペルシアン (アローラのすがた)',
-  },
-  {
-    key: 'toxtricity-low-key', apiName: 'toxtricity-low-key', canonicalFormSlug: 'toxtricity-low-key', source: 'regulation-m-c-form',
-    name_ko: '스트린더 (로우한 모습)', name_en: 'Toxtricity (Low Key Form)', name_ja: 'ストリンダー (ローなすがた)',
-  },
-  {
-    key: 'indeedee-female', apiName: 'indeedee-female', canonicalFormSlug: 'indeedee-female', source: 'regulation-m-c-form',
-    name_ko: '에써르 (암컷의 모습)', name_en: 'Indeedee (Female)', name_ja: 'イエッサン (メスのすがた)',
-  },
-  {
-    key: 'squawkabilly-blue-plumage', apiName: 'squawkabilly-blue-plumage', canonicalFormSlug: 'squawkabilly-blue-plumage', source: 'regulation-m-c-form',
-    name_ko: '시비꼬 (블루 페더)', name_en: 'Squawkabilly (Blue Plumage)', name_ja: 'イキリンコ (ブルーフェザー)',
-  },
-  {
-    key: 'squawkabilly-yellow-plumage', apiName: 'squawkabilly-yellow-plumage', canonicalFormSlug: 'squawkabilly-yellow-plumage', source: 'regulation-m-c-form',
-    name_ko: '시비꼬 (옐로 페더)', name_en: 'Squawkabilly (Yellow Plumage)', name_ja: 'イキリンコ (イエローフェザー)',
-  },
-  {
-    key: 'squawkabilly-white-plumage', apiName: 'squawkabilly-white-plumage', canonicalFormSlug: 'squawkabilly-white-plumage', source: 'regulation-m-c-form',
-    name_ko: '시비꼬 (화이트 페더)', name_en: 'Squawkabilly (White Plumage)', name_ja: 'イキリンコ (ホワイトフェザー)',
-  },
-  {
-    key: 'mega-absol-z', baseApiName: 'absol', canonicalFormSlug: 'mega-absol-z', source: 'regulation-m-c-mega',
-    name_ko: '메가앱솔Z', name_en: 'Mega Absol Z', name_ja: 'メガアブソルZ',
-    types: ['dark', 'ghost'], abilityNames: ['sharpness'], abilityNamesKo: ['예리함'],
-    stats: { hp: 65, attack: 154, defense: 60, spAttack: 75, spDefense: 60, speed: 151 },
-    sprite: 'https://www.serebii.net/pokemon/art/359-mz.png',
-  },
-  {
-    key: 'mega-garchomp-z', baseApiName: 'garchomp', canonicalFormSlug: 'mega-garchomp-z', source: 'regulation-m-c-mega',
-    name_ko: '메가한카리아스Z', name_en: 'Mega Garchomp Z', name_ja: 'メガガブリアスZ',
-    types: ['dragon'], abilityNames: ['levitate'], abilityNamesKo: ['부유'],
-    stats: { hp: 108, attack: 130, defense: 85, spAttack: 141, spDefense: 85, speed: 151 },
-    sprite: 'https://www.serebii.net/pokemon/art/445-mz.png',
-  },
-  {
-    key: 'mega-lucario-z', baseApiName: 'lucario', canonicalFormSlug: 'mega-lucario-z', source: 'regulation-m-c-mega',
-    name_ko: '메가루카리오Z', name_en: 'Mega Lucario Z', name_ja: 'メガルカリオZ',
-    types: ['fighting', 'steel'], abilityNames: ['aura-guard'], abilityNamesKo: ['파동의방호'],
-    stats: { hp: 70, attack: 100, defense: 70, spAttack: 164, spDefense: 70, speed: 151 },
-    sprite: 'https://www.serebii.net/pokemon/art/448-mz.png',
-  },
-  {
-    key: 'mega-golisopod', baseApiName: 'golisopod', canonicalFormSlug: 'mega-golisopod', source: 'regulation-m-c-mega',
-    name_ko: '메가갑주무사', name_en: 'Mega Golisopod', name_ja: 'メガグソクムシャ',
-    types: ['bug', 'steel'], abilityNames: ['tough-claws'], abilityNamesKo: ['단단한발톱'],
-    stats: { hp: 75, attack: 150, defense: 175, spAttack: 70, spDefense: 120, speed: 40 },
-    sprite: 'https://www.serebii.net/pokemon/art/768-m.png',
-  },
-  {
-    key: 'mega-baxcalibur', baseApiName: 'baxcalibur', canonicalFormSlug: 'mega-baxcalibur', source: 'regulation-m-c-mega',
-    name_ko: '메가드닐레이브', name_en: 'Mega Baxcalibur', name_ja: 'メガセグレイブ',
-    types: ['dragon', 'ice'], abilityNames: ['thermal-exchange'], abilityNamesKo: ['열교환'],
-    stats: { hp: 115, attack: 175, defense: 117, spAttack: 105, spDefense: 101, speed: 87 },
-    sprite: 'https://www.serebii.net/pokemon/art/998-m.png',
-  },
-  {
-    key: 'mega-staraptor',
-    apiName: 'staraptor-mega',
-    canonicalFormSlug: 'mega-staraptor',
-    source: 'manual-requested-form',
-    name_ko: '메가찌르호크',
-    name_en: 'Mega Staraptor',
-    name_ja: 'メガムクホーク',
-  },
-  {
-    key: 'mega-metagross',
-    apiName: 'metagross-mega',
-    canonicalFormSlug: 'mega-metagross',
-    source: 'manual-season-3-mega',
-    name_ko: '메가메타그로스',
-    name_en: 'Mega Metagross',
-    name_ja: 'メガメタグロス',
-  },
-  {
-    key: 'mega-scolipede',
-    apiName: 'scolipede-mega',
-    canonicalFormSlug: 'mega-scolipede',
-    source: 'manual-season-3-mega',
-    name_ko: '메가펜드라',
-    name_en: 'Mega Scolipede',
-    name_ja: 'メガペンドラー',
-  },
-  {
-    key: 'mega-scrafty',
-    apiName: 'scrafty-mega',
-    canonicalFormSlug: 'mega-scrafty',
-    source: 'manual-season-3-mega',
-    name_ko: '메가곤율거니',
-    name_en: 'Mega Scrafty',
-    name_ja: 'メガズルズキン',
-  },
-  {
-    key: 'mega-eelektross',
-    apiName: 'eelektross-mega',
-    canonicalFormSlug: 'mega-eelektross',
-    source: 'manual-season-3-mega',
-    name_ko: '메가저리더프',
-    name_en: 'Mega Eelektross',
-    name_ja: 'メガシビルドン',
-  },
-  {
-    key: 'mega-pyroar',
-    apiName: 'pyroar-mega',
-    canonicalFormSlug: 'mega-pyroar',
-    source: 'manual-season-3-mega',
-    name_ko: '메가화염레오',
-    name_en: 'Mega Pyroar',
-    name_ja: 'メガカエンジシ',
-  },
-  {
-    key: 'mega-malamar',
-    apiName: 'malamar-mega',
-    canonicalFormSlug: 'mega-malamar',
-    source: 'manual-season-3-mega',
-    name_ko: '메가칼라마네로',
-    name_en: 'Mega Malamar',
-    name_ja: 'メガカラマネロ',
-  },
-  {
-    key: 'mega-barbaracle',
-    apiName: 'barbaracle-mega',
-    canonicalFormSlug: 'mega-barbaracle',
-    source: 'manual-season-3-mega',
-    name_ko: '메가거북손데스',
-    name_en: 'Mega Barbaracle',
-    name_ja: 'メガガメノデス',
-  },
-  {
-    key: 'mega-dragalge',
-    apiName: 'dragalge-mega',
-    canonicalFormSlug: 'mega-dragalge',
-    source: 'manual-season-3-mega',
-    name_ko: '메가드래캄',
-    name_en: 'Mega Dragalge',
-    name_ja: 'メガドラミドロ',
-  },
-  {
-    key: 'mega-falinks',
-    apiName: 'falinks-mega',
-    canonicalFormSlug: 'mega-falinks',
-    source: 'manual-season-3-mega',
-    name_ko: '메가대여르',
-    name_en: 'Mega Falinks',
-    name_ja: 'メガタイレーツ',
-  },
-]
+const SOURCE_TYPES = ['normal', 'fighting', 'flying', 'poison', 'ground', 'rock', 'bug', 'ghost', 'steel', 'fire', 'water', 'grass', 'electric', 'psychic', 'ice', 'dragon', 'dark', 'fairy']
 
-function keyFromMegaFormName(formName, fallbackBaseName) {
-  if (!formName) return fallbackBaseName ? `mega-${fallbackBaseName}` : null
-  const match = formName.match(/^(.*)-mega(?:-(x|y))?$/)
-  if (!match) return fallbackBaseName ? `mega-${fallbackBaseName}` : null
-  const [, baseName, suffix] = match
-  return `mega-${baseName}${suffix ? `-${suffix}` : ''}`
+const ADDED_CODE_TO_KEY = {
+  '0326-000': 'grumpig', '0330-000': 'flygon', '0335-000': 'zangoose', '0336-000': 'seviper',
+  '0352-000': 'kecleon', '0377-000': 'regirock', '0378-000': 'regice', '0379-000': 'registeel',
+  '0380-000': 'latias', '0381-000': 'latios', '0474-000': 'porygon-z', '0485-000': 'heatran',
+  '0486-000': 'regigigas', '0615-000': 'cryogonal', '0638-000': 'cobalion', '0639-000': 'terrakion',
+  '0640-000': 'virizion', '0658-001': 'greninja-battle-bond', '0894-000': 'regieleki',
+  '0895-000': 'regidrago', '0945-000': 'grafaiai', '0973-000': 'flamigo', '0977-000': 'dondozo',
+  '0978-000': 'tatsugiri', '0978-001': 'tatsugiri-droopy', '0978-002': 'tatsugiri-stretchy',
 }
+const POKEAPI_FORM_ID_BY_CODE = { '0658-001': 10116, '0978-001': 10258, '0978-002': 10259 }
+const NEW_MEGA_FORMS = [
+  { key: 'mega-latias', primaryId: '0380001', name_ko: '메가라티아스', name_en: 'Mega Latias', name_ja: 'メガラティアス', sprite: 'https://www.serebii.net/pokemon/art/380-m.png' },
+  { key: 'mega-latios', primaryId: '0381001', name_ko: '메가라티오스', name_en: 'Mega Latios', name_ja: 'メガラティオス', sprite: 'https://www.serebii.net/pokemon/art/381-m.png' },
+  { key: 'mega-heatran', primaryId: '0485001', name_ko: '메가히드런', name_en: 'Mega Heatran', name_ja: 'メガヒードラン', sprite: 'https://www.serebii.net/pokemon/art/485-m.png' },
+  { key: 'mega-tatsugiri-curly', primaryId: '0978003', name_ko: '메가싸리용 (젖힌 모습)', name_en: 'Mega Tatsugiri (Curly Form)', name_ja: 'メガシャリタツ (そったすがた)', sprite: 'https://www.serebii.net/pokemon/art/978-m.png' },
+  { key: 'mega-tatsugiri-droopy', primaryId: '0978004', name_ko: '메가싸리용 (늘어진 모습)', name_en: 'Mega Tatsugiri (Droopy Form)', name_ja: 'メガシャリタツ (たれたすがた)', sprite: 'https://www.serebii.net/pokemon/art/978-md.png' },
+  { key: 'mega-tatsugiri-stretchy', primaryId: '0978005', name_ko: '메가싸리용 (뻗은 모습)', name_en: 'Mega Tatsugiri (Stretchy Form)', name_ja: 'メガシャリタツ (のびたすがた)', sprite: 'https://www.serebii.net/pokemon/art/978-ms.png' },
+]
 
 function speedTemplate(base, boosted, scarf) {
   let value = actualStat(base, CHAMPIONS_EFFORT_PER_STAT_CAP, boosted ? 1.1 : 1)
@@ -188,277 +60,133 @@ function speedTemplate(base, boosted, scarf) {
   return value
 }
 
-async function fetchJson(url) {
-  const res = await fetch(url)
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`)
-  return res.json()
+function buildRow({ key, canonicalFormSlug, name_ko, name_en, name_ja, types, abilities, abilities_ko, stats, sprite, sprite_status, id }) {
+  return {
+    id, key, canonicalFormSlug, name_ko, name_en, name_ja, types,
+    types_ko: types.map((type) => TYPE_KO_BY_KEY[type] ?? type), abilities, abilities_ko,
+    hp: stats.hp, attack: stats.attack, defense: stats.defense, spAttack: stats.spAttack, spDefense: stats.spDefense, speed: stats.speed,
+    fast: speedTemplate(stats.speed, true, false), neutral: speedTemplate(stats.speed, false, false),
+    uninvested: actualStat(stats.speed, 0, 1), scarf_fast: speedTemplate(stats.speed, true, true),
+    scarf_neutral: speedTemplate(stats.speed, false, true), sprite, sprite_status,
+  }
 }
 
 async function fetchText(url) {
-  const res = await fetch(url)
+  const res = await fetch(url, { headers: { 'user-agent': 'Pokemon-Champions-Assistant regulation sync' } })
   if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`)
   return res.text()
 }
 
-function buildRow({ key, canonicalFormSlug, name_ko, name_en, name_ja, types, abilities, abilities_ko, stats, sprite, sprite_status, id }) {
-  return {
-    id,
-    key,
-    canonicalFormSlug,
-    name_ko,
-    name_en,
-    name_ja,
-    types,
-    types_ko: types.map((type) => TYPE_KO_BY_KEY[type] ?? type),
-    abilities,
-    abilities_ko,
-    hp: stats.hp,
-    attack: stats.attack,
-    defense: stats.defense,
-    spAttack: stats.spAttack,
-    spDefense: stats.spDefense,
-    speed: stats.speed,
-    fast: speedTemplate(stats.speed, true, false),
-    neutral: speedTemplate(stats.speed, false, false),
-    uninvested: actualStat(stats.speed, 0, 1),
-    scarf_fast: speedTemplate(stats.speed, true, true),
-    scarf_neutral: speedTemplate(stats.speed, false, true),
-    sprite,
-    sprite_status,
-  }
+async function readPinnedSource(relativePath) {
+  const bytes = sourceDir
+    ? await fs.readFile(path.join(sourceDir, relativePath))
+    : Buffer.from(await (await fetch(`${CHAMPOUT_BASE}${relativePath}`)).arrayBuffer())
+  const actual = createHash('sha256').update(bytes).digest('hex')
+  if (actual !== PINNED_SOURCE_FILES[relativePath]) throw new Error(`${relativePath}: source SHA-256 mismatch ${actual}`)
+  return JSON.parse(bytes.toString('utf8'))
 }
 
-function canonicalForBase() {
-  return 'base'
+function parseRoster(html) {
+  const match = html.match(/const pokemons = (\[[\s\S]*?\]);/)
+  if (!match) throw new Error('Failed to parse official regulation roster')
+  return JSON.parse(match[1])
 }
 
-function japaneseMegaName(baseJa, formName) {
-  if (!baseJa) return formName
-  if (formName?.endsWith('-mega-x')) return `メガ${baseJa}X`
-  if (formName?.endsWith('-mega-y')) return `メガ${baseJa}Y`
-  return `メガ${baseJa}`
+function labelsByIndex(source) {
+  return new Map(source.mSDataSet.map((entry) => [Number(entry.Index), entry.OriginalText]))
+}
+
+function abilitySlug(label) {
+  return label.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+}
+
+function rowFromPersonal({ personal, key, canonicalFormSlug, names, sprite, spriteStatus, abilityEn, abilityKo, id }) {
+  const abilityIds = [...new Set([personal.toku0, personal.toku1, personal.toku2].map(Number))]
+  const abilities = abilityIds.map((abilityId) => abilitySlug(abilityEn.get(abilityId) ?? `ability-${abilityId}`))
+  const abilities_ko = abilityIds.map((abilityId) => abilityKo.get(abilityId) ?? abilities[abilityIds.indexOf(abilityId)])
+  return buildRow({
+    id, key, canonicalFormSlug, name_ko: names.ko, name_en: names.en, name_ja: names.ja,
+    types: [...new Set([personal.type1, personal.type2].map(Number))].map((type) => SOURCE_TYPES[type]),
+    abilities, abilities_ko,
+    stats: { hp: Number(personal.hp), attack: Number(personal.atk), defense: Number(personal.def), spAttack: Number(personal.spatk), spDefense: Number(personal.spdef), speed: Number(personal.agi) },
+    sprite, sprite_status: spriteStatus,
+  })
 }
 
 async function main() {
-  const verifiedData = JSON.parse(await fs.readFile(verifiedDataPath, 'utf8'))
-  const allPokemon = JSON.parse(await fs.readFile(allPokemonPath, 'utf8'))
+  const [verifiedData, personalRows, abilityKoSource, abilityEnSource, mcHtml, mdJaHtml, mdKoHtml, mdEnHtml] = await Promise.all([
+    fs.readFile(verifiedDataPath, 'utf8').then(JSON.parse),
+    readPinnedSource('masterdata/personal.json'), readPinnedSource('rom-txt/kor/tokusei.json'), readPinnedSource('rom-txt/usa/tokusei.json'),
+    fetchText(REGULATION_MC_ROSTER_URL), fetchText(`${REGULATION_MD_ROSTER_ROOT}/ja/pokemon.html`),
+    fetchText(`${REGULATION_MD_ROSTER_ROOT}/ko/pokemon.html`), fetchText(`${REGULATION_MD_ROSTER_ROOT}/en/pokemon.html`),
+  ])
+  const mcRows = parseRoster(mcHtml)
+  const localizedRows = { ja: parseRoster(mdJaHtml), ko: parseRoster(mdKoHtml), en: parseRoster(mdEnHtml) }
+  const mdCodes = localizedRows.ja.map(([code]) => code)
+  for (const language of ['ko', 'en']) {
+    if (localizedRows[language].map(([code]) => code).join() !== mdCodes.join()) throw new Error(`M-D ${language} roster identity mismatch`)
+  }
+  const mcCodes = new Set(mcRows.map(([code]) => code))
+  const addedCodes = mdCodes.filter((code) => !mcCodes.has(code))
+  if (mcRows.length !== 262 || mdCodes.length !== 288 || addedCodes.length !== 26) throw new Error(`Unexpected official roster counts M-C=${mcRows.length}, M-D=${mdCodes.length}, added=${addedCodes.length}`)
+  if (addedCodes.some((code) => !ADDED_CODE_TO_KEY[code]) || Object.keys(ADDED_CODE_TO_KEY).some((code) => !addedCodes.includes(code))) throw new Error('M-D added roster codes differ from the reviewed identity map')
 
-  const rosterHtml = await fetchText(OFFICIAL_REGULATION_ROSTER_URL)
-  const rosterMatch = rosterHtml.match(/const pokemons = (\[[\s\S]*?\]);/)
-  if (!rosterMatch) throw new Error('Failed to parse official regulation roster')
-  const officialRoster = JSON.parse(rosterMatch[1])
-  const currentListBaseIds = new Set(
-    officialRoster
-      .filter(([code]) => typeof code === 'string' && code.endsWith('-000'))
-      .map(([code]) => Number(code.slice(0, 4))),
-  )
+  const personalById = new Map(personalRows.map((entry) => [entry.id, entry]))
+  const abilityKo = labelsByIndex(abilityKoSource)
+  const abilityEn = labelsByIndex(abilityEnSource)
+  const localizedNames = Object.fromEntries(mdCodes.map((code, index) => [code, { ja: localizedRows.ja[index][2], ko: localizedRows.ko[index][2], en: localizedRows.en[index][2] }]))
+  const currentRows = verifiedData.rows ?? []
+  const mdKeys = new Set([...Object.values(ADDED_CODE_TO_KEY), ...NEW_MEGA_FORMS.map((entry) => entry.key)])
+  const baseRows = currentRows.filter((row) => !mdKeys.has(row.key))
+  if (baseRows.length !== 332 || new Set(baseRows.map((row) => row.key)).size !== 332) {
+    throw new Error(`Unexpected pre-M-D app roster size ${baseRows.length}`)
+  }
+  const currentKeys = new Set(baseRows.map((row) => row.key))
+  const added = []
 
-  const baseEntryById = new Map(
-    allPokemon
-      .filter((entry) => !entry.formName)
-      .map((entry) => [entry.id, entry])
-  )
-
-  const pokeApiCache = new Map()
-  const abilityKoCache = new Map()
-
-  async function getPokemonBundle(name) {
-    if (pokeApiCache.has(name)) return pokeApiCache.get(name)
-    const pokemon = await fetchJson(`https://pokeapi.co/api/v2/pokemon/${name}`)
-    const species = await fetchJson(pokemon.species.url)
-    const bundle = { pokemon, species }
-    pokeApiCache.set(name, bundle)
-    return bundle
+  for (const code of addedCodes) {
+    const key = ADDED_CODE_TO_KEY[code]
+    if (currentKeys.has(key)) continue
+    const primaryId = code.replace('-', '')
+    const personal = personalById.get(primaryId)
+    if (!personal) throw new Error(`${key}: missing pinned personal row ${primaryId}`)
+    const formId = POKEAPI_FORM_ID_BY_CODE[code]
+    const dex = Number(code.slice(0, 4))
+    const row = rowFromPersonal({ personal, key, canonicalFormSlug: code.endsWith('-000') ? 'base' : key, names: localizedNames[code], id: formId ?? dex,
+      sprite: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${formId ?? dex}.png`, spriteStatus: 'pokeapi-official-artwork', abilityEn, abilityKo })
+    currentKeys.add(key)
+    added.push({ source: 'regulation-m-d-roster', officialCode: code, primaryId, row })
   }
 
-  async function getAbilityKo(name) {
-    if (abilityKoCache.has(name)) return abilityKoCache.get(name)
-    if (VERIFIED_CHAMPIONS_ABILITY_KO[name]) return VERIFIED_CHAMPIONS_ABILITY_KO[name]
-    const detail = await fetchJson(`https://pokeapi.co/api/v2/ability/${name}`)
-    const ko = detail.names.find((entry) => entry.language.name === 'ko')?.name ?? name
-    abilityKoCache.set(name, ko)
-    return ko
-  }
-
-  const megaCatalogEntries = allPokemon.filter((entry) => entry.isMega && entry.formName)
-  const disallowedLegendaryMegaKeys = new Set()
-  for (const formEntry of megaCatalogEntries) {
-    const megaKey = keyFromMegaFormName(formEntry.formName, formEntry.nameEn)
-    if (!megaKey) continue
-    const { species } = await getPokemonBundle(formEntry.nameEn)
-    if (species.is_legendary || species.is_mythical) {
-      disallowedLegendaryMegaKeys.add(megaKey)
-    }
-  }
-
-  const currentRows = (verifiedData.rows ?? []).filter((row) => !disallowedLegendaryMegaKeys.has(row.key))
-  const currentIds = new Set(currentRows.map((row) => row.id))
-  const currentKeys = new Set(currentRows.map((row) => row.key))
-
-  async function buildBaseRow(baseEntry) {
-    const apiName = ({ 849: 'toxtricity-amped', 931: 'squawkabilly-green-plumage' })[baseEntry.id] ?? baseEntry.nameEn
-    const { pokemon, species } = await getPokemonBundle(apiName)
-    const stats = {
-      hp: baseEntry.stats.hp,
-      attack: baseEntry.stats.atk,
-      defense: baseEntry.stats.def,
-      spAttack: baseEntry.stats.spa,
-      spDefense: baseEntry.stats.spd,
-      speed: baseEntry.stats.spe,
-    }
-    const abilities = pokemon.abilities.map((entry) => entry.ability.name)
-    const abilities_ko = await Promise.all(abilities.map(getAbilityKo))
-    const name_ja = species.names.find((entry) => entry.language.name === 'ja-Hrkt')?.name
-      ?? species.names.find((entry) => entry.language.name === 'ja')?.name
-      ?? baseEntry.nameEn
-    return buildRow({
-      id: pokemon.id,
-      key: baseEntry.nameEn,
-      canonicalFormSlug: canonicalForBase(baseEntry.nameEn),
-      name_ko: baseEntry.nameKo,
-      name_en: baseEntry.nameEn.charAt(0).toUpperCase() + baseEntry.nameEn.slice(1),
-      name_ja,
-      types: baseEntry.types,
-      abilities,
-      abilities_ko,
-      stats,
-      sprite: pokemon.sprites.other['official-artwork'].front_default,
-      sprite_status: 'pokeapi-official-artwork',
-    })
-  }
-
-  async function buildManualFormRow(config) {
-    const { pokemon } = await getPokemonBundle(config.apiName ?? config.baseApiName ?? config.key)
-    const statsByName = Object.fromEntries(pokemon.stats.map((entry) => [entry.stat.name, entry.base_stat]))
-    const abilities = config.abilityNames?.length
-      ? config.abilityNames
-      : pokemon.abilities.map((entry) => entry.ability.name)
-    const abilities_ko = config.abilityNamesKo?.length
-      ? config.abilityNamesKo
-      : await Promise.all(abilities.map(getAbilityKo))
-    return buildRow({
-      id: pokemon.id,
-      key: config.key,
-      canonicalFormSlug: config.canonicalFormSlug,
-      name_ko: config.name_ko,
-      name_en: config.name_en,
-      name_ja: config.name_ja,
-      types: config.types ?? pokemon.types.map((entry) => entry.type.name),
-      abilities,
-      abilities_ko,
-      stats: config.stats ?? {
-        hp: statsByName.hp,
-        attack: statsByName.attack,
-        defense: statsByName.defense,
-        spAttack: statsByName['special-attack'],
-        spDefense: statsByName['special-defense'],
-        speed: statsByName.speed,
-      },
-      sprite: config.sprite ?? pokemon.sprites.other['official-artwork'].front_default,
-      sprite_status: config.sprite ? 'regulation-m-c-verified-artwork' : 'pokeapi-official-artwork',
-    })
-  }
-
-  async function buildMegaCatalogRow(formEntry) {
-    const apiName = formEntry.formName ?? `${formEntry.nameEn}-mega`
-    const { pokemon, species } = await getPokemonBundle(apiName)
-    const stats = formEntry.stats
-      ? {
-          hp: formEntry.stats.hp,
-          attack: formEntry.stats.atk,
-          defense: formEntry.stats.def,
-          spAttack: formEntry.stats.spa,
-          spDefense: formEntry.stats.spd,
-          speed: formEntry.stats.spe,
-        }
-      : Object.fromEntries(pokemon.stats.map((entry) => [entry.stat.name, entry.base_stat]))
-    const abilities = pokemon.abilities.map((entry) => entry.ability.name)
-    const abilities_ko = await Promise.all(abilities.map(getAbilityKo))
-    const baseJa = species.names.find((entry) => entry.language.name === 'ja-Hrkt')?.name
-      ?? species.names.find((entry) => entry.language.name === 'ja')?.name
-      ?? formEntry.nameEn
-    const key = keyFromMegaFormName(formEntry.formName, formEntry.nameEn)
-    return buildRow({
-      id: pokemon.id,
-      key,
-      canonicalFormSlug: key,
-      name_ko: formEntry.formLabelKo ?? `메가${formEntry.nameKo}`,
-      name_en: formEntry.formLabelEn ?? `Mega ${formEntry.nameEn.charAt(0).toUpperCase() + formEntry.nameEn.slice(1)}`,
-      name_ja: japaneseMegaName(baseJa, formEntry.formName),
-      types: formEntry.types?.length ? formEntry.types : pokemon.types.map((entry) => entry.type.name),
-      abilities,
-      abilities_ko,
-      stats: formEntry.stats
-        ? stats
-        : {
-            hp: stats.hp,
-            attack: stats.attack,
-            defense: stats.defense,
-            spAttack: stats['special-attack'],
-            spDefense: stats['special-defense'],
-            speed: stats.speed,
-          },
-      sprite: pokemon.sprites.other['official-artwork'].front_default,
-      sprite_status: 'pokeapi-official-artwork',
-    })
-  }
-
-  const missingBaseIds = [...currentListBaseIds].filter((id) => !currentIds.has(id)).sort((a, b) => a - b)
-  const addedRows = []
-
-  for (const id of missingBaseIds) {
-    const baseEntry = baseEntryById.get(id)
-    if (!baseEntry) throw new Error(`Missing base entry for dex ${id}`)
-    const row = await buildBaseRow(baseEntry)
-    if (!currentKeys.has(row.key)) {
-      currentKeys.add(row.key)
-      addedRows.push({ row, source: 'current-list-base' })
-    }
-  }
-
-  for (const formEntry of megaCatalogEntries) {
-    const megaKey = keyFromMegaFormName(formEntry.formName, formEntry.nameEn)
-    if (!megaKey || disallowedLegendaryMegaKeys.has(megaKey) || currentKeys.has(megaKey)) continue
-    const row = await buildMegaCatalogRow(formEntry)
-    currentKeys.add(row.key)
-    addedRows.push({ row, source: 'allPokemon-mega-catalog' })
-  }
-
-  for (const config of MANUAL_FORMS) {
+  for (const config of NEW_MEGA_FORMS) {
     if (currentKeys.has(config.key)) continue
-    const row = await buildManualFormRow(config)
+    const personal = personalById.get(config.primaryId)
+    if (!personal) throw new Error(`${config.key}: missing pinned personal row ${config.primaryId}`)
+    const row = rowFromPersonal({ personal, key: config.key, canonicalFormSlug: config.key, names: { ko: config.name_ko, en: config.name_en, ja: config.name_ja },
+      id: Number(config.primaryId.slice(0, 4)), sprite: config.sprite, spriteStatus: 'regulation-m-d-verified-artwork', abilityEn, abilityKo })
     currentKeys.add(config.key)
-    addedRows.push({ row, source: config.source })
+    added.push({ source: 'regulation-m-d-mega', officialCode: null, primaryId: config.primaryId, row })
   }
 
-  const nextRows = [...currentRows, ...addedRows.map((entry) => entry.row)]
+  if (added.length !== 32) throw new Error(`Expected 32 new app rows, got ${added.length}`)
+  const nextRows = [...baseRows, ...added.map((entry) => entry.row)]
+  if (nextRows.length !== 364 || new Set(nextRows.map((row) => row.key)).size !== 364) throw new Error(`Unexpected M-D app roster size ${nextRows.length}`)
   verifiedData.rows = nextRows
   verifiedData.regulation = CURRENT_REGULATION
   verifiedData.verified_sprite_count = nextRows.filter((row) => row.sprite).length
   verifiedData.total = nextRows.length
-  await fs.writeFile(verifiedDataPath, JSON.stringify(verifiedData, null, 2) + '\n')
+  await fs.writeFile(verifiedDataPath, `${JSON.stringify(verifiedData, null, 2)}\n`)
 
   const report = {
-    generatedAt: new Date().toISOString(),
-    currentListBaseIds: [...currentListBaseIds].sort((a, b) => a - b),
-    missingBaseIds,
-    addedCount: addedRows.length,
-    added: addedRows.map(({ row, source }) => ({
-      source,
-      id: row.id,
-      key: row.key,
-      canonicalFormSlug: row.canonicalFormSlug,
-      name_ko: row.name_ko,
-      name_en: row.name_en,
-      abilities: row.abilities,
-    })),
-    manualFormsConfigured: MANUAL_FORMS.map((form) => form.key),
-    manualFormsPresent: MANUAL_FORMS.filter((form) => nextRows.some((row) => row.key === form.key)).map((form) => form.key),
+    generatedAt: new Date().toISOString(), sourceCommit: CHAMPOUT_COMMIT, sourceSha256: PINNED_SOURCE_FILES,
+    regulation: CURRENT_REGULATION, previousRosterUrl: REGULATION_MC_ROSTER_URL,
+    previousOfficialEntryCount: mcRows.length, officialEntryCount: mdCodes.length, officialAddedEntryCount: addedCodes.length,
+    officialAddedCodes: addedCodes, addedCount: added.length,
+    added: added.map(({ source, officialCode, primaryId, row }) => ({ source, officialCode, primaryId, id: row.id, key: row.key, canonicalFormSlug: row.canonicalFormSlug, name_ko: row.name_ko, name_en: row.name_en, abilities: row.abilities })),
     totalRows: nextRows.length,
   }
-  await fs.writeFile(reportPath, JSON.stringify(report, null, 2) + '\n')
-
-  console.log(`Added ${addedRows.length} rows -> ${path.relative(root, verifiedDataPath)}`)
+  await fs.writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`)
+  console.log(`Added ${added.length} M-D rows -> ${path.relative(root, verifiedDataPath)}`)
   console.log(`Wrote report -> ${path.relative(root, reportPath)}`)
 }
 

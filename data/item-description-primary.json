@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
+  "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
   "records": [
     {
       "canonicalId": "あついいわ",
@@ -135,6 +135,25 @@
       }
     },
     {
+      "canonicalId": "かえんだま",
+      "kind": "ordinary",
+      "sourceItemId": 273,
+      "sourceLabels": {
+        "name": "ITEMNAME_273",
+        "description": "ITEMINFO_SYN_273"
+      },
+      "sourceNames": {
+        "ko": "화염구슬",
+        "en": "Flame Orb",
+        "ja": "かえんだま"
+      },
+      "text": {
+        "ko": "턴 종료 시 화상 상태가 된다.",
+        "en": "Burns the holder at the end of the turn.",
+        "ja": "ターン終わりにやけど状態になる。"
+      }
+    },
+    {
       "canonicalId": "かたいいし",
       "kind": "ordinary",
       "sourceItemId": 238,
@@ -249,6 +268,25 @@
       }
     },
     {
+      "canonicalId": "クラボのみ",
+      "kind": "ordinary",
+      "sourceItemId": 149,
+      "sourceLabels": {
+        "name": "ITEMNAME_149",
+        "description": "ITEMINFO_SYN_149"
+      },
+      "sourceNames": {
+        "ko": "버치열매",
+        "en": "Cheri Berry",
+        "ja": "クラボのみ"
+      },
+      "text": {
+        "ko": "마비 상태를 회복한다.\n한 번 사용하면 그 대전 중에는 사라진다.",
+        "en": "Cures being paralyzed. Disappears for the duration of\nthe battle after a single use.",
+        "ja": "まひ状態を回復する。\n１度使うと　その対戦中は　無くなる。"
+      }
+    },
+    {
       "canonicalId": "グランドコート",
       "kind": "ordinary",
       "sourceItemId": 879,
@@ -303,6 +341,44 @@
         "ko": "기술의 명중률이 1.1배가 된다.",
         "en": "Boosts the accuracy of the holder’s moves by 10%.",
         "ja": "技の命中率が\n１．１倍になる。"
+      }
+    },
+    {
+      "canonicalId": "こだわりハチマキ",
+      "kind": "ordinary",
+      "sourceItemId": 220,
+      "sourceLabels": {
+        "name": "ITEMNAME_220",
+        "description": "ITEMINFO_SYN_220"
+      },
+      "sourceNames": {
+        "ko": "구애머리띠",
+        "en": "Choice Band",
+        "ja": "こだわりハチマキ"
+      },
+      "text": {
+        "ko": "공격이 1.5배가 되지만\n한번 기술을 사용하면 교체하기 전까지\n그 기술만 사용할 수 있게 된다.",
+        "en": "Boosts the holder’s Attack stat by 50%. However, once\nthe holder uses a move, it becomes unable to use any\nother move but that one until it switches out of battle.",
+        "ja": "攻撃が１．５倍になるが\n１度技を出すと　交代するまで\nその技しか出せなくなる。"
+      }
+    },
+    {
+      "canonicalId": "こだわりメガネ",
+      "kind": "ordinary",
+      "sourceItemId": 297,
+      "sourceLabels": {
+        "name": "ITEMNAME_297",
+        "description": "ITEMINFO_SYN_297"
+      },
+      "sourceNames": {
+        "ko": "구애안경",
+        "en": "Choice Specs",
+        "ja": "こだわりメガネ"
+      },
+      "text": {
+        "ko": "특수공격이 1.5배가 되지만\n한번 기술을 사용하면 교체하기 전까지\n그 기술만 사용할 수 있게 된다.",
+        "en": "Boosts the holder’s Sp. Atk stat by 50%. However, once\nthe holder uses a move, it becomes unable to use any\nother move but that one until it switches out of battle.",
+        "ja": "特攻が１．５倍になるが\n１度技を出すと　交代するまで\nその技しか出せなくなる。"
       }
     },
     {
@@ -401,6 +477,25 @@
       }
     },
     {
+      "canonicalId": "じゃくてんほけん",
+      "kind": "ordinary",
+      "sourceItemId": 639,
+      "sourceLabels": {
+        "name": "ITEMNAME_639",
+        "description": "ITEMINFO_SYN_639"
+      },
+      "sourceNames": {
+        "ko": "약점보험",
+        "en": "Weakness Policy",
+        "ja": "じゃくてんほけん"
+      },
+      "text": {
+        "ko": "효과가 굉장한 기술을 받으면\n공격, 특수공격이 2단계 올라간다.\n한 번 사용하면 그 대전 중에는 사라진다.",
+        "en": "Boosts the holder’s Attack and Sp. Atk stats by 2\nstages when the holder is hit with a supereffective\nmove. Disappears for the duration of the battle after\na single use.",
+        "ja": "効果バツグンの技を受けた時\n攻撃　特攻が２段階上がる。\n１度使うと　その対戦中は　無くなる。"
+      }
+    },
+    {
       "canonicalId": "だっしゅつボタン",
       "kind": "ordinary",
       "sourceItemId": 547,
@@ -458,6 +553,25 @@
       }
     },
     {
+      "canonicalId": "チーゴのみ",
+      "kind": "ordinary",
+      "sourceItemId": 152,
+      "sourceLabels": {
+        "name": "ITEMNAME_152",
+        "description": "ITEMINFO_SYN_152"
+      },
+      "sourceNames": {
+        "ko": "복분열매",
+        "en": "Rawst Berry",
+        "ja": "チーゴのみ"
+      },
+      "text": {
+        "ko": "화상 상태를 회복한다.\n한 번 사용하면 그 대전 중에는 사라진다.",
+        "en": "Cures being burned. Disappears for the duration of the\nbattle after a single use.",
+        "ja": "やけど状態を回復する。\n１度使うと　その対戦中は　無くなる。"
+      }
+    },
+    {
       "canonicalId": "ちからのハチマキ",
       "kind": "ordinary",
       "sourceItemId": 266,
@@ -496,6 +610,44 @@
       }
     },
     {
+      "canonicalId": "どくどくだま",
+      "kind": "ordinary",
+      "sourceItemId": 272,
+      "sourceLabels": {
+        "name": "ITEMNAME_272",
+        "description": "ITEMINFO_SYN_272"
+      },
+      "sourceNames": {
+        "ko": "맹독구슬",
+        "en": "Toxic Orb",
+        "ja": "どくどくだま"
+      },
+      "text": {
+        "ko": "턴 종료 시 맹독 상태가 된다.",
+        "en": "Badly poisons the holder at the end of the turn.",
+        "ja": "ターン終わりにもうどく状態になる。"
+      }
+    },
+    {
+      "canonicalId": "とつげきチョッキ",
+      "kind": "ordinary",
+      "sourceItemId": 640,
+      "sourceLabels": {
+        "name": "ITEMNAME_640",
+        "description": "ITEMINFO_SYN_640"
+      },
+      "sourceNames": {
+        "ko": "돌격조끼",
+        "en": "Assault Vest",
+        "ja": "とつげきチョッキ"
+      },
+      "text": {
+        "ko": "특수방어가 1.5배가 되지만\n변화 기술을 사용할 수 없게 된다.",
+        "en": "Boosts the holder’s Sp. Def stat by 50%. However,\nthe holder also becomes unable to use status moves.",
+        "ja": "特防が１．５倍になるが\n変化技が出せなくなる。"
+      }
+    },
+    {
       "canonicalId": "ながねぎ",
       "kind": "ordinary",
       "sourceItemId": 259,
@@ -512,6 +664,25 @@
         "ko": "파오리, 창파나이트가\n급소업+2가 된다.",
         "en": "When held by a Farfetch’d or Sirfetch’d, gives the holder\na 2-stage Critical-Hit Ratio Boost.",
         "ja": "カモネギ　ネギガナイトが\nきゅうしょアップ＋２　になる。"
+      }
+    },
+    {
+      "canonicalId": "ナナシのみ",
+      "kind": "ordinary",
+      "sourceItemId": 153,
+      "sourceLabels": {
+        "name": "ITEMNAME_153",
+        "description": "ITEMINFO_SYN_153"
+      },
+      "sourceNames": {
+        "ko": "배리열매",
+        "en": "Aspear Berry",
+        "ja": "ナナシのみ"
+      },
+      "text": {
+        "ko": "얼음 상태를 회복한다.\n한 번 사용하면 그 대전 중에는 사라진다.",
+        "en": "Cures being frozen. Disappears for the duration of the\nbattle after a single use.",
+        "ja": "こおり状態を回復する。\n１度使うと　その対戦中は　無くなる。"
       }
     },
     {
@@ -550,6 +721,25 @@
         "ko": "빛의장막, 리플렉터, 오로라베일을 사용했을 때\n지속 시간이 3턴 증가한다. (총 8턴)",
         "en": "When the holder uses Light Screen, Reflect, or\nAurora Veil, the duration is extended by 3 turns.\n(Total duration: 8 turns)",
         "ja": "ひかりのかべ　リフレクター\nオーロラベール　を使った時\n継続時間が３ターン長くなる。\n（合計８ターン）"
+      }
+    },
+    {
+      "canonicalId": "ビビリだま",
+      "kind": "ordinary",
+      "sourceItemId": 846,
+      "sourceLabels": {
+        "name": "ITEMNAME_846",
+        "description": "ITEMINFO_SYN_846"
+      },
+      "sourceNames": {
+        "ko": "주눅구슬",
+        "en": "Adrenaline Orb",
+        "ja": "ビビリだま"
+      },
+      "text": {
+        "ko": "위협을 받으면\n스피드가 1단계 올라간다.\n한 번 사용하면 그 대전 중에는 사라진다.",
+        "en": "Boosts the holder’s Speed stat by 1 stage when the\nholder is on the receiving end of Intimidate. Disappears\nfor the duration of the battle after a single use.",
+        "ja": "いかく　を受けた時\n素早さが１段階上がる。\n１度使うと　その対戦中は　無くなる。"
       }
     },
     {
@@ -683,6 +873,44 @@
         "ko": "특수 기술의 위력이 1.1배가 된다.",
         "en": "Boosts the power of the holder’s special moves by 10%.",
         "ja": "特殊技の威力が\n１．１倍になる。"
+      }
+    },
+    {
+      "canonicalId": "ものまねハーブ",
+      "kind": "ordinary",
+      "sourceItemId": 1883,
+      "sourceLabels": {
+        "name": "ITEMNAME_1883",
+        "description": "ITEMINFO_SYN_1883"
+      },
+      "sourceNames": {
+        "ko": "흉내허브",
+        "en": "Mirror Herb",
+        "ja": "ものまねハーブ"
+      },
+      "text": {
+        "ko": "상대의 능력이 올라가면\n자신도 똑같이 능력이 올라간다.\n한 번 사용하면 그 대전 중에는 사라진다.",
+        "en": "When an opponent’s stats are boosted, this item allows\nthe holder to boost its own stats in the exact same way.\nDisappears for the duration of the battle after a single use.",
+        "ja": "相手の能力が上がった時\n自分も同じように能力が上がる。\n１度使うと　その対戦中は　無くなる。"
+      }
+    },
+    {
+      "canonicalId": "モモンのみ",
+      "kind": "ordinary",
+      "sourceItemId": 151,
+      "sourceLabels": {
+        "name": "ITEMNAME_151",
+        "description": "ITEMINFO_SYN_151"
+      },
+      "sourceNames": {
+        "ko": "복슝열매",
+        "en": "Pecha Berry",
+        "ja": "モモンのみ"
+      },
+      "text": {
+        "ko": "독, 맹독 상태를 회복한다.\n한 번 사용하면 그 대전 중에는 사라진다.",
+        "en": "Cures being poisoned or badly poisoned. Disappears for\nthe duration of the battle after a single use.",
+        "ja": "どく　もうどく状態を回復する。\n１度使うと　その対戦中は　無くなる。"
       }
     },
     {
@@ -1161,6 +1389,44 @@
       }
     },
     {
+      "canonicalId": "라티아스나이트",
+      "kind": "mega-stone",
+      "sourceItemId": 684,
+      "sourceLabels": {
+        "name": "ITEMNAME_684",
+        "description": "ITEMINFO_SYN_684"
+      },
+      "sourceNames": {
+        "ko": "라티아스나이트",
+        "en": "Latiasite",
+        "ja": "ラティアスナイト"
+      },
+      "text": {
+        "ko": "라티아스가 메가진화할 수 있게 되는 도구.",
+        "en": "A held item that allows Latias to Mega Evolve.",
+        "ja": "ラティアスが\nメガシンカすることができる持ち物。"
+      }
+    },
+    {
+      "canonicalId": "라티오스나이트",
+      "kind": "mega-stone",
+      "sourceItemId": 685,
+      "sourceLabels": {
+        "name": "ITEMNAME_685",
+        "description": "ITEMINFO_SYN_685"
+      },
+      "sourceNames": {
+        "ko": "라티오스나이트",
+        "en": "Latiosite",
+        "ja": "ラティオスナイト"
+      },
+      "text": {
+        "ko": "라티오스가 메가진화할 수 있게 되는 도구.",
+        "en": "A held item that allows Latios to Mega Evolve.",
+        "ja": "ラティオスが\nメガシンカすることができる持ち物。"
+      }
+    },
+    {
       "canonicalId": "루차불나이트",
       "kind": "mega-stone",
       "sourceItemId": 2583,
@@ -1557,6 +1823,25 @@
         "ko": "스코빌런이 메가진화할 수 있게 되는 도구.",
         "en": "A held item that allows Scovillain to Mega Evolve.",
         "ja": "スコヴィランが\nメガシンカすることができる持ち物。"
+      }
+    },
+    {
+      "canonicalId": "싸리용나이트",
+      "kind": "mega-stone",
+      "sourceItemId": 2649,
+      "sourceLabels": {
+        "name": "ITEMNAME_2649",
+        "description": "ITEMINFO_SYN_2649"
+      },
+      "sourceNames": {
+        "ko": "싸리용나이트",
+        "en": "Tatsugirinite",
+        "ja": "シャリタツナイト"
+      },
+      "text": {
+        "ko": "싸리용이 메가진화할 수 있게 되는 도구.",
+        "en": "A held item that allows Tatsugiri to Mega Evolve.",
+        "ja": "シャリタツが\nメガシンカすることができる持ち物。"
       }
     },
     {
@@ -2260,6 +2545,25 @@
         "ko": "후딘이 메가진화할 수 있게 되는 도구.",
         "en": "A held item that allows Alakazam to Mega Evolve.",
         "ja": "フーディンが\nメガシンカすることができる持ち物。"
+      }
+    },
+    {
+      "canonicalId": "히드런나이트",
+      "kind": "mega-stone",
+      "sourceItemId": 2567,
+      "sourceLabels": {
+        "name": "ITEMNAME_2567",
+        "description": "ITEMINFO_SYN_2567"
+      },
+      "sourceNames": {
+        "ko": "히드런나이트",
+        "en": "Heatranite",
+        "ja": "ヒードラナイト"
+      },
+      "text": {
+        "ko": "히드런이 메가진화할 수 있게 되는 도구.",
+        "en": "A held item that allows Heatran to Mega Evolve.",
+        "ja": "ヒードランが\nメガシンカすることができる持ち物。"
       }
     }
   ]

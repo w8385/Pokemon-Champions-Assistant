@@ -1034,5 +1034,425 @@
   {
     "key": "mega-camerupt",
     "hash": "0000040000013808f205e439486388f2257a46f9476d86e51a6fb93c3239"
+  },
+  {
+    "key": "mega-staraptor",
+    "hash": "805901674586a70c9e193c3870f0e1e385de01bc057903a00b002e6058d0"
+  },
+  {
+    "key": "vileplume",
+    "hash": "0a0423e4bfe2f46bc1cf2336345a61a7c98783fc08ee0d7485cc4b1c8080"
+  },
+  {
+    "key": "qwilfish",
+    "hash": "0c2029d059217110db170b2e0e2d3c9b30f3236106ca4b24164038803000"
+  },
+  {
+    "key": "sceptile",
+    "hash": "1a00b4816202e502c0198c36923f48ce80b343d3609697350cf8046021cc"
+  },
+  {
+    "key": "blaziken",
+    "hash": "0b002e20be41f907828e2619ccb34917129cc8bb02e643ca0f280e401c00"
+  },
+  {
+    "key": "swampert",
+    "hash": "11005500cd85990b26168cad18bce9b3b2cf273246de45b2d00184100004"
+  },
+  {
+    "key": "mawile",
+    "hash": "030008802c40bc20d925b30ae52d929830f2738a46459d12189202086000"
+  },
+  {
+    "key": "metagross",
+    "hash": "000019004881e5038c57385c387a64e659ce3b9167304c01400030000000"
+  },
+  {
+    "key": "staraptor",
+    "hash": "5a016401ca03048eca1c833d9cdd38bcd36dc57b036842d20c2019e40140"
+  },
+  {
+    "key": "musharna",
+    "hash": "00e059c87210cc8b090d309ce0b3e8edf99b9b3fa65f4c8f1e586ec14c08"
+  },
+  {
+    "key": "scolipede",
+    "hash": "c0009002940732072417049708162a5c34b0d06682c725ca4b2496c90328"
+  },
+  {
+    "key": "scrafty",
+    "hash": "06405c40b482e105d20b2416a00e105a217842d085e483cb565cacd10380"
+  },
+  {
+    "key": "eelektross",
+    "hash": "0000000860210025e0d740398d3486f92986439e4c5c9300103200000000"
+  },
+  {
+    "key": "pyroar-male",
+    "hash": "91b5934b4aa6dd8cca495c2be82e5c5c62bc857782cd259a4b34867100e0"
+  },
+  {
+    "key": "malamar",
+    "hash": "03300ec82d007a02f605d857e4ad992d905b097c03b94676186435ec016c"
+  },
+  {
+    "key": "barbaracle",
+    "hash": "1020d66182d5932b364b6916b04ca47a258e273664ce458cc71900390c50"
+  },
+  {
+    "key": "dragalge",
+    "hash": "80006802e406c40f9c1c0036882e92d2418cc05a740e80f900e201a002c0"
+  },
+  {
+    "key": "grimmsnarl",
+    "hash": "010016804d42f20ac497b02c687bb8c6619b136026d045a917182c390220"
+  },
+  {
+    "key": "falinks",
+    "hash": "00c042204b252e2b19361a2f205c4c68c9a993578f4f2e920cc229902c80"
+  },
+  {
+    "key": "overqwil",
+    "hash": "0200148069011203290b4417442dc078c0b792d92375016804d401a00300"
+  },
+  {
+    "key": "houndstone",
+    "hash": "08000400b212e015cc4f949b287c0cf331c4633326ef0de6358004200400"
+  },
+  {
+    "key": "annihilape",
+    "hash": "0c2008401886bd0d340dc01e001e44be496cc9bece559da93a7249306918"
+  },
+  {
+    "key": "gholdengo",
+    "hash": "06002c405c807001e00b4809900b807e90e6219e417c82e1019201a40300"
+  },
+  {
+    "key": "mega-metagross",
+    "hash": "0049816425c72b4e27da273e667a4887c46f47d1e64bcf179c4e18184824"
+  },
+  {
+    "key": "mega-scolipede",
+    "hash": "900090029007140e140e026f24ae8d3c1a1e7978e2d705ee259a4a368549"
+  },
+  {
+    "key": "mega-scrafty",
+    "hash": "7800d9033006300c121b2433147c8099c0b0716401ec06690e4658c40588"
+  },
+  {
+    "key": "mega-eelektross",
+    "hash": "0000004010031a4c65bb0c8c721e58e2618d933a04b88420000000800000"
+  },
+  {
+    "key": "mega-pyroar",
+    "hash": "e081a482e105ec8b5116c21e443322664ac6caeb15b62bd10b326cc4db39"
+  },
+  {
+    "key": "mega-malamar",
+    "hash": "3e656a89cc03b123c665a8e5126aa2d761a9416312f4846002c801900500"
+  },
+  {
+    "key": "mega-barbaracle",
+    "hash": "5990b3a1aa4b79967053b133667f047a40c6649cc0b10223016005c80390"
+  },
+  {
+    "key": "mega-dragalge",
+    "hash": "01000b0817b31e4976cf8cfc98cf3a3d34d29b19b4c5c59a55c497180850"
+  },
+  {
+    "key": "mega-falinks",
+    "hash": "020002200800d292a58b662ecdb6b0cb312d385c516c82c9419200900240"
+  },
+  {
+    "key": "mega-raichu-x",
+    "hash": "196018905b417640b085a90b900308169059107322c6058c571c185c601c"
+  },
+  {
+    "key": "mega-raichu-y",
+    "hash": "84408c433c07746e648ccc913638247204ec40d905b007880d201a001a00"
+  },
+  {
+    "key": "mega-sceptile",
+    "hash": "0000004000c0059017403e5c7b00f4c079f8f1d2c5c625cd445282110042"
+  },
+  {
+    "key": "mega-blaziken",
+    "hash": "0c0060419903438d4e1b521b9034307090f281a403c8059016200e403400"
+  },
+  {
+    "key": "mega-swampert",
+    "hash": "050056495ca37066cccc199a67758ee9add72b36753cee799ccd399e08c4"
+  },
+  {
+    "key": "mega-mawile",
+    "hash": "12305b016cc5b187743e619a0c7ad0fd64ec52ce16c40f901d9031000000"
+  },
+  {
+    "key": "mega-salamence",
+    "hash": "0800c0c03863f02ff621ba0f321c64b9d90d931b078c07e051c008190600"
+  },
+  {
+    "key": "wigglytuff",
+    "hash": "4959c96586cb9913964b6816d92d2058d03824c1c0cda59245980b300600"
+  },
+  {
+    "key": "persian",
+    "hash": "002003301640169059203e72796732d8e56ccbd0c7b1eb62d66206610100"
+  },
+  {
+    "key": "farfetchd",
+    "hash": "15009343a4432c877096e90e322f24b6497ce17c497822dc85a403980070"
+  },
+  {
+    "key": "mr-mime",
+    "hash": "08a1a2c6c78fcc0db91b203e70d965b614b43166031d272b4c56182e0406"
+  },
+  {
+    "key": "swalot",
+    "hash": "07105f016d92d91b87362e2c9c59f4bb10de61b8c6738f6595333c981930"
+  },
+  {
+    "key": "salamence",
+    "hash": "022161312e15cf1fcd98c935bc6d66d99530b34d639f4639281a08000040"
+  },
+  {
+    "key": "gogoat",
+    "hash": "5610788184c3059e873b0c5fc93b01b49372a56500e3416481fb0b248c28"
+  },
+  {
+    "key": "golisopod",
+    "hash": "060014c03a80e4071816b09ac071c8c609b6a36d0ad501ce4046822c0010"
+  },
+  {
+    "key": "rillaboom",
+    "hash": "0400110078817085d88b2916d22c62b2c46685dd4b238e460d8c592c0b20"
+  },
+  {
+    "key": "cinderace",
+    "hash": "0a0034005800f100f0036207ca0b22166416c82d905920b0016802900520"
+  },
+  {
+    "key": "inteleon",
+    "hash": "09801600bc81690290056405880b2016602cc0390172816402ca17c42d90"
+  },
+  {
+    "key": "thievul",
+    "hash": "c001a4034807100e201e4c3e462d425bc2f6316a659e2b300d781ae088c4"
+  },
+  {
+    "key": "toxtricity",
+    "hash": "000008005000c001f203c003880bd017905b20b7215a40e8859202800240"
+  },
+  {
+    "key": "grapploct",
+    "hash": "08802e40bc82e885b10b6897d90fa16d93bd09a723d849e80b1e445c8340"
+  },
+  {
+    "key": "perrserker",
+    "hash": "0300310236d36928ee59c43ad0b872b964f1cae2cad482cc8b1896180040"
+  },
+  {
+    "key": "sirfetchd",
+    "hash": "0c005a00a40148029005200a4014a028d016a07d20cc05d843d8869a0c10"
+  },
+  {
+    "key": "pincurchin",
+    "hash": "020004006d04da8334134b72a436d0b440e789d70ac84592021802400000"
+  },
+  {
+    "key": "indeedee-male",
+    "hash": "12401b217621f841f08b6a0b440b202c805e20b64168817202e401c00040"
+  },
+  {
+    "key": "pawmot",
+    "hash": "0b202e405820b2806e25e8ab227788fc53388272266a4ade15b845800b28"
+  },
+  {
+    "key": "arboliva",
+    "hash": "020008002900b2016412c8a590c7169d0d323a4f2533426693a28ee80200"
+  },
+  {
+    "key": "squawkabilly",
+    "hash": "050004005881b8896118d831c42da4ecc5b9cb7b30b9097800f080080100"
+  },
+  {
+    "key": "mabosstiff",
+    "hash": "100044016605e046c00e745ce4b41068c0f9a6e24ae191c6058a03880480"
+  },
+  {
+    "key": "baxcalibur",
+    "hash": "06400c803900ba216446e88b525cc4b5885b00b6896c42da0b9906300160"
+  },
+  {
+    "key": "persian-alolan",
+    "hash": "0200c0204f133496718e813e6269e4f24874916922f605c80b1006000200"
+  },
+  {
+    "key": "toxtricity-low-key",
+    "hash": "050006003c00f902f201c401c8050006902d205b40b642e885d805b00480"
+  },
+  {
+    "key": "indeedee-female",
+    "hash": "090020407605e80bc056d4ada00b903d00329033216c8171016402c80140"
+  },
+  {
+    "key": "squawkabilly-blue-plumage",
+    "hash": "0800a400d0036206c20cc43da4380079117320b6416c82f000f003c400a0"
+  },
+  {
+    "key": "squawkabilly-yellow-plumage",
+    "hash": "0800b400d1036206c20cc039a03b0079017320b6216c02f401e001c401a0"
+  },
+  {
+    "key": "squawkabilly-white-plumage",
+    "hash": "0800b400d0036206c00cc039003a1078007320b4016c80e000e003840090"
+  },
+  {
+    "key": "mega-absol-z",
+    "hash": "628071a32125a647ee1fca6794db897de3720aed05b326630cc713883708"
+  },
+  {
+    "key": "mega-garchomp-z",
+    "hash": "040072013881ec4798098c378e7316cc45bc936c42920b24016804400100"
+  },
+  {
+    "key": "mega-lucario-z",
+    "hash": "384172316482c995908b4c1e3c658c4e187e1a96266d2cd9199013002620"
+  },
+  {
+    "key": "mega-golisopod",
+    "hash": "582171017194f3178f3e12337246948d293302cb0db59b912b2a14800908"
+  },
+  {
+    "key": "mega-baxcalibur",
+    "hash": "00b801a40b8816121c2ab80bf235887b00f230e405de13d927a342cc0984"
+  },
+  {
+    "key": "grumpig",
+    "hash": "1200b1816605b88b700f6439c463c4d7c26f118e131e676c571296631920"
+  },
+  {
+    "key": "flygon",
+    "hash": "21411000c7879809b259ac1f624e96787170c881958f2b12038808280800"
+  },
+  {
+    "key": "zangoose",
+    "hash": "0d8012006640d901648ac20d1c5cbc71b0c60b8c261c8db10ae019c02700"
+  },
+  {
+    "key": "seviper",
+    "hash": "10d0c08a658bc58f8b1e2722666dc6b1957321ec73eaa7a58ca41c4c0d02"
+  },
+  {
+    "key": "kecleon",
+    "hash": "1480f082c085b007600d803a903c10dd31c663b8216286f981d801980244"
+  },
+  {
+    "key": "regirock",
+    "hash": "22c0b182eb939d161b2cb65bf8b7c9733beb7372e5a0eee999b204e545c8"
+  },
+  {
+    "key": "regice",
+    "hash": "0a00cc819f232c8d388d789a30ec60d9e9a4f241276a2bcc119a0b340640"
+  },
+  {
+    "key": "registeel",
+    "hash": "040010809840f083d00da61f4957096e199c3226746ce9c80b9120000400"
+  },
+  {
+    "key": "latias",
+    "hash": "440160019407680c500ca01f401e4086416612e904f28124036400c00080"
+  },
+  {
+    "key": "latios",
+    "hash": "000008001000640048c1944b272648ddc5b3ca4e049900b4104000400000"
+  },
+  {
+    "key": "porygon-z",
+    "hash": "05a042403cede99bcb25c45cd93ce47b4836912f200e002c005900b00060"
+  },
+  {
+    "key": "heatran",
+    "hash": "0000108040806603b496f92ff031a8ce19c9b317046c2e19902800200000"
+  },
+  {
+    "key": "regigigas",
+    "hash": "000010004280f845d48b1ca63438c8a59913b32726c62b8c5a0081300800"
+  },
+  {
+    "key": "cryogonal",
+    "hash": "2b10b641f897630e629d3834fcebba664de3936507dac6d90cc10b322268"
+  },
+  {
+    "key": "cobalion",
+    "hash": "0b002c803201c40b8803800b085e003e40ba9169229a45b64b2c96d90932"
+  },
+  {
+    "key": "terrakion",
+    "hash": "21803882b645ec8f3493e926d84c19f47366c2cca19c46309869a2b30800"
+  },
+  {
+    "key": "virizion",
+    "hash": "0c000ca00e805c213803320f243f005f403920d245a90b5216900da40b48"
+  },
+  {
+    "key": "greninja-battle-bond",
+    "hash": "000001010a20940ca8dc573ec10790ad10362394476201c0084005000000"
+  },
+  {
+    "key": "regieleki",
+    "hash": "000000000000080020033417cc5f3c7251f9033214640140110000000000"
+  },
+  {
+    "key": "regidrago",
+    "hash": "1000200148029407110d191b21344260c362c1c4e3a1c754961690c21000"
+  },
+  {
+    "key": "grafaiai",
+    "hash": "000028409301a18dc7375a7cb46268e5a0cec36d02f8c2c903d002c00000"
+  },
+  {
+    "key": "flamigo",
+    "hash": "0e401a416480c900b002c005a40b6417001640560028005000a000c00580"
+  },
+  {
+    "key": "dondozo",
+    "hash": "000011002000f807b80f795fc27f0ee4b4fa62c0c58d11d8450204500000"
+  },
+  {
+    "key": "tatsugiri",
+    "hash": "0400100030016801c40b082c805992bf8235a47a10dc458900c402000200"
+  },
+  {
+    "key": "tatsugiri-droopy",
+    "hash": "000000000000000012011205a237a05e52e9a5c309700629012800a00000"
+  },
+  {
+    "key": "tatsugiri-stretchy",
+    "hash": "0000000000000000080100a87016c0e83dce6067816740f0800002000000"
+  },
+  {
+    "key": "mega-latias",
+    "hash": "32411c4232872647cc9623ae5c58b03dc0b6016cb2c0058c8b1016200d00"
+  },
+  {
+    "key": "mega-latios",
+    "hash": "0000006a120341c8ef13f8a37137d167c3670979013320b3008800840000"
+  },
+  {
+    "key": "mega-heatran",
+    "hash": "001011001460f8a5f18b606cc03981f709cc1b9c761cc15b086e00020030"
+  },
+  {
+    "key": "mega-tatsugiri-curly",
+    "hash": "008000001a005c80d903d217a05f40ee158ce2f383670ec0c71890040440"
+  },
+  {
+    "key": "mega-tatsugiri-droopy",
+    "hash": "200000018007900d221b4cb658f4b4ec35fc4bf326ca4f02460030800800"
+  },
+  {
+    "key": "mega-tatsugiri-stretchy",
+    "hash": "00400100031016022d88bb1d713664e85360a6e8075227c093e418100600"
   }
 ]

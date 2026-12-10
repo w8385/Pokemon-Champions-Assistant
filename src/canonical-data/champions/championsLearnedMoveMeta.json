@@ -777,6 +777,14 @@
     "pp": 10,
     "hits": 2
   },
+  "드래곤에너지": {
+    "type": "dragon",
+    "category": "special",
+    "power": 150,
+    "accuracy": 100,
+    "pp": 8,
+    "priority": 0
+  },
   "드래곤옐": {
     "type": "dragon",
     "category": "status",
@@ -883,6 +891,14 @@
     "accuracy": 100,
     "pp": 10
   },
+  "러스터퍼지": {
+    "type": "psychic",
+    "category": "special",
+    "power": 95,
+    "accuracy": 100,
+    "pp": 8,
+    "priority": 0
+  },
   "레이징불": {
     "type": "normal",
     "category": "physical",
@@ -952,6 +968,14 @@
     "power": null,
     "accuracy": null,
     "pp": 20
+  },
+  "마그마스톰": {
+    "type": "fire",
+    "category": "special",
+    "power": 100,
+    "accuracy": 75,
+    "pp": 8,
+    "priority": 0
   },
   "마법가루": {
     "type": "psychic",
@@ -1130,6 +1154,14 @@
     "accuracy": 90,
     "pp": 10
   },
+  "묵사발": {
+    "type": "normal",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100,
+    "pp": 8,
+    "priority": 0
+  },
   "문어굳히기": {
     "type": "fighting",
     "category": "status",
@@ -1215,6 +1247,14 @@
     "power": 100,
     "accuracy": 100,
     "pp": 5
+  },
+  "미스트볼": {
+    "type": "psychic",
+    "category": "special",
+    "power": 95,
+    "accuracy": 100,
+    "pp": 8,
+    "priority": 0
   },
   "미스트필드": {
     "type": "fairy",
@@ -1394,6 +1434,14 @@
     "power": null,
     "accuracy": null,
     "pp": 20
+  },
+  "베껴그리기": {
+    "type": "normal",
+    "category": "status",
+    "power": null,
+    "accuracy": 100,
+    "pp": 12,
+    "priority": 0
   },
   "베놈쇼크": {
     "type": "poison",
@@ -2103,6 +2151,14 @@
     "power": 100,
     "accuracy": 95,
     "pp": 15
+  },
+  "썬더프리즌": {
+    "type": "electric",
+    "category": "special",
+    "power": 80,
+    "accuracy": 90,
+    "pp": 16,
+    "priority": 0
   },
   "썰렁개그": {
     "type": "ice",
@@ -3182,6 +3238,22 @@
     "accuracy": 100,
     "pp": 25
   },
+  "텍스처": {
+    "type": "normal",
+    "category": "status",
+    "power": null,
+    "accuracy": null,
+    "pp": 20,
+    "priority": 0
+  },
+  "텍스처2": {
+    "type": "normal",
+    "category": "status",
+    "power": null,
+    "accuracy": null,
+    "pp": 20,
+    "priority": 0
+  },
   "토치카": {
     "type": "poison",
     "category": "status",
@@ -3489,6 +3561,14 @@
     "power": null,
     "accuracy": null,
     "pp": 10
+  },
+  "한판내기": {
+    "type": "dragon",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 12,
+    "priority": 0
   },
   "해수스파우팅": {
     "type": "water",

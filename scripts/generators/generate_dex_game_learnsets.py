@@ -15,14 +15,14 @@ from pathlib import Path
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
-SHA = '50e7233b78c3b81df29563f9695386c28e77fc95'
+SHA = 'c58cd0e1c932dc9c8e89ddc14451a0a15051cec8'
 BASE = f'https://raw.githubusercontent.com/projectpokemon/champout/{SHA}/'
 FILES = {
-    'parse/personal_dump.txt': 'a5ec82c4b92ef96355b3044fad9bedd7dc22521ec1e35f0d0331e6fd07f5ec1c',
-    'masterdata/personal.json': '5ab5444e4e08cc692c1c309dc0c113e8ba63e23187f9f6331cc4505db3ab96a7',
-    'masterdata/waza_learn.json': 'fa40af93a85ad57b7308332e498437bed35be42c526a237b02f0af314e766b1a',
-    'masterdata/waza.json': 'f6bfc143b78410ead2d69bebf52dff7ddbed9bb08bfaf7fd0ca2d28f21838ffa',
-    'rom-txt/kor/wazaname.json': 'fb072eeef94204cf1f5dd97dbd6fdfc24dfbb29ad40ee739efece856e4e450a5',
+    'parse/personal_dump.txt': 'c49f0a343a3110021019c934a4aed2c097e82f52e407929451a4e2273fca538c',
+    'masterdata/personal.json': 'c78b3fe3a00a44ff848add0f19a3883c136da8943c0f47d102112ca159098a02',
+    'masterdata/waza_learn.json': '421110459f2f921a8e4d515f978d0aa1501d2bf48220a8945c1fdd057e16ddc8',
+    'masterdata/waza.json': '60de666c5bfe80d2a8f72171d81594d3e039183b05b586c5062493ba6bef8ce6',
+    'rom-txt/kor/wazaname.json': 'da573bc9c60df68770666de4e18ef2b1ad7790b08aafe4cd16a55c8a2bcbfeb7',
 }
 
 SOURCE_TYPES = ('normal', 'fighting', 'flying', 'poison', 'ground', 'rock',
@@ -84,7 +84,7 @@ def generate(source_dir=None):
     roster = {row['key']: row for row in json.loads((ROOT / 'src/canonical-data/champions/pokemon_champions_verified_data.json').read_text())['rows']}
     extras_source = (ROOT / 'src/domain/champions/effectiveRoster.ts').read_text()
     extend_effective_roster(roster, extras_source)
-    if len(roster) != 341 or set(roster) != set(mapped) | {'mega-meowstic', 'tauros-paldean'}:
+    if len(roster) != 373 or set(roster) != set(mapped) | {'mega-meowstic', 'tauros-paldean'}:
         raise ValueError('mapped and unresolved keys must exhaust the effective roster')
 
 
@@ -109,7 +109,7 @@ def generate(source_dir=None):
         ids = sorted(set(learn[pid]) & available)
         forms[key] = {'primaryId': pid, 'moves': ids}
         move_ids.update(ids)
-    if len(forms) != 339 or len(move_ids) != 510:
+    if len(forms) != 371 or len(move_ids) != 520:
         raise ValueError('unexpected roster / learned available move count')
     moves = {}
     for mid in sorted(move_ids):
@@ -139,7 +139,7 @@ def generate(source_dir=None):
         'tauros-paldean': {'reason': 'ambiguous-form', 'candidates': ['0128001', '0128002', '0128003']},
     }
     result = {
-        'source': {'repo': 'projectpokemon/champout', 'commit': SHA, 'date': '2026-09-09',
+        'source': {'repo': 'projectpokemon/champout', 'commit': SHA, 'date': '2026-12-03',
                    'algorithm': 'waza_learn[id].waza ∩ {waza[id].available == "1"}; exact species/form id',
                    'sha256': FILES},
         'moves': moves, 'forms': forms, 'unresolved': unresolved,

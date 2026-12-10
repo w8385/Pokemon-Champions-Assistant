@@ -78,8 +78,8 @@ test('a description-backed entry and a roster-only item outside search results r
   assert.equal(selected(CHAMPIONS_ITEM_OPTIONS.at(-1), { dexItemOptions: [], dexAllResults: [], dexQueryPending: true })?.item, CHAMPIONS_ITEM_OPTIONS.at(-1))
 })
 
-test('unknown token and mismatched category show recovery instead of selecting another item', () => {
+test('unknown token and mismatched category show recovery while M-D aliases stay selectable', () => {
   assert.equal(selected('not-a-dex-item'), null)
   assert.equal(selected('あついいわ', { dexSearchMode: 'pokemon' }), null)
-  for (const raw of ['とつげきチョッキ', '돌격조끼', 'Assault Vest']) assert.equal(selected(raw), null)
+  for (const raw of ['とつげきチョッキ', '돌격조끼', 'Assault Vest']) assert.equal(selected(raw)?.item, raw)
 })

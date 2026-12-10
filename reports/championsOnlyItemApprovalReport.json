@@ -1,27 +1,19 @@
 {
-  "sourceCommit": "50e7233b78c3b81df29563f9695386c28e77fc95",
-  "rawSourceSha256": "556ad830a535d6280310379f8dfa738f45ef3f38896b86f4a3981aae8269df5e",
-  "rawJapaneseNamesSha256": "4de61e0bb29d93ef7c494a3d0168d9e2bd5093943356543508ed6da8657e2b3c",
-  "evidence": "Pinned game namespace ID + Japanese label intersect separately checked-in provisional ordinary approval; no fresh network collection",
-  "currentVersionVerified": false,
-  "currentSeasonNumber": null,
+  "sourceCommit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+  "rawSourceSha256": "cf0f830f43d5ddd59909d7b94ce96125cc97b7fdadae71e7a2de7508a5d72ba3",
+  "rawJapaneseNamesSha256": "f40f95233759cf9bfa25d90cdbbd94cab0c051b01be35b15032b6ebb35ab878a",
+  "evidence": "Pinned Pokémon Champions v1.3.0 item rows exactly match the official Regulation M-D eligible-held-item list",
+  "currentVersionVerified": true,
+  "regulation": "M-D",
+  "officialItemUrl": "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs179440087330payxlf/ja/item.html",
+  "currentSeasonNumber": 9,
   "usagePageCount": 0,
   "opendataItemCount": 0,
-  "sourceRowCount": 166,
-  "approvedOrdinaryCount": 81,
-  "requiredFormStoneCount": 81,
-  "sourceOnlyUnconfirmed": [
-    "クラボのみ",
-    "モモンのみ",
-    "チーゴのみ",
-    "ナナシのみ"
-  ],
-  "excludedUserReportedNotIntroduced": [
-    "とつげきチョッキ",
-    "돌격조끼",
-    "Assault Vest"
-  ],
-  "historicalReport": "reports/championsItemWhitelistReport.json (82-item historical record retained, not current approval)",
+  "sourceRowCount": 178,
+  "approvedOrdinaryCount": 93,
+  "requiredFormStoneCount": 85,
+  "sourceOnlyUnconfirmed": [],
+  "historicalReport": "reports/championsItemWhitelistReport.json (pre-M-D historical record)",
   "approvedOrdinary": [
     {
       "canonical": "あついいわ",
@@ -68,6 +60,10 @@
       "sourceItemId": 253
     },
     {
+      "canonical": "かえんだま",
+      "sourceItemId": 273
+    },
+    {
       "canonical": "カゴのみ",
       "sourceItemId": 150
     },
@@ -108,6 +104,10 @@
       "sourceItemId": 884
     },
     {
+      "canonical": "クラボのみ",
+      "sourceItemId": 149
+    },
+    {
       "canonical": "グランドコート",
       "sourceItemId": 879
     },
@@ -132,6 +132,14 @@
       "sourceItemId": 287
     },
     {
+      "canonical": "こだわりハチマキ",
+      "sourceItemId": 220
+    },
+    {
+      "canonical": "こだわりメガネ",
+      "sourceItemId": 297
+    },
+    {
       "canonical": "ゴツゴツメット",
       "sourceItemId": 540
     },
@@ -154,6 +162,10 @@
     {
       "canonical": "しめったいわ",
       "sourceItemId": 285
+    },
+    {
+      "canonical": "じゃくてんほけん",
+      "sourceItemId": 639
     },
     {
       "canonical": "シュカのみ",
@@ -200,6 +212,10 @@
       "sourceItemId": 194
     },
     {
+      "canonical": "チーゴのみ",
+      "sourceItemId": 152
+    },
+    {
       "canonical": "ちからのハチマキ",
       "sourceItemId": 266
     },
@@ -212,6 +228,10 @@
       "sourceItemId": 236
     },
     {
+      "canonical": "どくどくだま",
+      "sourceItemId": 272
+    },
+    {
       "canonical": "どくバリ",
       "sourceItemId": 245
     },
@@ -220,8 +240,16 @@
       "sourceItemId": 246
     },
     {
+      "canonical": "とつげきチョッキ",
+      "sourceItemId": 640
+    },
+    {
       "canonical": "ながねぎ",
       "sourceItemId": 259
+    },
+    {
+      "canonical": "ナナシのみ",
+      "sourceItemId": 153
     },
     {
       "canonical": "ナモのみ",
@@ -254,6 +282,10 @@
     {
       "canonical": "ひかりのねんど",
       "sourceItemId": 269
+    },
+    {
+      "canonical": "ビビリだま",
+      "sourceItemId": 846
     },
     {
       "canonical": "ヒメリのみ",
@@ -302,6 +334,14 @@
     {
       "canonical": "ものしりメガネ",
       "sourceItemId": 267
+    },
+    {
+      "canonical": "ものまねハーブ",
+      "sourceItemId": 1883
+    },
+    {
+      "canonical": "モモンのみ",
+      "sourceItemId": 151
     },
     {
       "canonical": "ヤチェのみ",
@@ -442,6 +482,14 @@
       "sourceItemId": 2636
     },
     {
+      "canonical": "라티아스나이트",
+      "sourceItemId": 684
+    },
+    {
+      "canonical": "라티오스나이트",
+      "sourceItemId": 685
+    },
+    {
       "canonical": "루차불나이트",
       "sourceItemId": 2583
     },
@@ -524,6 +572,10 @@
     {
       "canonical": "스코빌런나이트",
       "sourceItemId": 2647
+    },
+    {
+      "canonical": "싸리용나이트",
+      "sourceItemId": 2649
     },
     {
       "canonical": "썬더볼트나이트",
@@ -672,6 +724,10 @@
     {
       "canonical": "후딘나이트",
       "sourceItemId": 679
+    },
+    {
+      "canonical": "히드런나이트",
+      "sourceItemId": 2567
     }
   ],
   "sourceSummaryByItem": {
@@ -774,6 +830,15 @@
       "usagePages": 0,
       "opendata": 0
     },
+    "かえんだま": {
+      "sourceItemId": 273,
+      "sources": [
+        "pinned-game-row",
+        "checked-in-provisional-approval"
+      ],
+      "usagePages": 0,
+      "opendata": 0
+    },
     "カゴのみ": {
       "sourceItemId": 150,
       "sources": [
@@ -864,6 +929,15 @@
       "usagePages": 0,
       "opendata": 0
     },
+    "クラボのみ": {
+      "sourceItemId": 149,
+      "sources": [
+        "pinned-game-row",
+        "checked-in-provisional-approval"
+      ],
+      "usagePages": 0,
+      "opendata": 0
+    },
     "グランドコート": {
       "sourceItemId": 879,
       "sources": [
@@ -918,6 +992,24 @@
       "usagePages": 0,
       "opendata": 0
     },
+    "こだわりハチマキ": {
+      "sourceItemId": 220,
+      "sources": [
+        "pinned-game-row",
+        "checked-in-provisional-approval"
+      ],
+      "usagePages": 0,
+      "opendata": 0
+    },
+    "こだわりメガネ": {
+      "sourceItemId": 297,
+      "sources": [
+        "pinned-game-row",
+        "checked-in-provisional-approval"
+      ],
+      "usagePages": 0,
+      "opendata": 0
+    },
     "ゴツゴツメット": {
       "sourceItemId": 540,
       "sources": [
@@ -965,6 +1057,15 @@
     },
     "しめったいわ": {
       "sourceItemId": 285,
+      "sources": [
+        "pinned-game-row",
+        "checked-in-provisional-approval"
+      ],
+      "usagePages": 0,
+      "opendata": 0
+    },
+    "じゃくてんほけん": {
+      "sourceItemId": 639,
       "sources": [
         "pinned-game-row",
         "checked-in-provisional-approval"
@@ -1071,6 +1172,15 @@
       "usagePages": 0,
       "opendata": 0
     },
+    "チーゴのみ": {
+      "sourceItemId": 152,
+      "sources": [
+        "pinned-game-row",
+        "checked-in-provisional-approval"
+      ],
+      "usagePages": 0,
+      "opendata": 0
+    },
     "ちからのハチマキ": {
       "sourceItemId": 266,
       "sources": [
@@ -1098,6 +1208,15 @@
       "usagePages": 0,
       "opendata": 0
     },
+    "どくどくだま": {
+      "sourceItemId": 272,
+      "sources": [
+        "pinned-game-row",
+        "checked-in-provisional-approval"
+      ],
+      "usagePages": 0,
+      "opendata": 0
+    },
     "どくバリ": {
       "sourceItemId": 245,
       "sources": [
@@ -1116,8 +1235,26 @@
       "usagePages": 0,
       "opendata": 0
     },
+    "とつげきチョッキ": {
+      "sourceItemId": 640,
+      "sources": [
+        "pinned-game-row",
+        "checked-in-provisional-approval"
+      ],
+      "usagePages": 0,
+      "opendata": 0
+    },
     "ながねぎ": {
       "sourceItemId": 259,
+      "sources": [
+        "pinned-game-row",
+        "checked-in-provisional-approval"
+      ],
+      "usagePages": 0,
+      "opendata": 0
+    },
+    "ナナシのみ": {
+      "sourceItemId": 153,
       "sources": [
         "pinned-game-row",
         "checked-in-provisional-approval"
@@ -1190,6 +1327,15 @@
     },
     "ひかりのねんど": {
       "sourceItemId": 269,
+      "sources": [
+        "pinned-game-row",
+        "checked-in-provisional-approval"
+      ],
+      "usagePages": 0,
+      "opendata": 0
+    },
+    "ビビリだま": {
+      "sourceItemId": 846,
       "sources": [
         "pinned-game-row",
         "checked-in-provisional-approval"
@@ -1298,6 +1444,24 @@
     },
     "ものしりメガネ": {
       "sourceItemId": 267,
+      "sources": [
+        "pinned-game-row",
+        "checked-in-provisional-approval"
+      ],
+      "usagePages": 0,
+      "opendata": 0
+    },
+    "ものまねハーブ": {
+      "sourceItemId": 1883,
+      "sources": [
+        "pinned-game-row",
+        "checked-in-provisional-approval"
+      ],
+      "usagePages": 0,
+      "opendata": 0
+    },
+    "モモンのみ": {
+      "sourceItemId": 151,
       "sources": [
         "pinned-game-row",
         "checked-in-provisional-approval"

@@ -11850,15 +11850,1151 @@
       "scarf_neutral": 208,
       "sprite": "https://www.serebii.net/pokemon/art/998-m.png",
       "sprite_status": "regulation-m-c-verified-artwork"
+    },
+    {
+      "id": 326,
+      "key": "grumpig",
+      "canonicalFormSlug": "base",
+      "name_ko": "피그킹",
+      "name_en": "Grumpig",
+      "name_ja": "ブーピッグ",
+      "types": [
+        "psychic"
+      ],
+      "types_ko": [
+        "에스퍼"
+      ],
+      "abilities": [
+        "thick-fat",
+        "own-tempo",
+        "gluttony"
+      ],
+      "abilities_ko": [
+        "두꺼운지방",
+        "마이페이스",
+        "먹보"
+      ],
+      "hp": 80,
+      "attack": 45,
+      "defense": 65,
+      "spAttack": 90,
+      "spDefense": 110,
+      "speed": 80,
+      "fast": 145,
+      "neutral": 132,
+      "uninvested": 100,
+      "scarf_fast": 217,
+      "scarf_neutral": 198,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/326.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 330,
+      "key": "flygon",
+      "canonicalFormSlug": "base",
+      "name_ko": "플라이곤",
+      "name_en": "Flygon",
+      "name_ja": "フライゴン",
+      "types": [
+        "ground",
+        "dragon"
+      ],
+      "types_ko": [
+        "땅",
+        "드래곤"
+      ],
+      "abilities": [
+        "levitate"
+      ],
+      "abilities_ko": [
+        "부유"
+      ],
+      "hp": 80,
+      "attack": 100,
+      "defense": 80,
+      "spAttack": 80,
+      "spDefense": 80,
+      "speed": 100,
+      "fast": 167,
+      "neutral": 152,
+      "uninvested": 120,
+      "scarf_fast": 250,
+      "scarf_neutral": 228,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/330.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 335,
+      "key": "zangoose",
+      "canonicalFormSlug": "base",
+      "name_ko": "쟝고",
+      "name_en": "Zangoose",
+      "name_ja": "ザングース",
+      "types": [
+        "normal"
+      ],
+      "types_ko": [
+        "노말"
+      ],
+      "abilities": [
+        "immunity",
+        "toxic-boost"
+      ],
+      "abilities_ko": [
+        "면역",
+        "독폭주"
+      ],
+      "hp": 73,
+      "attack": 115,
+      "defense": 60,
+      "spAttack": 60,
+      "spDefense": 60,
+      "speed": 90,
+      "fast": 156,
+      "neutral": 142,
+      "uninvested": 110,
+      "scarf_fast": 234,
+      "scarf_neutral": 213,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/335.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 336,
+      "key": "seviper",
+      "canonicalFormSlug": "base",
+      "name_ko": "세비퍼",
+      "name_en": "Seviper",
+      "name_ja": "ハブネーク",
+      "types": [
+        "poison"
+      ],
+      "types_ko": [
+        "독"
+      ],
+      "abilities": [
+        "shed-skin",
+        "infiltrator"
+      ],
+      "abilities_ko": [
+        "탈피",
+        "틈새포착"
+      ],
+      "hp": 73,
+      "attack": 100,
+      "defense": 60,
+      "spAttack": 100,
+      "spDefense": 60,
+      "speed": 65,
+      "fast": 128,
+      "neutral": 117,
+      "uninvested": 85,
+      "scarf_fast": 192,
+      "scarf_neutral": 175,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/336.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 352,
+      "key": "kecleon",
+      "canonicalFormSlug": "base",
+      "name_ko": "켈리몬",
+      "name_en": "Kecleon",
+      "name_ja": "カクレオン",
+      "types": [
+        "normal"
+      ],
+      "types_ko": [
+        "노말"
+      ],
+      "abilities": [
+        "color-change",
+        "protean"
+      ],
+      "abilities_ko": [
+        "변색",
+        "변환자재"
+      ],
+      "hp": 60,
+      "attack": 90,
+      "defense": 70,
+      "spAttack": 60,
+      "spDefense": 120,
+      "speed": 40,
+      "fast": 101,
+      "neutral": 92,
+      "uninvested": 60,
+      "scarf_fast": 151,
+      "scarf_neutral": 138,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/352.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 377,
+      "key": "regirock",
+      "canonicalFormSlug": "base",
+      "name_ko": "레지락",
+      "name_en": "Regirock",
+      "name_ja": "レジロック",
+      "types": [
+        "rock"
+      ],
+      "types_ko": [
+        "바위"
+      ],
+      "abilities": [
+        "clear-body",
+        "sturdy"
+      ],
+      "abilities_ko": [
+        "클리어바디",
+        "옹골참"
+      ],
+      "hp": 80,
+      "attack": 100,
+      "defense": 200,
+      "spAttack": 50,
+      "spDefense": 100,
+      "speed": 50,
+      "fast": 112,
+      "neutral": 102,
+      "uninvested": 70,
+      "scarf_fast": 168,
+      "scarf_neutral": 153,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/377.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 378,
+      "key": "regice",
+      "canonicalFormSlug": "base",
+      "name_ko": "레지아이스",
+      "name_en": "Regice",
+      "name_ja": "レジアイス",
+      "types": [
+        "ice"
+      ],
+      "types_ko": [
+        "얼음"
+      ],
+      "abilities": [
+        "clear-body",
+        "ice-body"
+      ],
+      "abilities_ko": [
+        "클리어바디",
+        "아이스바디"
+      ],
+      "hp": 80,
+      "attack": 50,
+      "defense": 100,
+      "spAttack": 100,
+      "spDefense": 200,
+      "speed": 50,
+      "fast": 112,
+      "neutral": 102,
+      "uninvested": 70,
+      "scarf_fast": 168,
+      "scarf_neutral": 153,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/378.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 379,
+      "key": "registeel",
+      "canonicalFormSlug": "base",
+      "name_ko": "레지스틸",
+      "name_en": "Registeel",
+      "name_ja": "レジスチル",
+      "types": [
+        "steel"
+      ],
+      "types_ko": [
+        "강철"
+      ],
+      "abilities": [
+        "clear-body",
+        "light-metal"
+      ],
+      "abilities_ko": [
+        "클리어바디",
+        "라이트메탈"
+      ],
+      "hp": 80,
+      "attack": 75,
+      "defense": 150,
+      "spAttack": 75,
+      "spDefense": 150,
+      "speed": 50,
+      "fast": 112,
+      "neutral": 102,
+      "uninvested": 70,
+      "scarf_fast": 168,
+      "scarf_neutral": 153,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/379.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 380,
+      "key": "latias",
+      "canonicalFormSlug": "base",
+      "name_ko": "라티아스",
+      "name_en": "Latias",
+      "name_ja": "ラティアス",
+      "types": [
+        "dragon",
+        "psychic"
+      ],
+      "types_ko": [
+        "드래곤",
+        "에스퍼"
+      ],
+      "abilities": [
+        "levitate"
+      ],
+      "abilities_ko": [
+        "부유"
+      ],
+      "hp": 80,
+      "attack": 80,
+      "defense": 90,
+      "spAttack": 110,
+      "spDefense": 130,
+      "speed": 110,
+      "fast": 178,
+      "neutral": 162,
+      "uninvested": 130,
+      "scarf_fast": 267,
+      "scarf_neutral": 243,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/380.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 381,
+      "key": "latios",
+      "canonicalFormSlug": "base",
+      "name_ko": "라티오스",
+      "name_en": "Latios",
+      "name_ja": "ラティオス",
+      "types": [
+        "dragon",
+        "psychic"
+      ],
+      "types_ko": [
+        "드래곤",
+        "에스퍼"
+      ],
+      "abilities": [
+        "levitate"
+      ],
+      "abilities_ko": [
+        "부유"
+      ],
+      "hp": 80,
+      "attack": 90,
+      "defense": 80,
+      "spAttack": 130,
+      "spDefense": 110,
+      "speed": 110,
+      "fast": 178,
+      "neutral": 162,
+      "uninvested": 130,
+      "scarf_fast": 267,
+      "scarf_neutral": 243,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/381.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 474,
+      "key": "porygon-z",
+      "canonicalFormSlug": "base",
+      "name_ko": "폴리곤Z",
+      "name_en": "Porygon-Z",
+      "name_ja": "ポリゴンＺ",
+      "types": [
+        "normal"
+      ],
+      "types_ko": [
+        "노말"
+      ],
+      "abilities": [
+        "adaptability",
+        "download",
+        "analytic"
+      ],
+      "abilities_ko": [
+        "적응력",
+        "다운로드",
+        "애널라이즈"
+      ],
+      "hp": 85,
+      "attack": 80,
+      "defense": 70,
+      "spAttack": 135,
+      "spDefense": 75,
+      "speed": 90,
+      "fast": 156,
+      "neutral": 142,
+      "uninvested": 110,
+      "scarf_fast": 234,
+      "scarf_neutral": 213,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/474.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 485,
+      "key": "heatran",
+      "canonicalFormSlug": "base",
+      "name_ko": "히드런",
+      "name_en": "Heatran",
+      "name_ja": "ヒードラン",
+      "types": [
+        "fire",
+        "steel"
+      ],
+      "types_ko": [
+        "불꽃",
+        "강철"
+      ],
+      "abilities": [
+        "flash-fire",
+        "flame-body"
+      ],
+      "abilities_ko": [
+        "타오르는불꽃",
+        "불꽃몸"
+      ],
+      "hp": 91,
+      "attack": 90,
+      "defense": 106,
+      "spAttack": 130,
+      "spDefense": 106,
+      "speed": 77,
+      "fast": 141,
+      "neutral": 129,
+      "uninvested": 97,
+      "scarf_fast": 211,
+      "scarf_neutral": 193,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/485.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 486,
+      "key": "regigigas",
+      "canonicalFormSlug": "base",
+      "name_ko": "레지기가스",
+      "name_en": "Regigigas",
+      "name_ja": "レジギガス",
+      "types": [
+        "normal"
+      ],
+      "types_ko": [
+        "노말"
+      ],
+      "abilities": [
+        "slow-start"
+      ],
+      "abilities_ko": [
+        "슬로스타트"
+      ],
+      "hp": 110,
+      "attack": 160,
+      "defense": 110,
+      "spAttack": 80,
+      "spDefense": 110,
+      "speed": 100,
+      "fast": 167,
+      "neutral": 152,
+      "uninvested": 120,
+      "scarf_fast": 250,
+      "scarf_neutral": 228,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/486.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 615,
+      "key": "cryogonal",
+      "canonicalFormSlug": "base",
+      "name_ko": "프리지오",
+      "name_en": "Cryogonal",
+      "name_ja": "フリージオ",
+      "types": [
+        "ice"
+      ],
+      "types_ko": [
+        "얼음"
+      ],
+      "abilities": [
+        "levitate"
+      ],
+      "abilities_ko": [
+        "부유"
+      ],
+      "hp": 80,
+      "attack": 50,
+      "defense": 50,
+      "spAttack": 95,
+      "spDefense": 135,
+      "speed": 105,
+      "fast": 172,
+      "neutral": 157,
+      "uninvested": 125,
+      "scarf_fast": 258,
+      "scarf_neutral": 235,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/615.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 638,
+      "key": "cobalion",
+      "canonicalFormSlug": "base",
+      "name_ko": "코바르온",
+      "name_en": "Cobalion",
+      "name_ja": "コバルオン",
+      "types": [
+        "steel",
+        "fighting"
+      ],
+      "types_ko": [
+        "강철",
+        "격투"
+      ],
+      "abilities": [
+        "justified"
+      ],
+      "abilities_ko": [
+        "정의의마음"
+      ],
+      "hp": 91,
+      "attack": 90,
+      "defense": 129,
+      "spAttack": 90,
+      "spDefense": 72,
+      "speed": 108,
+      "fast": 176,
+      "neutral": 160,
+      "uninvested": 128,
+      "scarf_fast": 264,
+      "scarf_neutral": 240,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/638.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 639,
+      "key": "terrakion",
+      "canonicalFormSlug": "base",
+      "name_ko": "테라키온",
+      "name_en": "Terrakion",
+      "name_ja": "テラキオン",
+      "types": [
+        "rock",
+        "fighting"
+      ],
+      "types_ko": [
+        "바위",
+        "격투"
+      ],
+      "abilities": [
+        "justified"
+      ],
+      "abilities_ko": [
+        "정의의마음"
+      ],
+      "hp": 91,
+      "attack": 129,
+      "defense": 90,
+      "spAttack": 72,
+      "spDefense": 90,
+      "speed": 108,
+      "fast": 176,
+      "neutral": 160,
+      "uninvested": 128,
+      "scarf_fast": 264,
+      "scarf_neutral": 240,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/639.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 640,
+      "key": "virizion",
+      "canonicalFormSlug": "base",
+      "name_ko": "비리디온",
+      "name_en": "Virizion",
+      "name_ja": "ビリジオン",
+      "types": [
+        "grass",
+        "fighting"
+      ],
+      "types_ko": [
+        "풀",
+        "격투"
+      ],
+      "abilities": [
+        "justified"
+      ],
+      "abilities_ko": [
+        "정의의마음"
+      ],
+      "hp": 91,
+      "attack": 90,
+      "defense": 72,
+      "spAttack": 90,
+      "spDefense": 129,
+      "speed": 108,
+      "fast": 176,
+      "neutral": 160,
+      "uninvested": 128,
+      "scarf_fast": 264,
+      "scarf_neutral": 240,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/640.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 10116,
+      "key": "greninja-battle-bond",
+      "canonicalFormSlug": "greninja-battle-bond",
+      "name_ko": "개굴닌자 (유대변화)",
+      "name_en": "Greninja (Battle Bond)",
+      "name_ja": "ゲッコウガ (きずなへんげ)",
+      "types": [
+        "water",
+        "dark"
+      ],
+      "types_ko": [
+        "물",
+        "악"
+      ],
+      "abilities": [
+        "battle-bond"
+      ],
+      "abilities_ko": [
+        "유대변화"
+      ],
+      "hp": 72,
+      "attack": 95,
+      "defense": 67,
+      "spAttack": 103,
+      "spDefense": 71,
+      "speed": 122,
+      "fast": 191,
+      "neutral": 174,
+      "uninvested": 142,
+      "scarf_fast": 286,
+      "scarf_neutral": 261,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10116.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 894,
+      "key": "regieleki",
+      "canonicalFormSlug": "base",
+      "name_ko": "레지에레키",
+      "name_en": "Regieleki",
+      "name_ja": "レジエレキ",
+      "types": [
+        "electric"
+      ],
+      "types_ko": [
+        "전기"
+      ],
+      "abilities": [
+        "transistor"
+      ],
+      "abilities_ko": [
+        "트랜지스터"
+      ],
+      "hp": 80,
+      "attack": 100,
+      "defense": 50,
+      "spAttack": 100,
+      "spDefense": 50,
+      "speed": 200,
+      "fast": 277,
+      "neutral": 252,
+      "uninvested": 220,
+      "scarf_fast": 415,
+      "scarf_neutral": 378,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/894.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 895,
+      "key": "regidrago",
+      "canonicalFormSlug": "base",
+      "name_ko": "레지드래고",
+      "name_en": "Regidrago",
+      "name_ja": "レジドラゴ",
+      "types": [
+        "dragon"
+      ],
+      "types_ko": [
+        "드래곤"
+      ],
+      "abilities": [
+        "dragons-maw"
+      ],
+      "abilities_ko": [
+        "용의턱"
+      ],
+      "hp": 200,
+      "attack": 100,
+      "defense": 50,
+      "spAttack": 100,
+      "spDefense": 50,
+      "speed": 80,
+      "fast": 145,
+      "neutral": 132,
+      "uninvested": 100,
+      "scarf_fast": 217,
+      "scarf_neutral": 198,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/895.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 945,
+      "key": "grafaiai",
+      "canonicalFormSlug": "base",
+      "name_ko": "태깅구르",
+      "name_en": "Grafaiai",
+      "name_ja": "タギングル",
+      "types": [
+        "poison",
+        "normal"
+      ],
+      "types_ko": [
+        "독",
+        "노말"
+      ],
+      "abilities": [
+        "unburden",
+        "poison-touch",
+        "prankster"
+      ],
+      "abilities_ko": [
+        "곡예",
+        "독수",
+        "짓궂은마음"
+      ],
+      "hp": 63,
+      "attack": 95,
+      "defense": 65,
+      "spAttack": 80,
+      "spDefense": 72,
+      "speed": 110,
+      "fast": 178,
+      "neutral": 162,
+      "uninvested": 130,
+      "scarf_fast": 267,
+      "scarf_neutral": 243,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/945.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 973,
+      "key": "flamigo",
+      "canonicalFormSlug": "base",
+      "name_ko": "꼬이밍고",
+      "name_en": "Flamigo",
+      "name_ja": "カラミンゴ",
+      "types": [
+        "flying",
+        "fighting"
+      ],
+      "types_ko": [
+        "비행",
+        "격투"
+      ],
+      "abilities": [
+        "scrappy",
+        "tangled-feet",
+        "costar"
+      ],
+      "abilities_ko": [
+        "배짱",
+        "갈지자걸음",
+        "협연"
+      ],
+      "hp": 82,
+      "attack": 115,
+      "defense": 74,
+      "spAttack": 75,
+      "spDefense": 64,
+      "speed": 90,
+      "fast": 156,
+      "neutral": 142,
+      "uninvested": 110,
+      "scarf_fast": 234,
+      "scarf_neutral": 213,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/973.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 977,
+      "key": "dondozo",
+      "canonicalFormSlug": "base",
+      "name_ko": "어써러셔",
+      "name_en": "Dondozo",
+      "name_ja": "ヘイラッシャ",
+      "types": [
+        "water"
+      ],
+      "types_ko": [
+        "물"
+      ],
+      "abilities": [
+        "unaware",
+        "oblivious",
+        "water-veil"
+      ],
+      "abilities_ko": [
+        "천진",
+        "둔감",
+        "수의베일"
+      ],
+      "hp": 150,
+      "attack": 100,
+      "defense": 115,
+      "spAttack": 65,
+      "spDefense": 65,
+      "speed": 35,
+      "fast": 95,
+      "neutral": 87,
+      "uninvested": 55,
+      "scarf_fast": 142,
+      "scarf_neutral": 130,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/977.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 978,
+      "key": "tatsugiri",
+      "canonicalFormSlug": "base",
+      "name_ko": "싸리용 (젖힌 모습)",
+      "name_en": "Tatsugiri (Curly Form)",
+      "name_ja": "シャリタツ (そったすがた)",
+      "types": [
+        "dragon",
+        "water"
+      ],
+      "types_ko": [
+        "드래곤",
+        "물"
+      ],
+      "abilities": [
+        "commander",
+        "storm-drain"
+      ],
+      "abilities_ko": [
+        "사령탑",
+        "마중물"
+      ],
+      "hp": 68,
+      "attack": 50,
+      "defense": 60,
+      "spAttack": 120,
+      "spDefense": 95,
+      "speed": 82,
+      "fast": 147,
+      "neutral": 134,
+      "uninvested": 102,
+      "scarf_fast": 220,
+      "scarf_neutral": 201,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/978.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 10258,
+      "key": "tatsugiri-droopy",
+      "canonicalFormSlug": "tatsugiri-droopy",
+      "name_ko": "싸리용 (늘어진 모습)",
+      "name_en": "Tatsugiri (Droopy Form)",
+      "name_ja": "シャリタツ (たれたすがた)",
+      "types": [
+        "dragon",
+        "water"
+      ],
+      "types_ko": [
+        "드래곤",
+        "물"
+      ],
+      "abilities": [
+        "commander",
+        "storm-drain"
+      ],
+      "abilities_ko": [
+        "사령탑",
+        "마중물"
+      ],
+      "hp": 68,
+      "attack": 50,
+      "defense": 60,
+      "spAttack": 120,
+      "spDefense": 95,
+      "speed": 82,
+      "fast": 147,
+      "neutral": 134,
+      "uninvested": 102,
+      "scarf_fast": 220,
+      "scarf_neutral": 201,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10258.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 10259,
+      "key": "tatsugiri-stretchy",
+      "canonicalFormSlug": "tatsugiri-stretchy",
+      "name_ko": "싸리용 (뻗은 모습)",
+      "name_en": "Tatsugiri (Stretchy Form)",
+      "name_ja": "シャリタツ (のびたすがた)",
+      "types": [
+        "dragon",
+        "water"
+      ],
+      "types_ko": [
+        "드래곤",
+        "물"
+      ],
+      "abilities": [
+        "commander",
+        "storm-drain"
+      ],
+      "abilities_ko": [
+        "사령탑",
+        "마중물"
+      ],
+      "hp": 68,
+      "attack": 50,
+      "defense": 60,
+      "spAttack": 120,
+      "spDefense": 95,
+      "speed": 82,
+      "fast": 147,
+      "neutral": 134,
+      "uninvested": 102,
+      "scarf_fast": 220,
+      "scarf_neutral": 201,
+      "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10259.png",
+      "sprite_status": "pokeapi-official-artwork"
+    },
+    {
+      "id": 380,
+      "key": "mega-latias",
+      "canonicalFormSlug": "mega-latias",
+      "name_ko": "메가라티아스",
+      "name_en": "Mega Latias",
+      "name_ja": "メガラティアス",
+      "types": [
+        "dragon",
+        "psychic"
+      ],
+      "types_ko": [
+        "드래곤",
+        "에스퍼"
+      ],
+      "abilities": [
+        "levitate"
+      ],
+      "abilities_ko": [
+        "부유"
+      ],
+      "hp": 80,
+      "attack": 100,
+      "defense": 120,
+      "spAttack": 140,
+      "spDefense": 150,
+      "speed": 110,
+      "fast": 178,
+      "neutral": 162,
+      "uninvested": 130,
+      "scarf_fast": 267,
+      "scarf_neutral": 243,
+      "sprite": "https://www.serebii.net/pokemon/art/380-m.png",
+      "sprite_status": "regulation-m-d-verified-artwork"
+    },
+    {
+      "id": 381,
+      "key": "mega-latios",
+      "canonicalFormSlug": "mega-latios",
+      "name_ko": "메가라티오스",
+      "name_en": "Mega Latios",
+      "name_ja": "メガラティオス",
+      "types": [
+        "dragon",
+        "psychic"
+      ],
+      "types_ko": [
+        "드래곤",
+        "에스퍼"
+      ],
+      "abilities": [
+        "levitate"
+      ],
+      "abilities_ko": [
+        "부유"
+      ],
+      "hp": 80,
+      "attack": 130,
+      "defense": 100,
+      "spAttack": 160,
+      "spDefense": 120,
+      "speed": 110,
+      "fast": 178,
+      "neutral": 162,
+      "uninvested": 130,
+      "scarf_fast": 267,
+      "scarf_neutral": 243,
+      "sprite": "https://www.serebii.net/pokemon/art/381-m.png",
+      "sprite_status": "regulation-m-d-verified-artwork"
+    },
+    {
+      "id": 485,
+      "key": "mega-heatran",
+      "canonicalFormSlug": "mega-heatran",
+      "name_ko": "메가히드런",
+      "name_en": "Mega Heatran",
+      "name_ja": "メガヒードラン",
+      "types": [
+        "fire",
+        "steel"
+      ],
+      "types_ko": [
+        "불꽃",
+        "강철"
+      ],
+      "abilities": [
+        "water-compaction"
+      ],
+      "abilities_ko": [
+        "꾸덕꾸덕굳기"
+      ],
+      "hp": 91,
+      "attack": 120,
+      "defense": 106,
+      "spAttack": 175,
+      "spDefense": 141,
+      "speed": 67,
+      "fast": 130,
+      "neutral": 119,
+      "uninvested": 87,
+      "scarf_fast": 195,
+      "scarf_neutral": 178,
+      "sprite": "https://www.serebii.net/pokemon/art/485-m.png",
+      "sprite_status": "regulation-m-d-verified-artwork"
+    },
+    {
+      "id": 978,
+      "key": "mega-tatsugiri-curly",
+      "canonicalFormSlug": "mega-tatsugiri-curly",
+      "name_ko": "메가싸리용 (젖힌 모습)",
+      "name_en": "Mega Tatsugiri (Curly Form)",
+      "name_ja": "メガシャリタツ (そったすがた)",
+      "types": [
+        "dragon",
+        "water"
+      ],
+      "types_ko": [
+        "드래곤",
+        "물"
+      ],
+      "abilities": [
+        "special-order"
+      ],
+      "abilities_ko": [
+        "특상"
+      ],
+      "hp": 68,
+      "attack": 65,
+      "defense": 90,
+      "spAttack": 135,
+      "spDefense": 125,
+      "speed": 92,
+      "fast": 158,
+      "neutral": 144,
+      "uninvested": 112,
+      "scarf_fast": 237,
+      "scarf_neutral": 216,
+      "sprite": "https://www.serebii.net/pokemon/art/978-m.png",
+      "sprite_status": "regulation-m-d-verified-artwork"
+    },
+    {
+      "id": 978,
+      "key": "mega-tatsugiri-droopy",
+      "canonicalFormSlug": "mega-tatsugiri-droopy",
+      "name_ko": "메가싸리용 (늘어진 모습)",
+      "name_en": "Mega Tatsugiri (Droopy Form)",
+      "name_ja": "メガシャリタツ (たれたすがた)",
+      "types": [
+        "dragon",
+        "water"
+      ],
+      "types_ko": [
+        "드래곤",
+        "물"
+      ],
+      "abilities": [
+        "special-order"
+      ],
+      "abilities_ko": [
+        "특상"
+      ],
+      "hp": 68,
+      "attack": 65,
+      "defense": 90,
+      "spAttack": 135,
+      "spDefense": 125,
+      "speed": 92,
+      "fast": 158,
+      "neutral": 144,
+      "uninvested": 112,
+      "scarf_fast": 237,
+      "scarf_neutral": 216,
+      "sprite": "https://www.serebii.net/pokemon/art/978-md.png",
+      "sprite_status": "regulation-m-d-verified-artwork"
+    },
+    {
+      "id": 978,
+      "key": "mega-tatsugiri-stretchy",
+      "canonicalFormSlug": "mega-tatsugiri-stretchy",
+      "name_ko": "메가싸리용 (뻗은 모습)",
+      "name_en": "Mega Tatsugiri (Stretchy Form)",
+      "name_ja": "メガシャリタツ (のびたすがた)",
+      "types": [
+        "dragon",
+        "water"
+      ],
+      "types_ko": [
+        "드래곤",
+        "물"
+      ],
+      "abilities": [
+        "special-order"
+      ],
+      "abilities_ko": [
+        "특상"
+      ],
+      "hp": 68,
+      "attack": 65,
+      "defense": 90,
+      "spAttack": 135,
+      "spDefense": 125,
+      "speed": 92,
+      "fast": 158,
+      "neutral": 144,
+      "uninvested": 112,
+      "scarf_fast": 237,
+      "scarf_neutral": 216,
+      "sprite": "https://www.serebii.net/pokemon/art/978-ms.png",
+      "sprite_status": "regulation-m-d-verified-artwork"
     }
   ],
-  "verified_sprite_count": 332,
-  "total": 332,
+  "verified_sprite_count": 364,
+  "total": 364,
   "untranslated_abilities": [],
   "regulation": {
-    "id": "M-C",
-    "startsAt": "2026-09-09T02:00:00.000Z",
-    "endsAt": "2026-12-02T01:59:00.000Z",
-    "rosterUrl": "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs178713870219xeaaio/ja/pokemon.html"
+    "id": "M-D",
+    "startsAt": "2026-12-02T02:00:00.000Z",
+    "endsAt": "2027-03-03T01:59:00.000Z",
+    "rosterUrl": "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs179440087330payxlf/ja/pokemon.html",
+    "itemUrl": "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs179440087330payxlf/ja/item.html",
+    "noticeUrl": "https://champions-news.pokemon-home.com/ko/page/878.html"
   }
 }

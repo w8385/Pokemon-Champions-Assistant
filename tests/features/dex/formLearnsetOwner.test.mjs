@@ -44,8 +44,8 @@ test('exact-key owner is idle without I/O, deduplicates requests and isolates le
     const result = await one
     const copy = await legacy
     assert.equal(result.status, 'ready-verified')
-    assert.equal(result.moves.length, 42)
-    assert.equal(result.provenance.date, '2026-09-09')
+    assert.equal(result.moves.length, 43)
+    assert.equal(result.provenance.date, '2026-12-03')
     assert.strictEqual(data.getFormLearnsetSnapshot('rotom'), result)
     assert.strictEqual(await data.requestFormLearnset('rotom'), result)
     assert.notStrictEqual(copy, result)

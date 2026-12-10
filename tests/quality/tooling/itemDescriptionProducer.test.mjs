@@ -19,9 +19,9 @@ const output = JSON.parse(readFileSync(new URL('../../../src/canonical-data/dex/
 const keys = new Set([...CHAMPIONS_ITEM_OPTIONS, ...[...championsData.rows, ...additionalFormSpecs].map(row => requiredMegaStone(row.key)).filter(Boolean)])
 const run = (...args) => spawnSync('python3', ['scripts/generators/build_item_descriptions.py', ...args], { cwd: root, encoding: 'utf8' })
 
-test('pinned producer checks offline and 162 identities preserve 43 historical entries', () => {
-  assert.equal(keys.size, 162)
-  assert.equal(fixture.records.length, 119)
+test('pinned producer checks offline and 178 identities preserve 43 historical entries', () => {
+  assert.equal(keys.size, 178)
+  assert.equal(fixture.records.length, 135)
   assert.deepEqual(new Set([...Object.keys(historic), ...fixture.records.map(r => r.canonicalId)]), keys)
   for (const [key, value] of Object.entries(historic)) assert.deepEqual(output.items[key], value)
   for (const row of fixture.records) {
@@ -34,7 +34,7 @@ test('pinned producer checks offline and 162 identities preserve 43 historical e
       assert.equal(entry.text[locale].detail, row.text[locale])
     }
   }
-  assert.equal(Object.keys(output.items).length, 162)
+  assert.equal(Object.keys(output.items).length, 178)
   const check = run('--check')
   assert.equal(check.status, 0, check.stderr || check.stdout)
 })
@@ -93,7 +93,7 @@ test('actual Dex item option producer browses all required stones and searches l
     byDisplayName: items => [...items],
   })
   vm.runInContext(ts.transpileModule(`${fn.getText(ast).replace(/^export /, '')};globalThis.search = filterDexItemOptions`, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText, context)
-  assert.equal(context.search('', 'ko').length, 162)
+  assert.equal(context.search('', 'ko').length, 178)
   for (const key of keys) assert.ok(context.search(key, 'ko').includes(key), key)
   assert.ok(context.search('후디나이트', 'ko').includes('후딘나이트'))
   assert.ok(context.search('Alakazite', 'en').includes('후딘나이트'))
@@ -109,8 +109,8 @@ test('live lazy accessor reaches every canonical key and evidenced alias', async
     assert.equal(resolveItemInfo('후디나이트')?.key, '후딘나이트')
     assert.equal(resolveItemInfo('フーディナイト')?.key, '후딘나이트')
     for (const raw of ['とつげきチョッキ', '돌격조끼', 'Assault Vest']) {
-      assert.equal(itemDescriptionFor(raw), null)
-      assert.equal(resolveItemInfo(raw), null)
+      assert.ok(itemDescriptionFor(raw)?.text?.ko?.summary)
+      assert.equal(resolveItemInfo(raw)?.key, 'とつげきチョッキ')
     }
   } finally { await server.close() }
 })

@@ -66,13 +66,13 @@ test('pinned game provenance distinguishes historical snapshot and ambiguous for
     const props = {
       recordKey:'mega-meowstic', language:'ko', status:'missing', moves:[], metaForMove:()=>null,
       displayMoveName:name=>name, renderTypeBadge:()=>null, detailHref:()=>'', onNavigate(){},
-      provenance:{kind:'game-snapshot',date:'2026-09-09',commit:'50e7233b78c3b81df29563f9695386c28e77fc95',reason:'ambiguous-form'},
+      provenance:{kind:'game-snapshot',date:'2026-12-03',commit:'c58cd0e1c932dc9c8e89ddc14451a0a15051cec8',reason:'ambiguous-form'},
     }
     const html = renderToStaticMarkup(React.createElement(DexMovePoolSection, props))
-    assert.match(html, /게임 데이터 스냅샷 · 2026-09-09/)
+    assert.match(html, /게임 데이터 스냅샷 · 2026-12-03/)
     assert.match(html, /현재 게임 버전과 일치 여부 미검증/)
     assert.match(html, /성별·품종을 확정할 수 없어 기술 목록을 표시하지 않습니다/)
-    assert.match(html, /github.com\/projectpokemon\/champout\/tree\/50e7233b78c3b81df29563f9695386c28e77fc95/)
+    assert.match(html, /github.com\/projectpokemon\/champout\/tree\/c58cd0e1c932dc9c8e89ddc14451a0a15051cec8/)
     assert.doesNotMatch(html, /기준 종\/별칭 시드/)
     assert.doesNotMatch(html, /전체 0/)
   } finally { await server.close() }

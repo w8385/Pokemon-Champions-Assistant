@@ -1,0 +1,99 @@
+{
+  "source": {
+    "repo": "projectpokemon/champout",
+    "commit": "c58cd0e1c932dc9c8e89ddc14451a0a15051cec8",
+    "date": "2026-12-03",
+    "rawFile": "masterdata/waza.json",
+    "rawSha256": "60de666c5bfe80d2a8f72171d81594d3e039183b05b586c5062493ba6bef8ce6",
+    "fields": [
+      "id",
+      "category",
+      "power",
+      "accuracy",
+      "pp",
+      "priority"
+    ]
+  },
+  "moves": {
+    "텍스처": {
+      "id": "160",
+      "category": "2",
+      "power": "0",
+      "accuracy": "101",
+      "pp": "20",
+      "priority": "0"
+    },
+    "텍스처2": {
+      "id": "176",
+      "category": "2",
+      "power": "0",
+      "accuracy": "101",
+      "pp": "20",
+      "priority": "0"
+    },
+    "러스터퍼지": {
+      "id": "295",
+      "category": "1",
+      "power": "95",
+      "accuracy": "100",
+      "pp": "8",
+      "priority": "0"
+    },
+    "미스트볼": {
+      "id": "296",
+      "category": "1",
+      "power": "95",
+      "accuracy": "100",
+      "pp": "8",
+      "priority": "0"
+    },
+    "묵사발": {
+      "id": "462",
+      "category": "0",
+      "power": "120",
+      "accuracy": "100",
+      "pp": "8",
+      "priority": "0"
+    },
+    "마그마스톰": {
+      "id": "463",
+      "category": "1",
+      "power": "100",
+      "accuracy": "75",
+      "pp": "8",
+      "priority": "0"
+    },
+    "썬더프리즌": {
+      "id": "819",
+      "category": "1",
+      "power": "80",
+      "accuracy": "90",
+      "pp": "16",
+      "priority": "0"
+    },
+    "드래곤에너지": {
+      "id": "820",
+      "category": "1",
+      "power": "150",
+      "accuracy": "100",
+      "pp": "8",
+      "priority": "0"
+    },
+    "한판내기": {
+      "id": "856",
+      "category": "0",
+      "power": "80",
+      "accuracy": "100",
+      "pp": "12",
+      "priority": "0"
+    },
+    "베껴그리기": {
+      "id": "867",
+      "category": "2",
+      "power": "0",
+      "accuracy": "100",
+      "pp": "12",
+      "priority": "0"
+    }
+  }
+}

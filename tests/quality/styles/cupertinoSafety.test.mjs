@@ -29,8 +29,8 @@ test('a direct Dex detail omits the rejected global snapshot banner without chan
   try {
     assert.ok(!view.host.querySelector('.app-data-notice'), 'remove the rejected global snapshot banner')
     assert.doesNotMatch(view.host.textContent, /최신판과 다를 수 있음/)
-    assert.equal(LEARNSET_SOURCE.date, '2026-09-09')
-    assert.equal(LEARNSET_SOURCE.commit, '50e7233b78c3b81df29563f9695386c28e77fc95')
+    assert.equal(LEARNSET_SOURCE.date, '2026-12-03')
+    assert.equal(LEARNSET_SOURCE.commit, 'c58cd0e1c932dc9c8e89ddc14451a0a15051cec8')
   } finally { await view.close() }
 })
 

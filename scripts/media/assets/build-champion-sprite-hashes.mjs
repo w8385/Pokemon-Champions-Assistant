@@ -9,6 +9,7 @@ const optionIndex = process.argv.indexOf('--output')
 if (optionIndex >= 0 && !process.argv[optionIndex + 1]) throw new Error('Missing value for --output')
 const outputPath = optionIndex >= 0 ? path.resolve(process.argv[optionIndex + 1]) : path.join(root, 'src', 'assets/championSpriteHashes.json')
 const allowPartial = process.argv.includes('--allow-partial')
+const refresh = process.argv.includes('--refresh')
 
 function computeDHash(buffer) {
   const bits = []
@@ -38,10 +39,21 @@ async function hashSprite(url) {
 const raw = JSON.parse(await fs.readFile(sourcePath, 'utf8'))
 const rows = Array.isArray(raw?.rows) ? raw.rows : []
 const previous = await readJsonIfExists(outputPath, [])
+const previousByKey = new Map(
+  (Array.isArray(previous) ? previous : [])
+    .filter(entry => entry?.key && /^[0-9a-f]{60}$/.test(entry?.hash ?? ''))
+    .map(entry => [entry.key, entry.hash]),
+)
 const results = []
 const failures = []
 for (const row of rows) {
   if (!row?.key || !row?.sprite) continue
+  const previousHash = previousByKey.get(row.key)
+  if (!refresh && previousHash) {
+    results.push({ key: row.key, hash: previousHash })
+    console.log(`reused ${row.key}`)
+    continue
+  }
   try {
     const hash = await hashSprite(row.sprite)
     results.push({ key: row.key, hash })

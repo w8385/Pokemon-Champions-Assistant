@@ -3,7 +3,7 @@ import path from 'node:path'
 
 const rootDir = path.resolve(new URL('../../../', import.meta.url).pathname)
 const itemsTsPath = path.join(rootDir, 'src', 'domain/champions/championsItems.ts')
-const appTsxPath = path.join(rootDir, 'src', 'App.tsx')
+const itemPresentationPath = path.join(rootDir, 'src', 'shared', 'display', 'itemPresentation.ts')
 const outputDir = path.join(rootDir, 'public', 'item-sprites')
 const reportPath = path.join(rootDir, 'reports', 'itemSpriteSyncReport.json')
 
@@ -58,9 +58,9 @@ async function fetchBuffer(url, attempts = 3) {
 }
 
 const itemsSource = await fs.readFile(itemsTsPath, 'utf8')
-const appSource = await fs.readFile(appTsxPath, 'utf8')
+const itemPresentationSource = await fs.readFile(itemPresentationPath, 'utf8')
 const itemMap = parseRecordBlock(itemsSource, 'CHAMPIONS_ITEM_SPRITE_MAP')
-const megaMap = parseRecordBlock(appSource, 'MEGA_STONE_SPRITE_BY_KEY')
+const megaMap = parseRecordBlock(itemPresentationSource, 'MEGA_STONE_SPRITE_BY_KEY')
 
 await ensureDir(outputDir)
 
@@ -83,11 +83,12 @@ for (const entry of refs) {
   const outputPath = path.join(outputDir, assetName)
   const remoteUrl = remoteUrlFromRef(entry.ref)
 
+  if (await fileExists(outputPath)) {
+    report.reusedLocal.push({ ...entry, assetName, outputPath: path.relative(rootDir, outputPath) })
+    continue
+  }
+
   if (!remoteUrl) {
-    if (await fileExists(outputPath)) {
-      report.reusedLocal.push({ ...entry, assetName, outputPath: path.relative(rootDir, outputPath) })
-      continue
-    }
     report.failures.push({ ...entry, assetName, reason: 'missing local source asset' })
     continue
   }

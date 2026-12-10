@@ -14,6 +14,7 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const script = path.join(root,'scripts/generators/build-champions-move-meta.mjs')
 const source = read('src/canonical-data/champions/dexGameMoveIndex.json')
 const generated = read('src/canonical-data/champions/championsLearnedMoveMeta.json')
+const sourceOnlyEvidence = read('src/canonical-data/champions/championsMoveMetaSourceOnlyEvidence.json')
 const reviewed = read('tests/fixtures/champions-reviewed-scalars/manifest.json').reviewedRows
 const reviewedFields = new Map(reviewed.map(row => [`${row.name}.${row.field}`,row.value]))
 
@@ -32,11 +33,14 @@ function guardedRun(args, directory) {
 test('pinned IDs drive generated type while all 731 historical non-type fields and raw rows remain evidence', async () => {
   const evidence = readFileSync(path.join(root,'src/canonical-data/champions/championsMoveMetaLegacyEvidence.json'))
   assert.equal(sha(evidence),'183edc049bfaf73369301985b4e03b0b0da188e47e19f87acedb9727cc05ec35')
+  assert.equal(sha(readFileSync(path.join(root,'src/canonical-data/champions/championsMoveMetaSourceOnlyEvidence.json'))),'15248ffe96e50502c70266a0b713d61c09be5d5ee3a85f402d6722ac7c045bd7')
+  assert.equal(sourceOnlyEvidence.source.commit,'c58cd0e1c932dc9c8e89ddc14451a0a15051cec8')
+  assert.equal(sourceOnlyEvidence.source.rawSha256,'60de666c5bfe80d2a8f72171d81594d3e039183b05b586c5062493ba6bef8ce6')
   const original = JSON.parse(evidence)
-  assert.equal(Object.keys(source).length,510)
-  assert.equal(new Set(Object.values(source).map(row=>row.id)).size,510)
+  assert.equal(Object.keys(source).length,520)
+  assert.equal(new Set(Object.values(source).map(row=>row.id)).size,520)
   assert.equal(Object.keys(original).length,731)
-  assert.equal(Object.keys(generated).length,732)
+  assert.equal(Object.keys(generated).length,742)
   const shared = Object.keys(source).filter(name=>Object.hasOwn(original,name))
   const historical = Object.keys(original).filter(name=>!Object.hasOwn(source,name))
   assert.equal(shared.length,509)
@@ -50,6 +54,18 @@ test('pinned IDs drive generated type while all 731 historical non-type fields a
   }
   for (const name of historical) assert.deepEqual(generated[name],original[name],name)
   assert.deepEqual(generated['볼가득넣기'],{type:'normal',category:'status',power:null,accuracy:null,pp:null,priority:null})
+  assert.equal(Object.keys(sourceOnlyEvidence.moves).length,10)
+  for (const [name,row] of Object.entries(sourceOnlyEvidence.moves)) {
+    assert.equal(source[name].id,Number(row.id),name)
+    assert.deepEqual(generated[name],{
+      type:source[name].type,
+      category:['physical','special','status'][Number(row.category)],
+      power:Number(row.power)||null,
+      accuracy:Number(row.accuracy)>100?null:Number(row.accuracy),
+      pp:Number(row.pp)||null,
+      priority:Number(row.priority),
+    },name)
+  }
   assert.equal(original['성장'].type,'normal')
   assert.equal(original['집게덫'].type,'grass')
   assert.equal(generated['성장'].type,'grass')
