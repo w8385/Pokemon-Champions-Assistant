@@ -28,7 +28,7 @@ import { BATTLE_STAT_STAGE_OPTIONS, battleStatStageLabel } from './domain/battle
 import { opponentSpeedValue, partySpeedValue, buildPartyBattleStats, buildOpponentBattleStats, attackingFormRow, battleFormRow, isChoiceScarfItem } from './domain/battle/statProjection.ts'
 import { CONDITIONAL_MOVE_POWER_RULES, normalizeConditionalPowerValue, applyConditionalMovePower, applyTargetWeightMovePower, multiHitOptions, resolveMultiHitMeta, multiHitSummary } from './domain/battle/movePower.ts'
 import { resolveCalculableMoveMeta, resolveAbilityAdjustedTypes, resolveStabMultiplier, deriveAutoWeatherFromAbilities, deriveAutoTerrainFromAbilities } from './domain/battle/moveEffects.ts'
-import { DOUBLE_SPREAD_MOVE_NAMES, protectionDamageMultiplier } from './domain/battle/moveTags.ts'
+import { DOUBLE_SPREAD_MOVE_NAMES, doubleSpreadTargetCount, isDoubleCombatantTargetable, protectionDamageMultiplier, type DoubleSpreadCombatant } from './domain/battle/moveTags.ts'
 import { moveNameCandidates } from './domain/battle/moveAliases.ts'
 import { abilityNoteLabel, titleCaseSlug } from './domain/battle/abilityNoteLabel.ts'
 import React from 'react'
@@ -2113,6 +2113,20 @@ export default function App() {
     const meta = doubleSlotMeta[slot]
     return meta.option?.row ? displayName(meta.option.row, siteLanguage) : meta.label
   }, [doubleSlotMeta, siteLanguage])
+  const doubleAllySlotFor = React.useCallback((slot: DoubleBoardSlot): DoubleBoardSlot => slot === 'myLeft' ? 'myRight' : slot === 'myRight' ? 'myLeft' : slot === 'oppLeft' ? 'oppRight' : 'oppLeft', [])
+  const doubleCombatantBySlot = React.useMemo(() => Object.fromEntries((['myLeft', 'myRight', 'oppLeft', 'oppRight'] as DoubleBoardSlot[]).map((slot) => {
+    const meta = doubleSlotMeta[slot]
+    if (!meta.option?.row) return [slot, null]
+    const key = meta.side === 'my' ? meta.option.member.key : meta.option.entry.key
+    const rawAbility = meta.side === 'my' ? meta.option.member.ability : meta.option.entry.ability
+    return [slot, { key, ability: classifyAbilityForKey(key, rawAbility).slug ?? '' }]
+  })) as Record<DoubleBoardSlot, DoubleSpreadCombatant>, [doubleSlotMeta])
+  const doubleSlotIsTargetable = React.useCallback((slot: DoubleBoardSlot) => isDoubleCombatantTargetable(doubleCombatantBySlot[slot], doubleCombatantBySlot[doubleAllySlotFor(slot)]), [doubleAllySlotFor, doubleCombatantBySlot])
+  const doubleSpreadTargetCountFor = React.useCallback((attackerSlot: DoubleBoardSlot, moveName: string) => {
+    const attackerAllySlot = doubleAllySlotFor(attackerSlot)
+    const foeSlots: [DoubleBoardSlot, DoubleBoardSlot] = doubleSlotMeta[attackerSlot].side === 'my' ? ['oppLeft', 'oppRight'] : ['myLeft', 'myRight']
+    return doubleSpreadTargetCount(moveName, doubleCombatantBySlot[attackerSlot], doubleCombatantBySlot[attackerAllySlot], [doubleCombatantBySlot[foeSlots[0]], doubleCombatantBySlot[foeSlots[1]]])
+  }, [doubleAllySlotFor, doubleCombatantBySlot, doubleSlotMeta])
   const doubleOpponentIndexBySlot: Partial<Record<DoubleBoardSlot, number>> = React.useMemo(() => ({ oppLeft: doubleOppLeft, oppRight: doubleOppRight }), [doubleOppLeft, doubleOppRight])
   const updateDoubleOpponentBulk = React.useCallback((slot: DoubleBoardSlot, patch: Partial<Pick<OpponentState, 'hpEv' | 'defenseEv' | 'spDefenseEv' | 'speedEv' | 'natureBoost' | 'scarf' | 'speedStage' | 'defenseNature' | 'spDefenseNature'>>) => {
     const idx = doubleOpponentIndexBySlot[slot]
@@ -2156,6 +2170,9 @@ export default function App() {
     const defenderAbility = classifyAbilityForKey(defenderKey, defenderAbilityRaw).slug ?? ''
     const attackerAllySlot: DoubleBoardSlot | null = attackerSlot === 'myLeft' ? 'myRight' : attackerSlot === 'myRight' ? 'myLeft' : attackerSlot === 'oppLeft' ? 'oppRight' : 'oppLeft'
     const attackerAllyMeta = attackerAllySlot ? doubleSlotMeta[attackerAllySlot] : null
+    const attackerAllyKey = attackerAllyMeta?.option?.row
+      ? (attackerAllyMeta.side === 'my' ? attackerAllyMeta.option.member.key : attackerAllyMeta.option.entry.key)
+      : ''
     const attackerAllyAbilityRaw = attackerAllyMeta?.option?.row
       ? (attackerAllyMeta.side === 'my'
         ? attackerAllyMeta.option.member.ability
@@ -2167,6 +2184,9 @@ export default function App() {
       : ''
     const defenderAllySlot: DoubleBoardSlot = defenderSlot === 'myLeft' ? 'myRight' : defenderSlot === 'myRight' ? 'myLeft' : defenderSlot === 'oppLeft' ? 'oppRight' : 'oppLeft'
     const defenderAllyMeta = doubleSlotMeta[defenderAllySlot]
+    const defenderAllyKey = defenderAllyMeta.option?.row
+      ? (defenderAllyMeta.side === 'my' ? defenderAllyMeta.option.member.key : defenderAllyMeta.option.entry.key)
+      : ''
     const defenderAllyAbilityRaw = defenderAllyMeta.option?.row
       ? (defenderAllyMeta.side === 'my' ? defenderAllyMeta.option.member.ability : defenderAllyMeta.option.entry.ability)
       : ''
@@ -2174,6 +2194,11 @@ export default function App() {
     const defenderAllyAbility = defenderAllyMeta.option?.row
       ? classifyAbilityForKey(defenderAllyMeta.option.row.key, defenderAllyAbilityRaw).slug ?? ''
       : ''
+    const attackerCombatant: DoubleSpreadCombatant = { key: attackerKey, ability: attackerAbility }
+    const attackerAllyCombatant: DoubleSpreadCombatant = attackerAllyKey ? { key: attackerAllyKey, ability: attackerAllyAbility } : null
+    const defenderCombatant: DoubleSpreadCombatant = { key: defenderKey, ability: defenderAbility }
+    const defenderAllyCombatant: DoubleSpreadCombatant = defenderAllyKey ? { key: defenderAllyKey, ability: defenderAllyAbility } : null
+    if (!isDoubleCombatantTargetable(attackerCombatant, attackerAllyCombatant) || !isDoubleCombatantTargetable(defenderCombatant, defenderAllyCombatant)) return null
     const resolvedAttackerRow = attackingFormRow(attackerRow, attackerAbility)
     const attackerStats = attackerMeta.side === 'my'
       ? buildPartyBattleStats(resolvedAttackerRow, attackerMeta.option.member)
@@ -2239,14 +2264,15 @@ export default function App() {
       friendGuard,
       critical: false,
     })
-    if (modifiers && spreadMove) modifiers.spreadMod = 3072
+    const spreadTargetCount = spreadMove ? doubleSpreadTargetCount(moveName, attackerCombatant, attackerAllyCombatant, [defenderCombatant, defenderAllyCombatant]) : 1
+    if (modifiers && spreadMove && spreadTargetCount > 1) modifiers.spreadMod = 3072
     if (modifiers && piercesProtection) {
       modifiers.finalMultiplier = (modifiers.finalMultiplier ?? 1) * protectionMultiplier
       modifiers.notes.push(`${abilityNoteLabel(attackerAbility)}(방어 관통 1/4)`)
     }
     const damage = blockedByProtection ? null : calcDamage(attackerStats, defenderStats, moveMeta?.power ?? 0, mode, moveType && attackerRow.types.includes(moveType) ? 1.5 : 1, modifiers!.effectiveness, moveMeta, modifiers ?? undefined)
     const reason = blockedByProtection && guardedByWide ? lt('와이드가드로 차단됨') : blockedByProtection && protectedTarget ? lt('방어로 막힘') : moveMeta?.category === 'status' ? lt('변화기는 대미지 계산 대상이 아님') : baseMoveMeta && !moveMeta ? lt('이 기술은 현재 계산 조건에서 지원되지 않습니다.') : null
-    return { attackerRow, defenderRow, defenderHp: defenderStats.hp, moveType, moveMeta, damage, reason, guardedByWide, protectedTarget, friendGuard, effectiveness: modifiers?.effectiveness ?? effectiveness }
+    return { attackerRow, defenderRow, defenderHp: defenderStats.hp, moveType, moveMeta, damage, reason, guardedByWide, protectedTarget, friendGuard, effectiveness: modifiers?.effectiveness ?? effectiveness, spreadTargetCount }
   }
   const doubleSpeedOrder = (() => {
     const entries = ([
@@ -2254,7 +2280,7 @@ export default function App() {
       { slot: 'myRight' as const, side: 'my' as const, label: lt('내 우측'), option: doubleBoardSlots.myRight, tailwind: doubleTailwindMy },
       { slot: 'oppLeft' as const, side: 'opp' as const, label: lt('상대 좌측'), option: doubleBoardSlots.oppLeft, tailwind: doubleTailwindOpp },
       { slot: 'oppRight' as const, side: 'opp' as const, label: lt('상대 우측'), option: doubleBoardSlots.oppRight, tailwind: doubleTailwindOpp },
-    ]).map((entry, idx) => {
+    ]).filter((entry) => !entry.option?.row || doubleSlotIsTargetable(entry.slot)).map((entry, idx) => {
       if (!entry.option?.row) return { ...entry, idx, name: lt('미선택'), speed: null as number | null, effectiveSpeed: null as number | null, sprite: null as string | null }
       if (!isCalculableHeldItem(entry.option.row.key, entry.side === 'my' ? entry.option.member.item : entry.option.entry.item) || heldAbilityError(entry.option.row.key, entry.side === 'my' ? entry.option.member.ability : entry.option.entry.ability, siteLanguage)) return { ...entry, idx, name: displayName(entry.option.row, siteLanguage), speed: null as number | null, effectiveSpeed: null as number | null, sprite: entry.option.row.sprite ?? null }
       const speed = entry.side === 'my'
@@ -2332,14 +2358,14 @@ export default function App() {
   }, [doubleActionMoveBySlot, doubleActionOptionsBySlot, setDoubleActionMoveBySlot])
   React.useEffect(() => {
     ;(['myLeft', 'myRight', 'oppLeft', 'oppRight'] as DoubleBoardSlot[]).forEach((slot) => {
-      const options = doubleTargetOptionsBySlot[slot] ?? []
+      const options = (doubleTargetOptionsBySlot[slot] ?? []).filter(doubleSlotIsTargetable)
       const current = doubleActionTargetBySlot[slot]
-      if (!options.includes(current)) setDoubleActionTargetBySlot[slot](options[0])
+      if (options.length && !options.includes(current)) setDoubleActionTargetBySlot[slot](options[0])
     })
-  }, [doubleActionTargetBySlot, doubleTargetOptionsBySlot, setDoubleActionTargetBySlot])
+  }, [doubleActionTargetBySlot, doubleSlotIsTargetable, doubleTargetOptionsBySlot, setDoubleActionTargetBySlot])
   const { doubleAttackerSlot, doubleDefenderSlot, doubleSpreadMove, doubleMoveName } = useDoubleLegacySelection({ persisted, doubleSlotMeta, confirmedMovesByKey, doubleActionFocusSlot, doubleFocusedActionTarget, doubleFocusedActionMove })
   const doubleActionOrder = React.useMemo(() => {
-    const entries = (['myLeft', 'myRight', 'oppLeft', 'oppRight'] as DoubleBoardSlot[]).map((slot, idx) => {
+    const entries = (['myLeft', 'myRight', 'oppLeft', 'oppRight'] as DoubleBoardSlot[]).filter((slot) => !doubleSlotMeta[slot].option?.row || doubleSlotIsTargetable(slot)).map((slot, idx) => {
       const meta = doubleSlotMeta[slot]
       const option = meta.option
       const row = option?.row ?? null
@@ -2369,7 +2395,7 @@ export default function App() {
       }
     })
     return presentDoubleActionOrder(entries, doubleTrickRoom)
-  }, [doubleActionMoveBySlot, doubleActionOptionsBySlot, doubleSlotMeta, doubleSpeedBySlot, doubleTrickRoom, lt, movePoolByKey, siteLanguage])
+  }, [doubleActionMoveBySlot, doubleActionOptionsBySlot, doubleSlotIsTargetable, doubleSlotMeta, doubleSpeedBySlot, doubleTrickRoom, lt, movePoolByKey, siteLanguage])
   const doubleActionCards = (() => {
     return (['myLeft', 'myRight', 'oppLeft', 'oppRight'] as DoubleBoardSlot[]).map((slot) => {
       const meta = doubleSlotMeta[slot]
@@ -2377,11 +2403,13 @@ export default function App() {
       const targetOptions = doubleTargetOptionsBySlot[slot] ?? []
       const selectedMove = doubleActionMoveBySlot[slot] || ''
       const selectedSpreadMove = DOUBLE_SPREAD_MOVE_NAMES.has(normalizeSearchText(selectedMove))
-      const enemyTargets = targetOptions.filter((targetSlot) => doubleSlotMeta[targetSlot].side !== meta.side)
+      const targetable = doubleSlotIsTargetable(slot)
+      const enemyTargets = targetOptions.filter((targetSlot) => doubleSlotMeta[targetSlot].side !== meta.side && doubleSlotIsTargetable(targetSlot))
       const moveRows = (doubleActionOptionsBySlot[slot] ?? []).map((move) => {
         const lookup = lookupMoveMeta(move)
         const priority = lookup?.priority ?? null
         const spreadMove = DOUBLE_SPREAD_MOVE_NAMES.has(normalizeSearchText(move))
+        const spreadTargetCount = spreadMove ? doubleSpreadTargetCountFor(slot, move) : 1
         const targetPreview = (targetSlot: DoubleBoardSlot) => {
           const preview = buildDoubleDamageContext(slot, targetSlot, move, spreadMove)
           const previewText = preview?.reason
@@ -2402,6 +2430,7 @@ export default function App() {
           priority,
           selected: selectedMove === move,
           spreadMove,
+          spreadTargetCount,
           enemyTargets: enemyTargets.map(targetPreview),
         }
       })
@@ -2413,18 +2442,20 @@ export default function App() {
         moveRows,
         enemyTargets: selectedRow?.enemyTargets ?? [],
         spreadMove: selectedRow?.spreadMove ?? selectedSpreadMove,
+        spreadTargetCount: selectedRow?.spreadTargetCount ?? (selectedSpreadMove ? doubleSpreadTargetCountFor(slot, selectedMove) : 1),
+        targetable,
       }
     })
   })()
   const doubleCombinedDamageSummary = (() => {
-    const attackers: DoubleBoardSlot[] = ['myLeft', 'myRight']
-    const defenders: DoubleBoardSlot[] = ['oppLeft', 'oppRight']
+    const attackers: DoubleBoardSlot[] = (['myLeft', 'myRight'] as DoubleBoardSlot[]).filter((slot) => !doubleSlotMeta[slot].option?.row || doubleSlotIsTargetable(slot))
+    const defenders: DoubleBoardSlot[] = (['oppLeft', 'oppRight'] as DoubleBoardSlot[]).filter((slot) => !doubleSlotMeta[slot].option?.row || doubleSlotIsTargetable(slot))
     return defenders.map((defenderSlot) => {
       const contributions = attackers.map((attackerSlot) => {
         const moveName = doubleActionMoveBySlot[attackerSlot] || ''
         const spreadMove = DOUBLE_SPREAD_MOVE_NAMES.has(normalizeSearchText(moveName))
         const selectedTarget = doubleActionTargetBySlot[attackerSlot]
-        const hitsDefender = spreadMove ? true : selectedTarget === defenderSlot
+        const hitsDefender = spreadMove ? doubleSlotIsTargetable(defenderSlot) : selectedTarget === defenderSlot
         const preview = moveName && hitsDefender ? buildDoubleDamageContext(attackerSlot, defenderSlot, moveName, spreadMove) : null
         return {
           attackerSlot,
@@ -4830,7 +4861,7 @@ export default function App() {
                   </div>
                 </div>
                 <div className="double-attack-grid">
-                  {doubleActionCards.filter((entry) => entry.meta.side === 'my').map(({ slot, meta, card, moveRows, enemyTargets, spreadMove }) => {
+                  {doubleActionCards.filter((entry) => entry.meta.side === 'my' && (!entry.card?.row || entry.targetable)).map(({ slot, meta, card, moveRows, enemyTargets, spreadMove, spreadTargetCount }) => {
                     const isEnemy = meta.side === 'opp'
                     return <div key={`double-focus-editor-${slot}`} className={`double-attacker-card ${isEnemy ? 'enemy' : 'ally'}`}>
                     <div className="double-focus-editor-head">
@@ -4877,7 +4908,7 @@ export default function App() {
                         >{entry.label}</button>)}
                       </div>
                     </div> : null}
-                    {spreadMove ? <div className="double-spread-note">{lt('광역기 감쇠가 자동 적용됩니다.')}</div> : null}
+                    {spreadMove ? <div className="double-spread-note">{lt(spreadTargetCount > 1 ? '실제 대상이 여러 마리라 0.75배가 적용됩니다.' : '실제 대상이 1마리 이하라 감쇠가 적용되지 않습니다.')}</div> : null}
                   </div>})}
                 </div>
                 <div className="double-inline-subcard">

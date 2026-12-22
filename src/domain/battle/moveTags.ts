@@ -37,12 +37,48 @@ export const SHEER_FORCE_MOVE_NAMES = new Set([
   '섀도볼', '번개', '불대문자', '폭포오르기', '아이언헤드', '스톤에지', '깨물어부수기', '열탕',
 ].map(normalizeSearchText))
 
-export const DOUBLE_SPREAD_MOVE_NAMES = new Set([
-  '방전', '열풍', '탁류', '눈보라', '파도타기', '지진', '스톤샤워', '매지컬샤인', '오물웨이브', '하이퍼보이스', '폭음파', '흙탕물', '분연', '이붕',
+export type DoubleSpreadTargetClass = 'all-adjacent-foes' | 'all-adjacent'
+export type DoubleSpreadCombatant = { key: string, ability: string } | null
+
+export const DOUBLE_ALL_ADJACENT_FOE_MOVE_NAMES = new Set([
+  '열풍', '탁류', '눈보라', '스톤샤워', '매지컬샤인', '하이퍼보이스', '흙탕물', '이붕',
 ].map(normalizeSearchText))
+
+export const DOUBLE_ALL_ADJACENT_MOVE_NAMES = new Set([
+  '방전', '파도타기', '지진', '오물웨이브', '폭음파', '분연',
+].map(normalizeSearchText))
+
+export const DOUBLE_SPREAD_MOVE_NAMES = new Set([
+  ...DOUBLE_ALL_ADJACENT_FOE_MOVE_NAMES,
+  ...DOUBLE_ALL_ADJACENT_MOVE_NAMES,
+])
 
 export function moveMatchesTaggedSet(moveName: string, taggedMoves: Set<string>) {
   return moveNameCandidates(moveName).some((candidate) => taggedMoves.has(normalizeSearchText(candidate)))
+}
+
+export function doubleSpreadTargetClass(moveName: string): DoubleSpreadTargetClass | null {
+  if (moveMatchesTaggedSet(moveName, DOUBLE_ALL_ADJACENT_FOE_MOVE_NAMES)) return 'all-adjacent-foes'
+  if (moveMatchesTaggedSet(moveName, DOUBLE_ALL_ADJACENT_MOVE_NAMES)) return 'all-adjacent'
+  return null
+}
+
+export function isDoubleCombatantTargetable(combatant: DoubleSpreadCombatant, ally: DoubleSpreadCombatant) {
+  if (!combatant) return false
+  const commanderTatsugiri = (combatant.key === 'tatsugiri' || combatant.key.startsWith('tatsugiri-')) && combatant.ability === 'commander'
+  return !(commanderTatsugiri && ally?.key === 'dondozo')
+}
+
+export function doubleSpreadTargetCount(
+  moveName: string,
+  attacker: DoubleSpreadCombatant,
+  attackerAlly: DoubleSpreadCombatant,
+  foes: [DoubleSpreadCombatant, DoubleSpreadCombatant],
+) {
+  const targetClass = doubleSpreadTargetClass(moveName)
+  if (!targetClass || !isDoubleCombatantTargetable(attacker, attackerAlly)) return 0
+  const foeCount = foes.reduce((count, foe, index) => count + Number(isDoubleCombatantTargetable(foe, foes[index === 0 ? 1 : 0])), 0)
+  return foeCount + Number(targetClass === 'all-adjacent' && isDoubleCombatantTargetable(attackerAlly, attacker))
 }
 
 

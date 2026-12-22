@@ -33,13 +33,14 @@ function textOf(node) {
   return textOf(node.children)
 }
 
-async function actualOrder(occupied, speeds, trickRoom = false) {
+async function actualOrder(occupied, speeds, trickRoom = false, targetable = () => true) {
   const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { presentDoubleActionOrder } = await server.ssrLoadModule('/src/domain/battle/doubleOrderPresentation.ts')
     const context = vm.createContext({
       doubleSlotMeta: makeMeta(occupied), doubleActionOptionsBySlot: {}, doubleActionMoveBySlot: {},
       doubleSpeedBySlot: speeds, doubleTrickRoom: trickRoom, siteLanguage: 'ko', lt: value => value,
+      doubleSlotIsTargetable: targetable,
       displayName: row => row.name, choicesForPool: () => [], movePoolByKey: {},
       resolveMoveMeta: () => null, lookupMoveMeta: () => null, presentDoubleActionOrder,
     })
@@ -59,6 +60,9 @@ test('occupied unknown Speed removes every overall rank and does not present a g
   assert.ok(result.labels.every(label => !/\d+순위/.test(label)), result.labels.join(', '))
   assert.deepEqual(Array.from(result.speeds), ['150', '—', '90', '—'])
   assert.match(result.notice, /전체 행동순 미확인/)
+  const commanderHidden = await actualOrder({ myLeft: true, myRight: true, oppLeft: true, oppRight: true }, { myLeft: 150, myRight: 120, oppLeft: 90, oppRight: 200 }, false, slot => slot !== 'oppRight')
+  assert.deepEqual(Array.from(commanderHidden.order, entry => entry.slot), ['myLeft', 'myRight', 'oppLeft'])
+  assert.equal(commanderHidden.order.some(entry => entry.slot === 'oppRight'), false)
 })
 
 test('known participating Speeds retain ordered ranks despite unselected board positions', async () => {
