@@ -67,7 +67,7 @@ const properties = persistedPayload.properties.filter(property => persistedKeys.
 assert.equal(properties.length, 13, 'all thirteen Double selection/spread payload properties')
 assert.deepEqual(properties.map(property => property.name.getText(app)).sort(), [...persistedKeys].sort())
 const payloadText = properties.map(property => property.getText(app)).join(', ')
-const fragment = `function Harness({ persisted, doubleSlotMeta, doubleBoardStateCards, confirmedMovesByKey, onCommit }) {
+const fragment = `function Harness({ persisted, doubleSlotMeta, doubleBoardStateCards, confirmedMovesByKey, doubleSlotIsTargetable, onCommit }) {
 ${stateNames.filter(name => !legacyNames.includes(name)).map(textOf).join('\n')}
 ${projectionNames.map(textOf).join('\n')}
 ${selectedEffects.map(effect => effect.getText(app)).join('\n')}
@@ -99,7 +99,7 @@ async function mounted(seed, options, domain) {
     const commits = []
     await act(async () => root.render(React.createElement(Harness, {
       persisted: seed, doubleSlotMeta: options.meta, doubleBoardStateCards: options.cards,
-      confirmedMovesByKey: options.confirmedMovesByKey, onCommit: payload => commits.push(payload),
+      confirmedMovesByKey: options.confirmedMovesByKey, doubleSlotIsTargetable: options.doubleSlotIsTargetable ?? (() => true), onCommit: payload => commits.push(payload),
     })))
     return { final: JSON.parse(host.textContent), commits }
   } finally {
@@ -122,7 +122,7 @@ function fixture(oppMoves = []) {
     option: slot === 'oppLeft' && oppMoves.length ? { entry: { key: 'opponent', revealedMoves: oppMoves }, row: null } : null,
   }]))
   const cards = slots.map(slot => ({ slot, moves: slot === 'oppLeft' ? oppMoves : [] }))
-  return { meta, cards, confirmedMovesByKey: {} }
+  return { meta, cards, confirmedMovesByKey: {}, doubleSlotIsTargetable: () => true }
 }
 function seed(overrides = {}) {
   return {
@@ -171,6 +171,10 @@ test('Double empty focused moves clear legacy name and stale spread through live
   const sameSeedAsWarm = await mounted(seed(), fixture(), tags)
   assertFrozenPhases(sameSeedAsWarm, [['oppLeft', 'myLeft', 'legacy-nonspread', true, ''], ['myLeft', 'oppLeft', '', false, '']], 'emptyWarmSeed')
   assertPayload(sameSeedAsWarm, { ...seed(), doubleAttackerSlot: 'myLeft', doubleDefenderSlot: 'oppLeft', doubleMoveName: '', doubleSpreadMove: false })
+  const commanderFixture = { ...fixture(), doubleSlotIsTargetable: slot => slot !== 'oppRight' }
+  const repairedTarget = await mounted(seed({ doubleActionTargetMyLeft: 'oppRight', doubleActionTargetMyRight: 'oppRight' }), commanderFixture, tags)
+  assert.equal(repairedTarget.final.doubleActionTargetMyLeft, 'oppLeft')
+  assert.equal(repairedTarget.final.doubleActionTargetMyRight, 'oppLeft')
 })
 
 test('Double warm legacy attacker briefly resolves spread then focused empty slot retains spread', async () => {

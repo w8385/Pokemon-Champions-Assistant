@@ -5,6 +5,7 @@ import vm from 'node:vm'
 import ts from 'typescript'
 import { loadAppDamageEngine } from '../../../scripts/quality/checks/check-damage-parity.mjs'
 import { resolveMultiHitMeta } from '../../../src/domain/battle/movePower.ts'
+import { doubleSpreadTargetCount, doubleSpreadTargetClass, isDoubleCombatantTargetable } from '../../../src/domain/battle/moveTags.ts'
 
 const source=fs.readFileSync(new URL('../../../src/App.tsx',import.meta.url),'utf8')
 const ast=ts.createSourceFile('App.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX)
@@ -20,7 +21,7 @@ const engine=loadAppDamageEngine()
 const stats={hp:160,attack:150,defense:120,spAttack:150,spDefense:120,speed:100}
 const side=(key,ability,item='')=>({key,ability,item,hpEv:0,defenseEv:0,spDefenseEv:0,defenseNature:1,spDefenseNature:1})
 const slots={myLeft:{side:'my',option:null},myRight:{side:'my',option:null},oppLeft:{side:'opp',option:null},oppRight:{side:'opp',option:null}}
-const env={...engine,React:{useCallback:fn=>fn},doubleSlotMeta:slots,doubleFriendGuardMy:false,doubleFriendGuardOpp:false,doubleProtectBySlot:{myLeft:false,myRight:false,oppLeft:false,oppRight:false},doubleWideGuardMy:false,doubleWideGuardOpp:false,lt:x=>x,movePoolByKey:{},asyncDataVersion:0,siteLanguage:'ko',isCalculableHeldItem:(key,item)=>key!=='mega-gyarados'||item==='gyaradosite',heldAbilityError:(key,raw)=>raw===''||row(key)?.abilities.includes(raw)||row(key)?.abilities_ko.includes(raw)?null:'invalid ability',classifyAbilityForKey:(key,raw)=>({slug:row(key)?.abilities.includes(raw)?raw:row(key)?.abilities[row(key).abilities_ko.indexOf(raw)]??null}),attackingFormRow:r=>r,buildPartyBattleStats:()=>stats,buildOpponentBattleStats:()=>stats,choicesForPool:x=>x??[],resolveMoveMeta:(name)=>moves[name]??null,resolveCalculableMoveMeta:(_name,meta)=>meta,resolveMultiHitMeta,resolveMoveType:name=>moves[name]?.type??null,resolveAbilityAdjustedTypes:r=>r,abilityAdjustedTypeEffectiveness:engine.abilityAdjustedTypeEffectiveness,protectionDamageMultiplier:()=>1,resolveDamageModifiers:engine.resolveDamageModifiers,calcDamage:engine.calcDamage,abilityNoteLabel:x=>x}
+const env={...engine,React:{useCallback:fn=>fn},doubleSlotMeta:slots,doubleFriendGuardMy:false,doubleFriendGuardOpp:false,doubleProtectBySlot:{myLeft:false,myRight:false,oppLeft:false,oppRight:false},doubleWideGuardMy:false,doubleWideGuardOpp:false,lt:x=>x,movePoolByKey:{},asyncDataVersion:0,siteLanguage:'ko',isCalculableHeldItem:(key,item)=>key!=='mega-gyarados'||item==='gyaradosite',heldAbilityError:(key,raw)=>raw===''||row(key)?.abilities.includes(raw)||row(key)?.abilities_ko.includes(raw)?null:'invalid ability',classifyAbilityForKey:(key,raw)=>({slug:row(key)?.abilities.includes(raw)?raw:row(key)?.abilities[row(key).abilities_ko.indexOf(raw)]??null}),attackingFormRow:r=>r,buildPartyBattleStats:()=>stats,buildOpponentBattleStats:()=>stats,choicesForPool:x=>x??[],resolveMoveMeta:(name)=>moves[name]??null,resolveCalculableMoveMeta:(_name,meta)=>meta,resolveMultiHitMeta,resolveMoveType:name=>moves[name]?.type??null,resolveAbilityAdjustedTypes:r=>r,abilityAdjustedTypeEffectiveness:engine.abilityAdjustedTypeEffectiveness,protectionDamageMultiplier:()=>1,resolveDamageModifiers:engine.resolveDamageModifiers,calcDamage:engine.calcDamage,abilityNoteLabel:x=>x,doubleSpreadTargetCount,isDoubleCombatantTargetable}
 vm.runInNewContext(ts.transpileModule(`globalThis.actualCallback=${callback.getText(ast)}`,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,env)
 function setup(attackerKey,attackerAbility,targetKey,targetAbility,item=''){
   slots.myLeft.option={row:row(attackerKey),member:side(attackerKey,attackerAbility,item)}
@@ -40,6 +41,24 @@ test('real Double callback, actual type projection: legal Excadrill Earthquake h
   assert.equal(blocked.effectiveness,0);assert.deepEqual(Array.from(blocked.damage.rolls),Array(16).fill(0))
   slots.myLeft.option.member.ability='틀깨기';slots.oppLeft.option.entry.ability='알수없는능력'
   assert.equal(env.actualCallback('myLeft','oppLeft','지진',false),null)
+
+  assert.equal(doubleSpreadTargetClass('스톤샤워'),'all-adjacent-foes')
+  assert.equal(doubleSpreadTargetClass('지진'),'all-adjacent')
+  setup('garchomp','rough-skin','dondozo','unaware')
+  slots.myRight.option=null;slots.oppRight.option=null
+  const lone=env.actualCallback('myLeft','oppLeft','스톤샤워',true)
+  assert.equal(lone.spreadTargetCount,1);assert.deepEqual([lone.damage.min,lone.damage.max],[36,43])
+  slots.oppRight.option={row:row('tatsugiri'),entry:side('tatsugiri','commander')}
+  const commander=env.actualCallback('myLeft','oppLeft','스톤샤워',true)
+  assert.equal(commander.spreadTargetCount,1);assert.deepEqual(Array.from(commander.damage.rolls),Array.from(lone.damage.rolls))
+  assert.equal(env.actualCallback('myLeft','oppRight','스톤샤워',true),null,'Commander Tatsugiri inside Dondozo is untargetable')
+  slots.oppRight.option.entry.ability='storm-drain'
+  const twoFoes=env.actualCallback('myLeft','oppLeft','스톤샤워',true)
+  assert.equal(twoFoes.spreadTargetCount,2);assert.deepEqual([twoFoes.damage.min,twoFoes.damage.max],[27,32])
+  slots.oppRight.option=null;slots.myRight.option={row:row('maushold'),member:side('maushold','friend-guard')}
+  const adjacent=env.actualCallback('myLeft','oppLeft','지진',true)
+  assert.equal(adjacent.spreadTargetCount,2,'all-adjacent move counts the attacker ally')
+  slots.myRight.option=null
 })
 test('real Double callback: legal Mega Gyarados + Waterfall ignores Vaporeon Water Absorb only with required stone',()=>{
   assert.ok(row('mega-gyarados').abilities.includes('mold-breaker'))

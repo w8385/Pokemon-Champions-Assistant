@@ -60,6 +60,8 @@ test('lazy alias refreshes actual memoized Double damage callback and individual
       resolveDamageModifiers: () => ({ finalMultiplier: 1, notes: [] }),
       calcDamage: (_attacker, _defender, _power, _mode, _stab, _effectiveness, _move, modifier) => ({ min: 25 * modifier.finalMultiplier, max: 35 * modifier.finalMultiplier, minPct: 25 * modifier.finalMultiplier, maxPct: 35 * modifier.finalMultiplier }),
       DOUBLE_SPREAD_MOVE_NAMES: new Set(), normalizeSearchText: x => x, lookupMoveMeta: () => ({ type: 'normal', priority: 0 }),
+      doubleSlotIsTargetable: () => true, doubleSpreadTargetCountFor: () => 1,
+      doubleSpreadTargetCount: () => 1, isDoubleCombatantTargetable: combatant => Boolean(combatant),
       doubleActionMoveBySlot: { myLeft: '테스트기', myRight: '', oppLeft: '', oppRight: '' },
       doubleActionTargetBySlot: { myLeft: 'oppLeft' },
       doubleActionOptionsBySlot: { myLeft: ['테스트기'], myRight: [], oppLeft: [], oppRight: [] },

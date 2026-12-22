@@ -19,7 +19,7 @@ errorFunction = abilitySource.statements.find(node => ts.isFunctionDeclaration(n
 assert.ok(memo && errorFunction)
 const roster = JSON.parse(readFileSync(new URL('../../../src/canonical-data/champions/pokemon_champions_verified_data.json', import.meta.url))).rows
 
-async function speedFor(ability, { trickRoom = false, tailwind = false } = {}) {
+async function speedFor(ability, { trickRoom = false, tailwind = false, targetable = true } = {}) {
   const server = await createSsrServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' })
   try {
     const { isCalculableAbility } = await server.ssrLoadModule('/src/domain/champions/abilityIdentity.ts')
@@ -29,6 +29,7 @@ async function speedFor(ability, { trickRoom = false, tailwind = false } = {}) {
     const context = vm.createContext({
       doubleBoardSlots: { myLeft: { row, member: { ability, item: '아쿠스타나이트' } }, myRight: null, oppLeft: null, oppRight: null },
       doubleTailwindMy: tailwind, doubleTailwindOpp: false, doubleTrickRoom: trickRoom,
+      doubleSlotIsTargetable: () => targetable,
       lt: value => value, siteLanguage: 'ko', displayName: row => row.name_ko,
       partySpeedValue: () => { calls.push('speed'); return 123 }, opponentSpeedValue: () => { calls.push('opponent'); return 234 },
       isCalculableAbility, isCalculableHeldItem, indexByKey: new Map(roster.map(row => [row.key, row])), rows: roster,
@@ -47,6 +48,9 @@ test('actual Double speed callback rejects unknown and another form ability befo
     assert.equal(result.effectiveSpeed, null, ability)
     assert.deepEqual(calls, [], ability)
   }
+  const hidden = await speedFor('', { targetable: false })
+  assert.equal(hidden.result, undefined)
+  assert.deepEqual(hidden.calls, [])
 })
 
 test('actual Double speed callback accepts explicit blank and a known localized form ability', async () => {
